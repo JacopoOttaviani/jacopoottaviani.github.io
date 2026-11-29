@@ -472,5 +472,33 @@
     "url": "https://www.civonline.it/news/cronaca/1359238/bomba-carta-contro-la-casa-della-madre-di-lupo-indagini-a-tutto-campo-dei-carabinieri.html"
    }
   ]
+ },
+ {
+  "id": "P013",
+  "data": "2026-11-27",
+  "ora": "06:00",
+  "quartiere": "Pomezia (Torvaianica)",
+  "indirizzo": "via La Spezia",
+  "nota_data": "",
+  "comune": "Pomezia",
+  "municipio": "",
+  "lat": 41.622832,
+  "lon": 12.464658,
+  "precisione": "via",
+  "categoria": "Palazzo o androne",
+  "bersaglio": "Portone di un palazzo",
+  "ordigno": "bomba carta",
+  "ordigni": 1,
+  "feriti": 0,
+  "morti": 0,
+  "sintesi": "Una bomba carta di piccole dimensioni ha danneggiato il portone in metallo e vetro dello stabile; nessun ferito. Il 13 novembre, nella vicina piazza Italia, erano bruciate quattro auto: i carabinieri cercano un collegamento.",
+  "fonti": [
+   {
+    "testata": "RomaToday",
+    "titolo": "Esplosione a Torvaianica, bomba carta davanti a un palazzo: distrutto il portone d'ingresso",
+    "data": "2026-11-27",
+    "url": "https://www.romatoday.it/cronaca/bomba-carta-torvaianica-oggi-27-novembre-2026.html"
+   }
+  ]
  }
 ]

@@ -2230,5 +2230,32 @@
     "url": "https://www.romatoday.it/cronaca/esplosione-tufello-bomba-via-monte-ruggero-24-novembre-2026.html"
    }
   ]
+ },
+ {
+  "id": "R071",
+  "date": "2026-11-29",
+  "time": "01:20",
+  "date_note": "",
+  "neighbourhood": "Quarticciolo",
+  "municipio": "Municipio V",
+  "address": "via Cerignola 12",
+  "precision": "street",
+  "lat": 41.89297,
+  "lon": 12.575403,
+  "category": "Building or entrance hall",
+  "target": "Entrance of a building",
+  "device": "crude explosive device",
+  "devices": 1,
+  "injured": 0,
+  "killed": 0,
+  "summary": "It blew out the building's entrance, damaging the front door and the entrance hall; the blast was heard as far as Tor Pignattara. The Luce sia association called it an act of intimidation against one of its members who campaigns against drug dealing; investigators say no one with a criminal record lives in the building.",
+  "sources": [
+   {
+    "outlet": "RomaToday",
+    "title": "Boato nella notte a Roma est, l'esplosione al Quarticciolo: danni all'ingresso di un palazzo",
+    "date": "2026-11-29",
+    "url": "https://www.romatoday.it/cronaca/bomba-roma-oggi-29-novembre-quarticciolo.html"
+   }
+  ]
  }
 ]

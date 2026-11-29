@@ -1,4 +1,4 @@
-"""Hand-checked episode list (Comune di Roma, 2023 -> 24 Nov 2026), read from the articles.
+"""Hand-checked episode list (Comune di Roma, 2023 -> 29 Nov 2026), read from the articles.
 One record = one attack: one target, one place, one night (several devices on the same target = one record, `ordigni` > 1).
 Private homes are mapped at street level only (no civic number)."""
 RT = "https://www.romatoday.it/"
@@ -358,4 +358,9 @@ E = [
       cat="Palazzo o androne", bersaglio="Portone di un palazzo popolare", ordigno="bomba carta",
       sintesi="Due notti dopo via Monte Resegone, danneggiati citofoni, luci e vetri del portone. Secondo RomaToday nessun residente ha chiamato le forze dell'ordine: la polizia è arrivata nel pomeriggio.",
       fonti=[RT+"cronaca/esplosione-tufello-bomba-via-monte-ruggero-24-novembre-2026.html"]),
+ dict(data="2026-11-29", ora="01:20", quartiere="Quarticciolo", indirizzo="via Cerignola 12",
+      q=[{"street": "12 via Cerignola"}, {"street": "via Cerignola"}], precisione="civico",
+      cat="Palazzo o androne", bersaglio="Ingresso di un palazzo", ordigno="ordigno rudimentale",
+      sintesi="Ha fatto saltare l'ingresso del palazzo, con danni al portone e all'androne; il boato si è sentito fino a Tor Pignattara. Per l'associazione Luce sia era un'intimidazione contro un suo associato che si batte contro lo spaccio; gli inquirenti dicono che nel palazzo non abita alcun pregiudicato.",
+      fonti=[RT+"cronaca/bomba-roma-oggi-29-novembre-quarticciolo.html"]),
 ]
