@@ -219,6 +219,13 @@ h1 { font: 600 clamp(30px, 3.6vw, 46px)/1.04 var(--head); letter-spacing: -.01em
 .prov-toggle button { border-top: 1px solid var(--rule) !important; }
 .prov-ico { width: 20px; height: 18px; flex: none; color: var(--ink); }
 .prov-toggle button[aria-pressed="false"] .prov-ico { color: var(--ink-3); filter: grayscale(1); opacity: .6; }
+/* "Negli ultimi 12 mesi" on top of the same block: a calendar with "12" in the newest year's colour */
+.maplibregl-ctrl-top-right .maplibregl-ctrl.last-toggle { border-bottom: 0; }
+.maplibregl-ctrl-top-right .maplibregl-ctrl.last-toggle + .cl-toggle { margin-top: 0; border-top: 0; }
+.last-toggle + .cl-toggle button { border-top: 1px solid var(--rule) !important; }
+.last-ico { width: 20px; height: 18px; flex: none; color: var(--ink); }
+.last-ico text { font: 700 8.4px/1 var(--head); fill: var(--y2026); }
+.last-toggle button[aria-pressed="false"] .last-ico { color: var(--ink-3); filter: grayscale(1); opacity: .6; }
 .map-legend .lg-prov { display: none; }
 .show-prov .map-legend .lg-prov { display: block; }
 .map-legend .lg-prov i { border-radius: 2px; }
