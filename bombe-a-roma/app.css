@@ -8,8 +8,8 @@
   color-scheme: light;
   --ink: #1A1A1A; --ink-2: #55534F; --ink-3: #807D77;
   --paper: #FCF8F1; --paper-2: #F5EFE3; --rule: #E6DECF; --bar-off: #DCD3C2;
-  --y2023: #E0943C; --y2024: #C97621; --y2025: #A05812; --y2026: #6E3B09;
-  --t2023: #1A1A1A; --t2024: #1A1A1A; --t2025: #FFFFFF; --t2026: #FFFFFF;  /* count label on each step */
+  --y2023: #E0943C; --y2024: #C97621; --y2025: #A05812; --y2026: #6E3B09; --y2027: #4F2802;  /* ordinal ramp, one step a year (2027 validated with the other four) */
+  --t2023: #1A1A1A; --t2024: #1A1A1A; --t2025: #FFFFFF; --t2026: #FFFFFF; --t2027: #FFFFFF;  /* count label on each step */
   --m0: #F3EEE5; --m1: #E6E1D8; --m2: #D6D0C5; --m3: #C2BBAE;  /* municipi map in the charts: no episodes, 1-2, 3-7, 8 or more */
   --accent: #A05812;
   --kraft: #E4CCA4; --kraft-2: #D3B588; --tape: #B9B5AD;
@@ -24,8 +24,8 @@
     color-scheme: dark;
     --ink: #EDEBE6; --ink-2: #BDBAB2; --ink-3: #8F8C85;
     --paper: #161616; --paper-2: #1F1F1E; --rule: #33322F; --bar-off: #3A3936;
-    --y2023: #7E4A14; --y2024: #B06A1E; --y2025: #E59A45; --y2026: #F7C98F;  /* dark steps: recent = brightest */
-    --t2023: #FFFFFF; --t2024: #FFFFFF; --t2025: #161616; --t2026: #161616;
+    --y2023: #7E4A14; --y2024: #B06A1E; --y2025: #E59A45; --y2026: #F7C98F; --y2027: #FFE7C7;  /* dark steps: recent = brightest */
+    --t2023: #FFFFFF; --t2024: #FFFFFF; --t2025: #161616; --t2026: #161616; --t2027: #161616;
     --m0: #1C1C1B; --m1: #262625; --m2: #33322F; --m3: #45433F;
     --accent: #E59A45;
     --kraft: #8C7352; --kraft-2: #7A6346; --tape: #5A5752;
@@ -36,8 +36,8 @@
   color-scheme: dark;
   --ink: #EDEBE6; --ink-2: #BDBAB2; --ink-3: #8F8C85;
   --paper: #161616; --paper-2: #1F1F1E; --rule: #33322F; --bar-off: #3A3936;
-  --y2023: #7E4A14; --y2024: #B06A1E; --y2025: #E59A45; --y2026: #F7C98F;
-  --t2023: #FFFFFF; --t2024: #FFFFFF; --t2025: #161616; --t2026: #161616;
+  --y2023: #7E4A14; --y2024: #B06A1E; --y2025: #E59A45; --y2026: #F7C98F; --y2027: #FFE7C7;
+  --t2023: #FFFFFF; --t2024: #FFFFFF; --t2025: #161616; --t2026: #161616; --t2027: #161616;
   --m0: #1C1C1B; --m1: #262625; --m2: #33322F; --m3: #45433F;
   --accent: #E59A45;
   --kraft: #8C7352; --kraft-2: #7A6346; --tape: #5A5752;
@@ -224,7 +224,7 @@ h1 { font: 600 clamp(30px, 3.6vw, 46px)/1.04 var(--head); letter-spacing: -.01em
 .maplibregl-ctrl-top-right .maplibregl-ctrl.last-toggle + .cl-toggle { margin-top: 0; border-top: 0; }
 .last-toggle + .cl-toggle button { border-top: 1px solid var(--rule) !important; }
 .last-ico { width: 20px; height: 18px; flex: none; color: var(--ink); }
-.last-ico text { font: 700 8.4px/1 var(--head); fill: var(--y2026); }
+.last-ico text { font: 700 8.4px/1 var(--head); }  /* fill: the newest year's colour, set by app.js */
 .last-toggle button[aria-pressed="false"] .last-ico { color: var(--ink-3); filter: grayscale(1); opacity: .6; }
 .map-legend .lg-prov { display: none; }
 .show-prov .map-legend .lg-prov { display: block; }

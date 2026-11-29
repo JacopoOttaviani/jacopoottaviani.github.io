@@ -18,7 +18,7 @@ h1 span { font-weight: 500; color: #55534F; }
 html[lang="en"] h1 { font-size: 54px; }
 .dek { font-size: 22px; line-height: 1.3; color: #3A3936; margin-top: 14px; max-width: 640px; }
 .chart { margin-top: auto; display: flex; align-items: flex-end; gap: 18px; height: 120px; }
-.chart .col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 92px; }
+.chart .col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; flex: 0 1 92px; min-width: 0; }  /* 92px each while they fit; narrower from the fifth year */
 .chart .bar { width: 100%; background: var(--c); }
 .chart .n { font: 600 24px/1 "Jost", sans-serif; margin-bottom: 6px; }
 .chart .y { font: 15px/1 "SF Mono", Menlo, monospace; color: #55534F; margin-top: 7px; }
@@ -44,11 +44,13 @@ html[lang="en"] h1 { font-size: 54px; }
     document.getElementById("title").innerHTML = "Where bombs<br>go off in Rome,<br><span>neighbourhood<br>by neighbourhood</span>";
     document.getElementById("dek").textContent = "Paper bombs and explosive devices set off in the city, place by place, with the sources for every episode.";
   }
-  const COLORS = { 2023: "#E0943C", 2024: "#C97621", 2025: "#A05812", 2026: "#6E3B09" };  // the page's year ramp
+  const COLORS = { 2023: "#E0943C", 2024: "#C97621", 2025: "#A05812", 2026: "#6E3B09", 2027: "#4F2802" };  // the page's year ramp (light mode, as in ../app.css)
   const data = await (await fetch("../data/episodi.json")).json();
   const n = y => data.filter(d => d.data.startsWith(String(y))).length;
-  const max = Math.max(...[2023, 2024, 2025, 2026].map(n));
-  document.getElementById("chart").innerHTML = [2023, 2024, 2025, 2026].map(y =>
+  const YEARS = [];  // 2023 to the newest episode's year
+  for (let y = 2023; y <= Math.max(...data.map(d => +d.data.slice(0, 4))); y++) YEARS.push(y);
+  const max = Math.max(...YEARS.map(n));
+  document.getElementById("chart").innerHTML = YEARS.map(y =>
     `<div class="col"><span class="n">${n(y)}</span><span class="bar" style="--c:${COLORS[y]};height:${Math.round(n(y) / max * 78)}px"></span><span class="y">${y}</span></div>`).join("")
     + (EN ? `<p class="lab">episodes per year<br><span style="font-weight:400">2026 to 29 November</span></p>`
           : `<p class="lab">episodi per anno<br><span style="font-weight:400">2026 fino al 29 novembre</span></p>`);

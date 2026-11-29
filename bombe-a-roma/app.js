@@ -18,7 +18,7 @@
 
 (async function () {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector(".logo")?.pauseAnimations?.();
-  const YEARS = [2023, 2024, 2025, 2026];
+  const YEARS = [];  // 2023 to the year the timeline ends: filled once the data is in (see "months" below)
   const CATS = ["Negozio o locale", "Palazzo o androne", "Abitazione privata", "Auto", "Sede politica, sociale o religiosa", "Istituzioni", "Altro"];
   /* ── language: <html lang> picks the strings and the dataset; the English page (en/) reads the English edition of the data
      (pipeline/english.py) and maps it onto the same fields. Categories and precision stay Italian codes inside the script. ── */
@@ -103,7 +103,7 @@
     fonti: d.sources.map(f => ({ testata: f.outlet, titolo: f.title, data: f.date, url: f.url })) });
   const MESI = T.months, MES = T.mon, GIORNI = T.days, PREC = T.prec;
   const css = getComputedStyle(document.documentElement);
-  const col = y => `var(--y${y})`;
+  const col = y => `var(--y${y}, var(--ink-2))`;  // a year with no colour yet in app.css shows grey rather than nothing
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fmtDate = (iso, long) => {
     const [y, m, d] = iso.split("-").map(Number);
@@ -130,10 +130,20 @@
   } catch (e) {}
   data.forEach(d => { d.anno = +d.data.slice(0, 4); });
 
-  /* months from January 2023 to November 2026: the time filter works on their index */
+  /* months from January 2023 to the later of the update date ("aggiornata al", #upd's data-date) and the newest episode:
+     the time filter works on their index, and YEARS follows. A new year needs its --yYYYY and --tYYYY colours in app.css */
+  const updISO = document.getElementById("upd")?.dataset.date || "";
+  const END = [updISO.slice(0, 7), ...data.map(d => d.data.slice(0, 7))].filter(s => /^\d{4}-\d{2}$/.test(s)).sort().pop();
+  const [endY, endM] = END.split("-").map(Number);
   const months = [];
-  for (let y = 2023; y <= 2026; y++) for (let m = 1; m <= 12; m++) { if (y === 2026 && m > 11) break; months.push(`${y}-${String(m).padStart(2, "0")}`); }
-  const LAST = months.length - 1;
+  for (let y = 2023; y <= endY; y++) {
+    YEARS.push(y);
+    for (let m = 1; m <= (y === endY ? endM : 12); m++) months.push(`${y}-${String(m).padStart(2, "0")}`);
+  }
+  const LAST = months.length - 1, LASTY = endY;
+  if (!css.getPropertyValue(`--y${LASTY}`).trim()) console.warn(`app.css has no --y${LASTY} / --t${LASTY}: add the year's colours`);
+  const lgYears = document.querySelector(".lg-years");  // the map legend lists the years the timeline holds
+  if (lgYears) lgYears.innerHTML = YEARS.map(y => `<i style="--c:${col(y)}"></i>${y}`).join(" ");
   data.forEach(d => { d.mi = months.indexOf(d.data.slice(0, 7)); });
 
   const state = { lo: 0, hi: LAST, cats: new Set(CATS), cluster: true, prov: /[?&]provincia=1\b/.test(location.search) && data.some(d => d.prov) };
@@ -279,7 +289,7 @@
     btn.type = "button"; btn.className = "cl-btn";
     const n = p.n, size = Math.round(Math.min(58, 24 + 7 * Math.sqrt(n)));
     let acc = 0;
-    const stops = YEARS.filter(y => p["y" + y]).map(y => { const a = acc; acc += p["y" + y] / n * 100; return `var(--y${y}) ${a.toFixed(1)}% ${acc.toFixed(1)}%`; });
+    const stops = YEARS.filter(y => p["y" + y]).map(y => { const a = acc; acc += p["y" + y] / n * 100; return `${col(y)} ${a.toFixed(1)}% ${acc.toFixed(1)}%`; });
     btn.innerHTML = `<span class="cl" style="--s:${size}px;background:conic-gradient(${stops.join(",")})"><b>${n}</b></span>`;
     const byYear = YEARS.slice().reverse().filter(y => p["y" + y]).map(y => `${y}: ${p["y" + y]}`).join(" · ");
     const m = new maplibregl.Marker({ element: btn }).setLngLat(coords);
@@ -330,7 +340,7 @@
     onAdd() {
       const c = document.createElement("div");
       c.className = "maplibregl-ctrl maplibregl-ctrl-group cl-toggle last-toggle";
-      c.innerHTML = `<button type="button" aria-pressed="false" title="${T.last12Title}"><svg class="last-ico" viewBox="0 0 20 18" aria-hidden="true"><rect x="1.6" y="2.6" width="16.8" height="14.4" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M1.6 6.9h16.8" stroke="currentColor" stroke-width="1.8"/><path d="M6 .9v3.4M14 .9v3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><text x="10" y="15.3" text-anchor="middle">12</text></svg>${T.last12}</button>`;
+      c.innerHTML = `<button type="button" aria-pressed="false" title="${T.last12Title}"><svg class="last-ico" viewBox="0 0 20 18" aria-hidden="true"><rect x="1.6" y="2.6" width="16.8" height="14.4" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M1.6 6.9h16.8" stroke="currentColor" stroke-width="1.8"/><path d="M6 .9v3.4M14 .9v3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><text x="10" y="15.3" text-anchor="middle" style="fill:${col(LASTY)}">12</text></svg>${T.last12}</button>`;
       last12Btn = c.querySelector("button");
       last12Btn.addEventListener("click", () => {
         stopPlay();
@@ -413,7 +423,7 @@
   [loIn, hiIn].forEach(i => { i.max = LAST; });
   const TW = 16, HB = 62;  // range thumb width (its centre travels TW/2 .. width-TW/2), bar area height
   const monthName = i => { const [y, m] = months[i].split("-").map(Number); return `${MESI[m - 1]} ${y}`; };
-  const PRESETS = [[T.all, 0, LAST], ...YEARS.map(y => [String(y), months.indexOf(`${y}-01`), y === 2026 ? LAST : months.indexOf(`${y}-12`)]), [T.last6, LAST - 5, LAST]];
+  const PRESETS = [[T.all, 0, LAST], ...YEARS.map(y => [String(y), months.indexOf(`${y}-01`), y === LASTY ? LAST : months.indexOf(`${y}-12`)]), [T.last6, LAST - 5, LAST]];
   const presetsEl = document.getElementById("tf-presets");
   PRESETS.forEach(([label, lo, hi]) => {
     const b = document.createElement("button");
@@ -573,7 +583,6 @@
   const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
   const epN = n => `${n} ${n === 1 ? T.one : T.many}`;
   const qName = q => q === "Tuscolano (Don Bosco)" ? "Don Bosco" : q.replace(/\s*\(.*\)$/, "");
-  const LASTY = YEARS[YEARS.length - 1];
   const upd = (document.getElementById("upd")?.textContent || "").trim();
   let sel = "all";
   const act = () => sel === "all" ? YEARS : [+sel];
