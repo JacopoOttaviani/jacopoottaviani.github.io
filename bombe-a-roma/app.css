@@ -327,6 +327,7 @@ h1 { font: 600 clamp(30px, 3.6vw, 46px)/1.04 var(--head); letter-spacing: -.01em
 .site-foot .press a:hover img, .site-foot .press a:focus-visible img { opacity: 1; }
 :root[data-theme="dark"] .site-foot .press img { filter: invert(1); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-foot .press img { filter: invert(1); } }
+@media (max-width: 359px) { .site-foot .press img { height: 28px; } }  /* the narrowest phones: the label and both logos (Il Fatto, Rai News 24, unlinked) stay within the margins */
 .site-foot .note { margin-left: auto; font: 400 12px/1.4 var(--sans); color: var(--ink-3); }
 
 /* charts by municipio and neighbourhood, above the method notes: their own year buttons (one year at a time), a small map
