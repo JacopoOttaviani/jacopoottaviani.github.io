@@ -56,8 +56,8 @@ R = [
     ('>2 novembre 2026</time>', '>2 November 2026</time>'),
     # method
     ("<h2>Cosa c'è sulla mappa</h2>", "<h2>What's on the map</h2>"),
-    ('<p>Bombe carta, grossi petardi e ordigni artigianali fatti esplodere contro un bersaglio a Roma, Ostia e Acilia comprese, dal 1° gennaio 2023 al <span id="upd">29 novembre 2026</span>.</p>',
-     '<p>Bombe carta (paper bombs: explosive powder packed in paper and tape), large firecrackers and homemade explosive devices set off against a target in Rome, Ostia and Acilia included, from 1 January 2023 to <span id="upd">29 November 2026</span>.</p>'),
+    ('<p>Bombe carta, grossi petardi e ordigni artigianali fatti esplodere contro un bersaglio a Roma, Ostia e Acilia comprese, dal 1° gennaio 2023 al <span id="upd" data-date="2026-11-29">29 novembre 2026</span>.</p>',
+     '<p>Bombe carta (paper bombs: explosive powder packed in paper and tape), large firecrackers and homemade explosive devices set off against a target in Rome, Ostia and Acilia included, from 1 January 2023 to <span id="upd" data-date="2026-11-29">29 November 2026</span>.</p>'),
     ("<p>Il pulsante «Provincia» sulla mappa aggiunge gli episodi negli altri comuni della provincia di Roma, raccolti con lo stesso criterio e segnati con un quadrato.</p>",
      "<p>The “Province” button on the map adds the episodes in the rest of the province of Rome, gathered on the same basis and marked with a square.</p>"),
     ("<p>Non tutti gli ordigni hanno la stessa matrice: l'esplosione del marzo 2026 nel casale del Parco degli Acquedotti, per esempio, è un episodio di matrice anarchica. Secondo gli inquirenti, i due anarchici morti stavano preparando l'ordigno.</p>",
