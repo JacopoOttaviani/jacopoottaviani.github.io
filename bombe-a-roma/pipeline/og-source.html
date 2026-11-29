@@ -50,8 +50,8 @@ html[lang="en"] h1 { font-size: 54px; }
   const max = Math.max(...[2023, 2024, 2025, 2026].map(n));
   document.getElementById("chart").innerHTML = [2023, 2024, 2025, 2026].map(y =>
     `<div class="col"><span class="n">${n(y)}</span><span class="bar" style="--c:${COLORS[y]};height:${Math.round(n(y) / max * 78)}px"></span><span class="y">${y}</span></div>`).join("")
-    + (EN ? `<p class="lab">episodes per year<br><span style="font-weight:400">2026 to 24 November</span></p>`
-          : `<p class="lab">episodi per anno<br><span style="font-weight:400">2026 fino al 24 novembre</span></p>`);
+    + (EN ? `<p class="lab">episodes per year<br><span style="font-weight:400">2026 to 29 November</span></p>`
+          : `<p class="lab">episodi per anno<br><span style="font-weight:400">2026 fino al 29 novembre</span></p>`);
 })();
 </script>
 </body></html>

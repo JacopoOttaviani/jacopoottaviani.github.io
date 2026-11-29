@@ -58,5 +58,10 @@
   "lat": 41.653494,
   "lon": 12.42893,
   "fonte_geo": "Nominatim: Campo Ascolano, Pomezia (zona: abitazione privata, le fonti non danno la via)"
+ },
+ "2026-11-27|via La Spezia": {
+  "lat": 41.622832,
+  "lon": 12.464658,
+  "fonte_geo": "Nominatim: Via La Spezia, Martin Pescatore Basso, Torvajanica, Pomezia, Roma, Lazio, 00071, Italia"
  }
 }

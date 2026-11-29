@@ -2230,5 +2230,32 @@
     "url": "https://www.romatoday.it/cronaca/esplosione-tufello-bomba-via-monte-ruggero-24-novembre-2026.html"
    }
   ]
+ },
+ {
+  "id": "R071",
+  "data": "2026-11-29",
+  "ora": "01:20",
+  "quartiere": "Quarticciolo",
+  "indirizzo": "via Cerignola 12",
+  "nota_data": "",
+  "municipio": "Municipio V",
+  "lat": 41.89297,
+  "lon": 12.575403,
+  "precisione": "via",
+  "categoria": "Palazzo o androne",
+  "bersaglio": "Ingresso di un palazzo",
+  "ordigno": "ordigno rudimentale",
+  "ordigni": 1,
+  "feriti": 0,
+  "morti": 0,
+  "sintesi": "Ha fatto saltare l'ingresso del palazzo, con danni al portone e all'androne; il boato si è sentito fino a Tor Pignattara. Per l'associazione Luce sia era un'intimidazione contro un suo associato che si batte contro lo spaccio; gli inquirenti dicono che nel palazzo non abita alcun pregiudicato.",
+  "fonti": [
+   {
+    "testata": "RomaToday",
+    "titolo": "Boato nella notte a Roma est, l'esplosione al Quarticciolo: danni all'ingresso di un palazzo",
+    "data": "2026-11-29",
+    "url": "https://www.romatoday.it/cronaca/bomba-roma-oggi-29-novembre-quarticciolo.html"
+   }
+  ]
  }
 ]

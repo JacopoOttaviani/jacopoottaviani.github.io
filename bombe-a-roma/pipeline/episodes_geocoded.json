@@ -3317,5 +3317,50 @@
    "road": "Via Monte Ruggero",
    "house": ""
   }
+ },
+ {
+  "data": "2026-11-29",
+  "ora": "01:20",
+  "quartiere": "Quarticciolo",
+  "indirizzo": "via Cerignola 12",
+  "q": [
+   {
+    "street": "12 via Cerignola"
+   },
+   {
+    "street": "via Cerignola"
+   }
+  ],
+  "precisione": "civico",
+  "cat": "Palazzo o androne",
+  "bersaglio": "Ingresso di un palazzo",
+  "ordigno": "ordigno rudimentale",
+  "sintesi": "Ha fatto saltare l'ingresso del palazzo, con danni al portone e all'androne; il boato si è sentito fino a Tor Pignattara. Per l'associazione Luce sia era un'intimidazione contro un suo associato che si batte contro lo spaccio; gli inquirenti dicono che nel palazzo non abita alcun pregiudicato.",
+  "fonti": [
+   {
+    "testata": "RomaToday",
+    "titolo": "Boato nella notte a Roma est, l'esplosione al Quarticciolo: danni all'ingresso di un palazzo",
+    "data": "2026-11-29",
+    "url": "https://www.romatoday.it/cronaca/bomba-roma-oggi-29-novembre-quarticciolo.html"
+   }
+  ],
+  "id": "R071",
+  "ordigni": 1,
+  "feriti": 0,
+  "morti": 0,
+  "geo": {
+   "lat": 41.89297,
+   "lon": 12.575403,
+   "used": {
+    "street": "12 via Cerignola"
+   },
+   "osm": "Via Cerignola, Quarticciolo, Alessandrino, Municipio Roma V, Roma, Lazio, 00171, Italia",
+   "type": "residential",
+   "suburb": "Alessandrino",
+   "district": "",
+   "city": "Roma",
+   "road": "Via Cerignola",
+   "house": ""
+  }
  }
 ]
