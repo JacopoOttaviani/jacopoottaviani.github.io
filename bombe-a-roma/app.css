@@ -76,13 +76,13 @@ html { scroll-behavior: smooth; }
 .bar-theme[aria-pressed="true"] .i-sun { display: block; }
 
 /* ── header ── */
-.top { padding: 22px 24px 18px; border-bottom: 2px solid var(--ink); display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; align-items: center; }
+.top { padding: 22px 0 18px 24px; border-bottom: 2px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 8px 0; align-items: center; }  /* the columns of .layout: the counter sits centred above the list */
 h1 { font: 600 clamp(30px, 3.6vw, 46px)/1.04 var(--head); letter-spacing: -.01em; }
 .h1-sub { display: block; font-weight: 500; color: var(--ink-2); }
-.totals { display: flex; text-align: center; }  /* one counter, the episodes: the label centred under the number */
-.totals div { min-width: 84px; }
-.totals b { display: block; font: 600 clamp(64px, 8vw, 124px)/.88 var(--head); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-.totals span { display: block; margin-top: 8px; font: 500 15px/1 var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); padding-left: .08em; }  /* balances the letter-spacing after the last letter */
+/* one counter, the episodes, inside a circle centred above the list of episodes; the label centred under the number */
+.totals { justify-self: center; display: flex; align-items: center; justify-content: center; width: 156px; height: 156px; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); text-align: center; }
+.totals b { display: block; font: 600 64px/.88 var(--head); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.totals span { display: block; margin-top: 7px; font: 500 13px/1 var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); padding-left: .08em; }  /* balances the letter-spacing after the last letter */
 
 /* project icon: the bomba carta (fuse and spark are SMIL, paused by the script under reduced motion) */
 .head-main { display: flex; gap: 20px; align-items: center; }
@@ -375,7 +375,10 @@ h1 { font: 600 clamp(30px, 3.6vw, 46px)/1.04 var(--head); letter-spacing: -.01em
 
 @media (max-width: 900px) {
   .charts { padding: 26px 16px 22px; }
-  .top { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 18px 16px 14px; }  /* the counter stays beside the title, never under it */
+  .top { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 18px 16px 14px; }  /* the counter stays beside the title, never under it (the list is under the map) */
+  .totals { width: 116px; height: 116px; }
+  .totals b { font-size: 46px; }
+  .totals span { margin-top: 5px; font-size: 12px; }
   h1, .h1-sub { text-wrap: balance; }  /* balanced lines, so "a Roma," does not end up alone */
   .logo { width: 62px; height: 62px; }
   .head-main { gap: 14px; align-items: flex-start; }
@@ -407,9 +410,9 @@ h1 { font: 600 clamp(30px, 3.6vw, 46px)/1.04 var(--head); letter-spacing: -.01em
   .logo { width: 48px; height: 48px; }
   .head-main { gap: 10px; }
   h1 { font-size: clamp(22px, 7vw, 30px); }
-  .totals div { min-width: 0; }
-  .totals b { font-size: clamp(44px, 15vw, 64px); }
-  .totals span { margin-top: 6px; font-size: 11px; }
+  .totals { width: 88px; height: 88px; border-width: 1.5px; }
+  .totals b { font-size: 34px; }
+  .totals span { margin-top: 3px; font-size: 10px; }
 }
 /* the bar stays one row: the link labels go below 820px, the language names shorten to IT / EN below 520px,
    and below 460px the home link keeps only the Moka mark (its name stays in aria-label) */
