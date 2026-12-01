@@ -51,6 +51,7 @@ R = [
     # further reading (the headlines stay in Italian, marked lang="it"; the Camera card's label is ours, so it is translated)
     ('<h2 id="rd-title">Approfondimenti</h2>', '<h2 id="rd-title">Further reading<span class="rd-lang">in Italian</span></h2>'),
     ('<span class="rd-t">Audizione dei presidenti dei Municipi VI e VII</span>', '<span class="rd-t">Hearing of the presidents of Municipi VI and VII</span>'),
+    ('>26 novembre 2026</time>', '>26 November 2026</time>', 2),  # Il Foglio and Il Fatto Quotidiano
     ('>17 novembre 2026</time>', '>17 November 2026</time>'),
     ('>12 novembre 2026</time>', '>12 November 2026</time>'), ('>4 novembre 2026</time>', '>4 November 2026</time>'),
     ('>2 novembre 2026</time>', '>2 November 2026</time>'),
