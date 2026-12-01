@@ -287,7 +287,7 @@
   function clusterMarker(p, coords) {
     const btn = document.createElement("button");
     btn.type = "button"; btn.className = "cl-btn";
-    const n = p.n, size = Math.round(Math.min(58, 24 + 7 * Math.sqrt(n)));
+    const n = p.n, size = Math.round(Math.min(66, 28 + 8 * Math.sqrt(n)));  // a little bigger since 2026-12-01, to read on TV
     let acc = 0;
     const stops = YEARS.filter(y => p["y" + y]).map(y => { const a = acc; acc += p["y" + y] / n * 100; return `${col(y)} ${a.toFixed(1)}% ${acc.toFixed(1)}%`; });
     btn.innerHTML = `<span class="cl" style="--s:${size}px;background:conic-gradient(${stops.join(",")})"><b>${n}</b></span>`;
