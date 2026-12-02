@@ -500,5 +500,33 @@
     "url": "https://www.romatoday.it/cronaca/bomba-carta-torvaianica-oggi-27-novembre-2026.html"
    }
   ]
+ },
+ {
+  "id": "P014",
+  "data": "2026-12-02",
+  "ora": "01:00",
+  "quartiere": "Ciampino",
+  "indirizzo": "largo Enrico Fermi",
+  "nota_data": "",
+  "comune": "Ciampino",
+  "municipio": "",
+  "lat": 41.806416,
+  "lon": 12.608016,
+  "precisione": "via",
+  "categoria": "Palazzo o androne",
+  "bersaglio": "Ingresso di un condominio",
+  "ordigno": "ordigno rudimentale",
+  "ordigni": 1,
+  "feriti": 0,
+  "morti": 0,
+  "sintesi": "Un ordigno, rudimentale secondo le prime ricostruzioni, è esploso davanti all'ingresso e ha danneggiato il portone, le vetrate del primo piano, tre auto e due biciclette. Nessun ferito; il boato si è sentito fino a Morena e Capannelle.",
+  "fonti": [
+   {
+    "testata": "RomaToday",
+    "titolo": "Boato nella notte a Ciampino: bomba esplode davanti a un condominio. Danneggiate vetrate del palazzo e tre auto",
+    "data": "2026-12-02",
+    "url": "https://www.romatoday.it/cronaca/esplosione-ciampino-largo-enrico-fermi.html"
+   }
+  ]
  }
 ]
