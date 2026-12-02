@@ -500,5 +500,33 @@
     "url": "https://www.romatoday.it/cronaca/bomba-carta-torvaianica-oggi-27-novembre-2026.html"
    }
   ]
+ },
+ {
+  "id": "P014",
+  "date": "2026-12-02",
+  "time": "01:00",
+  "date_note": "",
+  "neighbourhood": "Ciampino",
+  "comune": "Ciampino",
+  "municipio": "",
+  "address": "largo Enrico Fermi",
+  "precision": "street",
+  "lat": 41.806416,
+  "lon": 12.608016,
+  "category": "Building or entrance hall",
+  "target": "Entrance of an apartment building",
+  "device": "crude explosive device",
+  "devices": 1,
+  "injured": 0,
+  "killed": 0,
+  "summary": "A device, crude according to early reports, went off in front of the entrance, damaging the front door, the first-floor windows, three cars and two bicycles. No one was hurt; the blast was heard as far as Morena and Capannelle.",
+  "sources": [
+   {
+    "outlet": "RomaToday",
+    "title": "Boato nella notte a Ciampino: bomba esplode davanti a un condominio. Danneggiate vetrate del palazzo e tre auto",
+    "date": "2026-12-02",
+    "url": "https://www.romatoday.it/cronaca/esplosione-ciampino-largo-enrico-fermi.html"
+   }
+  ]
  }
 ]

@@ -63,5 +63,10 @@
   "lat": 41.622832,
   "lon": 12.464658,
   "fonte_geo": "Nominatim: Via La Spezia, Martin Pescatore Basso, Torvajanica, Pomezia, Roma, Lazio, 00071, Italia"
+ },
+ "2026-12-02|largo Enrico Fermi": {
+  "lat": 41.806416,
+  "lon": 12.608016,
+  "fonte_geo": "Nominatim: Largo Enrico Fermi, Valle Copella, Ciampino, Roma, Lazio, 00043, Italia"
  }
 }
