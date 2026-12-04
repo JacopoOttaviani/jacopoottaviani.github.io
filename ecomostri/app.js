@@ -33,7 +33,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-04g";
+  const V = "2026-12-04h";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420": it-IT drops the dot below 10.000
@@ -92,8 +92,17 @@
   const MAXEUR = Math.max(...GC.features.map((f) => f.properties.euro));
   const FONDO_ANNI = [...new Set(FI.map((r) => r.data.slice(0, 4)))].sort();
   const CASI = E.casi;
-  // each case is a circle around its locality (from OpenStreetMap), never a point on a roof
-  const AREAS = { type: "FeatureCollection", features: CASI.flatMap((c) => c.zone.map((z) => ({ type: "Feature", properties: { id: c.id, nome: z.nome }, geometry: circle(z.lon, z.lat, z.raggio_m) }))) };
+  // each case is a circle around its locality (from OpenStreetMap); a click flies to the tightest frame its sources allow
+  const AREAS = { type: "FeatureCollection", features: CASI.flatMap((c) => c.zone.map((z, zi) => ({ type: "Feature", properties: { id: c.id, nome: z.nome, zi }, geometry: circle(z.lon, z.lat, z.raggio_m) }))) };
+  function frameOf(c, zi) {
+    const box = (z) => {
+      if (z.inquadra) return z.inquadra;
+      const g = circle(z.lon, z.lat, z.raggio_m).coordinates[0];
+      return [Math.min(...g.map((q) => q[0])), Math.min(...g.map((q) => q[1])), Math.max(...g.map((q) => q[0])), Math.max(...g.map((q) => q[1]))];
+    };
+    const bs = (zi == null ? c.zone : [c.zone[zi]]).map(box);
+    return [[Math.min(...bs.map((b) => b[0])), Math.min(...bs.map((b) => b[1]))], [Math.max(...bs.map((b) => b[2])), Math.max(...bs.map((b) => b[3]))]];
+  }
   const northOf = (z) => [z.lon, z.lat + (z.raggio_m / 6371008.8) * 180 / Math.PI];
   function circle(lon, lat, m) {
     const pts = [], R = 6371008.8, k = Math.cos(lat * Math.PI / 180);
@@ -207,6 +216,7 @@
     map.addLayer({ id: "com-hi", type: "circle", source: "com-pt", layout: { visibility: vis("comuni") }, filter: ["==", ["get", "codice"], ""], paint: {
       "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["max", 2.5, ["*", K, ["sqrt", ["get", "euro"]]]], 10, ["max", 5, ["*", K * 1.7, ["sqrt", ["get", "euro"]]]]],
       "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": hiColor(), "circle-stroke-width": 2.5 } });
+    map.addLayer({ id: "eco-hit", type: "fill", source: "eco-area", minzoom: 7.5, layout: { visibility: state.eco ? "visible" : "none" }, paint: { "fill-color": "#000000", "fill-opacity": 0.001 } });
     map.addLayer({ id: "eco-area", type: "line", source: "eco-area", minzoom: 7.5, layout: { visibility: state.eco ? "visible" : "none" }, paint: { "line-color": state.sat ? "#FFFFFF" : css("--ink"), "line-width": 1.8, "line-dasharray": [2, 1.6] } });
     setHi();
   }
@@ -240,11 +250,11 @@
     $("map").classList.toggle("sat", on);
     // the colours under the imagery change with it, so the layers are rebuilt from the same state
     if (map.getLayer("sat")) {
-      for (const id of [...new Set(Object.values(LAYERS).flat()), "eco-area", "sat"]) if (map.getLayer(id)) map.removeLayer(id);
+      for (const id of [...new Set(Object.values(LAYERS).flat()), "eco-hit", "eco-area", "sat"]) if (map.getLayer(id)) map.removeLayer(id);
       for (const s of ["sat", "reg", "prov", "com", "com-pt", "eco-area"]) if (map.getSource(s)) map.removeSource(s);
       addLayers();
     }
-    if (state.sel && state.sel.type === "eco") showEco(state.sel.id, false);
+    if (state.sel && state.sel.type === "eco") showEco(state.sel.id, false, state.sel.zi);
   }
 
   /* ── hover and click: one handler over the current layer's features, the circles before the polygons ── */
@@ -277,8 +287,26 @@
     if (map.getLayer("prov-hi")) map.setFilter("prov-hi", ["==", ["get", "sigla"], state.layer === "province" ? id : ""]);
     if (map.getLayer("com-hi")) map.setFilter("com-hi", ["==", ["get", "codice"], state.layer === "comuni" ? id : ""]);
   }
+  const pickEco = (point) => {
+    if (!state.eco || !map.getLayer("eco-hit")) return null;
+    const fs = map.queryRenderedFeatures(point, { layers: ["eco-hit"] });
+    if (!fs.length) return null;
+    const ec = fs[0].properties, c = CASI.find((x) => x.id === ec.id);
+    // already framed: a click inside the circle should not fly back to where the map already is
+    const cam = map.cameraForBounds(frameOf(c, ec.zi), { padding: pad() });
+    return { ...ec, c, close: !!cam && map.getZoom() >= cam.zoom - 0.3 };
+  };
   map.on("mousemove", (e) => {
     if (e.originalEvent.target.closest && e.originalEvent.target.closest(".eco-mk")) return;
+    const ec = pickEco(e.point);
+    if (ec) {
+      const c = ec.c;
+      if (state.hover) { state.hover = null; setHi(); }
+      if (ec.close) { tt.remove(); map.getCanvas().style.cursor = ""; return; }
+      map.getCanvas().style.cursor = "pointer";
+      tt.setLngLat(e.lngLat).setHTML(`<b>${esc(c.nome)}</b>${c.zone.length > 1 ? ` · ${esc(ec.nome)}` : ""}<br><span>Clic per avvicinarti</span>`).addTo(map);
+      return;
+    }
     const f = pick(e.point);
     if (!f) { if (state.hover) { state.hover = null; setHi(); } tt.remove(); map.getCanvas().style.cursor = ""; return; }
     const p = f.properties;
@@ -290,6 +318,12 @@
   });
   map.getCanvas().addEventListener("mouseleave", () => { tt.remove(); state.hover = null; setHi(); });
   map.on("click", (e) => {
+    const ec = pickEco(e.point);
+    if (ec) {
+      tt.remove();
+      if (!(ec.close && state.sel && state.sel.type === "eco" && state.sel.id === ec.id)) showEco(ec.id, !ec.close, ec.zi);
+      return;
+    }
     const f = pick(e.point);
     if (!f) return;
     const p = f.properties;
@@ -428,14 +462,14 @@
     el.addEventListener("mouseenter", () => { tt.remove(); });
     MK[c.id] = { el, c, m: new maplibregl.Marker({ element: el }).setLngLat([c.lon, c.lat]).addTo(map), tags: [] };
     // close in, the sign leaves the centre: a tag on the top of each circle names it
-    for (const z of c.zone) {
+    c.zone.forEach((z, zi) => {
       const t = document.createElement("button");
       t.type = "button"; t.className = c.zone.length > 1 ? "eco-tag multi" : "eco-tag"; t.dataset.eco = c.id;
       t.innerHTML = `${shape(c.stato)}<span>${esc(c.zone.length > 1 ? z.nome : c.nome)}</span>`;
       t.setAttribute("aria-label", `${c.nome}, ${z.nome}`);
-      t.addEventListener("click", (e) => { e.stopPropagation(); showEco(c.id, false); });
+      t.addEventListener("click", (e) => { e.stopPropagation(); showEco(c.id, true, zi); });
       MK[c.id].tags.push(new maplibregl.Marker({ element: t, anchor: "bottom", offset: [0, -2] }).setLngLat(northOf(z)).addTo(map));
-    }
+    });
   }
   const zoomMarks = () => {
     const z = map.getZoom();
@@ -453,32 +487,30 @@
   $("eco-on").addEventListener("change", (e) => {
     state.eco = e.target.checked;
     $("map").classList.toggle("eco-off", !state.eco);
-    if (map.getLayer("eco-area")) map.setLayoutProperty("eco-area", "visibility", state.eco ? "visible" : "none");
+    for (const id of ["eco-hit", "eco-area"]) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", state.eco ? "visible" : "none");
     if (!state.eco && state.sel && state.sel.type === "eco") closeDetail();
   });
 
-  function flyToCase(c) {
-    const g = AREAS.features.filter((f) => f.properties.id === c.id).flatMap((f) => f.geometry.coordinates[0]);
-    const lo = g.map((p) => p[0]), la = g.map((p) => p[1]);
+  function flyToCase(c, zi) {
     const p = pad();
-    map.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], { padding: { ...p, top: p.top + 30 }, maxZoom: 16, duration: reduce.matches ? 0 : 2200, essential: true });
+    map.fitBounds(frameOf(c, zi), { padding: { ...p, top: p.top + 30 }, maxZoom: 17.5, duration: reduce.matches ? 0 : 2200, essential: true });
   }
-  function showEco(id, fly) {
+  function showEco(id, fly, zi) {
     const c = CASI.find((x) => x.id === id);
     if (!c) return;
     if (!state.eco) { $("eco-on").checked = true; $("eco-on").dispatchEvent(new Event("change")); }
-    openDetail({ type: "eco", id }, `
+    openDetail({ type: "eco", id, zi }, `
       <p class="d-kicker">Ecomostro</p>
       <h2 id="detail-ttl" tabindex="-1">${esc(c.nome)}</h2>
       <p class="d-place">${esc(c.comune)} (${esc(c.provincia)})</p>
       <p class="d-badge">${shape(c.stato)}${esc(c.etichetta)}</p>
       <p class="d-text">${esc(c.testo)}</p>
       <button type="button" class="d-btn" id="eco-sat">${state.sat ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Torna alla mappa` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg>Guarda dal satellite`}</button>
-      <p class="d-note">Il cerchio tratteggiato segna la località (${esc(c.zone.map((z) => z.nome).join(" e "))}, in OpenStreetMap), non un edificio. Le immagini satellitari non sono datate: dove si è demolito, la foto può mostrare il lotto vuoto oppure com'era prima.</p>
+      <p class="d-note">${esc(c.dove)} Le immagini satellitari non sono datate: dove si è demolito, la foto può mostrare il lotto vuoto oppure com'era prima.</p>
       <h3 class="d-h">Fonti</h3>
       <ol class="d-src">${c.fonti.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titolo)}</a></li>`).join("")}</ol>`);
-    $("eco-sat").addEventListener("click", () => { const on = !state.sat; setSat(on); if (on) flyToCase(c); });
-    if (fly) { flyToCase(c); $("detail-ttl").focus({ preventScroll: true }); }
+    $("eco-sat").addEventListener("click", () => { const on = !state.sat; setSat(on); if (on) flyToCase(c, zi); });
+    if (fly) { flyToCase(c, zi); $("detail-ttl").focus({ preventScroll: true }); }
   }
 
   /* ── the panel: tabs, year, legend, fold ── */
