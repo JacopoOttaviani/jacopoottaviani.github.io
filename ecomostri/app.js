@@ -33,7 +33,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-04j";
+  const V = "2026-12-04k";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420": it-IT drops the dot below 10.000
@@ -231,10 +231,10 @@
     // a hollow ring, like the demolished ecomostri; a little larger where several demolitions share a place
     map.addSource("dem", { type: "geojson", data: DOCSITES });
     map.addLayer({ id: "dem-pt", type: "circle", source: "dem", layout: { visibility: state.dem ? "visible" : "none" }, paint: {
-      "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["+", 3, ["*", 1.3, ["sqrt", ["-", ["get", "n"], 1]]]], 10, ["+", 5.5, ["*", 2.2, ["sqrt", ["-", ["get", "n"], 1]]]]],
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["+", 4, ["*", 1.3, ["sqrt", ["-", ["get", "n"], 1]]]], 10, ["+", 6.5, ["*", 2.2, ["sqrt", ["-", ["get", "n"], 1]]]]],
       "circle-color": state.sat ? "rgba(0,0,0,0.25)" : css("--paper"),
       "circle-stroke-color": state.sat ? "#FFFFFF" : css("--ink"),
-      "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 1.6, 10, 2.2]
+      "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 1.8, 10, 2.2]
     } });
     setHi();
   }
