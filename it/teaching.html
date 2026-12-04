@@ -71,7 +71,6 @@
   --chalk: #F7F4EA;
   --chalk-dim: #BFD0C4;
   --ink: #1A1A1A;
-  --grid: rgba(247,244,234,0.07);
   --green: #0E8C5A;
   --orange: #FF7A29;
   --peach: #FFDCC2;
@@ -88,15 +87,17 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-  background: var(--board);
+  background: var(--board);  /* the board: chalk dust and faint wiping streaks (two SVG noise tiles) and two eraser smudges that stay put
+                                while the page scrolls (chosen 2026-12-04, option 01 in the untracked backdrop-options.html; it replaced the chalk grid) */
   color: var(--chalk);
   font-family: var(--sans);
   line-height: 1.6;
   overflow-x: hidden;
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .97  0 0 0 0 .97  0 0 0 0 .97  1.6 0 0 0 -.78'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.3'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .97  0 0 0 0 .97  0 0 0 0 .97  2.2 0 0 0 -1.25'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23f)' opacity='0.1'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 46% 34% at 22% 28%, rgba(247,244,234,.045), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 78% 74%, rgba(247,244,234,.035), transparent 70%);
+  background-size: 240px 240px, 520px 520px, 100% 100%, 100% 100%;
+  background-attachment: scroll, scroll, fixed, fixed;
 }
 ::selection { background: var(--peach); color: var(--ink); }
 
@@ -327,13 +328,25 @@ h2 .accent { color: var(--orange); }
   font-family: var(--mono); font-weight: 700; font-size: 14px; letter-spacing: .03em;
   padding: 14px 28px; border: 2px solid var(--chalk);
   background: var(--board-deep); color: var(--chalk); text-decoration: none;
-  box-shadow: 5px 5px 0 var(--green);
-  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+  box-shadow: 5px 5px 0 var(--green); position: relative;
 }
-.btn:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 var(--orange); }
 .btn.solid { background: var(--peach); color: var(--ink); border-color: var(--chalk); }
-.btn.solid:hover { box-shadow: 8px 8px 0 var(--orange); }
 .btn svg { width: 20px; height: 20px; fill: currentColor; }
+/* hover: Riso (chosen 2026-12-04, option 02 in the untracked button-options.html), a two-colour print slightly out of register.
+   The button snaps up with no easing, as the menu bar's stamp does; its flat shadow turns into a halftone screen in chalk dust
+   (two dot screens at 45°, an ::after clipped to the part outside the button) and the label takes a second plate that shakes into place.
+   Pressing registers the print: the ghost lines up and the screen tucks in */
+.btn::after {
+  content: ""; position: absolute; inset: -2px; pointer-events: none; visibility: hidden;
+  background: radial-gradient(var(--chalk) 1.25px, transparent 1.55px) 0 0 / 6px 6px, radial-gradient(var(--chalk) 1.25px, transparent 1.55px) 3px 3px / 6px 6px;
+}
+.btn:hover, .btn:focus-visible { transform: translate(-2px,-2px); box-shadow: none; text-shadow: 1.5px 1px 0 var(--orange); animation: riso-jit .32s steps(1, end); }
+.btn:hover svg, .btn:focus-visible svg { filter: drop-shadow(1.5px 1px 0 var(--orange)); }
+.btn:hover::after, .btn:focus-visible::after { visibility: visible; transform: translate(9px,9px); clip-path: polygon(calc(100% - 9px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 9px), calc(100% - 9px) calc(100% - 9px)); }
+.btn:active { transform: translate(3px,3px); text-shadow: none; animation: none; }
+.btn:active svg { filter: none; }
+.btn:active::after { transform: translate(3px,3px); clip-path: polygon(calc(100% - 3px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 3px), calc(100% - 3px) calc(100% - 3px)); }
+@keyframes riso-jit { 0% { text-shadow: 4px -1px 0 var(--orange); } 33% { text-shadow: -2px 2px 0 var(--orange); } 66% { text-shadow: 2.5px 2px 0 var(--orange); } 100% { text-shadow: 1.5px 1px 0 var(--orange); } }
 
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.visible { opacity: 1; transform: none; }
@@ -504,8 +517,7 @@ footer a:hover { color: var(--orange); }
       </h1>
       <p class="tag">Da oltre dieci anni trasformo i dati in storie pubblicate in quattro continenti. Nei miei workshop insegno al tuo team a fare lo stesso — con le mappe, con l'IA e con i fondi per finanziare tutto.</p>
       <div class="cta-row">
-        <a class="btn solid" href="#moduli">Scopri i moduli</a>
-        <a class="btn" href="#prenota">Prenota un workshop</a>
+        <a class="btn solid" href="mailto:j.ottaviani@gmail.com?subject=Richiesta%20workshop">Prenota un workshop</a>
       </div>
     </div>
     <div class="hero-art">
@@ -654,17 +666,13 @@ footer a:hover { color: var(--orange); }
   <div class="cta-row">
     <a class="btn solid" href="mailto:j.ottaviani@gmail.com?subject=Richiesta%20workshop">
       <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-      Scrivimi una email
-    </a>
-    <a class="btn" href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.27c-.97 0-1.75-.79-1.75-1.76s.78-1.76 1.75-1.76 1.75.79 1.75 1.76-.78 1.76-1.75 1.76zm13.5 12.27h-3v-5.6c0-3.37-4-3.11-4 0v5.6h-3v-11h3v1.77c1.4-2.59 7-2.78 7 2.48v6.75z"/></svg>
-      Contattami su LinkedIn
+      Prenota un workshop
     </a>
   </div>
 </section>
 
 <footer>
-  <svg class="mark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF7A29" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>© <span id="year"></span> Jacopo Ottaviani · Fatto con dati, codice &amp; espresso · <a href="/it/">jacopoottaviani.com</a>
+  <svg class="mark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF7A29" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>© <span id="year"></span> Jacopo Ottaviani · Fatto con dati, codice &amp; espresso · <a href="/it/">jacopoottaviani.com</a> · <a href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">LinkedIn</a>
 </footer>
 
 <script>
