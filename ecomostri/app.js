@@ -33,7 +33,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-04e";
+  const V = "2026-12-04g";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420": it-IT drops the dot below 10.000
@@ -171,7 +171,7 @@
   const provColor = () => ["case", ["!=", ["get", "pct"], null], step(["get", "pct"], PROV_BREAKS, P_VARS), ["==", ["get", "risposte"], 0], css("--nodata"), "rgba(0,0,0,0)"];
   // fills fade as you zoom in, so the streets and the imagery show through; the outlines stay
   const fade = (hi) => ["interpolate", ["linear"], ["zoom"], 6, hi, 9, hi * 0.75, 12, 0.05];
-  // region and province borders are simplified (about 400-600 m): fade them out once the map is close enough to show the offset from the coast
+  // region and province borders are simplified (about 200 m): fade them out once the map is close enough to show the offset from the coast
   const lineFade = (hi) => ["interpolate", ["linear"], ["zoom"], 9, hi, 12, hi * 0.2];
   const edge = () => (state.sat ? "rgba(255,255,255,.75)" : css("--edge"));
   const hiColor = () => (state.sat ? "#FFFFFF" : css("--ink"));
@@ -202,8 +202,8 @@
       "circle-stroke-color": ["case", ["get", "solo_riserva"], css("--fondo"), state.sat ? "#FFFFFF" : css("--paper")],
       "circle-stroke-width": ["case", ["get", "solo_riserva"], 2, 1]
     } });
-    map.addLayer({ id: "reg-hi", type: "line", source: "reg", layout: { visibility: vis("regioni") }, filter: ["==", ["get", "unita"], ""], paint: { "line-color": hiColor(), "line-width": 2.2 } });
-    map.addLayer({ id: "prov-hi", type: "line", source: "prov", layout: { visibility: vis("province") }, filter: ["==", ["get", "sigla"], ""], paint: { "line-color": hiColor(), "line-width": 2.2 } });
+    map.addLayer({ id: "reg-hi", type: "line", source: "reg", layout: { visibility: vis("regioni") }, filter: ["==", ["get", "unita"], ""], paint: { "line-color": hiColor(), "line-opacity": lineFade(1), "line-width": 2.2 } });
+    map.addLayer({ id: "prov-hi", type: "line", source: "prov", layout: { visibility: vis("province") }, filter: ["==", ["get", "sigla"], ""], paint: { "line-color": hiColor(), "line-opacity": lineFade(1), "line-width": 2.2 } });
     map.addLayer({ id: "com-hi", type: "circle", source: "com-pt", layout: { visibility: vis("comuni") }, filter: ["==", ["get", "codice"], ""], paint: {
       "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["max", 2.5, ["*", K, ["sqrt", ["get", "euro"]]]], 10, ["max", 5, ["*", K * 1.7, ["sqrt", ["get", "euro"]]]]],
       "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": hiColor(), "circle-stroke-width": 2.5 } });
@@ -421,7 +421,7 @@
   const MK = {};
   for (const c of CASI) {
     const el = document.createElement("button");
-    el.type = "button"; el.className = "eco-mk"; el.dataset.eco = c.id;
+    el.type = "button"; el.className = c.zone.length > 1 ? "eco-mk multi" : "eco-mk"; el.dataset.eco = c.id;
     el.setAttribute("aria-label", `${c.nome}, ${c.comune}: ${c.etichetta}`); el.setAttribute("aria-pressed", "false");
     el.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><rect class="ring" x="-2.5" y="-2.5" width="21" height="21"/>${SHAPE[c.stato] || SHAPE["in giudizio"]}</svg><span class="lbl">${esc(c.nome)}</span>`;
     el.addEventListener("click", (e) => { e.stopPropagation(); showEco(c.id, true); });
@@ -430,7 +430,7 @@
     // close in, the sign leaves the centre: a tag on the top of each circle names it
     for (const z of c.zone) {
       const t = document.createElement("button");
-      t.type = "button"; t.className = "eco-tag"; t.dataset.eco = c.id;
+      t.type = "button"; t.className = c.zone.length > 1 ? "eco-tag multi" : "eco-tag"; t.dataset.eco = c.id;
       t.innerHTML = `${shape(c.stato)}<span>${esc(c.zone.length > 1 ? z.nome : c.nome)}</span>`;
       t.setAttribute("aria-label", `${c.nome}, ${z.nome}`);
       t.addEventListener("click", (e) => { e.stopPropagation(); showEco(c.id, false); });
@@ -441,6 +441,8 @@
     const z = map.getZoom();
     $("map").classList.toggle("show-labels", z >= 8);
     $("map").classList.toggle("near", z > 12);
+    // a case with more than one locality has its sign at their mean, a place no source names: once the circles show, the tags name them instead
+    $("map").classList.toggle("mid", z >= 10);
   };
   map.on("zoom", zoomMarks); map.once("load", zoomMarks);
   function markEco() {

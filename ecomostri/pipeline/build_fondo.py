@@ -180,7 +180,7 @@ def main():
         g["interventi"] += 1; g["volumetria_mc"] += float(r["volumetria_mc"]); g["contributo_euro"] += float(r["contributo_euro"]); g["decreti"].add(r["decreto"])
     out = sorted(agg.values(), key=lambda g: -g["contributo_euro"])
     for g in out:
-        g["volumetria_mc"] = f"{g['volumetria_mc']:.2f}"; g["contributo_euro"] = f"{g['contributo_euro']:.2f}"; g["decreti"] = " ".join(sorted(g["decreti"], key=lambda d: d[-4:]))
+        g["volumetria_mc"] = f"{g['volumetria_mc']:.2f}"; g["contributo_euro"] = f"{g['contributo_euro']:.2f}"; g["decreti"] = " ".join(sorted(g["decreti"], key=lambda d: (d[-4:], int(d.split("/")[0]))))
     with open(os.path.join(DATA, "fondo_comuni.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     print(f"{len(rows)} interventi in {len(out)} Comuni, {sum(float(r['contributo_euro']) for r in rows):,.2f} euro")

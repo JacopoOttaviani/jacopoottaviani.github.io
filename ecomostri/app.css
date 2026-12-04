@@ -170,6 +170,9 @@ button { font: inherit; color: inherit; }
 .eco-off .eco-mk, .eco-off .eco-tag, .near .eco-mk, .eco-tag { display: none; }
 .near .eco-tag { display: inline-flex; }
 .eco-off.near .eco-tag { display: none; }
+.mid .eco-mk.multi { display: none; }
+.mid .eco-tag.multi { display: inline-flex; }
+.eco-off.mid .eco-tag.multi { display: none; }
 .eco-tag { align-items: center; gap: 6px; padding: 4px 8px 4px 6px; border: 1px solid var(--ink); background: var(--paper); font: 600 12.5px/1 var(--sans); white-space: nowrap; cursor: pointer; }
 .eco-tag svg { width: 11px; height: 11px; }
 .eco-tag:hover, .eco-tag[aria-pressed="true"] { box-shadow: 3px 3px 0 var(--red); }
