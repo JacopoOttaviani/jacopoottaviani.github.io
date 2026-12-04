@@ -84,7 +84,6 @@
 :root {
   --ink: #1A1A1A;
   --paper: #FFFFFF;
-  --grid: #ECECE8;
   --green: #0E8C5A;
   --orange: #FF7A29;
   --peach: #FFDCC2;
@@ -101,15 +100,14 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-  background: var(--paper);
+  background: #FBFAF6;  /* paper: a warm off-white with a fine grain and faint fibres, two SVG noise tiles, no request
+                           (chosen 2026-12-04, option 01 in the untracked backdrop-options.html; it replaced the 48px squared grid) */
   color: var(--ink);
   font-family: var(--sans);
   line-height: 1.6;
   overflow-x: hidden;
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .1  1.6 0 0 0 -.78'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.2'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .1  2.2 0 0 0 -1.25'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23f)' opacity='0.03'/%3E%3C/svg%3E");
+  background-size: 240px 240px, 520px 520px;
 }
 ::selection { background: var(--peach); color: var(--ink); }
 
@@ -276,7 +274,7 @@ nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the socia
   opacity: 0; animation: fadeUp .8s ease .6s forwards;
 }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.hero .cta-row { margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap; opacity: 0; animation: fadeUp .8s ease .85s forwards; }
+.hero .cta-row { margin-top: 36px; display: flex; justify-content: flex-start; gap: 16px; flex-wrap: wrap; opacity: 0; animation: fadeUp .8s ease .85s forwards; }  /* under the headline, as on Teaching (the Say hi row below stays centred) */
 .hero .scroll-hint {
   position: absolute; bottom: 28px; left: 32px;
   font-family: var(--mono); font-size: 12px; color: #8a8d99;
@@ -303,13 +301,33 @@ h2 .accent { color: var(--orange); }
   font-family: var(--mono); font-weight: 700; font-size: 14px; letter-spacing: .03em;
   padding: 14px 28px; border: 2px solid var(--ink);
   background: #fff; color: var(--ink); text-decoration: none;
-  box-shadow: 5px 5px 0 var(--peach);
-  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+  box-shadow: 5px 5px 0 var(--peach); position: relative;
 }
-.btn:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 var(--peach); }
 .btn.solid { background: var(--ink); color: var(--paper); }
-.btn.solid:hover { box-shadow: 8px 8px 0 var(--orange); }
 .btn svg { width: 20px; height: 20px; fill: currentColor; }
+/* hover: Riso (chosen 2026-12-04, option 02 in the untracked button-options.html), a two-colour print slightly out of register.
+   The button snaps up with no easing, as the menu bar's stamp does; its flat shadow turns into a halftone screen in the accent
+   (two dot screens at 45°, an ::after clipped to the part outside the button) and the label takes a second plate that shakes into place.
+   Pressing registers the print: the ghost lines up and the screen tucks in */
+.btn::after {
+  content: ""; position: absolute; inset: -2px; pointer-events: none; visibility: hidden;
+  background: radial-gradient(var(--orange) 1.25px, transparent 1.55px) 0 0 / 6px 6px, radial-gradient(var(--orange) 1.25px, transparent 1.55px) 3px 3px / 6px 6px;
+}
+.btn:hover, .btn:focus-visible { transform: translate(-2px,-2px); box-shadow: none; text-shadow: 1.5px 1px 0 var(--green); animation: riso-jit .32s steps(1, end); }
+.btn:hover svg, .btn:focus-visible svg { filter: drop-shadow(1.5px 1px 0 var(--green)); }
+.btn:hover::after, .btn:focus-visible::after { visibility: visible; transform: translate(9px,9px); clip-path: polygon(calc(100% - 9px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 9px), calc(100% - 9px) calc(100% - 9px)); }
+.btn:active { transform: translate(3px,3px); text-shadow: none; animation: none; }
+.btn:active svg { filter: none; }
+.btn:active::after { transform: translate(3px,3px); clip-path: polygon(calc(100% - 3px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 3px), calc(100% - 3px) calc(100% - 3px)); }
+@keyframes riso-jit { 0% { text-shadow: 4px -1px 0 var(--green); } 33% { text-shadow: -2px 2px 0 var(--green); } 66% { text-shadow: 2.5px 2px 0 var(--green); } 100% { text-shadow: 1.5px 1px 0 var(--green); } }
+/* the small buttons print the same way: ink tile, accent shadow, green ghost. .plink never moves: its ::after stretches
+   the link over the whole project card, and a transform would shrink that to the pill */
+.plink:hover, .plink:focus-visible { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--orange); text-shadow: 1px 1px 0 var(--green); }
+.plink:active { box-shadow: 1px 1px 0 var(--orange); text-shadow: none; }
+.pf-shuffle:hover, .pf-shuffle:focus-visible { background: var(--ink); color: var(--paper); transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--orange); text-shadow: 1px 1px 0 var(--green); }
+.pf-shuffle:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--orange); text-shadow: none; }
+.tk-cta:hover, .tk-cta:focus-visible { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--orange); text-shadow: 1px 1px 0 var(--green); }
+.tk-cta:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--orange); text-shadow: none; }
 
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.visible { opacity: 1; transform: none; }
@@ -397,7 +415,6 @@ h2 .accent { color: var(--orange); }
   display: inline-block; margin: 8px 0 12px; padding: 8px 16px; font-weight: 700; font-size: 12.5px; letter-spacing: .04em;
   color: var(--paper); background: var(--ink); text-decoration: none; box-shadow: 3px 3px 0 var(--orange);
 }
-.tk-cta:hover { background: var(--orange); color: var(--ink); }
 .tk-foot p.tk-nf { letter-spacing: .14em; font-size: 10.5px; color: #8a8d99; }
 @media (max-width: 820px) {
   .vb { grid-template-columns: 1fr; gap: 36px; }
@@ -478,10 +495,6 @@ h2 .accent { color: var(--orange); }
 .card .banner {
   height: 110px; position: relative; overflow: hidden; border-bottom: 2px solid var(--ink);
   background: #fff;
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
   transition: background-color .25s ease;
 }
 .card:hover .banner { background-color: var(--peach); }
@@ -511,9 +524,7 @@ h2 .accent { color: var(--orange); }
   font-family: var(--mono); font-size: 11.5px; font-weight: 700;
   text-decoration: none; color: var(--ink);
   background: #fff; border: 1.5px solid var(--ink); padding: 5px 12px;
-  transition: background .18s ease, color .18s ease;
 }
-.plink:hover { background: var(--ink); color: var(--paper); }
 
 /* keyword tabs (one at a time), Shuffle, and each card's own keywords */
 .card.in.seen { animation: none; }   /* once the filter is used, the scroll-in entrance must not replay on cards Isotope shows again */
@@ -541,7 +552,6 @@ h2 .accent { color: var(--orange); }
 .pf-n em.roll { animation: pf-roll .5s cubic-bezier(.2,.7,.2,1); }
 @keyframes pf-roll { from { transform: translateY(-16px); opacity: 0; } to { transform: none; opacity: 1; } }
 .pf-shuffle { flex: none; cursor: pointer; color: var(--ink); font: inherit; font-family: var(--mono); font-size: 12px; font-weight: 700; background: #fff; border: 1.5px solid var(--ink); padding: 6px 14px; margin-top: 2px; }
-.pf-shuffle:hover { background: var(--ink); color: var(--paper); }
 .pf-shuffle span { display: inline-block; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .pf-shuffle.spin span { transform: rotate(360deg); }
 @media (max-width: 700px) {   /* the tab row scrolls sideways: its right edge fades so it shows there is more */
@@ -591,6 +601,8 @@ footer {
   font-family: var(--mono); font-size: 12px; background: #fff; color: #3a3d4a;
 }
 footer .mark { display: inline-block; width: 22px; height: 22px; vertical-align: -6px; margin-right: 6px; }  /* the Moka built from Bauhaus shapes, in the accent colour (red #C8102E in other projects: assets/brand/) */
+footer a { color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--orange); }  /* LinkedIn and Instagram: phones drop their icons from the bar (accent.css), so the footer keeps them */
+footer a:hover { color: var(--orange); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -658,8 +670,7 @@ footer .mark { display: inline-block; width: 22px; height: 22px; vertical-align:
       </h1>
       <p class="tag">Award-winning data journalist and computer scientist.</p>
       <div class="cta-row">
-        <a class="btn solid" href="#work">See my work</a>
-        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn solid" href="mailto:j.ottaviani@gmail.com?subject=Hello%20Jacopo">Get in touch</a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -1009,19 +1020,15 @@ footer .mark { display: inline-block; width: 22px; height: 22px; vertical-align:
   <h2>Got a story hiding in your data<span class="accent">?</span></h2>
   <p>I'm always up for collaborations, talks, trainings and ambitious cross-border projects. Let's talk.</p>
   <div class="cta-row">
-    <a class="btn solid" href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.27c-.97 0-1.75-.79-1.75-1.76s.78-1.76 1.75-1.76 1.75.79 1.75 1.76-.78 1.76-1.75 1.76zm13.5 12.27h-3v-5.6c0-3.37-4-3.11-4 0v5.6h-3v-11h3v1.77c1.4-2.59 7-2.78 7 2.48v6.75z"/></svg>
-      LinkedIn
-    </a>
-    <a class="btn" href="https://www.instagram.com/jacopoottaviani/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07zm0-2.16c-3.26 0-3.67.01-4.95.07-1.28.06-2.15.26-2.91.56-.79.31-1.46.72-2.13 1.38-.66.67-1.07 1.34-1.38 2.13-.3.76-.5 1.63-.56 2.91-.06 1.28-.07 1.69-.07 4.95s.01 3.67.07 4.95c.06 1.28.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.66 1.34 1.07 2.13 1.38.76.3 1.63.5 2.91.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.28-.06 2.15-.26 2.91-.56.79-.31 1.46-.72 2.13-1.38.66-.67 1.07-1.34 1.38-2.13.3-.76.5-1.63.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.28-.26-2.15-.56-2.91-.31-.79-.72-1.46-1.38-2.13-.67-.66-1.34-1.07-2.13-1.38-.76-.3-1.63-.5-2.91-.56-1.28-.06-1.69-.07-4.95-.07zm0 5.84c-3.4 0-6.16 2.76-6.16 6.16s2.76 6.16 6.16 6.16 6.16-2.76 6.16-6.16-2.76-6.16-6.16-6.16zm0 10.16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.84-10.4c0 .79-.64 1.44-1.44 1.44s-1.44-.65-1.44-1.44.64-1.44 1.44-1.44 1.44.65 1.44 1.44z"/></svg>
-      Instagram
+    <a class="btn solid" href="mailto:j.ottaviani@gmail.com?subject=Hello%20Jacopo">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      Get in touch
     </a>
   </div>
 </section>
 
 <footer>
-  <svg class="mark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF7A29" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>© <span id="year"></span> Jacopo Ottaviani · Made with data, code &amp; espresso
+  <svg class="mark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF7A29" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>© <span id="year"></span> Jacopo Ottaviani · Made with data, code &amp; espresso · <a href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/jacopoottaviani/" target="_blank" rel="noopener">Instagram</a>
 </footer>
 
 <script src="/assets/vendor/isotope.pkgd.min.js?v=3.0.6" defer></script>

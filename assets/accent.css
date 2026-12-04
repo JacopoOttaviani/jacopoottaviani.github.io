@@ -50,7 +50,7 @@ nav ul li.accent-item { display: flex !important; align-items: center; position:
 }
 
 /* phones: the home page's bar is wider than the screen, so LinkedIn, Instagram and X leave it
-   (the first two are buttons in Say hi); Ko-fi stays, beside the dot */
+   (the footer links to the first two); Ko-fi stays, beside the dot */
 @media (max-width: 720px) {
   nav ul li.nav-icon-item:not(:has(.kofi)) { display: none; }
 }
