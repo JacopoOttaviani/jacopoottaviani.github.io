@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="app.css?v=2026-12-04h">
+<link rel="stylesheet" href="app.css?v=2026-12-04i">
 </head>
 <body>
 
@@ -74,6 +74,13 @@
         </div>
         <div class="legend" id="legend"></div>
         <p class="src" id="src"></p>
+      </div>
+      <div class="dem" id="dem-box">
+        <div class="eco-head">
+          <h2>Demolizioni documentate</h2>
+          <label class="switch"><input type="checkbox" id="dem-on" checked><span class="knob" aria-hidden="true"></span><span class="sr">Mostra le demolizioni sulla carta</span></label>
+        </div>
+        <p class="dem-what" id="dem-what"></p>
       </div>
       <div class="eco">
         <div class="eco-head">
@@ -120,6 +127,13 @@
     </section>
 
     <section>
+      <h3>Demolizioni documentate</h3>
+      <p>Demolizioni di edifici abusivi raccontate dai comunicati del <a href="https://www.interno.gov.it/it/notizie">ministero dell'Interno</a> (con l'archivio precedente al 2014), delle <a href="https://prefettura.interno.gov.it/">prefetture</a> e dei <a href="https://www.vigilfuoco.it/">Vigili del fuoco</a>. I comunicati sono stati cercati con le parole della demolizione (demolizione, abbattimento, ruspe, brillamento, ecomostro) e letti uno per uno. Ogni riga ha la citazione testuale del comunicato e il link, e lo script <a href="pipeline/build_demolizioni.py">build_demolizioni.py</a> controlla che la citazione sia nella pagina.</p>
+      <p>Restano fuori gli ordini di demolizione non eseguiti, i finanziamenti, i sequestri, gli sgomberi di insediamenti informali e le piccole strutture (muri, cancelli, tettoie, cappelle votive). Non c'è un archivio pubblico delle demolizioni eseguite con i luoghi: i portali di dati aperti nazionale e regionali non ne hanno, la banca dati nazionale sull'abusivismo edilizio del ministero delle Infrastrutture non è aperta al pubblico e i siti delle prefetture conservano le notizie solo degli ultimi anni. La carta mostra quindi i casi documentati, non tutte le demolizioni: dove le prefetture comunicano di più, sembrano esserci più demolizioni.</p>
+      <p>Il punto è la località nominata dal comunicato, se OpenStreetMap la ritrova dentro il Comune; altrimenti è il Comune. Le demolizioni che riguardano un ecomostro della carta sono elencate nella sua scheda.</p>
+    </section>
+
+    <section>
       <h3>Ecomostri</h3>
       <p id="notes-eco"></p>
       <p>Le immagini satellitari sono di Esri (World Imagery) e non sono datate: dove un edificio è stato abbattuto, la foto può mostrare il lotto vuoto oppure un'immagine di prima della demolizione.</p>
@@ -139,6 +153,7 @@
         <a href="data/demolizioni.csv" download>Demolizioni per regione, CSV</a>
         <a href="data/fondo_interventi.csv" download>Fondo, interventi, CSV</a>
         <a href="data/fondo_comuni.csv" download>Fondo, Comuni, CSV</a>
+        <a href="data/demolizioni_documentate.csv" download>Demolizioni documentate, CSV</a>
         <a href="data/ecomostri.json" download>Ecomostri, JSON</a>
       </div>
       <p>Gli script che scaricano e controllano i dati sono nella cartella <a href="pipeline/README.md">pipeline</a>: <a href="pipeline/build_data.py">build_data.py</a> per l'Istat, <a href="pipeline/build_fondo.py">build_fondo.py</a> per i decreti del ministero, <a href="pipeline/build_map.py">build_map.py</a> per i confini e per i conti delle province contro le regioni. Per segnalare un errore o un caso da aggiungere, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
@@ -152,6 +167,6 @@
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="app.js?v=2026-12-04h"></script>
+<script src="app.js?v=2026-12-04i"></script>
 </body>
 </html>

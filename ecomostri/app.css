@@ -134,9 +134,13 @@ button { font: inherit; color: inherit; }
 .src button { border: 0; background: none; padding: 0; text-decoration: underline; color: var(--ink-2); cursor: pointer; font: inherit; }
 
 /* the ecomostri: on/off, the status key, the list */
-.eco { margin-top: 14px; padding-top: 11px; border-top: 1px solid var(--ink); }
+.eco, .dem { margin-top: 14px; padding-top: 11px; border-top: 1px solid var(--ink); }
 .eco-head { display: flex; align-items: center; justify-content: space-between; }
-.eco h2 { font: 700 11px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.eco h2, .dem h2 { font: 700 11px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.dem-what { margin-top: 8px; font: 400 12px/1.45 var(--sans); color: var(--ink-2); }
+.dem-what svg { width: 12px; height: 12px; vertical-align: -1px; margin-right: 4px; }
+.dem-ring { fill: var(--paper); stroke: var(--ink); stroke-width: 2.4; }
+.dem-what button { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 .switch { position: relative; display: inline-flex; cursor: pointer; }
 .switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .switch .knob { width: 34px; height: 19px; border: 1.5px solid var(--ink); background: var(--paper); position: relative; }
@@ -206,6 +210,15 @@ button { font: inherit; color: inherit; }
 .d-src { margin-top: 6px; padding-left: 18px; font: 400 13px/1.45 var(--sans); }
 .d-src li + li { margin-top: 4px; }
 .d-src a { text-decoration-color: var(--red); text-underline-offset: 2px; }
+.dem-ep { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.dem-ep:first-of-type { border-top: 0; padding-top: 0; }
+.dem-ep .d-text { margin-top: 8px; }
+.d-quote { margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--ink-3); font: italic 400 14px/1.5 var(--serif); color: var(--ink-2); }
+.d-from { margin-top: 6px; font: 400 12.5px/1.45 var(--sans); }
+.d-from a { text-decoration-color: var(--red); text-underline-offset: 2px; }
+.d-dem { margin-top: 6px; list-style: none; font: 400 13px/1.45 var(--sans); }
+.d-dem li + li { margin-top: 6px; }
+.d-dem a { text-decoration-color: var(--red); text-underline-offset: 2px; }
 .d-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 9px 12px; border: 1px solid var(--ink); background: var(--paper); font: 600 13px/1 var(--head); letter-spacing: .02em; cursor: pointer; text-decoration: none; }
 .d-btn:hover, .d-btn:focus-visible { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--red); }
 .d-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -291,7 +304,7 @@ button { font: inherit; color: inherit; }
   .what { font-size: 13px; }
   .years { margin-top: 6px; }
   .legend { margin-top: 8px; }
-  .panel:not(.open) .what small, .panel:not(.open) .src, .panel:not(.open) .eco { display: none; }
+  .panel:not(.open) .what small, .panel:not(.open) .src, .panel:not(.open) .eco, .panel:not(.open) .dem { display: none; }
   .detail { top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 50%; border-width: 1px 0 0; border-top: 5px solid var(--ink); }
   .has-detail .panel { display: none; }
   .has-detail .maplibregl-ctrl-top-right { right: 0; }

@@ -7,6 +7,7 @@ La pagina `../index.html` (jacopoottaviani.com/ecomostri) è una carta a tutto s
 | Regioni | `dati.json`, `mappa_regioni.geojson` | `build_data.py` (Istat) e `build_map.py` (confini) |
 | Province | `province_demolizioni.csv`, `demolizioni.csv`, `mappa_province.geojson` | trascritti a mano dal rapporto Legambiente; confini da `build_map.py` |
 | Comuni | `fondo_interventi.csv`, `mappa_comuni.geojson` | `build_fondo.py` (decreti del MIT) e `build_map.py` |
+| Demolizioni documentate | `demolizioni_punti.geojson` | `demolizioni_documentate.csv`, scritto a mano dai comunicati del ministero dell'Interno e delle prefetture; posizioni da `build_demolizioni.py` |
 | Ecomostri | `ecomostri.json` | scritto a mano |
 
 `abusivismo.csv`, `permessi.csv` e `fondo_comuni.csv` sono scaricabili dalla pagina; i permessi non sono sulla carta.
@@ -17,9 +18,10 @@ La pagina `../index.html` (jacopoottaviani.com/ecomostri) è una carta a tutto s
 python3 build_data.py --cache /percorso/della/cache
 python3 build_fondo.py --cache /percorso/della/cache
 python3 build_map.py --cache /percorso/della/cache
+python3 build_demolizioni.py --cache /percorso/della/cache
 ```
 
-Tutti e tre usano solo la libreria standard, tranne `build_fondo.py`, che legge i PDF con PyMuPDF. `build_map.py` va lanciato dopo gli altri due, perché legge i loro file.
+Usano solo la libreria standard, tranne `build_fondo.py`, che legge i PDF con PyMuPDF. `build_map.py` va lanciato dopo `build_data.py` e `build_fondo.py`, perché legge i loro file; `build_demolizioni.py` usa i confini dei Comuni che `build_map.py` tiene in cache.
 
 ### build_data.py: la stima dell'Istat
 
@@ -51,10 +53,22 @@ Scarica i confini Istat di regioni, province e Comuni da openpolis/geojson-italy
 - un Comune del fondo non si trova tra i confini. I Comuni sardi che hanno cambiato codice con le nuove province si abbinano per nome;
 - gli interventi di un Comune non sommano il suo totale.
 
+### build_demolizioni.py: le demolizioni documentate
+
+Legge `demolizioni_documentate.csv` e scrive `demolizioni_punti.geojson`. Si ferma se:
+
+- la citazione di una riga non si trova, alla lettera, nella pagina della fonte (scaricata e tenuta in cache);
+- una citazione o una località contiene un indirizzo (via, piazza... con il numero civico);
+- il Comune non si trova, una sola volta, tra i confini Istat;
+- lo stato non è «eseguita» o «avviata», una data non è nella forma AAAA-MM-GG, AAAA-MM o AAAA, un ecomostro citato non è nella carta.
+
+La località nominata dalla fonte si cerca in OpenStreetMap con Nominatim (una richiesta al secondo, risposte in cache) e si tiene solo se cade dentro il Comune; altrimenti il punto è il Comune, e la scheda lo dice. Le righe che appartengono a un ecomostro restano nel file ma non diventano punti: le elenca la scheda dell'ecomostro.
+
 ## I file scritti a mano
 
 - `demolizioni.csv`: la tabella «Il rapporto tra ordinanze ed esecuzioni nelle cinque regioni (2004-2022)» del rapporto Legambiente «Abbatti l'abuso» 2023 (p. 13), come è stampata. La colonna `nota` dice dove non torna, e la pagina la mostra nelle fonti.
 - `province_demolizioni.csv`: le tabelle provinciali dello stesso rapporto, «Le risposte dei Comuni. La classifica su scala provinciale» (p. 12: Comuni e popolazione della provincia) e «Il rapporto tra ordinanze ed esecuzioni su scala provinciale» (p. 14). Crotone c'è con le colonne vuote, perché nessuno dei suoi Comuni ha risposto; per Roma la nota del rapporto dice che il dato del Comune viene da 7 municipi su 15.
+- `demolizioni_documentate.csv`: una riga per ogni demolizione di un edificio abusivo, eseguita o avviata, raccontata da un comunicato del ministero dell'Interno, di una prefettura o dei Vigili del fuoco, con un passo citato alla lettera (`citazione`, i tagli segnati con « […] ») e la data dell'evento quando la fonte la dà (`data_evento`), altrimenti solo quella del comunicato (`data_fonte`). `localita` è il luogo come lo nomina la fonte, mai un indirizzo; `ecomostro` lega la riga a un caso di `ecomostri.json`. Non ci sono: le ordinanze non eseguite, i finanziamenti, i sequestri, gli sgomberi di insediamenti e baraccopoli, i manufatti minori. Non esiste un archivio pubblico delle demolizioni (la banca dati nazionale del ministero delle Infrastrutture non è consultabile e i siti delle prefetture tengono solo le notizie recenti), quindi il file raccoglie i casi documentati, non un censimento.
 - `ecomostri.json`: i casi. Ognuno ha almeno un atto pubblico tra le fonti (legge, sentenza, resoconto parlamentare, comunicato di un ministero, di una prefettura o di una Regione), e lo stato è quello della fonte più recente, con l'anno nell'etichetta. Le `zone` sono località di OpenStreetMap (cercate con Nominatim) con un raggio indicativo: la carta disegna un cerchio intorno alla località. Un clic sul cerchio porta la carta all'inquadratura della zona: `inquadra` ([ovest, sud, est, nord]) quando un oggetto di OpenStreetMap identifica l'area dell'edificio (Parco Perotti, la località e la spiaggia di Fuenti, la costa di Alimuri), altrimenti il cerchio stesso. Il campo `dove` dice, per ogni caso, da dove viene l'inquadratura e la pagina lo mostra nella scheda. Le case dei privati non sono indicate una per una.
 
 ## Immagine di condivisione
