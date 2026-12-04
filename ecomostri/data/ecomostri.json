@@ -1,0 +1,117 @@
+{
+  "aggiornato": "2026-12-04",
+  "nota": "Casi scelti tra quelli per cui esiste almeno un atto pubblico consultabile (legge, sentenza, resoconto parlamentare, comunicato di un ministero, di una prefettura o di una Regione). Lo stato è quello documentato dalla fonte più recente, con l'anno. Coordinate approssimate al luogo.",
+  "stati": {
+    "abbattuto": "Abbattuto",
+    "in corso": "Demolizioni avviate",
+    "in giudizio": "Ricorsi pendenti"
+  },
+  "casi": [
+    {
+      "id": "fuenti",
+      "nome": "Hotel Fuenti",
+      "comune": "Vietri sul Mare",
+      "provincia": "SA",
+      "lat": 40.657,
+      "lon": 14.716,
+      "stato": "abbattuto",
+      "etichetta": "Abbattuto",
+      "testo": "Un albergo sulla costiera amalfitana. Nel 1998 il Parlamento ne ha scritto il nome in una legge: le opere «non suscettibili di sanatoria», perché violano i vincoli ambientali e paesistici, le demolisce il ministro dell'Ambiente, con le strutture del ministero della Difesa, se le amministrazioni competenti restano inerti dopo una diffida. Nel gennaio 2001, in una commissione parlamentare, se ne parla come di un abbattimento già avvenuto, ma con «danni derivati» ancora da sanare. Le fonti ufficiali consultate non danno l'anno esatto della demolizione.",
+      "fonti": [
+        { "titolo": "Legge 9 dicembre 1998, n. 426, art. 2", "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.versione=1&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=098G0480&art.idArticolo=2&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1998-12-14&art.progressivo=0" },
+        { "titolo": "Camera, Commissione d'inchiesta sul ciclo dei rifiuti, 17 gennaio 2001", "url": "http://legislature.camera.it/_dati/leg13/lavori/stenbic/39/2001/0117/s020.htm" }
+      ]
+    },
+    {
+      "id": "punta-perotti",
+      "nome": "Punta Perotti",
+      "comune": "Bari",
+      "provincia": "BA",
+      "lat": 41.11,
+      "lon": 16.898,
+      "stato": "abbattuto",
+      "etichetta": "Abbattuto nel 2006",
+      "testo": "Edifici sul lungomare sud di Bari, costruiti tra il febbraio 1996 e il 1997 con permessi del Comune. Nel 2001 la Cassazione ha riconosciuto illegittima la lottizzazione, su terreni dove la legge vietava di costruire, ma ha assolto gli imputati per un errore inevitabile e scusabile e ha confiscato terreni ed edifici, passati al Comune. Il complesso, 300.000 metri cubi di cemento secondo i Vigili del fuoco, è stato abbattuto nell'aprile 2006, a cominciare dal primo blocco, domenica 2 aprile. Nel 2009 la Corte europea dei diritti dell'uomo ha condannato l'Italia per la confisca, non per la demolizione, che a suo giudizio sarebbe bastata; nel 2012 ha liquidato alle tre società ricorrenti 49 milioni di euro. Nel luglio 2025 la Cassazione ha escluso altri risarcimenti.",
+      "fonti": [
+        { "titolo": "Vigili del fuoco, 6 aprile 2006", "url": "https://www1.interno.gov.it/mininterno/export/sites/default/it/sezioni/sala_stampa/notizie/vigili_fuoco/notizia_22122.html_50877169.html" },
+        { "titolo": "Cedu, Sud Fondi c. Italia, 20 gennaio 2009", "url": "https://internazionale.camera.it/sites/internazionale/files/osservatorio_cedu/sentenze/SUD__FONDI__SRL__ET__AUTRES.pdf" },
+        { "titolo": "Cedu, equa soddisfazione, 10 maggio 2012", "url": "https://internazionale.camera.it/sites/internazionale/files/osservatorio_cedu/sentenze/SUD_FONDI_SRL_E_ALTRI.pdf" },
+        { "titolo": "Comune di Bari, 29 luglio 2025", "url": "https://www.comune.bari.it/-/corte-di-cassazione-nessun-ulteriore-risarcimento-alle-imprese-per-vicenda-punta-perotti" }
+      ]
+    },
+    {
+      "id": "alimuri",
+      "nome": "L'albergo di Alimuri",
+      "comune": "Vico Equense",
+      "provincia": "NA",
+      "lat": 40.643,
+      "lon": 14.423,
+      "stato": "abbattuto",
+      "etichetta": "Abbattuto nel 2014",
+      "testo": "Lo scheletro di un albergo sulla costiera sorrentina, con licenza del 1964. Nel 1971 il Comune ne ordinò la demolizione; nel 1976 la Regione annullò le licenze perché contrarie al piano urbanistico, ma il Tar della Campania (1979) e il Consiglio di Stato (1982) dichiararono l'annullamento illegittimo perché arrivato oltre i diciotto mesi previsti. Nelle more del contenzioso i lavori erano andati avanti. Con un accordo del 19 luglio 2007 il ministero per i Beni culturali si è preso l'abbattimento, stimato in 300.000 euro; la demolizione, con microcariche, è del 2014. Più che un abuso accertato, è un ecomostro rimasto in piedi, incompiuto, per più di quarant'anni: l'annullamento delle licenze è caduto per una questione di termini.",
+      "fonti": [
+        { "titolo": "Senato, risposta del governo all'interpellanza 2-00225, 4 ottobre 2007", "url": "https://www.senato.it/service/PDF/PDFServer/BGT/00280236.pdf" },
+        { "titolo": "Soprintendenza Abap per l'area metropolitana di Napoli, 2024 (copia d'archivio)", "url": "https://web.archive.org/web/20260509134528/https://sabapmetropolitanana.cultura.gov.it/paesaggi-restituiti-lesempio-dellecomostro-di-alimuri-a-dieci-anni-dalla-sua-demolizione-30-novembre-2024-vico-equense-na-0re-10-3013-30/" }
+      ]
+    },
+    {
+      "id": "licata",
+      "nome": "Le case sul mare di Torre di Gaffe",
+      "comune": "Licata",
+      "provincia": "AG",
+      "lat": 37.127,
+      "lon": 13.857,
+      "stato": "in corso",
+      "etichetta": "Demolizioni avviate nel 2016",
+      "testo": "Nelle settimane prima del 10 maggio 2016 è cominciato, su disposizione della procura di Agrigento, l'abbattimento dei primi edifici abusivi vicini al mare, a Torre di Gaffe, «tra le contestazioni e le resistenze dei proprietari». Quel giorno, dopo l'incendio della casa di campagna del padre del sindaco, il ministro dell'Interno è andato a Licata e ha detto che le demolizioni proseguivano. Le fonti ufficiali consultate non dicono quante case siano state abbattute da allora.",
+      "fonti": [
+        { "titolo": "Ministero dell'Interno, 10 maggio 2016", "url": "https://www.interno.gov.it/it/notizie/minacce-sindaco-licata-alfano-stato" }
+      ]
+    },
+    {
+      "id": "valle-dei-templi",
+      "nome": "Valle dei Templi",
+      "comune": "Agrigento",
+      "provincia": "AG",
+      "lat": 37.29,
+      "lon": 13.585,
+      "stato": "in giudizio",
+      "etichetta": "Circa 80 ricorsi pendenti nel 2021",
+      "testo": "Nel 2021 il Consiglio di giustizia amministrativa per la Regione siciliana scriveva che davanti a lui pendevano circa ottanta giudizi su immobili costruiti abusivamente nell'area della Valle dei Templi, iscritta dall'Unesco nella lista del patrimonio mondiale nel dicembre 1997. In uno di questi ha sospeso la decisione e mandato alla Corte costituzionale una norma regionale del 1994 (art. 5, comma 3, della legge regionale 17/1994), sul vincolo paesaggistico arrivato dopo la costruzione.",
+      "fonti": [
+        { "titolo": "Cga Regione siciliana, sentenza non definitiva 533/2021", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=cgagiur&nrg=201900250&nomeFile=202100533_11.html&subDir=Provvedimenti" }
+      ]
+    },
+    {
+      "id": "castel-volturno",
+      "nome": "Il litorale di Castel Volturno",
+      "comune": "Castel Volturno",
+      "provincia": "CE",
+      "lat": 41.0,
+      "lon": 13.96,
+      "stato": "in corso",
+      "etichetta": "Demolizioni avviate nel 2022",
+      "testo": "Nel gennaio 2001 il commissario di governo per Castel Volturno descriveva alla Camera il Villaggio Coppola, circa 86 ettari a Pinetamare, come «uno degli esempi più macroscopici» di violazione dei beni dello Stato. Il 20 dicembre 2022, in località Bagnara, sono cominciati i lavori per abbattere altri nove immobili abusivi, chalet e villette lungo la spiaggia: con questi si completavano i quindici abbattimenti previsti da un protocollo tra Regione, prefettura, Comune, commissario e ministero dell'Interno. Nel luglio 2026 la Regione Campania ha autorizzato 292.192,39 euro per altre demolizioni sul litorale domitio.",
+      "fonti": [
+        { "titolo": "Camera, Commissione d'inchiesta sul ciclo dei rifiuti, 17 gennaio 2001", "url": "http://legislature.camera.it/_dati/leg13/lavori/stenbic/39/2001/0117/s020.htm" },
+        { "titolo": "Ministero dell'Interno, 20 dicembre 2022", "url": "https://www.interno.gov.it/it/notizie/caserta-contrasto-allabusivismo-edilizio-sul-litorale-castel-volturno" },
+        { "titolo": "Regione Campania, comunicato n. 457, 24 luglio 2026", "url": "https://www.regione.campania.it/comunicazione/area-stampa/comunicati/24072026-comunicato-n-457-abusivismo-edilizio-libera-agli-abbattimenti-castel-volturno-autorizzati-circa-292mila-euro-demolizioni-litorale" }
+      ]
+    },
+    {
+      "id": "torre-melissa",
+      "nome": "L'ex mobilificio sulla statale 106",
+      "comune": "Melissa",
+      "provincia": "KR",
+      "lat": 39.306,
+      "lon": 17.125,
+      "stato": "abbattuto",
+      "etichetta": "Abbattuto nel 2023",
+      "testo": "Un palazzo di sei piani e 6.000 metri quadrati che ospitava un mobilificio lungo la statale 106, a Torre Melissa. Sequestrato nel 2007 in un'inchiesta della Direzione distrettuale antimafia di Catanzaro, confiscato in via definitiva nel 2012 e affidato al Comune, è stato demolito il 17 dicembre 2023. La Regione Calabria lo ha chiamato «l'ecomostro abusivo confiscato alla 'ndrangheta».",
+      "fonti": [
+        { "titolo": "Prefettura di Crotone, dicembre 2023", "url": "https://prefettura.interno.gov.it/it/prefetture/crotone/notizie/demolizione-palazzo-mangeruca-melissa-crotone" },
+        { "titolo": "Regione Calabria, 17 dicembre 2023", "url": "https://www.regione.calabria.it/website/portaltemplates/view/view.cfm?38790" }
+      ]
+    }
+  ]
+}
