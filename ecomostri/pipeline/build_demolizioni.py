@@ -5,8 +5,8 @@ con il comunicato del ministero dell'Interno o di una prefettura che la racconta
 alla lettera. Per ogni riga:
   - scarica la pagina della fonte (o la legge dalla cache) e si ferma se la citazione non c'è;
   - trova il Comune tra i confini Istat (openpolis, CC BY 4.0, gli stessi di build_map.py);
-  - cerca la località nominata dalla fonte in OpenStreetMap (Nominatim) e la tiene solo se cade
-    dentro il Comune; altrimenti, o se la fonte non nomina una località, mette il punto nel Comune.
+  - cerca la località nominata dalla fonte in OpenStreetMap (Nominatim) e la tiene solo se è un luogo
+    (non una strada, un incrocio, una stazione o un sito) e cade dentro il Comune; altrimenti, o se la fonte non nomina una località, mette il punto nel Comune.
 Le righe che appartengono a un ecomostro della carta restano nel file con il campo `ecomostro`, ma la
 pagina non le disegna come punti: la scheda dell'ecomostro le elenca.
 
@@ -27,6 +27,10 @@ NOMINATIM = "https://nominatim.openstreetmap.org/search"
 STATI = {"eseguita", "avviata"}
 CASI = {c["id"] for c in json.load(open(os.path.join(DATA, "ecomostri.json"), encoding="utf-8"))["casi"]}
 # un indirizzo nella citazione: via, piazza... seguita da un nome e da un numero civico
+# il numero di edifici, se più di uno, deve stare nella citazione, in cifre o in lettere
+NUMERI = {2: "due", 3: "tre", 4: "quattro", 5: "cinque", 6: "sei", 7: "sette", 8: "otto", 9: "nove", 10: "dieci"}
+# gli oggetti di OpenStreetMap che possono stare per una località: non strade, incroci, stazioni, siti
+LUOGHI = {"place", "boundary", "natural", "landuse"}
 ADDRESS = re.compile(r"\b(via|viale|corso|piazza|piazzale|vico|vicolo|largo|traversa)\s+[A-ZÀ-Ü][^,.;]{0,40}?\s\d+", re.I)
 
 
@@ -119,6 +123,10 @@ def main():
             errors.append("%s: manca la data della fonte" % rid)
         if r["edifici"] and not r["edifici"].isdigit():
             errors.append("%s: edifici %r" % (rid, r["edifici"]))
+        elif r["edifici"] and int(r["edifici"]) > 1:
+            n = int(r["edifici"])
+            if not re.search(r"\b(%d|%s)\b" % (n, NUMERI.get(n, str(n))), r["citazione"], re.I):
+                errors.append("%s: %d edifici, ma la citazione non dice quanti" % (rid, n))
         if ADDRESS.search(r["citazione"]) or ADDRESS.search(r["localita"]):
             errors.append("%s: un indirizzo nella citazione o nella località" % rid)
 
@@ -148,6 +156,8 @@ def main():
         if r["localita"] and not r["ecomostro"]:
             for name in locality_names(r["localita"]):
                 for hit in geocode("%s, %s" % (name, r["comune"]), a.cache):
+                    if (hit.get("category") or hit.get("class")) not in LUOGHI:
+                        continue
                     x, y = float(hit["lon"]), float(hit["lat"])
                     if inside(x, y, com["geometry"]):
                         # il nome dell'oggetto trovato, perché la scheda dica che cosa segna il punto
