@@ -33,7 +33,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-04i";
+  const V = "2026-12-04j";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420": it-IT drops the dot below 10.000
@@ -523,7 +523,7 @@
   if (!DOCF.length) $("dem-box").hidden = true;
   else {
     const ys = DOCF.map((q) => +q.data.slice(0, 4)), inEco = DOCF.filter((q) => q.ecomostro).length;
-    $("dem-what").innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dem-ring" cx="8" cy="8" r="5.5"/></svg>${DOCF.length} demolizioni di edifici abusivi dal ${Math.min(...ys)} al ${Math.max(...ys)}, raccontate dal ministero dell'Interno e dalle prefetture${inEco ? `; ${inEco} sono negli ecomostri e stanno nelle loro schede` : ""}. Sono i casi documentati, non tutte le demolizioni. <button type="button" data-open-fonti>Fonti</button>`;
+    $("dem-what").innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dem-ring" cx="8" cy="8" r="5.5"/></svg>${DOCF.length} demolizioni di edifici abusivi, eseguite o avviate, dal ${Math.min(...ys)} al ${Math.max(...ys)}, raccontate dal ministero dell'Interno e dalle prefetture${inEco ? `; ${inEco} sono negli ecomostri e stanno nelle loro schede` : ""}. Sono i casi documentati, non tutte le demolizioni. <button type="button" data-open-fonti>Fonti</button>`;
   }
   $("dem-on").addEventListener("change", (e) => {
     state.dem = e.target.checked;
