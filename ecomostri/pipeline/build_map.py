@@ -175,7 +175,7 @@ def main():
     feats = []
     for f in fetch("regions", a.cache)["features"]:
         n = f["properties"]["reg_name"]
-        g = simplify(f["geometry"], 0.006, 3, 2e-5)
+        g = simplify(f["geometry"], 0.002, 4, 2e-5)
         feats.append({"type": "Feature", "properties": {"regione": n, "unita": UNITA[n]}, "geometry": g})
     sr = write("mappa_regioni.geojson", feats)
 
@@ -195,7 +195,7 @@ def main():
                           "emesse": intval(d["ordinanze_emesse"]), "eseguite": intval(d["ordinanze_eseguite"]),
                           "pct": float(d["percentuale_eseguite"]) if d["percentuale_eseguite"] else None,
                           "nota": d["nota"] or None})
-        g = simplify(f["geometry"], 0.004, 3, 1e-5)
+        g = simplify(f["geometry"], 0.002, 4, 1e-5)
         feats.append({"type": "Feature", "properties": props, "geometry": g})
     for s in set(byacr) - seen:
         errors.append("provincia %s non trovata tra i confini" % s)
