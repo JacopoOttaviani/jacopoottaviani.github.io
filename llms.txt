@@ -21,7 +21,7 @@ communicators worldwide.
     https://reutersinstitute.politics.ox.ac.uk/news/prompts-loops-how-ai-entered-every-stage-my-data-journalism
   - "From weeks of work to days: How I rebuilt two data journalism projects with AI" (2026)
     https://reutersinstitute.politics.ox.ac.uk/news/weeks-work-days-how-i-rebuilt-two-data-journalism-projects-ai
-- Runs workshops on using AI in data journalism: https://jacopoottaviani.com/teaching.html
+- Runs workshops on using AI in data journalism: https://jacopoottaviani.com/teaching
 
 ## Selected projects
 - Where bombs go off in Rome (Dove esplodono le bombe a Roma) — map of the paper bombs and homemade explosive devices set off in Rome since 2023, geolocated from news reports, with the sources for every episode: https://jacopoottaviani.com/bombe-a-roma/ (English: https://jacopoottaviani.com/bombe-a-roma/en/)
