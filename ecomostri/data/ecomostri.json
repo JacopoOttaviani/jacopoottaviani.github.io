@@ -1,6 +1,6 @@
 {
   "aggiornato": "2026-12-04",
-  "nota": "Casi scelti tra quelli per cui esiste almeno un atto pubblico consultabile (legge, sentenza, resoconto parlamentare, comunicato di un ministero, di una prefettura o di una Regione). Lo stato è quello documentato dalla fonte più recente, con l'anno. Coordinate approssimate al luogo.",
+  "nota": "Casi scelti tra quelli per cui esiste almeno un atto pubblico consultabile (legge, sentenza, resoconto parlamentare, comunicato di un ministero, di una prefettura o di una Regione). Lo stato è quello documentato dalla fonte più recente, con l'anno. Le posizioni sono quelle delle località in OpenStreetMap: la carta disegna un cerchio intorno alla località, e non indica i singoli edifici.",
   "stati": {
     "abbattuto": "Abbattuto",
     "in corso": "Demolizioni avviate",
@@ -8,18 +8,38 @@
   },
   "casi": [
     {
-      "id": "fuenti",
-      "nome": "Hotel Fuenti",
-      "comune": "Vietri sul Mare",
-      "provincia": "SA",
-      "lat": 40.657,
-      "lon": 14.716,
+      "id": "palmaria",
+      "nome": "Lo «Scheletrone» della Palmaria",
+      "comune": "Porto Venere",
+      "provincia": "SP",
+      "lat": 44.04239,
+      "lon": 9.84471,
+      "zone": [
+        { "nome": "Isola Palmaria", "lat": 44.04239, "lon": 9.84471, "raggio_m": 1100 }
+      ],
       "stato": "abbattuto",
-      "etichetta": "Abbattuto",
-      "testo": "Un albergo sulla costiera amalfitana. Nel 1998 il Parlamento ne ha scritto il nome in una legge: le opere «non suscettibili di sanatoria», perché violano i vincoli ambientali e paesistici, le demolisce il ministro dell'Ambiente, con le strutture del ministero della Difesa, se le amministrazioni competenti restano inerti dopo una diffida. Nel gennaio 2001, in una commissione parlamentare, se ne parla come di un abbattimento già avvenuto, ma con «danni derivati» ancora da sanare. Le fonti ufficiali consultate non danno l'anno esatto della demolizione.",
+      "etichetta": "Abbattuto tra il 2009 e il 2015",
+      "testo": "Sull'isola Palmaria, in un territorio che l'Unesco considera patrimonio dell'umanità, nel 1968 cominciarono i lavori di due fabbricati turistico-alberghieri a gradoni, rimasti alle sole ossature portanti: il complesso era chiamato «Scheletrone». Il pretore della Spezia ne ordinò il sequestro nel 1971 e da allora non vi si costruì più nulla. Il Comune ha respinto la domanda di sanatoria nel 2001 e ordinato la demolizione nel 2002; nel 2009 il Tar della Liguria descriveva la struttura come «in procinto di essere demolita». In una sentenza del 2015 lo stesso Tar ricorda che la sua distruzione con l'esplosivo «ebbe vasta risonanza in Italia». Le fonti consultate non danno la data dell'abbattimento.",
       "fonti": [
-        { "titolo": "Legge 9 dicembre 1998, n. 426, art. 2", "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.versione=1&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=098G0480&art.idArticolo=2&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1998-12-14&art.progressivo=0" },
-        { "titolo": "Camera, Commissione d'inchiesta sul ciclo dei rifiuti, 17 gennaio 2001", "url": "http://legislature.camera.it/_dati/leg13/lavori/stenbic/39/2001/0117/s020.htm" }
+        { "titolo": "Tar Liguria, sentenza 1289/2009", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=tar_ge&nrg=200100176&nomeFile=200901289_01.html&subDir=Provvedimenti" },
+        { "titolo": "Tar Liguria, sentenza 655/2015", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=tar_ge&nrg=201400669&nomeFile=201500655_01.html&subDir=Provvedimenti" }
+      ]
+    },
+    {
+      "id": "feniglia",
+      "nome": "Le case abusive della Feniglia",
+      "comune": "Monte Argentario e Orbetello",
+      "provincia": "GR",
+      "lat": 42.41315,
+      "lon": 11.24379,
+      "zone": [
+        { "nome": "Spiaggia della Feniglia", "lat": 42.41315, "lon": 11.24379, "raggio_m": 3000 }
+      ],
+      "stato": "abbattuto",
+      "etichetta": "Abbattute, bonifica chiusa nel 2016",
+      "testo": "Nella località balneare della Feniglia un percorso giudiziario cominciato nel 2010 ha portato all'abbattimento di 58 unità immobiliari abusive, dopo un contenzioso tra il Comune di Monte Argentario e gli occupanti delle case, che hanno presentato numerosi ricorsi amministrativi. Le demolizioni sono andate avanti nel tempo, fino agli ultimi abbattimenti; nel dicembre 2016 un atto formale di consegna tra i Comuni di Monte Argentario e Orbetello ha chiuso la bonifica della Feniglia dagli insediamenti abusivi.",
+      "fonti": [
+        { "titolo": "Ministero dell'Interno, 21 dicembre 2016", "url": "https://www.interno.gov.it/it/notizie/grosseto-giunge-termine-bonifica-dagli-insediamenti-abusivi-feniglia" }
       ]
     },
     {
@@ -27,8 +47,11 @@
       "nome": "Punta Perotti",
       "comune": "Bari",
       "provincia": "BA",
-      "lat": 41.11,
-      "lon": 16.898,
+      "lat": 41.11561,
+      "lon": 16.90057,
+      "zone": [
+        { "nome": "Parco Perotti", "lat": 41.11561, "lon": 16.90057, "raggio_m": 500 }
+      ],
       "stato": "abbattuto",
       "etichetta": "Abbattuto nel 2006",
       "testo": "Edifici sul lungomare di Bari, costruiti tra il febbraio 1996 e il 1997 con permessi del Comune. Nel 2001 la Cassazione ha riconosciuto illegittima la lottizzazione, su terreni dove la legge vietava di costruire, ma ha assolto gli imputati per un errore inevitabile e scusabile e ha confiscato terreni ed edifici, passati al Comune. Il complesso, 300.000 metri cubi di cemento secondo i Vigili del fuoco, è stato abbattuto nell'aprile 2006, a cominciare dal primo blocco, domenica 2 aprile. Nel 2009 la Corte europea dei diritti dell'uomo ha condannato l'Italia per la confisca, non per la demolizione, che a suo giudizio sarebbe bastata; nel 2012 ha liquidato alle tre società ricorrenti 49 milioni di euro. Nel luglio 2025 la Cassazione ha escluso altri risarcimenti.",
@@ -40,55 +63,16 @@
       ]
     },
     {
-      "id": "alimuri",
-      "nome": "L'albergo di Alimuri",
-      "comune": "Vico Equense",
-      "provincia": "NA",
-      "lat": 40.643,
-      "lon": 14.423,
-      "stato": "abbattuto",
-      "etichetta": "Abbattuto nel 2014",
-      "testo": "Lo scheletro di un albergo sulla costiera sorrentina, con licenza del 1964. Nel 1971 il Comune ne ordinò la demolizione; nel 1976 la Regione annullò le licenze perché contrarie al piano urbanistico, ma il Tar della Campania (1979) e il Consiglio di Stato (1982) dichiararono l'annullamento illegittimo perché arrivato oltre i diciotto mesi previsti. Nelle more del contenzioso i lavori erano andati avanti. Con un accordo del 19 luglio 2007 il ministero per i Beni culturali si è preso l'abbattimento, stimato in 300.000 euro; la demolizione, con microcariche, è del 2014. Più che un abuso accertato, è un ecomostro rimasto in piedi, incompiuto, per più di quarant'anni: l'annullamento delle licenze è caduto per una questione di termini.",
-      "fonti": [
-        { "titolo": "Senato, risposta del governo all'interpellanza 2-00225, 4 ottobre 2007", "url": "https://www.senato.it/service/PDF/PDFServer/BGT/00280236.pdf" },
-        { "titolo": "Soprintendenza Abap per l'area metropolitana di Napoli, 2024 (copia d'archivio)", "url": "https://web.archive.org/web/20260509134528/https://sabapmetropolitanana.cultura.gov.it/paesaggi-restituiti-lesempio-dellecomostro-di-alimuri-a-dieci-anni-dalla-sua-demolizione-30-novembre-2024-vico-equense-na-0re-10-3013-30/" }
-      ]
-    },
-    {
-      "id": "licata",
-      "nome": "Le case sul mare di Torre di Gaffe",
-      "comune": "Licata",
-      "provincia": "AG",
-      "lat": 37.127,
-      "lon": 13.857,
-      "stato": "in corso",
-      "etichetta": "Demolizioni avviate nel 2016",
-      "testo": "Nelle settimane prima del 10 maggio 2016 è cominciato, su disposizione della procura di Agrigento, l'abbattimento dei primi edifici abusivi vicini al mare, a Torre di Gaffe, «tra le contestazioni e le resistenze dei proprietari». Quel giorno, dopo l'incendio della casa di campagna del padre del sindaco, il ministro dell'Interno è andato a Licata e ha detto che le demolizioni proseguivano. Le fonti ufficiali consultate non dicono quante case siano state abbattute da allora.",
-      "fonti": [
-        { "titolo": "Ministero dell'Interno, 10 maggio 2016", "url": "https://www.interno.gov.it/it/notizie/minacce-sindaco-licata-alfano-stato" }
-      ]
-    },
-    {
-      "id": "valle-dei-templi",
-      "nome": "Valle dei Templi",
-      "comune": "Agrigento",
-      "provincia": "AG",
-      "lat": 37.29,
-      "lon": 13.585,
-      "stato": "in giudizio",
-      "etichetta": "Circa 80 ricorsi pendenti nel 2021",
-      "testo": "Nel 2021 il Consiglio di giustizia amministrativa per la Regione siciliana scriveva che davanti a lui pendevano circa ottanta giudizi su immobili costruiti abusivamente nell'area della Valle dei Templi, iscritta dall'Unesco nella lista del patrimonio mondiale nel dicembre 1997. In uno di questi ha sospeso la decisione e mandato alla Corte costituzionale una norma regionale del 1994 (art. 5, comma 3, della legge regionale 17/1994), sul vincolo paesaggistico arrivato dopo la costruzione.",
-      "fonti": [
-        { "titolo": "Cga Regione siciliana, sentenza non definitiva 533/2021", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=cgagiur&nrg=201900250&nomeFile=202100533_11.html&subDir=Provvedimenti" }
-      ]
-    },
-    {
       "id": "castel-volturno",
       "nome": "Il litorale di Castel Volturno",
       "comune": "Castel Volturno",
       "provincia": "CE",
-      "lat": 41.0,
-      "lon": 13.96,
+      "lat": 41.01223,
+      "lon": 13.95134,
+      "zone": [
+        { "nome": "Villaggio Coppola-Pinetamare", "lat": 40.97251, "lon": 13.98567, "raggio_m": 1200 },
+        { "nome": "Bagnara", "lat": 41.05194, "lon": 13.917, "raggio_m": 1000 }
+      ],
       "stato": "in corso",
       "etichetta": "Demolizioni avviate nel 2022",
       "testo": "Nel gennaio 2001 il commissario di governo per Castel Volturno descriveva alla Camera il Villaggio Coppola, circa 86 ettari a Pinetamare, come «uno degli esempi più macroscopici» di violazione dei beni dello Stato. Il 20 dicembre 2022, in località Bagnara, sono cominciati i lavori per abbattere altri nove immobili abusivi, chalet e villette lungo la spiaggia: con questi si completavano i quindici abbattimenti previsti da un protocollo tra Regione, prefettura, Comune, commissario e ministero dell'Interno. Nel luglio 2026 la Regione Campania ha autorizzato 292.192,39 euro per altre demolizioni sul litorale domitio.",
@@ -99,18 +83,109 @@
       ]
     },
     {
+      "id": "fuenti",
+      "nome": "Hotel Fuenti",
+      "comune": "Vietri sul Mare",
+      "provincia": "SA",
+      "lat": 40.65769,
+      "lon": 14.70976,
+      "zone": [
+        { "nome": "Fuenti", "lat": 40.65769, "lon": 14.70976, "raggio_m": 400 }
+      ],
+      "stato": "abbattuto",
+      "etichetta": "Abbattuto",
+      "testo": "Un albergo sulla costiera amalfitana. Nel 1998 il Parlamento ne ha scritto il nome in una legge: le opere «non suscettibili di sanatoria», perché violano i vincoli ambientali e paesistici, le demolisce il ministro dell'Ambiente, con le strutture del ministero della Difesa, se le amministrazioni competenti restano inerti dopo una diffida. Nel gennaio 2001, in una commissione parlamentare, se ne parla come di un abbattimento già avvenuto, ma con «danni derivati» ancora da sanare. Le fonti ufficiali consultate non danno l'anno esatto della demolizione.",
+      "fonti": [
+        { "titolo": "Legge 9 dicembre 1998, n. 426, art. 2", "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.versione=1&art.idGruppo=0&art.flagTipoArticolo=0&art.codiceRedazionale=098G0480&art.idArticolo=2&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1998-12-14&art.progressivo=0" },
+        { "titolo": "Camera, Commissione d'inchiesta sul ciclo dei rifiuti, 17 gennaio 2001", "url": "http://legislature.camera.it/_dati/leg13/lavori/stenbic/39/2001/0117/s020.htm" }
+      ]
+    },
+    {
+      "id": "alimuri",
+      "nome": "L'albergo di Alimuri",
+      "comune": "Vico Equense",
+      "provincia": "NA",
+      "lat": 40.64896,
+      "lon": 14.40949,
+      "zone": [
+        { "nome": "Alimuri", "lat": 40.64896, "lon": 14.40949, "raggio_m": 500 }
+      ],
+      "stato": "abbattuto",
+      "etichetta": "Abbattuto nel 2014",
+      "testo": "Lo scheletro di un albergo sulla costiera sorrentina, con licenza del 1964. Nel 1971 il Comune ne ordinò la demolizione; nel 1976 la Regione annullò le licenze perché contrarie al piano urbanistico, ma il Tar della Campania (1979) e il Consiglio di Stato (1982) dichiararono l'annullamento illegittimo perché arrivato oltre i diciotto mesi previsti. Nelle more del contenzioso i lavori erano andati avanti. Con un accordo del 19 luglio 2007 il ministero per i Beni culturali si è preso l'abbattimento, stimato in 300.000 euro; la demolizione, con microcariche, è del 2014. Più che un abuso accertato, è un ecomostro rimasto in piedi, incompiuto, per più di quarant'anni: l'annullamento delle licenze è caduto per una questione di termini.",
+      "fonti": [
+        { "titolo": "Senato, risposta del governo all'interpellanza 2-00225, 4 ottobre 2007", "url": "https://www.senato.it/service/PDF/PDFServer/BGT/00280236.pdf" },
+        { "titolo": "Soprintendenza Abap per l'area metropolitana di Napoli, 2024 (copia d'archivio)", "url": "https://web.archive.org/web/20260509134528/https://sabapmetropolitanana.cultura.gov.it/paesaggi-restituiti-lesempio-dellecomostro-di-alimuri-a-dieci-anni-dalla-sua-demolizione-30-novembre-2024-vico-equense-na-0re-10-3013-30/" }
+      ]
+    },
+    {
       "id": "torre-melissa",
       "nome": "L'ex mobilificio sulla statale 106",
       "comune": "Melissa",
       "provincia": "KR",
-      "lat": 39.306,
-      "lon": 17.125,
+      "lat": 39.31246,
+      "lon": 17.1094,
+      "zone": [
+        { "nome": "Torre Melissa", "lat": 39.31246, "lon": 17.1094, "raggio_m": 1500 }
+      ],
       "stato": "abbattuto",
       "etichetta": "Abbattuto nel 2023",
       "testo": "Un palazzo di sei piani e 6.000 metri quadrati che ospitava un mobilificio lungo la statale 106, a Torre Melissa. Sequestrato nel 2007 in un'inchiesta della Direzione distrettuale antimafia di Catanzaro, confiscato in via definitiva nel 2012 e affidato al Comune, è stato demolito il 17 dicembre 2023. La Regione Calabria lo ha chiamato «l'ecomostro abusivo confiscato alla 'ndrangheta».",
       "fonti": [
         { "titolo": "Prefettura di Crotone, dicembre 2023", "url": "https://prefettura.interno.gov.it/it/prefetture/crotone/notizie/demolizione-palazzo-mangeruca-melissa-crotone" },
         { "titolo": "Regione Calabria, 17 dicembre 2023", "url": "https://www.regione.calabria.it/website/portaltemplates/view/view.cfm?38790" }
+      ]
+    },
+    {
+      "id": "capo-colonna",
+      "nome": "Le ville di Capo Colonna",
+      "comune": "Crotone",
+      "provincia": "KR",
+      "lat": 39.02957,
+      "lon": 17.20525,
+      "zone": [
+        { "nome": "Capo Colonna", "lat": 39.02957, "lon": 17.20525, "raggio_m": 900 }
+      ],
+      "stato": "in corso",
+      "etichetta": "Demolizioni avviate nel 2020",
+      "testo": "Sul promontorio di Capo Colonna, in un'area di inedificabilità assoluta, cinque ville abusive avevano ordinanze di abbattimento risalenti agli anni Ottanta. Il 20 luglio 2020 sono cominciati i lavori per demolirne tre; per le altre due si attendeva l'esito dei giudizi davanti al Tar della Calabria. Una sentenza del Tar del 2025 cita un progetto del Comune per l'area archeologica, da finanziare con fondi del Pnrr, che prevede la demolizione di opere abusive acquisite al patrimonio comunale e la fine dei lavori entro il 31 marzo 2026.",
+      "fonti": [
+        { "titolo": "Ministero dell'Interno, 21 luglio 2020", "url": "https://www.interno.gov.it/it/notizie/crotone-demolizione-fabbricati-abusivi-sul-litorale-capo-colonna" },
+        { "titolo": "Tar Calabria, sentenza 902/2025", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=tar_cz&nrg=202500120&nomeFile=202500902_01.html&subDir=Provvedimenti" }
+      ]
+    },
+    {
+      "id": "valle-dei-templi",
+      "nome": "Valle dei Templi",
+      "comune": "Agrigento",
+      "provincia": "AG",
+      "lat": 37.29125,
+      "lon": 13.58897,
+      "zone": [
+        { "nome": "Valle dei Templi", "lat": 37.29125, "lon": 13.58897, "raggio_m": 2000 }
+      ],
+      "stato": "in giudizio",
+      "etichetta": "Circa 80 ricorsi pendenti nel 2021",
+      "testo": "Nel 2021 il Consiglio di giustizia amministrativa per la Regione siciliana scriveva che davanti a lui pendevano circa ottanta giudizi su immobili costruiti abusivamente nell'area della Valle dei Templi, iscritta dall'Unesco nella lista del patrimonio mondiale nel dicembre 1997. In uno di questi ha sospeso la decisione e mandato alla Corte costituzionale una norma regionale del 1994 (art. 5, comma 3, della legge regionale 17/1994), sul vincolo paesaggistico arrivato dopo la costruzione.",
+      "fonti": [
+        { "titolo": "Cga Regione siciliana, sentenza non definitiva 533/2021", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=cgagiur&nrg=201900250&nomeFile=202100533_11.html&subDir=Provvedimenti" }
+      ]
+    },
+    {
+      "id": "licata",
+      "nome": "Le case sul mare di Torre di Gaffe",
+      "comune": "Licata",
+      "provincia": "AG",
+      "lat": 37.14144,
+      "lon": 13.83378,
+      "zone": [
+        { "nome": "Torre di Gaffe", "lat": 37.14144, "lon": 13.83378, "raggio_m": 1200 }
+      ],
+      "stato": "in corso",
+      "etichetta": "Demolizioni avviate nel 2016",
+      "testo": "Nelle settimane prima del 10 maggio 2016 è cominciato, su disposizione della procura di Agrigento, l'abbattimento dei primi edifici abusivi vicini al mare, a Torre di Gaffe, «tra le contestazioni e le resistenze dei proprietari». Quel giorno, dopo l'incendio della casa di campagna del padre del sindaco, il ministro dell'Interno è andato a Licata e ha detto che le demolizioni proseguivano. Le fonti ufficiali consultate non dicono quante case siano state abbattute da allora.",
+      "fonti": [
+        { "titolo": "Ministero dell'Interno, 10 maggio 2016", "url": "https://www.interno.gov.it/it/notizie/minacce-sindaco-licata-alfano-stato" }
       ]
     }
   ]

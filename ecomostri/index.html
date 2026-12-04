@@ -12,204 +12,145 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Il cemento senza permesso: abusivismo edilizio ed ecomostri in Italia</title>
-<meta name="description" content="Quante case abusive si costruiscono in Italia, regione per regione, dal 2004 al 2022, e che fine hanno fatto gli ecomostri. Dati Istat e atti ufficiali, con le fonti di ogni numero.">
+<title>Il cemento senza permesso: la carta dell'abusivismo edilizio e degli ecomostri in Italia</title>
+<meta name="description" content="Una carta dell'abusivismo edilizio in Italia: la stima Istat regione per regione, le demolizioni eseguite provincia per provincia, i fondi del ministero per abbattere, Comune per Comune, e gli ecomostri, da esplorare anche dal satellite. Con le fonti di ogni dato.">
 <meta name="author" content="Jacopo Ottaviani">
 <link rel="canonical" href="https://jacopoottaviani.com/ecomostri/">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Il cemento senza permesso">
-<meta property="og:description" content="Abusivismo edilizio ed ecomostri in Italia: i dati Istat regione per regione e gli atti ufficiali, con le fonti di ogni numero.">
+<meta property="og:description" content="La carta dell'abusivismo edilizio in Italia: regioni, province, Comuni ed ecomostri, con le fonti di ogni dato.">
 <meta property="og:url" content="https://jacopoottaviani.com/ecomostri/">
 <meta property="og:site_name" content="Jacopo Ottaviani">
 <meta property="og:locale" content="it_IT">
-<meta property="og:image" content="https://jacopoottaviani.com/ecomostri/og-image.jpg?v=2026-12-04a">
+<meta property="og:image" content="https://jacopoottaviani.com/ecomostri/og-image.jpg?v=2026-12-04b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="Il titolo «Il cemento senza permesso» e un grafico delle abitazioni abusive ogni 100 autorizzate dal 2004 al 2022: Mezzogiorno 40,2, Italia 15,1, Nord 4,6 nel 2022.">
+<meta property="og:image:alt" content="La carta dell'Italia con le regioni colorate secondo le abitazioni abusive costruite ogni 100 autorizzate, più scure al Sud, e i segni degli ecomostri.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jacopoottaviani.com/ecomostri/og-image.jpg?v=2026-12-04a">
+<meta name="twitter:image" content="https://jacopoottaviani.com/ecomostri/og-image.jpg?v=2026-12-04b">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="app.css?v=2026-12-04c">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
+<link rel="stylesheet" href="app.css?v=2026-12-04e">
 </head>
 <body>
 
 <nav class="bar" aria-label="Jacopo Ottaviani">
   <a class="bar-home" href="https://jacopoottaviani.com/it/" aria-label="JacopoOttaviani.com"><svg class="bar-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg><span>JacopoOttaviani.com</span></a>
   <div class="bar-right">
-    <a class="bar-link" href="#fonti"><span>Fonti e dati</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg></a>
+    <button type="button" class="bar-link" id="fonti-btn" aria-haspopup="dialog"><span>Fonti e dati</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg></button>
     <a class="bar-link" href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a>
     <a class="bar-link" href="https://ko-fi.com/jacopoottaviani" target="_blank" rel="noopener" aria-label="Offrimi un caffè su Ko-fi"><svg class="ico cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8q-1.3-1.5 0-3t0-3M10.5 8q-1.3-1.5 0-3t0-3M13.5 8q-1.3-1.5 0-3t0-3"/><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9M2 21.8h17"/></svg><span>Offrimi un caffè</span></a>
     <button type="button" class="bar-theme" id="theme-btn" aria-pressed="false" aria-label="Tema scuro" title="Tema scuro"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
   </div>
 </nav>
 
-<main class="article">
-  <header class="hed">
-    <p class="kicker">Abusivismo edilizio</p>
-    <h1>Il cemento senza permesso</h1>
-    <p class="dek">Nel Mezzogiorno, per ogni cento case costruite in regola, ne sorgono quaranta abusive. Le ruspe arrivano di rado, e la sola stima ufficiale del fenomeno si è fermata al 2022.</p>
-    <p class="byline">Di <a href="https://jacopoottaviani.com/it/">Jacopo Ottaviani</a><span class="sep">|</span><time datetime="2026-12-04">4 dicembre 2026</time><span class="sep">|</span><a href="#fonti">Fonti e dati</a></p>
-  </header>
+<main class="app">
+  <div id="map" role="region" aria-label="Carta dell'abusivismo edilizio in Italia"></div>
 
-  <div class="body">
-    <p>Nel 2022, l'ultimo anno per cui esiste una stima, in Italia sono state costruite <span data-k="Italia:2022">15,1</span> abitazioni abusive ogni cento autorizzate dai Comuni. La media nazionale nasconde due paesi. Al Nord il rapporto è <span data-k="Nord:2022">4,6</span>, al Centro <span data-k="Centro:2022">14,7</span>, nel Mezzogiorno <span data-k="Mezzogiorno:2022">40,2</span>. In Campania, in Basilicata e in Calabria si costruisce una casa abusiva ogni due in regola.</p>
-    <p>Il numero viene dal Cresme, un centro di ricerca sull'edilizia, e l'Istat lo pubblica nel suo rapporto sul benessere equo e sostenibile (Bes). È una stima e non un conteggio, perché chi costruisce senza permesso non lo dichiara. Misura un flusso, le case nuove dell'anno, e non lo stock: non dice quante abitazioni abusive esistano in tutto.</p>
-
-    <figure class="fig" id="fig-trend" aria-labelledby="t-trend">
-      <h3 id="t-trend">Il Sud costruisce senza permesso</h3>
-      <p class="sub">Abitazioni abusive costruite nell'anno ogni 100 autorizzate dai Comuni</p>
-      <div class="legend" aria-hidden="true"><span><i style="--c:var(--s-sud)"></i>Mezzogiorno</span><span><i style="--c:var(--s-centro)"></i>Centro</span><span><i style="--c:var(--s-it)"></i>Italia</span><span><i style="--c:var(--s-nord)"></i>Nord</span></div>
-      <div class="plot" id="plot-trend"></div>
-      <p class="src">Fonte: Istat, Rapporto Bes 2024, appendice statistica, indicatore 09PAE003 (stima Cresme). Dati 2022 provvisori.</p>
-      <details class="tbl" id="tbl-trend"><summary>Mostra la tabella</summary><div class="scroll"><table></table></div></details>
-    </figure>
-
-    <p>Dal 2007 al 2015 l'indice nazionale è più che raddoppiato, da <span data-k="Italia:2007">9,0</span> a <span data-k="Italia:2015">19,9</span>, per poi scendere. Ma la curva va letta insieme al suo denominatore. Negli stessi anni i permessi per costruire case nuove sono crollati: <span data-k="permessi:2004">268.385</span> abitazioni autorizzate nel 2004, <span data-k="permessi:2015">42.879</span> nel 2015, l'84% in meno. Il rapporto sale quando l'edilizia legale frena più in fretta di quella illegale, e la crisi ha frenato soprattutto la prima.</p>
-
-    <figure class="fig" id="fig-perm" aria-labelledby="t-perm">
-      <h3 id="t-perm">Le case con il permesso sono crollate</h3>
-      <p class="sub">Abitazioni in fabbricati residenziali nuovi autorizzate dai Comuni, migliaia</p>
-      <div class="plot" id="plot-perm"></div>
-      <p class="src">Fonte: Istat, rilevazione sui permessi di costruire (serie 2000-2009 e dal 2010).</p>
-      <details class="tbl" id="tbl-perm"><summary>Mostra la tabella</summary><div class="scroll"><table></table></div></details>
-    </figure>
-
-    <h2>Due Italie</h2>
-    <p>L'Istat pubblica la stima per 15 unità territoriali. Per cinque coppie di regioni c'è un solo valore, perché i campioni separati non sarebbero affidabili: Piemonte e Valle d'Aosta, Trentino-Alto Adige e Friuli-Venezia Giulia, Umbria e Marche, Abruzzo e Molise, Basilicata e Calabria. Il cursore sotto la carta scorre gli anni dal 2004 al 2022.</p>
-
-    <figure class="fig" id="fig-map" aria-labelledby="t-map">
-      <h3 id="t-map">Dove si costruisce senza permesso</h3>
-      <p class="sub">Abitazioni abusive costruite nell'anno ogni 100 autorizzate, per unità di stima</p>
-      <div class="mapwrap">
-        <div class="plot" id="plot-map"></div>
-        <div class="map-side">
-          <div class="yr" id="map-year" aria-live="polite">2022</div>
-          <ul class="bins" id="map-bins" aria-label="Legenda"></ul>
-          <div class="slider"><label for="map-slider">Anno</label><input type="range" id="map-slider" min="2004" max="2022" step="1" value="2022"><div class="ends" aria-hidden="true"><span>2004</span><span>2022</span></div></div>
-          <div class="yrbtns" role="group" aria-label="Anni di riferimento"><button type="button" data-y="2004" aria-pressed="false">2004</button><button type="button" data-y="2017" aria-pressed="false">2017</button><button type="button" data-y="2022" aria-pressed="true">2022</button></div>
-        </div>
+  <section class="panel" id="panel" aria-labelledby="ttl">
+    <header class="panel-head">
+      <div>
+        <p class="kicker">Abusivismo edilizio in Italia</p>
+        <h1 id="ttl">Il cemento senza permesso</h1>
       </div>
-      <p class="src">Fonte: Istat, Rapporto Bes 2024, appendice statistica (stima Cresme). Confini: Istat, rielaborati da openpolis (CC BY 4.0).</p>
-      <details class="tbl" id="tbl-map"><summary>Mostra la tabella</summary><div class="scroll"><table></table></div></details>
-    </figure>
-
-    <p>Nel Centro-Nord solo il Lazio è mai arrivato a quota 20: era a <span data-k="Lazio:2004">11,5</span> nel 2004, ha toccato <span data-k="Lazio:2017">26,3</span> nel 2017 ed è a <span data-k="Lazio:2022">20,0</span>. La Campania non è mai scesa sotto 37 in diciannove anni e nel 2017 è arrivata a <span data-k="Campania:2017">67,8</span>. In Puglia l'indice è passato da <span data-k="Puglia:2004">25,9</span> a <span data-k="Puglia:2022">34,8</span>, in Sardegna da <span data-k="Sardegna:2004">17,4</span> a <span data-k="Sardegna:2022">22,5</span>. La Liguria ha fatto il percorso inverso, da <span data-k="Liguria:2004">16,7</span> a <span data-k="Liguria:2022">6,4</span>.</p>
-
-    <figure class="fig" id="fig-sm" aria-labelledby="t-sm">
-      <h3 id="t-sm">Quindici traiettorie</h3>
-      <p class="sub">Abitazioni abusive ogni 100 autorizzate, 2004-2022, in ordine di valore nel 2022. In grigio l'Italia</p>
-      <div class="sm" id="sm"></div>
-      <p class="src">Fonte: Istat, Rapporto Bes 2024, appendice statistica (stima Cresme). Stessa scala, da 0 a 70, in tutti i riquadri.</p>
-    </figure>
-
-    <h2>Le ruspe che non arrivano</h2>
-    <p>Quante case abusive vengono poi abbattute? L'indice del Bes conta quelle costruite, non quelle demolite, e l'unico conteggio sistematico delle demolizioni che ho trovato è un monitoraggio civico: per il rapporto «Abbatti l'abuso» del 2023, Legambiente ha chiesto ai <span data-k="dem:Totale:comuni_interpellati">1.980</span> Comuni di Campania, Calabria, Lazio, Puglia e Sicilia quante ordinanze di demolizione avessero emesso dal 2004 al 2022 e quante ne avessero eseguite. Hanno risposto in 545, in modo completo in <span data-k="dem:Totale:comuni_risposte_complete">485</span>.</p>
-
-    <div class="pull"><b><span data-k="dem:Totale:percentuale_eseguite">15,3</span>%</b><span>delle ordinanze di demolizione emesse dal 2004 al 2022 sono state eseguite: <span data-k="dem:Totale:ordinanze_eseguite">10.808</span> su <span data-k="dem:Totale:ordinanze_emesse">70.751</span>, nei 485 Comuni di cinque regioni che hanno risposto in modo completo a Legambiente.</span></div>
-
-    <p>Un'ordinanza non eseguita lascia la casa dov'è. Chi l'ha costruita continua a usarla, e chi deve decidere se costruire in regola vede che la sanzione può non arrivare. Tra le cinque regioni, la Sicilia, con il <span data-k="dem:Sicilia:percentuale_eseguite">19,2</span>%, è la regione che abbatte di più; la Calabria, con il <span data-k="dem:Calabria:percentuale_eseguite">9,6</span>%, quella che abbatte di meno. Ma il campione pesa: hanno risposto il 39,4% dei Comuni siciliani e il 13,4% di quelli calabresi, nessuno nella provincia di Crotone. Per Roma i dati completi riguardano 7 municipi su 15.</p>
-
-    <figure class="fig" id="fig-dem" aria-labelledby="t-dem">
-      <h3 id="t-dem">Meno di un'ordinanza su cinque diventa una demolizione</h3>
-      <p class="sub">Ordinanze di demolizione eseguite su cento emesse, 2004-2022, nei Comuni che hanno risposto in modo completo</p>
-      <div class="legend" aria-hidden="true"><span><i style="--c:var(--dem)"></i>Eseguite</span><span><i style="--c:var(--dem-rest)"></i>Non eseguite</span></div>
-      <div class="plot" id="plot-dem"></div>
-      <p class="src">Fonte: Legambiente, <a href="https://www.legambiente.it/wp-content/uploads/2023/10/Abbatti-Abuso_report2023.pdf">Abbatti l'abuso, rapporto 2023</a>, su dati forniti dai Comuni (indagini 2018, 2021 e 2023). È un monitoraggio civico, non una statistica ufficiale: i Comuni che rispondono non sono un campione casuale. Il grafico riporta le percentuali pubblicate. Per il Lazio il rapporto stampa 3.017 demolizioni eseguite su 18.090, cioè il 16,7%, ma indica il 17,2%; le cinque righe della tabella sommano 10.718 demolizioni, non 10.808.</p>
-      <details class="tbl" id="tbl-dem"><summary>Mostra la tabella</summary><div class="scroll"><table></table></div></details>
-    </figure>
-
-    <p>Secondo Legambiente, che pure ricorda le competenze di Comuni, Regioni e prefetture, una parte significativa degli abbattimenti è ancora opera della magistratura, e in particolare di poche procure. E abbattere costa. La legge di bilancio per il 2018 (legge 205/2017, articolo 1, comma 26) ha previsto al ministero delle Infrastrutture un fondo per la demolizione delle opere abusive: 15 milioni di euro per il periodo dal 2018 al 2023. Il ministero scrive che il fondo è «attualmente esaurito». Per avere un ordine di grandezza, la sola demolizione dello scheletro dell'albergo di Alimuri, sulla costiera sorrentina, era stimata in 300.000 euro.</p>
-
-    <h2>Tre condoni e due eccezioni</h2>
-    <p>Accanto alle ruspe che non arrivano ci sono le sanatorie. In diciotto anni tre leggi hanno permesso di regolarizzare, su domanda, le opere costruite senza titolo, ciascuna fino a una data entro cui i lavori dovevano essere finiti. Le due norme più recenti non sono condoni, ma toccano le stesse case.</p>
-    <ol class="tl">
-      <li><span class="y">1985</span><div><b>Primo condono.</b> Opere ultimate entro il 1° ottobre 1983. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1985-02-28;47~art31">Legge 28 febbraio 1985, n. 47, articolo 31</a>.</div></li>
-      <li><span class="y">1994</span><div><b>Secondo condono.</b> Opere ultimate entro il 31 dicembre 1993: ampliamenti fino al 30% del volume originario e comunque non oltre 750 metri cubi, nuove costruzioni fino a 750 metri cubi per domanda. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1994-12-23;724~art39">Legge 23 dicembre 1994, n. 724, articolo 39</a>.</div></li>
-      <li><span class="y">2003</span><div><b>Terzo condono.</b> Opere ultimate entro il 31 marzo 2003, con gli stessi limiti per gli ampliamenti; le nuove costruzioni solo se residenziali, fino a 750 metri cubi per domanda e 3.000 in tutto. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2003-09-30;269~art32">Decreto-legge 30 settembre 2003, n. 269, articolo 32</a>.</div></li>
-      <li><span class="y">2018</span><div><b>Ischia, nessun condono nuovo.</b> Dopo il terremoto del 21 agosto 2017, a Casamicciola Terme, Forio e Lacco Ameno i Comuni devono decidere le domande di condono ancora pendenti per gli immobili distrutti o danneggiati, presentate con una delle tre leggi, applicando solo le regole del 1985. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2018-09-28;109~art25">Decreto-legge 28 settembre 2018, n. 109, articolo 25</a>.</div></li>
-      <li><span class="y">2024</span><div><b>Salva casa, non un condono.</b> Per gli interventi realizzati entro il 24 maggio 2024 non sono violazioni le differenze dal titolo edilizio entro una soglia dal 2 al 6% delle misure, più alta per le case più piccole; e le parziali difformità si possono sanare con un nuovo accertamento di conformità. <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2024-05-29;69">Decreto-legge 29 maggio 2024, n. 69</a>, convertito dalla legge 24 luglio 2024, n. 105.</div></li>
-    </ol>
-
-    <h2>Sette ecomostri</h2>
-    <p>«Ecomostro» non è una categoria giuridica. È la parola con cui ministeri, Regioni, prefetture e soprintendenze chiamano gli edifici che sfregiano un paesaggio, abusivi o no. Questi sono sette casi per cui esiste almeno un atto pubblico consultabile: una legge, una sentenza, un resoconto parlamentare, il comunicato di un ministero, di una prefettura o di una Regione. Sono tutti nel Mezzogiorno, ma non sono un campione. Raccontano come può finire, o non finire, la storia di un abuso, non quanti ce ne siano.</p>
-
-    <figure class="fig" id="fig-eco" aria-labelledby="t-eco">
-      <h3 id="t-eco">Sette casi, quattro abbattuti</h3>
-      <p class="sub">Lo stato di ciascun caso secondo la fonte ufficiale più recente, con l'anno</p>
+      <button type="button" class="panel-fold" id="panel-fold" aria-expanded="true" aria-controls="panel-body" aria-label="Riduci il pannello"><span class="fold-txt" aria-hidden="true">Ecomostri</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+    </header>
+    <div class="panel-body" id="panel-body">
+      <div class="tabs" role="tablist" aria-label="Strato della carta">
+        <button type="button" role="tab" id="tab-regioni" data-layer="regioni" aria-selected="true" aria-controls="layer">Regioni</button>
+        <button type="button" role="tab" id="tab-province" data-layer="province" aria-selected="false" aria-controls="layer" tabindex="-1">Province</button>
+        <button type="button" role="tab" id="tab-comuni" data-layer="comuni" aria-selected="false" aria-controls="layer" tabindex="-1">Comuni</button>
+      </div>
+      <div class="layer" id="layer" role="tabpanel" aria-labelledby="tab-regioni">
+        <p class="what" id="what"></p>
+        <div class="years" id="years" hidden>
+          <button type="button" class="play" id="play" aria-pressed="false" aria-label="Fai scorrere gli anni" title="Fai scorrere gli anni"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+          <input type="range" id="year" aria-label="Anno" step="1">
+          <output id="year-out" for="year"></output>
+        </div>
+        <div class="legend" id="legend"></div>
+        <p class="src" id="src"></p>
+      </div>
       <div class="eco">
-        <div class="eco-side">
-          <div class="plot" id="plot-eco"></div>
-          <ul class="eco-key" id="eco-key" aria-label="Legenda"></ul>
+        <div class="eco-head">
+          <h2>Ecomostri</h2>
+          <label class="switch"><input type="checkbox" id="eco-on" checked><span class="knob" aria-hidden="true"></span><span class="sr">Mostra gli ecomostri sulla carta</span></label>
         </div>
-        <ol class="cases" id="cases"></ol>
+        <ul class="eco-key" id="eco-key"></ul>
+        <ol class="eco-list" id="eco-list"></ol>
       </div>
-      <p class="src">Fonti: gli atti indicati sotto ciascun caso, raccolti anche in <a href="data/ecomostri.json">data/ecomostri.json</a>. Le posizioni sulla carta sono approssimate.</p>
-    </figure>
-
-    <p class="aside">Ho lasciato fuori la Scala dei Turchi e Lido Rossello, a Realmonte, e gli abusi di Ischia: per questi casi non ho trovato un atto pubblico ancora consultabile che ne documenti i fatti. Delle torri del Villaggio Coppola a Castel Volturno, di cui nel 2001 era previsto l'abbattimento, non ho trovato un atto che dica quando sono state demolite.</p>
-
-    <h2>Il dato che manca</h2>
-    <p>Nel capitolo sul paesaggio del Rapporto Bes 2024, pubblicato nel novembre 2025, l'Istat scrive che l'aggiornamento dell'indicatore «è stato interrotto nel 2022». Nell'appendice statistica dell'edizione 2026 l'abusivismo edilizio non c'è più. Il 16 dicembre 2025, in una nota alla Commissione Ambiente della Camera sulle proposte di legge delega per riordinare la disciplina dell'edilizia, l'Istat ha citato ancora i numeri del 2022.</p>
-    <p>Il paese che discute di sanatorie, di condoni e di semplificazioni edilizie resta così senza una misura ufficiale aggiornata di quanto si costruisce fuori dalle regole. Le stime per gli anni successivi, se esistono, non sono più pubbliche nelle statistiche dell'Istat.</p>
-  </div>
-
-  <section class="method" id="fonti" aria-label="Fonti, metodo e dati">
-    <div>
-      <h2>Fonti</h2>
-      <ol>
-        <li>Istat, <a href="https://www.istat.it/wp-content/uploads/2025/11/appendice-statistica-bes-2024-1.zip">Rapporto Bes 2024, appendice statistica</a> (file <i>Indicatori_per_regione_sesso_REV.xlsx</i>), indicatore 09PAE003 «Abusivismo edilizio»: numero di abitazioni abusive realizzate nell'anno per 100 abitazioni autorizzate dai Comuni. Fonte primaria del dato: Cresme. Dati 2022 provvisori.</li>
-        <li>Istat, <a href="https://www.istat.it/wp-content/uploads/2025/11/09-Paesaggio-e-patrimonio-culturale.pdf">Rapporto Bes 2024, capitolo 9, Paesaggio e patrimonio culturale</a> (novembre 2025): la tavola regionale del 2022 e la nota sull'interruzione dell'indicatore.</li>
-        <li>Istat, <a href="https://www.istat.it/wp-content/uploads/2026/10/Appendice-statistica-bes-edizione-2026.zip">Rapporto Bes 2026, appendice statistica</a>, che non contiene più l'indicatore.</li>
-        <li>Istat, <a href="https://www.istat.it/wp-content/uploads/2025/12/Istat-NotaCommissioneAmbiente-16dicembre2025.pdf">nota alla Commissione VIII della Camera</a>, 16 dicembre 2025.</li>
-        <li>Istat, rilevazione sui permessi di costruire, <a href="https://esploradati.istat.it/">esploradati.istat.it</a>: abitazioni in fabbricati residenziali nuovi, Italia (dataflow 1_111_DF_DCSC_PERM_RAP1_SER_INT_1 per il 2000-2009, 111_111_DF_DCSC_PERM_RAP1_1 e 11_111_DF_DCSC_RESID_CONSTR_1 dal 2010).</li>
-        <li>Legambiente, <a href="https://www.legambiente.it/wp-content/uploads/2023/10/Abbatti-Abuso_report2023.pdf">Abbatti l'abuso, rapporto 2023</a>: ordinanze di demolizione emesse ed eseguite dal 2004 al 2022 nei Comuni di Campania, Calabria, Lazio, Puglia e Sicilia, su dati forniti dai Comuni. Monitoraggio civico, non statistica ufficiale.</li>
-        <li>Ministero delle Infrastrutture e dei trasporti, <a href="https://www.mit.gov.it/node/21331">Fondo per la demolizione delle opere abusive</a> (legge 205/2017, articolo 1, comma 26).</li>
-        <li>Normattiva: <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1985-02-28;47~art31">legge 47/1985, art. 31</a>; <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1994-12-23;724~art39">legge 724/1994, art. 39</a>; <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2003-09-30;269~art32">decreto-legge 269/2003, art. 32</a>; <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2018-09-28;109~art25">decreto-legge 109/2018, art. 25</a>; <a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2024-05-29;69">decreto-legge 69/2024</a>.</li>
-        <li>Per i sette ecomostri, gli atti indicati sotto ciascun caso: leggi, sentenze della Corte europea dei diritti dell'uomo e della giustizia amministrativa, resoconti di Camera e Senato, comunicati del ministero dell'Interno, della prefettura di Crotone, dei Comuni e delle Regioni, una pagina della Soprintendenza di Napoli consultata in copia d'archivio.</li>
-      </ol>
-    </div>
-    <div>
-      <h2>Metodo</h2>
-      <p>I dati sono scaricati e controllati da uno script, <a href="pipeline/build_data.py">pipeline/build_data.py</a>, che legge i file dell'Istat, verifica i valori del 2022 con la tavola pubblicata nel Rapporto Bes e controlla che le regioni accoppiate abbiano la stessa serie. Le cifre dell'Istat e della tabella di Legambiente citate nel testo sono confrontate con i file dei dati da <a href="pipeline/check_text.py">pipeline/check_text.py</a>; le altre vengono dagli atti linkati accanto.</p>
-      <p>L'indice è un rapporto tra due flussi dello stesso anno. Non va letto come la quota di case abusive sul totale, e può crescere anche quando le case abusive diminuiscono, se i permessi diminuiscono di più. I casi di ecomostri sono scelti tra quelli per cui esiste un atto pubblico consultabile: una sentenza, un'ordinanza, un documento di un'istituzione.</p>
-      <p>Per segnalare un errore o un caso da aggiungere, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
-      <div class="downloads" id="dati">
-        <a href="data/abusivismo.csv" download>Abusivismo, CSV</a>
-        <a href="data/permessi.csv" download>Permessi, CSV</a>
-        <a href="data/dati.json" download>Tutti i dati, JSON</a>
-        <a href="data/demolizioni.csv" download>Demolizioni, CSV</a>
-        <a href="data/ecomostri.json" download>Ecomostri, JSON</a>
-      </div>
-    </div>
-    <div class="author">
-      <h2><svg class="author-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>L'autore</h2>
-      <p>Jacopo Ottaviani è un giornalista dei dati e informatico. I suoi lavori sono usciti, tra gli altri, su The Guardian, Der Spiegel ed El País. Scrive di AI e giornalismo per il Reuters Institute.</p>
-      <p><a href="https://jacopoottaviani.com/it/">jacopoottaviani.com</a></p>
     </div>
   </section>
+
+  <aside class="detail" id="detail" aria-labelledby="detail-ttl" hidden>
+    <button type="button" class="detail-close" id="detail-close" aria-label="Chiudi la scheda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="detail-body" id="detail-body"></div>
+  </aside>
+
+  <p class="map-error" id="map-error" hidden>La carta non si è caricata. I dati restano scaricabili da «Fonti e dati», in alto.</p>
 </main>
 
-<footer class="site-foot">
-  <a class="home" href="https://jacopoottaviani.com/it/">
-    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>
-    <span>JacopoOttaviani.com</span>
-  </a>
-  <a href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">
-    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-    <span>LinkedIn</span>
-  </a>
-  <a href="https://ko-fi.com/jacopoottaviani" target="_blank" rel="noopener">
-    <svg class="ico cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8q-1.3-1.5 0-3t0-3M10.5 8q-1.3-1.5 0-3t0-3M13.5 8q-1.3-1.5 0-3t0-3"/><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9M2 21.8h17"/></svg>
-    <span>Offrimi un caffè</span>
-  </a>
-  <p class="note">Dati Istat (stima Cresme per l'abusivismo), monitoraggio civico di Legambiente sulle demolizioni e atti ufficiali citati nelle fonti · Confini Istat via openpolis, CC BY 4.0 · Carattere Source Serif 4 (SIL OFL) · Aggiornato al 4 dicembre 2026</p>
-</footer>
+<dialog class="fonti" id="fonti" aria-labelledby="fonti-ttl">
+  <div class="fonti-in">
+    <header>
+      <h2 id="fonti-ttl">Fonti e dati</h2>
+      <button type="button" class="detail-close" id="fonti-close" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
 
-<script src="app.js?v=2026-12-04c"></script>
+    <section>
+      <h3>Regioni</h3>
+      <p>Istat, <a href="https://www.istat.it/wp-content/uploads/2025/11/appendice-statistica-bes-2024-1.zip">Rapporto Bes 2024, appendice statistica</a> (file <i>Indicatori_per_regione_sesso_REV.xlsx</i>), indicatore 09PAE003 «Abusivismo edilizio»: abitazioni abusive costruite nell'anno ogni 100 autorizzate dai Comuni, stima del Cresme. È un rapporto tra due flussi dello stesso anno, non la quota di case abusive sul totale: può crescere anche se le case abusive calano, quando i permessi calano di più. L'Istat dà un solo valore per cinque coppie di regioni (Piemonte e Valle d'Aosta, Trentino-Alto Adige e Friuli-Venezia Giulia, Umbria e Marche, Abruzzo e Molise, Basilicata e Calabria), e la carta le colora insieme. L'ultimo anno è provvisorio.</p>
+      <p>La serie si ferma lì: nel <a href="https://www.istat.it/wp-content/uploads/2025/11/09-Paesaggio-e-patrimonio-culturale.pdf">capitolo 9 del Rapporto Bes 2024</a> l'Istat scrive che l'aggiornamento dell'indicatore è stato interrotto, e l'<a href="https://www.istat.it/wp-content/uploads/2026/10/Appendice-statistica-bes-edizione-2026.zip">appendice dell'edizione 2026</a> non lo contiene più.</p>
+    </section>
+
+    <section>
+      <h3>Province</h3>
+      <p>Legambiente, <a href="https://www.legambiente.it/wp-content/uploads/2023/10/Abbatti-Abuso_report2023.pdf">Abbatti l'abuso, rapporto 2023</a>, tabelle provinciali alle pagine 12 e 14: ordinanze di demolizione emesse ed eseguite dal 2004 al 2022, su dati forniti dai Comuni di Campania, Calabria, Lazio, Puglia e Sicilia. È un monitoraggio civico, non una statistica ufficiale: conta solo i Comuni che hanno risposto in modo completo, che non sono un campione casuale. Fuori da queste cinque regioni l'indagine non c'è.</p>
+      <ul class="notes" id="notes-prov"></ul>
+    </section>
+
+    <section>
+      <h3>Comuni</h3>
+      <p>Ministero delle Infrastrutture e dei trasporti, decreti che assegnano ai Comuni i contributi del <a href="https://www.mit.gov.it/node/21331">fondo per la demolizione delle opere abusive</a> (legge 205/2017, articolo 1, comma 26). Sono somme assegnate per abbattere, non demolizioni eseguite. Gli elenchi sono letti dagli allegati dei decreti, e la somma di ciascuno torna con il totale scritto nel decreto. La carta somma gli interventi per Comune e non mostra indirizzi.</p>
+      <ul class="notes" id="notes-fondo"></ul>
+    </section>
+
+    <section>
+      <h3>Ecomostri</h3>
+      <p id="notes-eco"></p>
+      <p>Le immagini satellitari sono di Esri (World Imagery) e non sono datate: dove un edificio è stato abbattuto, la foto può mostrare il lotto vuoto oppure un'immagine di prima della demolizione.</p>
+    </section>
+
+    <section>
+      <h3>Confini e mappa di base</h3>
+      <p>Confini Istat di regioni, province e Comuni, rielaborati da <a href="https://github.com/openpolis/geojson-italy">openpolis/geojson-italy</a> (CC BY 4.0) e semplificati. Mappa di base © <a href="https://openfreemap.org/">OpenFreeMap</a>, dati © <a href="https://www.openstreetmap.org/copyright">i contributori di OpenStreetMap</a>; immagini satellitari © Esri, Maxar, Earthstar Geographics e la comunità degli utenti GIS.</p>
+    </section>
+
+    <section>
+      <h3>Dati e codice</h3>
+      <div class="downloads">
+        <a href="data/abusivismo.csv" download>Abusivismo per regione, CSV</a>
+        <a href="data/province_demolizioni.csv" download>Demolizioni per provincia, CSV</a>
+        <a href="data/demolizioni.csv" download>Demolizioni per regione, CSV</a>
+        <a href="data/fondo_interventi.csv" download>Fondo, interventi, CSV</a>
+        <a href="data/fondo_comuni.csv" download>Fondo, Comuni, CSV</a>
+        <a href="data/ecomostri.json" download>Ecomostri, JSON</a>
+      </div>
+      <p>Gli script che scaricano e controllano i dati sono nella cartella <a href="pipeline/README.md">pipeline</a>: <a href="pipeline/build_data.py">build_data.py</a> per l'Istat, <a href="pipeline/build_fondo.py">build_fondo.py</a> per i decreti del ministero, <a href="pipeline/build_map.py">build_map.py</a> per i confini e per i conti delle province contro le regioni. Per segnalare un errore o un caso da aggiungere, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
+    </section>
+
+    <section class="author">
+      <h3><svg class="author-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>L'autore</h3>
+      <p>Jacopo Ottaviani è un giornalista dei dati e informatico. I suoi lavori sono usciti, tra gli altri, su The Guardian, Der Spiegel ed El País. Scrive di AI e giornalismo per il Reuters Institute. <a href="https://jacopoottaviani.com/it/">jacopoottaviani.com</a></p>
+    </section>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
+<script src="app.js?v=2026-12-04e"></script>
 </body>
 </html>

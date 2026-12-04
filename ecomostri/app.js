@@ -1,5 +1,7 @@
-/* Ecomostri — charts drawn from data/dati.json, data/regioni.json, data/demolizioni.csv and data/ecomostri.json.
-   Every chart is SVG, redrawn at the width of its column; every chart has a hover/focus readout and a table. */
+/* Ecomostri — a full-screen map of illegal building in Italy.
+   Three layers, one at a time: regions (Istat's estimate, by year), provinces (Legambiente's survey of demolition orders),
+   comuni (the ministry's demolition fund). The ecomostri sit on top of all three; satellite imagery on request.
+   Every figure on screen is read from the files in data/; none is typed here. */
 
 /* light/dark button in the menu bar: the choice is remembered (localStorage "theme", shared with the site's other projects)
    and applied before paint by the script in <head>; without a choice the page follows the system */
@@ -19,291 +21,31 @@
   sync();
 })();
 
+/* the sources dialog */
+(function () {
+  const dlg = document.getElementById("fonti");
+  const open = () => { if (!dlg.open) dlg.showModal(); };
+  document.getElementById("fonti-btn").addEventListener("click", open);
+  document.getElementById("fonti-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-open-fonti]")) { e.preventDefault(); open(); } });
+  if (location.hash === "#fonti") open();
+})();
+
 (async function () {
-  const NS = "http://www.w3.org/2000/svg";
-  const f1 = (v) => (v == null ? "–" : v.toLocaleString("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
-  const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420", as in the text: it-IT drops the dot below 10.000
+  const V = "2026-12-04e";
+  const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420": it-IT drops the dot below 10.000
+  const f1 = (v) => (v == null ? "–" : (Math.round(v * 10) / 10).toFixed(1).replace(".", ","));
+  const fEur = (v) => fInt(v) + " euro";
+  const fCent = (v) => { const c = Math.round(v * 100); return fInt(Math.floor(c / 100)) + "," + String(c % 100).padStart(2, "0") + " euro"; };
+  const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  const fDate = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); return m ? `${+m[3]} ${MESI[+m[2] - 1]} ${m[1]}` : s; };
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const phone = matchMedia("(max-width: 760px)");
 
-  const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
-  let D, G, E = null;
-  try {
-    [D, G] = await Promise.all([get("data/dati.json"), get("data/regioni.json")]);
-  } catch (e) { console.error(e); return; }
-  try { E = await get("data/ecomostri.json"); } catch (e) { E = null; }
-
-  const YEARS = D.anni;
-  const A = D.abusivismo.aree;
-  const UNITS = D.abusivismo.unita;
-
-  /* ── helpers ── */
-  function tipFor(plot) {
-    let t = plot.querySelector(".tip");
-    if (!t) { t = document.createElement("div"); t.className = "tip"; t.setAttribute("aria-hidden", "true"); plot.appendChild(t); }
-    return t;
-  }
-  function placeTip(t, plot, x, y) {
-    const pw = plot.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
-    let left = x + 14; if (left + tw > pw) left = x - tw - 14; if (left < 0) left = Math.max(0, Math.min(pw - tw, x - tw / 2));
-    let top = y - th - 12; if (top < -8) top = y + 16;
-    t.style.left = left + "px"; t.style.top = top + "px";
-  }
-  function onWidth(el, draw) {
-    let w = 0;
-    const ro = new ResizeObserver(() => { const nw = Math.round(el.clientWidth); if (nw && nw !== w) { w = nw; draw(nw); } });
-    ro.observe(el);
-  }
-  function table(details, head, rows) {
-    const t = details.querySelector("table");
-    t.innerHTML = "<thead><tr>" + head.map((h) => `<th scope="col">${esc(h)}</th>`).join("") + "</tr></thead><tbody>" +
-      rows.map((r) => "<tr>" + r.map((c, i) => (i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join("") + "</tr>").join("") + "</tbody>";
-  }
-  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-
-  /* ── 1. the three macro-areas and Italy, 2004-2022 ── */
-  const SERIES = [
-    { key: "Mezzogiorno", name: "Mezzogiorno", c: "var(--s-sud)" },
-    { key: "Centro", name: "Centro", c: "var(--s-centro)" },
-    { key: "Italia", name: "Italia", c: "var(--s-it)" },
-    { key: "Nord", name: "Nord", c: "var(--s-nord)" },
-  ];
-  (function trend() {
-    const plot = document.getElementById("plot-trend");
-    if (!plot) return;
-    table(document.getElementById("tbl-trend"), ["Territorio", ...YEARS.map(String)], SERIES.map((s) => [s.name, ...A[s.key].map(f1)]));
-    let state = null;
-    function draw(W) {
-      const narrow = W < 520;
-      const H = narrow ? 290 : 340;
-      const m = { l: 30, r: narrow ? 104 : 124, t: 14, b: 26 };
-      const iw = W - m.l - m.r, ih = H - m.t - m.b;
-      const ymax = 50;
-      const x = (i) => m.l + (i / (YEARS.length - 1)) * iw;
-      const y = (v) => m.t + ih - (v / ymax) * ih;
-      const step = narrow ? 6 : 3;
-      let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t-trend" tabindex="0"><g class="ax">`;
-      for (let v = 0; v <= ymax; v += 10) {
-        s += `<line x1="${m.l}" x2="${W - m.r + 8}" y1="${y(v)}" y2="${y(v)}" class="${v === 0 ? "base" : ""}"/>`;
-        s += `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
-      }
-      YEARS.forEach((yr, i) => { if ((yr - YEARS[0]) % step === 0 || i === YEARS.length - 1 && !narrow) s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${yr}</text>`; });
-      s += `</g>`;
-      // annotation: the peak of the Mezzogiorno
-      const mz = A.Mezzogiorno, pk = mz.indexOf(Math.max(...mz));
-      s += `<text x="${x(pk)}" y="${y(mz[pk]) - 11}" text-anchor="middle" class="lab-v">${f1(mz[pk])} nel ${YEARS[pk]}</text>`;
-      for (const se of [...SERIES].reverse()) {
-        const d = A[se.key].map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
-        s += `<path d="${d}" fill="none" stroke="${se.c}" stroke-width="${se.key === "Italia" ? 2.5 : 2}" stroke-linejoin="round" stroke-linecap="round"/>`;
-      }
-      // end labels, pushed apart where they collide, with a leader line when moved
-      const last = YEARS.length - 1;
-      const ends = SERIES.map((se) => ({ se, v: A[se.key][last], y0: y(A[se.key][last]) })).sort((a, b) => a.y0 - b.y0);
-      const gap = 16;
-      ends.forEach((e, i) => { e.y = e.y0; if (i && e.y < ends[i - 1].y + gap) e.y = ends[i - 1].y + gap; });
-      for (let i = ends.length - 1; i >= 0; i--) { if (ends[i].y > m.t + ih + 4) ends[i].y = m.t + ih + 4; if (i < ends.length - 1 && ends[i].y > ends[i + 1].y - gap) ends[i].y = ends[i + 1].y - gap; }
-      const lx = x(last) + 12;
-      for (const e of ends) {
-        if (Math.abs(e.y - e.y0) > 2) s += `<path class="leader" d="M${x(last) + 6} ${e.y0}L${lx - 3} ${e.y}" fill="none"/>`;
-        s += `<circle cx="${x(last)}" cy="${e.y0}" r="4" fill="${e.se.c}" stroke="var(--paper)" stroke-width="2"/>`;
-        s += `<text x="${lx}" y="${e.y + 4}" class="lab">${e.se.name} <tspan class="lab-v">${f1(e.v)}</tspan></text>`;
-      }
-      s += `<line class="cross" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" visibility="hidden"/><g class="hov"></g>`;
-      s += `<rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" class="hit"/></svg>`;
-      plot.innerHTML = s;
-      state = { x, y, m, iw, W };
-      const svg = plot.querySelector("svg"), tip = tipFor(plot), cross = svg.querySelector(".cross"), hov = svg.querySelector(".hov");
-      let cur = null;
-      function show(i) {
-        cur = i;
-        const X = x(i);
-        cross.setAttribute("x1", X); cross.setAttribute("x2", X); cross.setAttribute("visibility", "visible");
-        hov.innerHTML = SERIES.map((se) => `<circle cx="${X}" cy="${y(A[se.key][i])}" r="4.5" fill="${se.c}" stroke="var(--paper)" stroke-width="2"/>`).join("");
-        tip.innerHTML = `<b>${YEARS[i]}</b>` + SERIES.map((se) => `<div class="row"><span><i style="--c:${se.c}"></i>${se.name}</span><b>${f1(A[se.key][i])}</b></div>`).join("");
-        tip.classList.add("on");
-        const r = svg.getBoundingClientRect(), k = r.width / W;
-        placeTip(tip, plot, X * k, y(A.Mezzogiorno[i]) * k);
-      }
-      function hide() { cross.setAttribute("visibility", "hidden"); hov.innerHTML = ""; tip.classList.remove("on"); cur = null; }
-      function idx(ev) {
-        const r = svg.getBoundingClientRect(), px = ((ev.clientX - r.left) / r.width) * W;
-        return Math.max(0, Math.min(YEARS.length - 1, Math.round(((px - m.l) / iw) * (YEARS.length - 1))));
-      }
-      svg.addEventListener("pointermove", (ev) => show(idx(ev)));
-      svg.addEventListener("pointerleave", hide);
-      svg.addEventListener("focus", () => show(cur ?? YEARS.length - 1));
-      svg.addEventListener("blur", hide);
-      svg.addEventListener("keydown", (ev) => {
-        if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { ev.preventDefault(); show(Math.max(0, Math.min(YEARS.length - 1, (cur ?? YEARS.length - 1) + (ev.key === "ArrowLeft" ? -1 : 1)))); }
-        if (ev.key === "Escape") hide();
-      });
-    }
-    onWidth(plot, draw);
-  })();
-
-  /* ── 2. authorised dwellings, 2004-2022 ── */
-  (function permits() {
-    const plot = document.getElementById("plot-perm");
-    if (!plot) return;
-    const P = D.permessi, rows = [];
-    const yrs = YEARS.filter((y) => P.anni.includes(y));
-    const val = (y) => P.valori[P.anni.indexOf(y)];
-    table(document.getElementById("tbl-perm"), ["Anno", "Abitazioni autorizzate"], yrs.map((y) => [String(y), fInt(val(y))]));
-    function draw(W) {
-      const narrow = W < 520;
-      const H = narrow ? 230 : 260;
-      const m = { l: 34, r: 8, t: 22, b: 26 };
-      const iw = W - m.l - m.r, ih = H - m.t - m.b;
-      const ymax = 300000;
-      const slot = iw / yrs.length, bw = Math.min(24, slot * 0.62);
-      const x = (i) => m.l + slot * i + slot / 2;
-      const y = (v) => m.t + ih - (v / ymax) * ih;
-      let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t-perm"><g class="ax">`;
-      for (let v = 0; v <= ymax; v += 100000) {
-        s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" class="${v === 0 ? "base" : ""}"/>`;
-        s += `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v / 1000}</text>`;
-      }
-      const step = narrow ? 6 : 3;
-      yrs.forEach((yr, i) => { if ((yr - yrs[0]) % step === 0) s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${yr}</text>`; });
-      s += `</g>`;
-      const lowest = yrs.reduce((a, b) => (val(b) < val(a) ? b : a));
-      const mark = new Set([yrs[0], lowest, yrs[yrs.length - 1]]);
-      yrs.forEach((yr, i) => {
-        const v = val(yr), top = y(v), h = m.t + ih - top, r = Math.min(4, bw / 2, h);
-        const x0 = x(i) - bw / 2;
-        const d = `M${x0} ${m.t + ih}V${top + r}Q${x0} ${top} ${x0 + r} ${top}H${x0 + bw - r}Q${x0 + bw} ${top} ${x0 + bw} ${top + r}V${m.t + ih}Z`;
-        s += `<path d="${d}" fill="${mark.has(yr) ? "var(--bar-hi)" : "var(--bar)"}" data-i="${i}"/>`;
-        if (mark.has(yr)) s += `<text x="${x(i)}" y="${top - 6}" text-anchor="middle" class="lab">${Math.round(v / 1000)}</text>`;
-      });
-      s += `<g class="hits">` + yrs.map((yr, i) => `<rect x="${m.l + slot * i}" y="${m.t}" width="${slot}" height="${ih}" fill="transparent" data-i="${i}"/>`).join("") + `</g></svg>`;
-      plot.innerHTML = s;
-      const svg = plot.querySelector("svg"), tip = tipFor(plot);
-      svg.querySelectorAll(".hits rect").forEach((r) => {
-        r.addEventListener("pointerenter", () => {
-          const i = +r.dataset.i, yr = yrs[i];
-          svg.querySelectorAll("path[data-i]").forEach((p) => p.setAttribute("opacity", +p.dataset.i === i ? 1 : 0.45));
-          tip.innerHTML = `<b>${yr}</b><div class="row"><span>Abitazioni autorizzate</span><b>${fInt(val(yr))}</b></div>`;
-          tip.classList.add("on");
-          const k = svg.getBoundingClientRect().width / W;
-          placeTip(tip, plot, x(i) * k, y(val(yr)) * k);
-        });
-      });
-      svg.addEventListener("pointerleave", () => { tip.classList.remove("on"); svg.querySelectorAll("path[data-i]").forEach((p) => p.removeAttribute("opacity")); });
-    }
-    onWidth(plot, draw);
-  })();
-
-  /* ── 3. the map: 15 estimation units, any year ── */
-  const BINS = [
-    { max: 5, label: "meno di 5", c: "var(--r1)" },
-    { max: 10, label: "da 5 a 10", c: "var(--r2)" },
-    { max: 20, label: "da 10 a 20", c: "var(--r3)" },
-    { max: 40, label: "da 20 a 40", c: "var(--r4)" },
-    { max: Infinity, label: "40 e oltre", c: "var(--r5)" },
-  ];
-  const binOf = (v) => BINS.findIndex((b) => v < b.max);
-  (function map() {
-    const plot = document.getElementById("plot-map");
-    if (!plot) return;
-    const yearEl = document.getElementById("map-year"), slider = document.getElementById("map-slider"), btns = document.querySelectorAll(".yrbtns button");
-    document.getElementById("map-bins").innerHTML = BINS.map((b) => `<li><i style="--c:${b.c}"></i>${b.label}</li>`).join("");
-    table(document.getElementById("tbl-map"), ["Unità di stima", ...YEARS.map(String)], UNITS.map((u) => [u.nome, ...u.valori.map(f1)]));
-    const [, , vw, vh] = G.viewBox;
-    const byUnit = {};
-    G.regioni.forEach((r) => (byUnit[r.unita] = byUnit[r.unita] || []).push(r));
-    let s = `<svg viewBox="0 0 ${vw} ${vh}" role="group" aria-label="Carta dell'Italia per unità di stima" class="map"><defs>`;
-    for (const u of UNITS) if (byUnit[u.id].length > 1) s += `<clipPath id="cl-${u.id}">${byUnit[u.id].map((r) => `<path d="${r.d}"/>`).join("")}</clipPath>`;
-    s += `</defs>`;
-    for (const u of UNITS) {
-      const regs = byUnit[u.id];
-      s += `<g class="unit" data-u="${u.id}" tabindex="0" role="img">`;
-      s += regs.map((r) => `<path class="reg" d="${r.d}" fill-rule="evenodd"/>`).join("");
-      // paired regions share one estimate: the inner border between them is painted over, clipped to the pair
-      if (regs.length > 1) s += `<g clip-path="url(#cl-${u.id})">${regs.map((r) => `<path class="reg-cover" d="${r.d}" fill-rule="evenodd"/>`).join("")}</g>`;
-      s += `</g>`;
-    }
-    s += `</svg>`;
-    plot.innerHTML = s;
-    const svg = plot.querySelector("svg"), tip = tipFor(plot);
-    let yi = YEARS.length - 1;
-    function paint() {
-      yearEl.textContent = YEARS[yi];
-      slider.value = YEARS[yi];
-      slider.setAttribute("aria-valuetext", String(YEARS[yi]));
-      btns.forEach((b) => b.setAttribute("aria-pressed", +b.dataset.y === YEARS[yi]));
-      for (const u of UNITS) {
-        const g = svg.querySelector(`[data-u="${u.id}"]`), v = u.valori[yi], c = BINS[binOf(v)].c;
-        g.querySelectorAll("path.reg").forEach((p) => p.setAttribute("fill", c));
-        g.querySelectorAll("path.reg-cover").forEach((p) => { p.setAttribute("fill", c); p.setAttribute("stroke", c); });
-        g.setAttribute("aria-label", `${u.nome}: ${f1(v)} abitazioni abusive ogni 100 autorizzate nel ${YEARS[yi]}`);
-      }
-    }
-    function hover(g, ev) {
-      const u = UNITS.find((x) => x.id === g.dataset.u);
-      svg.querySelectorAll(".unit").forEach((x) => x.style.opacity = x === g ? 1 : 0.4);
-      tip.innerHTML = `<b>${esc(u.nome)}</b><div class="row"><span>${YEARS[yi]}</span><b>${f1(u.valori[yi])}</b></div><div class="row"><span>Italia</span><b>${f1(A.Italia[yi])}</b></div>` +
-        (u.regioni.length > 1 ? `<div class="note">Istat pubblica una sola stima per le due regioni</div>` : "");
-      tip.classList.add("on");
-      const pr = plot.getBoundingClientRect();
-      let px, py;
-      if (ev && ev.clientX != null) { px = ev.clientX - pr.left; py = ev.clientY - pr.top; }
-      else { const b = g.getBoundingClientRect(); px = b.left - pr.left + b.width / 2; py = b.top - pr.top + b.height / 2; }
-      placeTip(tip, plot, px, py);
-    }
-    function out() { svg.querySelectorAll(".unit").forEach((x) => (x.style.opacity = "")); tip.classList.remove("on"); }
-    svg.querySelectorAll(".unit").forEach((g) => {
-      g.addEventListener("pointermove", (ev) => hover(g, ev));
-      g.addEventListener("pointerleave", out);
-      g.addEventListener("focus", () => hover(g));
-      g.addEventListener("blur", out);
-    });
-    slider.min = YEARS[0]; slider.max = YEARS[YEARS.length - 1];
-    slider.addEventListener("input", () => { yi = YEARS.indexOf(+slider.value); paint(); });
-    btns.forEach((b) => b.addEventListener("click", () => { yi = YEARS.indexOf(+b.dataset.y); paint(); }));
-    paint();
-  })();
-
-  /* ── 4. small multiples, one per estimation unit, sorted by the last year ── */
-  (function multiples() {
-    const box = document.getElementById("sm");
-    if (!box) return;
-    const last = YEARS.length - 1;
-    const units = [...UNITS].sort((a, b) => b.valori[last] - a.valori[last]);
-    const ymax = 70;
-    const SHORT = { "PIE-VDA": "Piemonte e Valle d'Aosta", "TAA-FVG": "Trentino-A. A. e Friuli-V. G." };
-    box.innerHTML = units.map((u) => `<div class="cell"><h4 title="${esc(u.nome)}">${esc(SHORT[u.id] || u.nome)}</h4><div class="plot sm-plot" data-u="${u.id}"></div></div>`).join("");
-    box.querySelectorAll(".sm-plot").forEach((plot) => {
-      const u = UNITS.find((x) => x.id === plot.dataset.u);
-      onWidth(plot, (W) => {
-        const H = Math.round(W * 0.66), m = { l: 2, r: 30, t: 8, b: 16 };
-        const iw = W - m.l - m.r, ih = H - m.t - m.b;
-        const x = (i) => m.l + (i / last) * iw, y = (v) => m.t + ih - (v / ymax) * ih;
-        const line = (arr) => arr.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
-        let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(u.nome)}: da ${f1(u.valori[0])} nel ${YEARS[0]} a ${f1(u.valori[last])} nel ${YEARS[last]}"><g class="grid">`;
-        for (const v of [0, 35, 70]) s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${y(v)}" y2="${y(v)}"/>`;
-        s += `</g><path class="ln-it" d="${line(A.Italia)}"/>`;
-        s += `<path class="area" d="${line(u.valori)}L${x(last)} ${y(0)}L${x(0)} ${y(0)}Z"/><path class="ln" d="${line(u.valori)}"/>`;
-        s += `<circle class="dot" cx="${x(last)}" cy="${y(u.valori[last])}" r="4"/>`;
-        s += `<text class="v" x="${x(last) + 7}" y="${y(u.valori[last]) + 4}">${f1(u.valori[last])}</text>`;
-        s += `<text x="${m.l}" y="${H - 3}">${YEARS[0]}</text><text x="${x(last)}" y="${H - 3}" text-anchor="end">${YEARS[last]}</text>`;
-        s += `<line class="cross" x1="0" x2="0" y1="${m.t}" y2="${m.t + ih}" visibility="hidden"/><circle class="hdot" r="3.5" fill="var(--s-sud)" stroke="var(--paper)" stroke-width="2" visibility="hidden"/>`;
-        s += `<rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/></svg>`;
-        plot.innerHTML = s;
-        const svg = plot.querySelector("svg"), tip = tipFor(plot), cross = svg.querySelector(".cross"), hd = svg.querySelector(".hdot");
-        svg.addEventListener("pointermove", (ev) => {
-          const r = svg.getBoundingClientRect(), px = ((ev.clientX - r.left) / r.width) * W;
-          const i = Math.max(0, Math.min(last, Math.round(((px - m.l) / iw) * last)));
-          cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
-          hd.setAttribute("cx", x(i)); hd.setAttribute("cy", y(u.valori[i])); hd.setAttribute("visibility", "visible");
-          tip.innerHTML = `<b>${esc(u.nome)}, ${YEARS[i]}</b><div class="row"><span>Abusive ogni 100</span><b>${f1(u.valori[i])}</b></div><div class="row"><span>Italia</span><b>${f1(A.Italia[i])}</b></div>`;
-          tip.classList.add("on");
-          placeTip(tip, plot, x(i) * (r.width / W), y(u.valori[i]) * (r.width / W));
-        });
-        svg.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); hd.setAttribute("visibility", "hidden"); tip.classList.remove("on"); });
-      });
-    });
-  })();
-
-  /* ── 5. demolitions: Legambiente's table, read from data/demolizioni.csv ── */
   function parseCSV(text) {
     const rows = [];
     let row = [], f = "", q = false;
@@ -319,113 +61,490 @@
     const [h, ...rest] = rows.filter((r) => r.length > 1);
     return rest.map((r) => Object.fromEntries(h.map((k, i) => [k, r[i]])));
   }
-  (async function demolitions() {
-    const plot = document.getElementById("plot-dem");
-    if (!plot) return;
-    let R;
-    try { R = parseCSV(await fetch("data/demolizioni.csv").then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })); }
-    catch (e) { console.error("data/demolizioni.csv", e); return; }
-    R.forEach((r) => { r.p = +r.percentuale_eseguite; r.em = +r.ordinanze_emesse; r.es = +r.ordinanze_eseguite; r.ci = +r.comuni_interpellati; r.cr = +r.comuni_risposte_complete; });
-    const tot = R.find((r) => r.regione === "Totale");
-    const regs = R.filter((r) => r !== tot).sort((a, b) => b.p - a.p);
-    const rows = [...regs, tot];
-    const name = (r) => (r === tot ? "Cinque regioni" : r.regione);
-    table(document.getElementById("tbl-dem"), ["Regione", "Comuni interpellati", "Risposte complete", "Ordinanze emesse", "Ordinanze eseguite", "% eseguite"],
-      rows.map((r) => [name(r), fInt(r.ci), fInt(r.cr), fInt(r.em), fInt(r.es) + (r.nota ? " *" : ""), f1(r.p)]));
-    const tb = document.querySelector("#tbl-dem table");
-    tb.insertAdjacentHTML("beforeend", `<caption>${rows.filter((r) => r.nota).map((r) => "* " + esc(name(r)) + ": " + esc(r.nota)).join(". ")}.</caption>`);
-    function draw(W) {
-      const narrow = W < 520;
-      const lw = narrow ? 0 : 150, rowH = narrow ? 52 : 40, bh = 16, gapTot = 14;
-      const m = { l: lw, r: narrow ? 4 : 10, t: 4, b: 22 };
-      const iw = W - m.l - m.r;
-      const H = m.t + rows.length * rowH + gapTot + m.b;
-      const x = (v) => m.l + (v / 100) * iw;
-      const yRow = (i) => m.t + i * rowH + (i === rows.length - 1 ? gapTot : 0);
-      let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t-dem"><g class="ax">`;
-      for (const v of [0, 20, 40, 60, 80, 100]) s += `<text x="${x(v)}" y="${H - 6}" text-anchor="${v === 0 ? "start" : v === 100 ? "end" : "middle"}">${v}${v === 100 ? "%" : ""}</text>`;
-      s += `<line x1="${m.l}" x2="${W - m.r}" y1="${yRow(rows.length - 1) - gapTot / 2 - 2}" y2="${yRow(rows.length - 1) - gapTot / 2 - 2}"/></g>`;
-      rows.forEach((r, i) => {
-        const y0 = yRow(i), by = narrow ? y0 + 20 : y0 + (rowH - bh) / 2 - 2;
-        const isT = r === tot;
-        if (narrow) s += `<text x="0" y="${y0 + 13}" class="${isT ? "lab" : "lab-n"}">${esc(name(r))} <tspan class="lab-s">· ${fInt(r.cr)} Comuni su ${fInt(r.ci)}</tspan></text>`;
-        else s += `<text x="0" y="${by + 9}" class="${isT ? "lab" : "lab-n"}">${esc(name(r))}</text><text x="0" y="${by + 23}" class="lab-s">${fInt(r.cr)} Comuni su ${fInt(r.ci)}</text>`;
-        const xe = x(r.p), rr = 4;
-        // executed: rounded at the free end only; the rest of the orders: the remaining track, 2px apart
-        s += `<path class="dem-es" d="M${m.l} ${by}H${xe - rr}Q${xe} ${by} ${xe} ${by + rr}V${by + bh - rr}Q${xe} ${by + bh} ${xe - rr} ${by + bh}H${m.l}Z" data-i="${i}"/>`;
-        s += `<rect class="dem-rest" x="${xe + 2}" y="${by}" width="${Math.max(0, x(100) - xe - 2)}" height="${bh}" data-i="${i}"/>`;
-        s += `<text x="${xe + 8}" y="${by + 12.5}" class="${isT ? "lab" : "lab-v2"}">${f1(r.p)}%</text>`;
-        s += `<text x="${x(100) - 6}" y="${by + 12.5}" text-anchor="end" class="lab-s">${fInt(r.em)} ordinanze</text>`;
-      });
-      s += `<g class="hits">` + rows.map((r, i) => `<rect x="0" y="${yRow(i)}" width="${W}" height="${rowH}" fill="transparent" data-i="${i}"/>`).join("") + `</g></svg>`;
-      plot.innerHTML = s;
-      const svg = plot.querySelector("svg"), tip = tipFor(plot);
-      svg.querySelectorAll(".hits rect").forEach((h) => {
-        h.addEventListener("pointermove", (ev) => {
-          const i = +h.dataset.i, r = rows[i];
-          svg.querySelectorAll("[data-i]").forEach((p) => { if (p.closest(".hits")) return; p.style.opacity = +p.dataset.i === i ? 1 : 0.4; });
-          tip.innerHTML = `<b>${esc(name(r))}</b><div class="row"><span>Ordinanze emesse</span><b>${fInt(r.em)}</b></div><div class="row"><span>Eseguite</span><b>${fInt(r.es)}</b></div><div class="row"><span>% eseguite</span><b>${f1(r.p)}</b></div><div class="row"><span>Risposte complete</span><b>${fInt(r.cr)} Comuni su ${fInt(r.ci)}</b></div>` + (r.nota ? `<div class="note">${esc(r.nota)}</div>` : "");
-          tip.classList.add("on");
-          const pr = plot.getBoundingClientRect();
-          placeTip(tip, plot, ev.clientX - pr.left, ev.clientY - pr.top);
-        });
-      });
-      svg.addEventListener("pointerleave", () => { tip.classList.remove("on"); svg.querySelectorAll("[data-i]").forEach((p) => (p.style.opacity = "")); });
-    }
-    onWidth(plot, draw);
-  })();
 
-  /* ── 6. ecomostri: the cases on a map of the South, linked to the list ── */
-  (function eco() {
-    const plot = document.getElementById("plot-eco"), list = document.getElementById("cases"), key = document.getElementById("eco-key");
-    if (!plot || !list || !E) return;
-    const P = G.proiezione;
-    const pj = (lon, lat) => [(lon * P.k - P.minx) * P.scala, (-lat - P.miny) * P.scala];
-    const CL = { abbattuto: "down", "in corso": "part", "in giudizio": "pend" };
-    // the crop: the Mezzogiorno, from southern Lazio to Sicily and Apulia
-    const [x0, y0] = pj(12.25, 42.05), [x1, y1] = pj(18.65, 36.55);
-    // badges moved off their point where two cases sit a few pixels apart (px, at any width)
-    const OFF = { alimuri: [-18, 7], fuenti: [9, 16], licata: [12, 14], "valle-dei-templi": [-5, -18] };
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    key.innerHTML = Object.entries(E.stati).map(([st, l]) => `<li><svg viewBox="-10 -10 20 20" aria-hidden="true" class="pt ${CL[st]}"><circle class="m" r="8"/></svg>${esc(l)}</li>`).join("");
-    list.innerHTML = E.casi.map((c, i) => `<li class="case" id="caso-${esc(c.id)}" data-i="${i}">
-      <h4><span class="n ${CL[c.stato]}">${i + 1}</span><span>${esc(c.nome)}</span></h4>
-      <div class="where">${esc(c.comune)} (${esc(c.provincia)})</div>
-      <span class="st ${CL[c.stato]}">${esc(c.etichetta)}</span>
-      <p>${esc(c.testo)}</p>
-      <p class="fonti">Fonti: ${c.fonti.map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.titolo)}</a>`).join(" · ")}</p>
-    </li>`).join("");
-    const set = (i, on) => {
-      plot.querySelector(`.pt[data-i="${i}"]`)?.classList.toggle("hl", on);
-      list.querySelector(`.case[data-i="${i}"]`)?.classList.toggle("hl", on);
-    };
-    const go = (i) => document.getElementById("caso-" + E.casi[i].id).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-    function draw(W) {
-      const k = W / (x1 - x0), H = Math.round((y1 - y0) * k);
-      let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Carta dei sette casi"><g class="land" transform="translate(${(-x0 * k).toFixed(2)} ${(-y0 * k).toFixed(2)}) scale(${k.toFixed(5)})">${G.regioni.map((r) => `<path d="${r.d}" fill-rule="evenodd"/>`).join("")}</g>`;
-      E.casi.forEach((c, i) => {
-        let [x, y] = pj(c.lon, c.lat); x = (x - x0) * k; y = (y - y0) * k;
-        const [dx, dy] = OFF[c.id] || [0, 0];
-        if (dx || dy) s += `<line class="lead" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + dx).toFixed(1)}" y2="${(y + dy).toFixed(1)}"/><circle class="spot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4"/>`;
-        s += `<g class="pt ${CL[c.stato]}" data-i="${i}" transform="translate(${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)})" tabindex="0" role="link" aria-label="${i + 1}. ${esc(c.nome)}, ${esc(c.comune)}: ${esc(c.etichetta)}"><circle class="hit" r="15"/><circle class="m" r="9"/><text y="3.8" text-anchor="middle">${i + 1}</text></g>`;
-      });
-      s += `</svg>`;
-      plot.innerHTML = s;
-      plot.querySelectorAll(".pt").forEach((g) => {
-        const i = +g.dataset.i;
-        g.addEventListener("pointerenter", () => set(i, true));
-        g.addEventListener("pointerleave", () => set(i, false));
-        g.addEventListener("focus", () => set(i, true));
-        g.addEventListener("blur", () => set(i, false));
-        g.addEventListener("click", () => go(i));
-        g.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(i); } });
-      });
+  if (!window.maplibregl) { $("map-error").hidden = false; return; }
+  const get = (u, as) => fetch(u + "?v=" + V).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return as === "text" ? r.text() : r.json(); });
+  let D, GR, GP, GC, E, FI, DEM, PV;
+  try {
+    [D, GR, GP, GC, E, FI, DEM, PV] = await Promise.all([
+      get("data/dati.json"), get("data/mappa_regioni.geojson"), get("data/mappa_province.geojson"), get("data/mappa_comuni.geojson"),
+      get("data/ecomostri.json"), get("data/fondo_interventi.csv", "text").then(parseCSV), get("data/demolizioni.csv", "text").then(parseCSV),
+      get("data/province_demolizioni.csv", "text").then(parseCSV)
+    ]);
+  } catch (e) { console.error(e); $("map-error").hidden = false; return; }
+
+  /* ── data ── */
+  const YEARS = D.anni, FIRSTY = YEARS[0], LASTY = YEARS[YEARS.length - 1];
+  const IT = D.abusivismo.aree.Italia;
+  const UNIT = Object.fromEntries(D.abusivismo.unita.map((u) => [u.id, u]));
+  for (const f of GR.features) {
+    const u = UNIT[f.properties.unita];
+    YEARS.forEach((y, i) => { f.properties["y" + y] = u.valori[i]; });
+  }
+  const REG_BREAKS = [5, 10, 20, 40];          // abitazioni abusive ogni 100 autorizzate
+  const PROV_BREAKS = [10, 15, 20, 30];        // % delle ordinanze eseguite
+  const DEMR = Object.fromEntries(DEM.map((r) => [r.regione, r]));
+  const PROVROWS = Object.fromEntries(PV.map((r) => [r.sigla, r]));
+  const BYCOM = {};
+  for (const r of FI) (BYCOM[r.codice_istat] = BYCOM[r.codice_istat] || []).push(r);
+  for (const f of GC.features) { const p = f.properties; p.solo_riserva = p.euro_riserva > 0 && Math.abs(p.euro_riserva - p.euro) < 0.01; }
+  const PTS = { type: "FeatureCollection", features: GC.features.map((f) => ({ type: "Feature", properties: f.properties, geometry: { type: "Point", coordinates: [f.properties.lon, f.properties.lat] } })) };
+  const MAXEUR = Math.max(...GC.features.map((f) => f.properties.euro));
+  const FONDO_ANNI = [...new Set(FI.map((r) => r.data.slice(0, 4)))].sort();
+  const CASI = E.casi;
+  // each case is a circle around its locality (from OpenStreetMap), never a point on a roof
+  const AREAS = { type: "FeatureCollection", features: CASI.flatMap((c) => c.zone.map((z) => ({ type: "Feature", properties: { id: c.id, nome: z.nome }, geometry: circle(z.lon, z.lat, z.raggio_m) }))) };
+  const northOf = (z) => [z.lon, z.lat + (z.raggio_m / 6371008.8) * 180 / Math.PI];
+  function circle(lon, lat, m) {
+    const pts = [], R = 6371008.8, k = Math.cos(lat * Math.PI / 180);
+    for (let i = 0; i <= 64; i++) {
+      const a = i / 64 * 2 * Math.PI;
+      pts.push([lon + (m * Math.sin(a)) / (R * k) * 180 / Math.PI, lat + (m * Math.cos(a)) / R * 180 / Math.PI]);
     }
-    onWidth(plot, draw);
-    list.querySelectorAll(".case").forEach((li) => {
-      const i = +li.dataset.i;
-      li.addEventListener("pointerenter", () => set(i, true));
-      li.addEventListener("pointerleave", () => set(i, false));
-    });
-  })();
+    return { type: "Polygon", coordinates: [pts] };
+  }
+
+  const state = { layer: "regioni", year: LASTY, sat: false, eco: true, hover: null, sel: null };
+
+  /* ── map: MapLibre + OpenFreeMap (no key), positron in light mode, dark in dark mode; Esri imagery as a raster layer ── */
+  const sys = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" && sys.matches);
+  const styleURL = () => `https://tiles.openfreemap.org/styles/${isDark() ? "dark" : "positron"}`;
+  const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+  const ITALY = [[6.6, 36.6], [18.55, 47.1]];
+  const pad = () => {
+    const app = document.querySelector(".app").getBoundingClientRect(), p = $("panel").getBoundingClientRect();
+    const det = $("detail").hidden ? null : $("detail").getBoundingClientRect();
+    if (phone.matches) return { top: p.height ? Math.min(p.bottom - app.top + 26, app.height * 0.6) : 20, bottom: det ? Math.min(det.height + 12, app.height * 0.55) : 24, left: 16, right: 16 };
+    return { top: 24, bottom: 24, left: p.right - app.left + 16, right: det ? app.right - det.left + 16 : 60 };
+  };
+  const map = new maplibregl.Map({
+    container: "map", style: styleURL(), bounds: ITALY, fitBoundsOptions: { padding: 20 },
+    minZoom: 4, maxZoom: 18.5, maxBounds: [[-4, 31], [28, 52]], dragRotate: false, pitchWithRotate: false,
+    attributionControl: { compact: true }
+  });
+  map.touchZoomRotate.disableRotation();
+  // fit Italy beside the panel once the map is ready, unless a case was opened in the meantime
+  map.once("load", () => { if (!state.sel) map.fitBounds(ITALY, { padding: pad(), duration: 0 }); });
+  new ResizeObserver(() => map.resize()).observe($("map"));
+
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+  const ctl = (cls, html, onClick) => ({
+    onAdd() { const c = document.createElement("div"); c.className = "maplibregl-ctrl maplibregl-ctrl-group " + cls; c.innerHTML = html; c.querySelector("button").addEventListener("click", onClick); return c; },
+    onRemove() {}
+  });
+  map.addControl(ctl("ctl-reset", `<button type="button" title="Tutta l'Italia" aria-label="Torna a tutta l'Italia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg></button>`,
+    () => map.fitBounds(ITALY, { padding: pad(), duration: reduce.matches ? 0 : 800 })), "top-right");
+  let satBtn;
+  map.addControl(ctl("ctl-text", `<button type="button" aria-pressed="false" title="Immagini satellitari (Esri)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg>Satellite</button>`,
+    () => setSat(!state.sat)), "top-right");
+  satBtn = document.querySelector(".ctl-text button");
+
+  // the system theme or the menu-bar button switches the base map; diff:false reloads the style, so "style.load" adds everything back
+  let styleNow = styleURL();
+  const restyle = () => { if (styleURL() !== styleNow) { styleNow = styleURL(); map.setStyle(styleNow, { diff: false }); } };
+  sys.addEventListener("change", restyle);
+  new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  map.on("style.load", addLayers);
+  // Italian names where OpenStreetMap has them; no country names ("Italia" and "Città del Vaticano" would sit on the data)
+  map.on("styledata", () => {
+    for (const l of map.getStyle().layers) {
+      if (l.type !== "symbol") continue;
+      if (/country/.test(l.id)) { if (map.getLayoutProperty(l.id, "visibility") !== "none") map.setLayoutProperty(l.id, "visibility", "none"); continue; }
+      const tf = map.getLayoutProperty(l.id, "text-field");
+      if (tf && JSON.stringify(tf).includes("name") && !JSON.stringify(tf).includes("name:it")) {
+        map.setLayoutProperty(l.id, "text-field", ["coalesce", ["get", "name:it"], ["get", "name"]]);
+      }
+    }
+  });
+
+  /* ── layers ── */
+  const LAYERS = {
+    regioni: ["reg-fill", "reg-line", "reg-hi"],
+    province: ["prov-fill", "prov-line", "reg-outline", "prov-hi"],
+    comuni: ["com-fill", "com-line", "reg-outline", "com-pt", "com-hi"]
+  };
+  const PICK = { regioni: ["reg-fill"], province: ["prov-fill"], comuni: ["com-pt", "com-fill"] };
+  const step = (prop, breaks, vars) => ["step", prop, css(vars[0]), ...breaks.flatMap((b, i) => [b, css(vars[i + 1])])];
+  const R_VARS = ["--r1", "--r2", "--r3", "--r4", "--r5"], P_VARS = ["--p1", "--p2", "--p3", "--p4", "--p5"];
+  const regColor = () => ["case", ["==", ["get", "y" + state.year], null], css("--nodata"), step(["get", "y" + state.year], REG_BREAKS, R_VARS)];
+  const provColor = () => ["case", ["!=", ["get", "pct"], null], step(["get", "pct"], PROV_BREAKS, P_VARS), ["==", ["get", "risposte"], 0], css("--nodata"), "rgba(0,0,0,0)"];
+  // fills fade as you zoom in, so the streets and the imagery show through; the outlines stay
+  const fade = (hi) => ["interpolate", ["linear"], ["zoom"], 6, hi, 9, hi * 0.75, 12, 0.05];
+  // region and province borders are simplified (about 400-600 m): fade them out once the map is close enough to show the offset from the coast
+  const lineFade = (hi) => ["interpolate", ["linear"], ["zoom"], 9, hi, 12, hi * 0.2];
+  const edge = () => (state.sat ? "rgba(255,255,255,.75)" : css("--edge"));
+  const hiColor = () => (state.sat ? "#FFFFFF" : css("--ink"));
+
+  function addLayers() {
+    const before = map.getStyle().layers.find((l) => l.type === "symbol")?.id;
+    const vis = (layer) => (state.layer === layer ? "visible" : "none");
+    map.addSource("sat", { type: "raster", tiles: [ESRI], tileSize: 256, maxzoom: 18, attribution: "Immagini © Esri, Maxar, Earthstar Geographics e la comunità degli utenti GIS" });
+    map.addLayer({ id: "sat", type: "raster", source: "sat", layout: { visibility: state.sat ? "visible" : "none" } }, before);
+    map.addSource("reg", { type: "geojson", data: GR, attribution: "Confini Istat via openpolis (CC BY 4.0)" });
+    map.addSource("prov", { type: "geojson", data: GP });
+    map.addSource("com", { type: "geojson", data: GC });
+    map.addSource("com-pt", { type: "geojson", data: PTS });
+    map.addSource("eco-area", { type: "geojson", data: AREAS });
+
+    map.addLayer({ id: "reg-fill", type: "fill", source: "reg", layout: { visibility: vis("regioni") }, paint: { "fill-color": regColor(), "fill-opacity": fade(state.sat ? 0.55 : 0.85) } }, before);
+    map.addLayer({ id: "reg-line", type: "line", source: "reg", layout: { visibility: vis("regioni") }, paint: { "line-color": edge(), "line-opacity": lineFade(1), "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.7, 10, 1.6] } }, before);
+    map.addLayer({ id: "prov-fill", type: "fill", source: "prov", layout: { visibility: vis("province") }, paint: { "fill-color": provColor(), "fill-opacity": fade(state.sat ? 0.55 : 0.85) } }, before);
+    map.addLayer({ id: "prov-line", type: "line", source: "prov", layout: { visibility: vis("province") }, paint: { "line-color": state.sat ? edge() : css("--ink-3"), "line-opacity": lineFade(state.sat ? 1 : 0.45), "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.4, 10, 1.2] } }, before);
+    map.addLayer({ id: "com-fill", type: "fill", source: "com", minzoom: 6.5, layout: { visibility: vis("comuni") }, paint: { "fill-color": css("--fondo"), "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6.5, 0, 8, 0.3, 12, 0.06] } }, before);
+    map.addLayer({ id: "com-line", type: "line", source: "com", minzoom: 7, layout: { visibility: vis("comuni") }, paint: { "line-color": css("--fondo"), "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.6, 12, 2] } }, before);
+    map.addLayer({ id: "reg-outline", type: "line", source: "reg", layout: { visibility: state.layer === "regioni" ? "none" : "visible" }, paint: { "line-color": state.sat ? "#FFFFFF" : css("--ink"), "line-opacity": lineFade(state.sat ? 0.8 : 0.55), "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.8, 10, 1.8] } }, before);
+    const K = 21 / Math.sqrt(MAXEUR);
+    map.addLayer({ id: "com-pt", type: "circle", source: "com-pt", layout: { visibility: vis("comuni"), "circle-sort-key": ["-", 0, ["get", "euro"]] }, paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["max", 2.5, ["*", K, ["sqrt", ["get", "euro"]]]], 10, ["max", 5, ["*", K * 1.7, ["sqrt", ["get", "euro"]]]]],
+      "circle-color": css("--fondo"),
+      "circle-opacity": ["interpolate", ["linear"], ["zoom"], 11, ["case", ["get", "solo_riserva"], 0.15, 0.82], 13.5, ["case", ["get", "solo_riserva"], 0.05, 0.2]],
+      "circle-stroke-color": ["case", ["get", "solo_riserva"], css("--fondo"), state.sat ? "#FFFFFF" : css("--paper")],
+      "circle-stroke-width": ["case", ["get", "solo_riserva"], 2, 1]
+    } });
+    map.addLayer({ id: "reg-hi", type: "line", source: "reg", layout: { visibility: vis("regioni") }, filter: ["==", ["get", "unita"], ""], paint: { "line-color": hiColor(), "line-width": 2.2 } });
+    map.addLayer({ id: "prov-hi", type: "line", source: "prov", layout: { visibility: vis("province") }, filter: ["==", ["get", "sigla"], ""], paint: { "line-color": hiColor(), "line-width": 2.2 } });
+    map.addLayer({ id: "com-hi", type: "circle", source: "com-pt", layout: { visibility: vis("comuni") }, filter: ["==", ["get", "codice"], ""], paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["max", 2.5, ["*", K, ["sqrt", ["get", "euro"]]]], 10, ["max", 5, ["*", K * 1.7, ["sqrt", ["get", "euro"]]]]],
+      "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": hiColor(), "circle-stroke-width": 2.5 } });
+    map.addLayer({ id: "eco-area", type: "line", source: "eco-area", minzoom: 7.5, layout: { visibility: state.eco ? "visible" : "none" }, paint: { "line-color": state.sat ? "#FFFFFF" : css("--ink"), "line-width": 1.8, "line-dasharray": [2, 1.6] } });
+    setHi();
+  }
+
+  function setLayer(layer) {
+    state.layer = layer;
+    for (const b of document.querySelectorAll(".tabs button")) {
+      const on = b.dataset.layer === layer;
+      b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+      if (on) $("layer").setAttribute("aria-labelledby", b.id);
+    }
+    if (map.isStyleLoaded() || map.getLayer("reg-fill")) {
+      const all = new Set(Object.values(LAYERS).flat());
+      for (const id of all) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", LAYERS[layer].includes(id) ? "visible" : "none");
+    }
+    tt.remove();
+    if (state.sel && state.sel.type !== "eco" && state.sel.type !== layer) closeDetail();
+    stopPlay();
+    renderLegend();
+  }
+  function setYear(y) {
+    state.year = y;
+    $("year").value = y; $("year-out").value = y; $("year-out").textContent = y;
+    if (map.getLayer("reg-fill")) map.setPaintProperty("reg-fill", "fill-color", regColor());
+    renderLegend();
+    if (state.sel && state.sel.type === "regioni") showRegion(state.sel.id);
+  }
+  function setSat(on) {
+    state.sat = on;
+    satBtn.setAttribute("aria-pressed", on);
+    $("map").classList.toggle("sat", on);
+    // the colours under the imagery change with it, so the layers are rebuilt from the same state
+    if (map.getLayer("sat")) {
+      for (const id of [...new Set(Object.values(LAYERS).flat()), "eco-area", "sat"]) if (map.getLayer(id)) map.removeLayer(id);
+      for (const s of ["sat", "reg", "prov", "com", "com-pt", "eco-area"]) if (map.getSource(s)) map.removeSource(s);
+      addLayers();
+    }
+    if (state.sel && state.sel.type === "eco") showEco(state.sel.id, false);
+  }
+
+  /* ── hover and click: one handler over the current layer's features, the circles before the polygons ── */
+  const tt = new maplibregl.Popup({ className: "tt", closeButton: false, closeOnClick: false, offset: 12, maxWidth: "270px" });
+  function pick(point) {
+    const ids = PICK[state.layer].filter((id) => map.getLayer(id));
+    if (!ids.length) return null;
+    const fs = map.queryRenderedFeatures(point, { layers: ids });
+    return fs.length ? fs[0] : null;
+  }
+  function tipHTML(p) {
+    if (state.layer === "regioni") {
+      const u = UNIT[p.unita], v = p["y" + state.year];
+      const pair = u.regioni.length > 1 ? `<br><span>Un solo valore per ${esc(u.nome)}</span>` : "";
+      return `<b>${esc(p.regione)}</b> · ${state.year}<br>${v == null ? "Nessuna stima" : `<b>${f1(v)}</b> abitazioni abusive ogni 100 autorizzate`}${pair}`;
+    }
+    if (state.layer === "province") {
+      if (p.pct != null) return `<b>${esc(p.provincia)}</b><br><b>${f1(p.pct)}%</b> delle ordinanze di demolizione eseguite<br>${p.risposte} Comuni su ${p.comuni} hanno risposto`;
+      if (p.risposte === 0) return `<b>${esc(p.provincia)}</b><br>Nessuno dei ${p.comuni} Comuni ha risposto`;
+      return `<b>${esc(p.provincia)}</b><br>Fuori dall'indagine di Legambiente`;
+    }
+    const ris = p.solo_riserva ? "<br>Assegnati con riserva" : p.euro_riserva > 0 ? `<br>Di cui ${fEur(p.euro_riserva)} con riserva` : "";
+    return `<b>${esc(p.comune)}</b> (${esc(p.sigla)})<br><b>${fEur(p.euro)}</b> assegnati per demolire<br>${p.interventi} ${p.interventi === 1 ? "intervento" : "interventi"}${ris}`;
+  }
+  const keyOf = (p) => (state.layer === "regioni" ? p.unita : state.layer === "province" ? p.sigla : p.codice);
+  function setHi() {
+    const sel = state.sel && state.sel.type === state.layer ? state.sel.id : null;
+    const id = state.hover || sel || "";
+    if (map.getLayer("reg-hi")) map.setFilter("reg-hi", ["==", ["get", "unita"], state.layer === "regioni" ? id : ""]);
+    if (map.getLayer("prov-hi")) map.setFilter("prov-hi", ["==", ["get", "sigla"], state.layer === "province" ? id : ""]);
+    if (map.getLayer("com-hi")) map.setFilter("com-hi", ["==", ["get", "codice"], state.layer === "comuni" ? id : ""]);
+  }
+  map.on("mousemove", (e) => {
+    if (e.originalEvent.target.closest && e.originalEvent.target.closest(".eco-mk")) return;
+    const f = pick(e.point);
+    if (!f) { if (state.hover) { state.hover = null; setHi(); } tt.remove(); map.getCanvas().style.cursor = ""; return; }
+    const p = f.properties;
+    const clickable = state.layer !== "province" || p.pct != null;
+    map.getCanvas().style.cursor = clickable ? "pointer" : "";
+    tt.setLngLat(e.lngLat).setHTML(tipHTML(p)).addTo(map);
+    const k = keyOf(p);
+    if (k !== state.hover) { state.hover = k; setHi(); }
+  });
+  map.getCanvas().addEventListener("mouseleave", () => { tt.remove(); state.hover = null; setHi(); });
+  map.on("click", (e) => {
+    const f = pick(e.point);
+    if (!f) return;
+    const p = f.properties;
+    if (state.layer === "regioni") showRegion(p.unita);
+    else if (state.layer === "province" && p.pct != null) showProvince(p.sigla);
+    else if (state.layer === "comuni") showComune(p.codice);
+  });
+
+  /* ── the detail card ── */
+  const det = $("detail"), body = $("detail-body");
+  function openDetail(sel, html) {
+    state.sel = sel;
+    body.innerHTML = html;
+    det.hidden = false;
+    document.querySelector(".app").classList.add("has-detail");
+    if (phone.matches) { foldPanel(true); det.scrollTop = 0; }
+    setHi(); markEco();
+  }
+  function closeDetail() {
+    state.sel = null;
+    det.hidden = true;
+    document.querySelector(".app").classList.remove("has-detail");
+    setHi(); markEco();
+  }
+  $("detail-close").addEventListener("click", closeDetail);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !det.hidden && !$("fonti").open) closeDetail(); });
+
+  function showRegion(unit) {
+    const u = UNIT[unit], i = YEARS.indexOf(state.year), v = u.valori[i];
+    const pair = u.regioni.length > 1;
+    openDetail({ type: "regioni", id: unit }, `
+      <p class="d-kicker">Regione · stima Istat</p>
+      <h2 id="detail-ttl" tabindex="-1">${esc(u.nome)}</h2>
+      ${pair ? `<p class="d-place">L'Istat dà un solo valore per ${esc(u.regioni.map((r) => r.split("/")[0]).join(" e "))}</p>` : ""}
+      <p class="d-big">${f1(v)}<small>abitazioni abusive costruite nel ${state.year} ogni 100 autorizzate dai Comuni. In Italia: ${f1(IT[i])}</small></p>
+      <div class="spark-key"><span><i></i>${esc(u.nome)}</span><span><i class="it"></i>Italia</span></div>
+      <div class="spark" id="spark"></div>
+      <p class="d-note" id="spark-read">Passa sulla linea per leggere un anno; un clic lo porta sulla carta.</p>
+      <p class="d-note">Fonte: Istat, Rapporto Bes 2024 (stima Cresme), indicatore 09PAE003. Il ${LASTY} è provvisorio. <button type="button" class="linklike" data-open-fonti>Come leggere l'indice</button></p>`);
+    drawSpark(u);
+  }
+  function drawSpark(u) {
+    const el = $("spark"), W = el.clientWidth || 320, H = 150, m = { t: 10, r: 46, b: 22, l: 30 };
+    const max = Math.max(...u.valori.filter((v) => v != null), ...IT.filter((v) => v != null));
+    const top = Math.ceil(max / 10) * 10 || 10;
+    const x = (i) => m.l + (i / (YEARS.length - 1)) * (W - m.l - m.r), y = (v) => m.t + (1 - v / top) * (H - m.t - m.b);
+    const line = (vals) => vals.map((v, i) => (v == null ? null : `${x(i).toFixed(1)},${y(v).toFixed(1)}`)).filter(Boolean).map((p, k) => (k ? "L" : "M") + p).join("");
+    const ticks = [0, top / 2, top];
+    const i = YEARS.indexOf(state.year);
+    const last = YEARS.length - 1;
+    const ly = [y(u.valori[last]), y(IT[last])];
+    if (Math.abs(ly[0] - ly[1]) < 13) { const mid = (ly[0] + ly[1]) / 2, s = ly[0] < ly[1] ? -1 : 1; ly[0] = mid + s * 6.5; ly[1] = mid - s * 6.5; }
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(u.nome)}: da ${f1(u.valori[0])} nel ${FIRSTY} a ${f1(u.valori[last])} nel ${LASTY}; Italia da ${f1(IT[0])} a ${f1(IT[last])}">
+      ${ticks.map((t) => `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end">${f1(t).replace(",0", "")}</text>`).join("")}
+      <text class="ax" x="${x(0)}" y="${H - 5}">${FIRSTY}</text><text class="ax" x="${x(last)}" y="${H - 5}" text-anchor="end">${LASTY}</text>
+      <line class="yr" id="sp-yr" x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${H - m.b}"/>
+      <path class="l-it" d="${line(IT)}"/><path class="l-u" d="${line(u.valori)}"/>
+      <circle class="dot-it" id="sp-dit" r="3.5" cx="${x(i)}" cy="${y(IT[i])}"/><circle class="dot-u" id="sp-du" r="4" cx="${x(i)}" cy="${y(u.valori[i])}"/>
+      <text class="lab" x="${x(last) + 6}" y="${ly[0] + 4}">${f1(u.valori[last])}</text><text class="lab" x="${x(last) + 6}" y="${ly[1] + 4}">${f1(IT[last])}</text>
+      <rect class="hit" x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}"/></svg>`;
+    const svg = el.querySelector("svg"), hit = el.querySelector(".hit");
+    const at = (ev) => { const r = svg.getBoundingClientRect(); const px = (ev.clientX - r.left) * (W / r.width); return Math.max(0, Math.min(last, Math.round(((px - m.l) / (W - m.l - m.r)) * last))); };
+    const show = (k) => {
+      el.querySelector("#sp-yr").setAttribute("x1", x(k)); el.querySelector("#sp-yr").setAttribute("x2", x(k));
+      el.querySelector("#sp-du").setAttribute("cx", x(k)); el.querySelector("#sp-du").setAttribute("cy", u.valori[k] == null ? -99 : y(u.valori[k]));
+      el.querySelector("#sp-dit").setAttribute("cx", x(k)); el.querySelector("#sp-dit").setAttribute("cy", y(IT[k]));
+      $("spark-read").innerHTML = `<b>${YEARS[k]}</b>: ${esc(u.nome)} ${f1(u.valori[k])}, Italia ${f1(IT[k])}`;
+    };
+    hit.addEventListener("pointermove", (ev) => show(at(ev)));
+    hit.addEventListener("pointerleave", () => show(YEARS.indexOf(state.year)));
+    hit.addEventListener("click", (ev) => setYear(YEARS[at(ev)]));
+  }
+
+  function showProvince(sigla) {
+    const f = GP.features.find((g) => g.properties.sigla === sigla);
+    if (!f) return;
+    const p = f.properties, r = DEMR[p.regione];
+    const PD = PROVROWS[sigla];
+    openDetail({ type: "province", id: sigla }, `
+      <p class="d-kicker">Provincia · indagine Legambiente</p>
+      <h2 id="detail-ttl" tabindex="-1">${esc(p.provincia)}</h2>
+      <p class="d-place">${esc(p.regione)}</p>
+      <p class="d-big">${f1(p.pct)}%<small>delle ordinanze di demolizione emesse dai Comuni che hanno risposto è stato eseguito, dal 2004 al 2022</small></p>
+      <div class="dem-bar" role="img" aria-label="${fInt(p.eseguite)} eseguite su ${fInt(p.emesse)} emesse"><i class="ese" style="width:${(100 * p.eseguite / p.emesse).toFixed(1)}%"></i><i class="rest"></i></div>
+      <dl class="d-rows">
+        <dt>Ordinanze emesse</dt><dd>${fInt(p.emesse)}</dd>
+        <dt>Ordinanze eseguite</dt><dd>${fInt(p.eseguite)}</dd>
+        <dt>Comuni che hanno risposto</dt><dd>${p.risposte} su ${p.comuni}</dd>
+        <dt>Abitanti di quei Comuni</dt><dd>${fInt(PD.popolazione_risposte)} su ${fInt(PD.popolazione)}</dd>
+        ${r ? `<dt>${esc(p.regione)}, tutta la regione</dt><dd>${f1(+r.percentuale_eseguite)}%${r.nota ? "*" : ""}</dd>` : ""}
+      </dl>
+      ${p.nota ? `<p class="d-note">${esc(p.nota)}.</p>` : ""}
+      ${r && r.nota ? `<p class="d-note">* ${esc(r.nota)}.</p>` : ""}
+      <p class="d-note">Fonte: Legambiente, Abbatti l'abuso 2023, su dati forniti dai Comuni. Monitoraggio civico: conta solo i Comuni che hanno risposto. <button type="button" class="linklike" data-open-fonti>Fonti</button></p>`);
+  }
+
+  function showComune(code) {
+    const f = GC.features.find((g) => g.properties.codice === code);
+    if (!f) return;
+    const p = f.properties, rows = BYCOM[code] || [];
+    openDetail({ type: "comuni", id: code }, `
+      <p class="d-kicker">Comune · fondo per le demolizioni</p>
+      <h2 id="detail-ttl" tabindex="-1">${esc(p.comune)}</h2>
+      <p class="d-place">${esc(p.sigla)}, ${esc(p.regione)}</p>
+      <p class="d-big">${fEur(p.euro)}<small>assegnati dal ministero delle Infrastrutture per demolire opere abusive, con i decreti dal ${FONDO_ANNI[0]} al ${FONDO_ANNI[FONDO_ANNI.length - 1]}. Sono contributi, non demolizioni eseguite.</small></p>
+      <dl class="d-rows">
+        <dt>Interventi finanziati</dt><dd>${p.interventi}</dd>
+        <dt>Volume da demolire</dt><dd>${fInt(p.mc)} m³</dd>
+        ${p.euro_riserva > 0 ? `<dt>Assegnati con riserva</dt><dd>${fEur(p.euro_riserva)}</dd>` : ""}
+      </dl>
+      <h3 class="d-h">Gli interventi, decreto per decreto</h3>
+      <table class="d-table"><thead><tr><th scope="col">Decreto</th><th scope="col">m³</th><th scope="col">Euro</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr${r.con_riserva ? ' class="ris"' : ""}><td><a href="${esc(r.fonte)}">${esc(r.decreto)}</a>${r.elenco !== "unico" ? `, elenco ${esc(r.elenco.split(" ")[0])}` : ""}${r.con_riserva ? " (con riserva)" : ""}</td><td>${fInt(+r.volumetria_mc)}</td><td>${fInt(+r.contributo_euro)}</td></tr>`).join("")}
+      </tbody></table>
+      ${p.euro_riserva > 0 ? `<p class="d-note">«Con riserva»: l'elenco B del decreto 537/2021 assegna i contributi in attesa di verifiche.</p>` : ""}
+      <p class="d-note">Fonte: decreti del ministero delle Infrastrutture e dei trasporti, allegati con gli elenchi dei Comuni. <button type="button" class="linklike" data-open-fonti>Fonti</button></p>`);
+  }
+
+  /* ── the ecomostri: markers, key, list, card ── */
+  const SHAPE = {
+    abbattuto: `<rect class="mk-shape" x="2" y="2" width="12" height="12"/>`,
+    "in corso": `<path class="mk-fill" d="M2 14 14 2V14Z"/><rect class="mk-shape" x="2" y="2" width="12" height="12"/>`,
+    "in giudizio": `<rect class="mk-shape mk-fill" x="2" y="2" width="12" height="12"/>`
+  };
+  const shape = (s, cls = "") => `<svg viewBox="0 0 16 16" class="${cls}" aria-hidden="true">${SHAPE[s] || SHAPE["in giudizio"]}</svg>`;
+  $("eco-key").innerHTML = Object.entries(E.stati).filter(([k]) => CASI.some((c) => c.stato === k)).map(([k, v]) => `<li>${shape(k)}${esc(v)}</li>`).join("");
+  $("eco-list").innerHTML = CASI.map((c) => `<li><button type="button" data-eco="${esc(c.id)}">${shape(c.stato)}<span class="nm">${esc(c.nome)}</span><span class="pl">${esc(c.comune)} (${esc(c.provincia)}) · ${esc(c.etichetta)}</span></button></li>`).join("");
+  $("eco-list").addEventListener("click", (e) => { const b = e.target.closest("[data-eco]"); if (b) showEco(b.dataset.eco, true); });
+  const MK = {};
+  for (const c of CASI) {
+    const el = document.createElement("button");
+    el.type = "button"; el.className = "eco-mk"; el.dataset.eco = c.id;
+    el.setAttribute("aria-label", `${c.nome}, ${c.comune}: ${c.etichetta}`); el.setAttribute("aria-pressed", "false");
+    el.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><rect class="ring" x="-2.5" y="-2.5" width="21" height="21"/>${SHAPE[c.stato] || SHAPE["in giudizio"]}</svg><span class="lbl">${esc(c.nome)}</span>`;
+    el.addEventListener("click", (e) => { e.stopPropagation(); showEco(c.id, true); });
+    el.addEventListener("mouseenter", () => { tt.remove(); });
+    MK[c.id] = { el, c, m: new maplibregl.Marker({ element: el }).setLngLat([c.lon, c.lat]).addTo(map), tags: [] };
+    // close in, the sign leaves the centre: a tag on the top of each circle names it
+    for (const z of c.zone) {
+      const t = document.createElement("button");
+      t.type = "button"; t.className = "eco-tag"; t.dataset.eco = c.id;
+      t.innerHTML = `${shape(c.stato)}<span>${esc(c.zone.length > 1 ? z.nome : c.nome)}</span>`;
+      t.setAttribute("aria-label", `${c.nome}, ${z.nome}`);
+      t.addEventListener("click", (e) => { e.stopPropagation(); showEco(c.id, false); });
+      MK[c.id].tags.push(new maplibregl.Marker({ element: t, anchor: "bottom", offset: [0, -2] }).setLngLat(northOf(z)).addTo(map));
+    }
+  }
+  const zoomMarks = () => {
+    const z = map.getZoom();
+    $("map").classList.toggle("show-labels", z >= 8);
+    $("map").classList.toggle("near", z > 12);
+  };
+  map.on("zoom", zoomMarks); map.once("load", zoomMarks);
+  function markEco() {
+    const id = state.sel && state.sel.type === "eco" ? state.sel.id : null;
+    for (const k in MK) { MK[k].el.setAttribute("aria-pressed", k === id); for (const t of MK[k].tags) t.getElement().setAttribute("aria-pressed", k === id); }
+    for (const b of document.querySelectorAll("#eco-list [data-eco]")) b.setAttribute("aria-current", b.dataset.eco === id);
+  }
+  $("eco-on").addEventListener("change", (e) => {
+    state.eco = e.target.checked;
+    $("map").classList.toggle("eco-off", !state.eco);
+    if (map.getLayer("eco-area")) map.setLayoutProperty("eco-area", "visibility", state.eco ? "visible" : "none");
+    if (!state.eco && state.sel && state.sel.type === "eco") closeDetail();
+  });
+
+  function flyToCase(c) {
+    const g = AREAS.features.filter((f) => f.properties.id === c.id).flatMap((f) => f.geometry.coordinates[0]);
+    const lo = g.map((p) => p[0]), la = g.map((p) => p[1]);
+    const p = pad();
+    map.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], { padding: { ...p, top: p.top + 30 }, maxZoom: 16, duration: reduce.matches ? 0 : 2200, essential: true });
+  }
+  function showEco(id, fly) {
+    const c = CASI.find((x) => x.id === id);
+    if (!c) return;
+    if (!state.eco) { $("eco-on").checked = true; $("eco-on").dispatchEvent(new Event("change")); }
+    openDetail({ type: "eco", id }, `
+      <p class="d-kicker">Ecomostro</p>
+      <h2 id="detail-ttl" tabindex="-1">${esc(c.nome)}</h2>
+      <p class="d-place">${esc(c.comune)} (${esc(c.provincia)})</p>
+      <p class="d-badge">${shape(c.stato)}${esc(c.etichetta)}</p>
+      <p class="d-text">${esc(c.testo)}</p>
+      <button type="button" class="d-btn" id="eco-sat">${state.sat ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Torna alla mappa` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg>Guarda dal satellite`}</button>
+      <p class="d-note">Il cerchio tratteggiato segna la località (${esc(c.zone.map((z) => z.nome).join(" e "))}, in OpenStreetMap), non un edificio. Le immagini satellitari non sono datate: dove si è demolito, la foto può mostrare il lotto vuoto oppure com'era prima.</p>
+      <h3 class="d-h">Fonti</h3>
+      <ol class="d-src">${c.fonti.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titolo)}</a></li>`).join("")}</ol>`);
+    $("eco-sat").addEventListener("click", () => { const on = !state.sat; setSat(on); if (on) flyToCase(c); });
+    if (fly) { flyToCase(c); $("detail-ttl").focus({ preventScroll: true }); }
+  }
+
+  /* ── the panel: tabs, year, legend, fold ── */
+  function renderLegend() {
+    const L = state.layer;
+    const steps = (vars, breaks, unit) => `<div class="lg-steps">${vars.map((v) => `<i style="background:var(${v})"></i>`).join("")}</div>
+      <div class="lg-ticks">${breaks.map((b, i) => `<span style="left:${(100 * (i + 1)) / 5}%">${f1(b).replace(",0", "")}${unit}</span>`).join("")}</div>`;
+    $("years").hidden = L !== "regioni";
+    if (L === "regioni") {
+      $("what").innerHTML = `Abitazioni abusive costruite ogni 100 autorizzate, ${state.year}<small>Stima dell'Istat per regione. Le regioni accoppiate hanno un solo valore.</small>`;
+      $("legend").innerHTML = steps(R_VARS, REG_BREAKS, "");
+      $("src").innerHTML = `Fonte: Istat, Bes 2024 (stima Cresme). Serie interrotta dopo il ${LASTY}. <button type="button" data-open-fonti>Fonti</button>`;
+    } else if (L === "province") {
+      const n = GP.features.filter((f) => f.properties.pct != null).length;
+      $("what").innerHTML = `Ordinanze di demolizione eseguite, in % delle emesse<small>Nei Comuni che hanno risposto all'indagine di Legambiente, in ${n} province di cinque regioni.</small>`;
+      $("legend").innerHTML = steps(P_VARS, PROV_BREAKS, "%") + `<div class="lg-extra"><span><i style="background:var(--nodata)"></i>Nessun Comune ha risposto</span><span><i class="out"></i>Fuori dall'indagine</span></div>`;
+      $("src").innerHTML = `Fonte: Legambiente, Abbatti l'abuso 2023, su dati dei Comuni. <button type="button" data-open-fonti>Fonti</button>`;
+    } else {
+      const tot = GC.features.reduce((s, f) => s + f.properties.euro, 0), nI = FI.length;
+      const ex = [MAXEUR, 500000, 100000];
+      const K = 21 / Math.sqrt(MAXEUR);
+      $("what").innerHTML = `Contributi assegnati ai Comuni per demolire<small>${fInt(nI)} interventi in ${GC.features.length} Comuni, ${f1(tot / 1e6)} milioni di euro dal ${FONDO_ANNI[0]} al ${FONDO_ANNI[FONDO_ANNI.length - 1]}. Somme assegnate, non demolizioni eseguite.</small>`;
+      $("legend").innerHTML = `<div class="lg-circles">${ex.map((v) => { const d = 2 * Math.max(2.5, K * Math.sqrt(v)); return `<span><i style="width:${d}px;height:${d}px"></i>${v >= 1e6 ? f1(v / 1e6) + " mln" : fInt(v / 1000) + " mila"}</span>`; }).join("")}<span><i class="ris" style="width:14px;height:14px"></i>con riserva</span></div>`;
+      $("src").innerHTML = `Fonte: decreti del ministero delle Infrastrutture. <button type="button" data-open-fonti>Fonti</button>`;
+    }
+  }
+  document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-layer]"); if (b) setLayer(b.dataset.layer); });
+  document.querySelector(".tabs").addEventListener("keydown", (e) => {
+    const bs = [...document.querySelectorAll(".tabs button")], i = bs.indexOf(document.activeElement);
+    if (i < 0 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    const j = e.key === "Home" ? 0 : e.key === "End" ? bs.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + bs.length) % bs.length;
+    bs[j].focus(); setLayer(bs[j].dataset.layer);
+  });
+  const yr = $("year");
+  yr.min = FIRSTY; yr.max = LASTY; yr.value = LASTY;
+  yr.addEventListener("input", () => { stopPlay(); setYear(+yr.value); });
+  let timer = null;
+  function stopPlay() { if (timer) { clearInterval(timer); timer = null; } $("play").setAttribute("aria-pressed", "false"); }
+  $("play").addEventListener("click", () => {
+    if (timer) return stopPlay();
+    $("play").setAttribute("aria-pressed", "true");
+    if (state.year === LASTY) setYear(FIRSTY);
+    timer = setInterval(() => { if (state.year >= LASTY) return stopPlay(); setYear(state.year + 1); }, reduce.matches ? 1200 : 650);
+  });
+  // on a phone the panel folds to title, tabs, year and legend; the button opens the rest (notes, sources, the ecomostri)
+  function foldPanel(fold) {
+    $("panel").classList.toggle("open", !fold);
+    $("panel-fold").setAttribute("aria-expanded", !fold);
+    $("panel-fold").setAttribute("aria-label", fold ? "Mostra note ed ecomostri" : "Riduci il pannello");
+  }
+  $("panel-fold").addEventListener("click", () => foldPanel($("panel").classList.contains("open")));
+
+  /* ── notes in the sources dialog, from the same files ── */
+  const provNotes = Object.values(PROVROWS).filter((r) => r.nota).map((r) => `${r.provincia}: ${r.nota}.`);
+  const regNotes = DEM.filter((r) => r.nota).map((r) => `${r.regione === "Totale" ? "Totale delle cinque regioni" : r.regione}: ${r.nota}.`);
+  $("notes-prov").innerHTML = [...provNotes, ...regNotes].map((t) => `<li>${esc(t)}</li>`).join("");
+  const decs = [];
+  for (const r of FI) {
+    let d = decs.find((x) => x.decreto === r.decreto);
+    if (!d) decs.push((d = { decreto: r.decreto, data: r.data, fonte: r.fonte, n: 0, eur: 0, ris: 0, elenchi: new Set() }));
+    d.n++; d.eur += +r.contributo_euro; if (r.con_riserva) d.ris += +r.contributo_euro; d.elenchi.add(r.elenco);
+  }
+  $("notes-fondo").innerHTML = decs.map((d) => `<li><a href="${esc(d.fonte)}">Decreto ${esc(d.decreto)}</a>${/-/.test(d.data) ? ", " + esc(fDate(d.data)) : ""}: ${d.n} interventi, ${fCent(d.eur)}${d.ris ? `, di cui ${fCent(d.ris)} con riserva (elenco B)` : ""}${[...d.elenchi].some((e) => e.startsWith("B del")) ? `; è l'elenco B del decreto 285/2022 dopo l'integrazione, che lo sostituisce` : ""}.</li>`).join("") +
+    `<li>In tutto: ${fInt(FI.length)} interventi in ${GC.features.length} Comuni, ${fCent(FI.reduce((s, r) => s + +r.contributo_euro, 0))}.</li>`;
+  $("notes-eco").textContent = E.nota;
+
+  setLayer("regioni");
+  setYear(LASTY);
+  foldPanel(phone.matches);
 })();

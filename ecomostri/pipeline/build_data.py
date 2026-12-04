@@ -7,19 +7,17 @@ Scarica, se non sono già nella cartella di lavoro (--cache, di default ./cache)
      È l'ultima edizione che lo contiene: l'appendice dell'edizione 2026 non lo riporta più.
   2. Istat, rilevazione sui permessi di costruire (SDMX, esploradati.istat.it):
      abitazioni in fabbricati residenziali nuovi, Italia, 2000-2009 e 2010-2025.
-  3. Confini delle regioni (Istat, rielaborati da openpolis/geojson-italy, CC BY 4.0),
-     proiettati e semplificati in tracciati SVG per la carta.
+I confini per la carta li scrive build_map.py.
 
 Scrive in ../data:
   abusivismo.csv   una riga per territorio, una colonna per anno (2004-2022)
   permessi.csv     anno, abitazioni autorizzate (Italia)
   dati.json        tutto ciò che serve alla pagina (serie, unità territoriali, fonti)
-  regioni.json     tracciati SVG delle 20 regioni con l'unità di stima a cui appartengono
 
 Uso:  python3 build_data.py [--cache DIR]
 Solo libreria standard.
 """
-import argparse, csv, io, json, math, os, re, sys, urllib.request, zipfile
+import argparse, csv, io, json, os, re, sys, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,7 +30,6 @@ SDMX = "https://esploradati.istat.it/SDMXWS/rest/data/IT1,{df},1.0/A.IT.NUMDW.."
 PERM_OLD = "1_111_DF_DCSC_PERM_RAP1_SER_INT_1"   # 2000-2009
 PERM_NEW = "111_111_DF_DCSC_PERM_RAP1_1"         # dal 2010
 PERM_REG = "11_111_DF_DCSC_RESID_CONSTR_1"       # dal 2010, anche Italia
-REGIONS = "https://raw.githubusercontent.com/openpolis/geojson-italy/master/geojson/limits_IT_regions.geojson"
 
 YEARS = list(range(2004, 2023))
 
@@ -170,89 +167,6 @@ def build_permessi(cache):
     return out
 
 
-# ---------- 3. regioni ----------
-LAT0 = 42.0
-K = math.cos(math.radians(LAT0))
-
-
-def proj(lon, lat):
-    return lon * K, -lat
-
-
-def dp(pts, tol):
-    if len(pts) < 3:
-        return pts
-    if pts[0] == pts[-1]:
-        # anello chiuso: lo spezza nel punto più lontano dal primo e semplifica le due metà
-        x0, y0 = pts[0]
-        m = max(range(len(pts)), key=lambda i: (pts[i][0] - x0) ** 2 + (pts[i][1] - y0) ** 2)
-        if 0 < m < len(pts) - 1:
-            return dp(pts[: m + 1], tol)[:-1] + dp(pts[m:], tol)
-    keep = [False] * len(pts)
-    keep[0] = keep[-1] = True
-    stack = [(0, len(pts) - 1)]
-    while stack:
-        a, b = stack.pop()
-        ax, ay = pts[a]; bx, by = pts[b]
-        dx, dy = bx - ax, by - ay
-        L = math.hypot(dx, dy) or 1e-12
-        best, bi = -1, -1
-        for i in range(a + 1, b):
-            px, py = pts[i]
-            d = abs(dy * px - dx * py + bx * ay - by * ax) / L
-            if d > best:
-                best, bi = d, i
-        if best > tol:
-            keep[bi] = True
-            stack += [(a, bi), (bi, b)]
-    return [p for p, k in zip(pts, keep) if k]
-
-
-def ring_area(pts):
-    return abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]))) / 2
-
-
-def build_regioni(cache):
-    gj = json.load(open(fetch(REGIONS, os.path.join(cache, "regions.geojson")), encoding="utf-8"))
-    feats = []
-    minx = miny = 1e9; maxx = maxy = -1e9
-    for f in gj["features"]:
-        g = f["geometry"]
-        polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
-        rings = []
-        for poly in polys:
-            for ri, ring in enumerate(poly):
-                pts = [proj(x, y) for x, y in ring]
-                rings.append((ri, pts))
-                for x, y in pts:
-                    minx, maxx, miny, maxy = min(minx, x), max(maxx, x), min(miny, y), max(maxy, y)
-        feats.append((f["properties"]["reg_name"], rings))
-    W = 600.0
-    s = W / (maxx - minx)
-    H = (maxy - miny) * s
-    tol = 0.35
-    region_to_unit = {m: code for code, _, ms in UNITS for m in ms}
-    out = []
-    for name, rings in feats:
-        d = []
-        for ri, pts in rings:
-            sp = [((x - minx) * s, (y - miny) * s) for x, y in pts]
-            if ri == 0 and ring_area(sp) < 1.2:   # isolotti invisibili alla scala della carta
-                continue
-            sp = dp(sp, tol)
-            if len(sp) < 4:
-                continue
-            d.append("M" + "L".join("%.1f %.1f" % p for p in sp[:-1]) + "Z")
-        out.append({"regione": name, "unita": region_to_unit[name], "d": "".join(d)})
-    geo = {"viewBox": [0, 0, round(W, 1), round(H, 1)],
-           "proiezione": {"lat0": LAT0, "k": K, "minx": minx, "miny": miny, "scala": s},
-           "fonte": "Istat, confini delle regioni al 1° gennaio 2026, rielaborati da openpolis/geojson-italy (CC BY 4.0)",
-           "regioni": out}
-    with open(os.path.join(OUT, "regioni.json"), "w", encoding="utf-8") as f:
-        json.dump(geo, f, ensure_ascii=False, separators=(",", ":"))
-    return geo
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", default=os.path.join(HERE, "cache"))
@@ -261,7 +175,6 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     series, note, fonte = build_abusivismo(a.cache)
     perm = build_permessi(a.cache)
-    geo = build_regioni(a.cache)
     dati = {
         "aggiornato": "2026-12-04",
         "anni": YEARS,
@@ -284,10 +197,8 @@ def main():
     }
     with open(os.path.join(OUT, "dati.json"), "w", encoding="utf-8") as f:
         json.dump(dati, f, ensure_ascii=False, indent=1)
-    size = os.path.getsize(os.path.join(OUT, "regioni.json"))
     print("abusivismo:", len(series), "territori; Italia 2022 =", series["Italia"][-1])
     print("permessi:", min(perm), "-", max(perm), "; 2004 =", perm.get(2004), "2015 =", perm.get(2015), "2022 =", perm.get(2022))
-    print("regioni.json:", size, "byte; viewBox", geo["viewBox"])
 
 
 if __name__ == "__main__":
