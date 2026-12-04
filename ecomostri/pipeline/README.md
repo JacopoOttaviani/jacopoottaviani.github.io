@@ -1,42 +1,72 @@
 # Ecomostri: dati e controlli
 
-La pagina `../index.html` (jacopoottaviani.com/ecomostri) legge tre file in `../data`:
+La pagina `../index.html` (jacopoottaviani.com/ecomostri) è una carta a tutto schermo, senza testo: ogni cifra che mostra è letta da un file in `../data`, nessuna è scritta nell'HTML o nel JavaScript.
 
-- `dati.json` e i due CSV, `abusivismo.csv` e `permessi.csv`, scritti da `build_data.py`;
-- `regioni.json`, i confini delle regioni già proiettati per la carta, scritto da `build_data.py`;
-- `ecomostri.json`, i casi, scritto a mano: ogni caso ha almeno un atto pubblico tra le fonti, e lo stato è quello della fonte più recente, con l'anno nell'etichetta;
-- `demolizioni.csv`, scritto a mano dalla tabella «Il rapporto tra ordinanze ed esecuzioni nelle cinque regioni (2004-2022)» del rapporto Legambiente «Abbatti l'abuso» 2023 (p. 13), così come è stampata. La riga del Lazio non torna (3.017 su 18.090 fa 16,7%, non 17,2%) e le righe sommano 10.718 eseguite, non 10.808: la colonna `nota` lo dice e la pagina pure. Il grafico legge il CSV direttamente.
+| Strato | File letti dalla pagina | Da dove vengono |
+|---|---|---|
+| Regioni | `dati.json`, `mappa_regioni.geojson` | `build_data.py` (Istat) e `build_map.py` (confini) |
+| Province | `province_demolizioni.csv`, `demolizioni.csv`, `mappa_province.geojson` | trascritti a mano dal rapporto Legambiente; confini da `build_map.py` |
+| Comuni | `fondo_interventi.csv`, `mappa_comuni.geojson` | `build_fondo.py` (decreti del MIT) e `build_map.py` |
+| Ecomostri | `ecomostri.json` | scritto a mano |
+
+`abusivismo.csv`, `permessi.csv` e `fondo_comuni.csv` sono scaricabili dalla pagina; i permessi non sono sulla carta.
 
 ## Rifare i dati
 
 ```
 python3 build_data.py --cache /percorso/della/cache
-python3 check_text.py
+python3 build_fondo.py --cache /percorso/della/cache
+python3 build_map.py --cache /percorso/della/cache
 ```
 
-`build_data.py` usa solo la libreria standard. Scarica:
+Tutti e tre usano solo la libreria standard, tranne `build_fondo.py`, che legge i PDF con PyMuPDF. `build_map.py` va lanciato dopo gli altri due, perché legge i loro file.
+
+### build_data.py: la stima dell'Istat
 
 1. **Istat, Rapporto Bes 2024, appendice statistica** (`appendice-statistica-bes-2024-1.zip`, file `Indicatori_per_regione_sesso_REV.xlsx`), indicatore `09PAE003` «Abusivismo edilizio», 2004-2022, stima Cresme. L'appendice dell'edizione 2026 non contiene più l'indicatore.
-2. **Istat, permessi di costruire** (SDMX su esploradati.istat.it): abitazioni in fabbricati residenziali nuovi, Italia, dataflow `1_111_DF_DCSC_PERM_RAP1_SER_INT_1` (2000-2009), `111_111_DF_DCSC_PERM_RAP1_1` (2010-2020) e `11_111_DF_DCSC_RESID_CONSTR_1` (dal 2010, per completare gli anni recenti; per gli anni comuni i valori devono coincidere).
-3. **Confini delle regioni**, Istat via openpolis/geojson-italy (CC BY 4.0), proiettati (equirettangolare, latitudine di riferimento 42°) e semplificati con Douglas-Peucker.
+2. **Istat, permessi di costruire** (SDMX su esploradati.istat.it): abitazioni in fabbricati residenziali nuovi, Italia, dataflow `1_111_DF_DCSC_PERM_RAP1_SER_INT_1` (2000-2009), `111_111_DF_DCSC_PERM_RAP1_1` (2010-2020) e `11_111_DF_DCSC_RESID_CONSTR_1` (dal 2010).
 
-Controlli che fermano lo script: i valori del 2022 di dieci territori devono essere quelli della tavola regionale del capitolo 9 del Rapporto Bes 2024; le regioni che Istat accorpa (Piemonte e Valle d'Aosta, Trentino-Alto Adige e Friuli-Venezia Giulia, Umbria e Marche, Abruzzo e Molise, Basilicata e Calabria) devono avere la stessa serie; i due dataflow dei permessi devono coincidere negli anni in comune.
+Si ferma se i valori del 2022 di dieci territori non sono quelli della tavola regionale del capitolo 9 del Rapporto Bes 2024, se le regioni che l'Istat accorpa (Piemonte e Valle d'Aosta, Trentino-Alto Adige e Friuli-Venezia Giulia, Umbria e Marche, Abruzzo e Molise, Basilicata e Calabria) non hanno la stessa serie, o se i due dataflow dei permessi non coincidono negli anni in comune.
 
-`check_text.py` confronta le cifre del testo (gli `<span data-k="TERRITORIO:ANNO">`, `data-k="permessi:ANNO"` e `data-k="dem:REGIONE:COLONNA"`) con i CSV ed esce con errore se una non corrisponde. Va lanciato dopo ogni modifica al testo o ai dati.
+L'indice è un rapporto tra due flussi dello stesso anno: abitazioni abusive costruite ogni 100 autorizzate. Non è la quota di case abusive sul patrimonio, e può crescere anche quando le case abusive diminuiscono, se i permessi diminuiscono di più.
+
+### build_fondo.py: il fondo per le demolizioni
+
+Legge gli allegati dei decreti del ministero delle Infrastrutture che assegnano ai Comuni i contributi del fondo per la demolizione delle opere abusive (legge 205/2017, art. 1, comma 26): 565/2020, 349/2021, 537/2021, 285/2022, 374/2022, 116/2023, 337/2024, scaricati da trasparenza.mit.gov.it. Il 374/2022 è scansionato e si legge dallo strato di testo OCR.
+
+- Si ferma se la somma di un elenco non è il totale scritto nel decreto.
+- L'elenco B del 537/2021 è assegnato «con riserva» e la colonna `con_riserva` lo segna.
+- L'elenco B del 285/2022 non è contato, perché il 374/2022 lo sostituisce dopo l'integrazione.
+- L'elenco A del 337/2024 salta il numero 28.
+- I Comuni sono abbinati ai codici dell'elenco Istat dei Comuni.
+
+Scrive `fondo_interventi.csv`, un intervento per riga con il decreto e il link alla sua pagina, e `fondo_comuni.csv`, i totali per Comune. Nei file e sulla carta non ci sono indirizzi.
+
+### build_map.py: i confini e i conti delle province
+
+Scarica i confini Istat di regioni, province e Comuni da openpolis/geojson-italy (CC BY 4.0), li semplifica con Douglas-Peucker e scrive i tre `mappa_*.geojson` in coordinate geografiche. Si ferma se:
+
+- per ogni regione, le province di `province_demolizioni.csv` non sommano i Comuni interpellati, le risposte e le ordinanze emesse ed eseguite della tabella regionale in `demolizioni.csv`. Per il Lazio le eseguite si controllano contro 3.107, perché la tabella regionale stampa 3.017 ma il 17,2% e il totale tornano con 3.107;
+- la percentuale stampata di una provincia non è eseguite/emesse;
+- un Comune del fondo non si trova tra i confini. I Comuni sardi che hanno cambiato codice con le nuove province si abbinano per nome;
+- gli interventi di un Comune non sommano il suo totale.
+
+## I file scritti a mano
+
+- `demolizioni.csv`: la tabella «Il rapporto tra ordinanze ed esecuzioni nelle cinque regioni (2004-2022)» del rapporto Legambiente «Abbatti l'abuso» 2023 (p. 13), come è stampata. La colonna `nota` dice dove non torna, e la pagina la mostra nelle fonti.
+- `province_demolizioni.csv`: le tabelle provinciali dello stesso rapporto, «Le risposte dei Comuni. La classifica su scala provinciale» (p. 12: Comuni e popolazione della provincia) e «Il rapporto tra ordinanze ed esecuzioni su scala provinciale» (p. 14). Crotone c'è con le colonne vuote, perché nessuno dei suoi Comuni ha risposto; per Roma la nota del rapporto dice che il dato del Comune viene da 7 municipi su 15.
+- `ecomostri.json`: i casi. Ognuno ha almeno un atto pubblico tra le fonti (legge, sentenza, resoconto parlamentare, comunicato di un ministero, di una prefettura o di una Regione), e lo stato è quello della fonte più recente, con l'anno nell'etichetta. Le `zone` sono località di OpenStreetMap (cercate con Nominatim) con un raggio indicativo: la carta disegna un cerchio intorno alla località e non segna mai un edificio.
 
 ## Immagine di condivisione
 
-`og-source.html` disegna l'immagine 1200x630 dai dati. Con il server locale avviato sulla radice del sito (porta 8765):
+`../og-image.jpg` è la pagina stessa fotografata a 1200x630. Con il server locale avviato sulla radice del sito (porta 8765):
 
 ```
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
-  --user-data-dir=/tmp/og-chrome --window-size=1200,630 --virtual-time-budget=4000 \
-  --screenshot=/tmp/og.png "http://localhost:8765/ecomostri/pipeline/og-source.html"
+  --user-data-dir=/tmp/og-chrome --window-size=1200,630 --virtual-time-budget=20000 \
+  --use-angle=swiftshader --enable-unsafe-swiftshader \
+  --screenshot=/tmp/og.png "http://localhost:8765/ecomostri/"
 sips -s format jpeg -s formatOptions 82 /tmp/og.png --out ../og-image.jpg
 ```
 
 Dopo ogni nuova immagine va aggiornato il `?v=` di `og:image` e `twitter:image` in `../index.html`.
-
-## Leggere l'indice
-
-È un rapporto tra due flussi dello stesso anno: abitazioni abusive costruite ogni 100 autorizzate. Non è la quota di case abusive sul patrimonio, e può crescere anche quando le case abusive diminuiscono, se i permessi diminuiscono di più. Per questo la pagina mostra accanto la serie delle abitazioni autorizzate, senza moltiplicare le due serie.
