@@ -364,7 +364,7 @@
         h.addEventListener("pointermove", (ev) => {
           const i = +h.dataset.i, r = rows[i];
           svg.querySelectorAll("[data-i]").forEach((p) => { if (p.closest(".hits")) return; p.style.opacity = +p.dataset.i === i ? 1 : 0.4; });
-          tip.innerHTML = `<b>${esc(name(r))}</b><div class="row"><span>Ordinanze emesse</span><b>${fInt(r.em)}</b></div><div class="row"><span>Eseguite</span><b>${fInt(r.es)}</b></div><div class="row"><span>% eseguite</span><b>${f1(r.p)}</b></div><div class="row"><span>Comuni con risposte complete</span><b>${fInt(r.cr)} su ${fInt(r.ci)}</b></div>` + (r.nota ? `<div class="note">${esc(r.nota)}</div>` : "");
+          tip.innerHTML = `<b>${esc(name(r))}</b><div class="row"><span>Ordinanze emesse</span><b>${fInt(r.em)}</b></div><div class="row"><span>Eseguite</span><b>${fInt(r.es)}</b></div><div class="row"><span>% eseguite</span><b>${f1(r.p)}</b></div><div class="row"><span>Risposte complete</span><b>${fInt(r.cr)} Comuni su ${fInt(r.ci)}</b></div>` + (r.nota ? `<div class="note">${esc(r.nota)}</div>` : "");
           tip.classList.add("on");
           const pr = plot.getBoundingClientRect();
           placeTip(tip, plot, ev.clientX - pr.left, ev.clientY - pr.top);

@@ -130,7 +130,7 @@ h1 { font: 650 clamp(34px, 6vw, 52px)/1.06 var(--serif); letter-spacing: -.015em
 .tip .row { display: flex; align-items: center; gap: 7px; justify-content: space-between; }
 .tip .row span { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
 .tip .row i { width: 10px; height: 3px; border-radius: 2px; background: var(--c); }
-.tip .row b { font-variant-numeric: tabular-nums; }
+.tip .row b { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tip .note { margin-top: 4px; color: var(--ink-3); font-size: 12px; }
 .cross { stroke: var(--ink-3); stroke-width: 1; shape-rendering: crispEdges; }
 
