@@ -684,11 +684,38 @@ const revealIO = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
 
-// one module open at a time
+// one module open at a time, sliding: the card grows to its full height (and its topics drop in) or folds back to the title.
+// The height is animated with the Web Animations API from wherever it is, so a second click mid-slide turns it round;
+// with reduced motion the module just opens or closes
 const mods = document.querySelectorAll('.module');
-mods.forEach(m => m.addEventListener('toggle', () => {
-  if (m.open) mods.forEach(o => { if (o !== m) o.open = false; });
-}));
+const stillMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const slide = (d, opening) => {
+  if (stillMotion.matches) { d.open = opening; return; }
+  const from = d.getBoundingClientRect().height;  // read before cancelling, so a reversal starts where it is
+  if (d._anim) d._anim.cancel();
+  d._target = opening;
+  if (opening) d.open = true;
+  const sum = d.querySelector('summary');
+  const to = opening ? d.offsetHeight : sum.offsetHeight + (d.offsetHeight - d.clientHeight);
+  d.style.overflow = 'hidden';
+  const a = d._anim = d.animate({ height: [from + 'px', to + 'px'] }, { duration: opening ? 460 : 340, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  if (opening) d.querySelector('.body').animate(
+    [{ opacity: 0, transform: 'translateY(-12px)' }, { opacity: 1, transform: 'none' }],
+    { duration: 420, delay: 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+  const done = () => { if (d._anim === a) { d._anim = null; d.style.overflow = ''; } };
+  a.onfinish = () => { if (!opening) d.open = false; done(); };
+  a.oncancel = done;
+};
+mods.forEach(m => {
+  m.querySelector('summary').addEventListener('click', e => {
+    e.preventDefault();
+    slide(m, m._anim ? !m._target : !m.open);
+  });
+  // opened any other way too (the lid in the hero, find in page): the others fold away
+  m.addEventListener('toggle', () => {
+    if (m.open) mods.forEach(o => { if (o !== m && o.open && o._target !== false) slide(o, false); });
+  });
+});
 
 // the hero lid: a Moka pot lid seen from above, one facet per topic of the curriculum, one serving of coffee per workshop
 (function () {
@@ -769,7 +796,7 @@ mods.forEach(m => m.addEventListener('toggle', () => {
   };
   const open = mi => {
     const d = modules[mi].el;
-    d.open = true;
+    if (!d.open || d._target === false) slide(d, true);
     d.style.scrollMarginTop = '100px';
     d.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
