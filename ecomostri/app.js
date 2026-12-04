@@ -33,7 +33,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-04h";
+  const V = "2026-12-04i";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420": it-IT drops the dot below 10.000
@@ -41,7 +41,10 @@
   const fEur = (v) => fInt(v) + " euro";
   const fCent = (v) => { const c = Math.round(v * 100); return fInt(Math.floor(c / 100)) + "," + String(c % 100).padStart(2, "0") + " euro"; };
   const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
-  const fDate = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); return m ? `${+m[3]} ${MESI[+m[2] - 1]} ${m[1]}` : s; };
+  const fDate = (s) => {
+    const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(s);
+    return !m ? s : m[3] ? `${+m[3]} ${MESI[+m[2] - 1]} ${m[1]}` : `${MESI[+m[2] - 1]} ${m[1]}`;
+  };
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const phone = matchMedia("(max-width: 760px)");
@@ -64,12 +67,13 @@
 
   if (!window.maplibregl) { $("map-error").hidden = false; return; }
   const get = (u, as) => fetch(u + "?v=" + V).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return as === "text" ? r.text() : r.json(); });
-  let D, GR, GP, GC, E, FI, DEM, PV;
+  let D, GR, GP, GC, E, FI, DEM, PV, DOC;
   try {
-    [D, GR, GP, GC, E, FI, DEM, PV] = await Promise.all([
+    [D, GR, GP, GC, E, FI, DEM, PV, DOC] = await Promise.all([
       get("data/dati.json"), get("data/mappa_regioni.geojson"), get("data/mappa_province.geojson"), get("data/mappa_comuni.geojson"),
       get("data/ecomostri.json"), get("data/fondo_interventi.csv", "text").then(parseCSV), get("data/demolizioni.csv", "text").then(parseCSV),
-      get("data/province_demolizioni.csv", "text").then(parseCSV)
+      get("data/province_demolizioni.csv", "text").then(parseCSV),
+      get("data/demolizioni_punti.geojson").catch((e) => { console.error(e); return { type: "FeatureCollection", features: [] }; })
     ]);
   } catch (e) { console.error(e); $("map-error").hidden = false; return; }
 
@@ -92,6 +96,12 @@
   const MAXEUR = Math.max(...GC.features.map((f) => f.properties.euro));
   const FONDO_ANNI = [...new Set(FI.map((r) => r.data.slice(0, 4)))].sort();
   const CASI = E.casi;
+  // documented demolitions: the ones inside an ecomostro are listed in its card, the others are marks; several at one place are one mark
+  const DOCF = DOC.features.map((f) => f.properties);
+  const DOCBY = Object.fromEntries(DOCF.map((p) => [p.id, p]));
+  const SITES = {};
+  for (const f of DOC.features) if (!f.properties.ecomostro) { const k = f.geometry.coordinates.join(","); (SITES[k] = SITES[k] || []).push(f.properties.id); }
+  const DOCSITES = { type: "FeatureCollection", features: Object.entries(SITES).map(([k, ids]) => ({ type: "Feature", properties: { ids: ids.join(" "), n: ids.length }, geometry: { type: "Point", coordinates: k.split(",").map(Number) } })) };
   // each case is a circle around its locality (from OpenStreetMap); a click flies to the tightest frame its sources allow
   const AREAS = { type: "FeatureCollection", features: CASI.flatMap((c) => c.zone.map((z, zi) => ({ type: "Feature", properties: { id: c.id, nome: z.nome, zi }, geometry: circle(z.lon, z.lat, z.raggio_m) }))) };
   function frameOf(c, zi) {
@@ -113,7 +123,7 @@
     return { type: "Polygon", coordinates: [pts] };
   }
 
-  const state = { layer: "regioni", year: LASTY, sat: false, eco: true, hover: null, sel: null };
+  const state = { layer: "regioni", year: LASTY, sat: false, eco: true, dem: DOCSITES.features.length > 0, hover: null, sel: null };
 
   /* ── map: MapLibre + OpenFreeMap (no key), positron in light mode, dark in dark mode; Esri imagery as a raster layer ── */
   const sys = matchMedia("(prefers-color-scheme: dark)");
@@ -218,6 +228,14 @@
       "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": hiColor(), "circle-stroke-width": 2.5 } });
     map.addLayer({ id: "eco-hit", type: "fill", source: "eco-area", minzoom: 7.5, layout: { visibility: state.eco ? "visible" : "none" }, paint: { "fill-color": "#000000", "fill-opacity": 0.001 } });
     map.addLayer({ id: "eco-area", type: "line", source: "eco-area", minzoom: 7.5, layout: { visibility: state.eco ? "visible" : "none" }, paint: { "line-color": state.sat ? "#FFFFFF" : css("--ink"), "line-width": 1.8, "line-dasharray": [2, 1.6] } });
+    // a hollow ring, like the demolished ecomostri; a little larger where several demolitions share a place
+    map.addSource("dem", { type: "geojson", data: DOCSITES });
+    map.addLayer({ id: "dem-pt", type: "circle", source: "dem", layout: { visibility: state.dem ? "visible" : "none" }, paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["+", 3, ["*", 1.3, ["sqrt", ["-", ["get", "n"], 1]]]], 10, ["+", 5.5, ["*", 2.2, ["sqrt", ["-", ["get", "n"], 1]]]]],
+      "circle-color": state.sat ? "rgba(0,0,0,0.25)" : css("--paper"),
+      "circle-stroke-color": state.sat ? "#FFFFFF" : css("--ink"),
+      "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 1.6, 10, 2.2]
+    } });
     setHi();
   }
 
@@ -250,8 +268,8 @@
     $("map").classList.toggle("sat", on);
     // the colours under the imagery change with it, so the layers are rebuilt from the same state
     if (map.getLayer("sat")) {
-      for (const id of [...new Set(Object.values(LAYERS).flat()), "eco-hit", "eco-area", "sat"]) if (map.getLayer(id)) map.removeLayer(id);
-      for (const s of ["sat", "reg", "prov", "com", "com-pt", "eco-area"]) if (map.getSource(s)) map.removeSource(s);
+      for (const id of [...new Set(Object.values(LAYERS).flat()), "eco-hit", "eco-area", "dem-pt", "sat"]) if (map.getLayer(id)) map.removeLayer(id);
+      for (const s of ["sat", "reg", "prov", "com", "com-pt", "eco-area", "dem"]) if (map.getSource(s)) map.removeSource(s);
       addLayers();
     }
     if (state.sel && state.sel.type === "eco") showEco(state.sel.id, false, state.sel.zi);
@@ -296,8 +314,24 @@
     const cam = map.cameraForBounds(frameOf(c, ec.zi), { padding: pad() });
     return { ...ec, c, close: !!cam && map.getZoom() >= cam.zoom - 0.3 };
   };
+  const pickDem = (point) => {
+    if (!state.dem || !map.getLayer("dem-pt")) return null;
+    const fs = map.queryRenderedFeatures(point, { layers: ["dem-pt"] });
+    return fs.length ? fs[0] : null;
+  };
+  const demWhen = (p) => (p.data_evento ? fDate(p.data) : `comunicato del ${fDate(p.data)}`);
   map.on("mousemove", (e) => {
     if (e.originalEvent.target.closest && e.originalEvent.target.closest(".eco-mk")) return;
+    const dm = pickDem(e.point);
+    if (dm) {
+      const ps = dm.properties.ids.split(" ").map((id) => DOCBY[id]), p = ps[0];
+      if (state.hover) { state.hover = null; setHi(); }
+      map.getCanvas().style.cursor = "pointer";
+      tt.setLngLat(e.lngLat).setHTML(ps.length === 1
+        ? `<b>${esc(p.comune)}</b> (${esc(p.provincia)})${p.localita ? ` · ${esc(p.localita)}` : ""}<br>${esc(p.tipo)}<br><span>${esc(demWhen(p))}</span>`
+        : `<b>${esc(p.comune)}</b> (${esc(p.provincia)})<br>${ps.length} demolizioni documentate<br><span>${esc(ps[0].data.slice(0, 4))}–${esc(ps[ps.length - 1].data.slice(0, 4))}</span>`).addTo(map);
+      return;
+    }
     const ec = pickEco(e.point);
     if (ec) {
       const c = ec.c;
@@ -318,6 +352,8 @@
   });
   map.getCanvas().addEventListener("mouseleave", () => { tt.remove(); state.hover = null; setHi(); });
   map.on("click", (e) => {
+    const dm = pickDem(e.point);
+    if (dm) { tt.remove(); showDem(dm.properties.ids.split(" "), dm.geometry.coordinates); return; }
     const ec = pickEco(e.point);
     if (ec) {
       tt.remove();
@@ -484,6 +520,16 @@
     for (const k in MK) { MK[k].el.setAttribute("aria-pressed", k === id); for (const t of MK[k].tags) t.getElement().setAttribute("aria-pressed", k === id); }
     for (const b of document.querySelectorAll("#eco-list [data-eco]")) b.setAttribute("aria-current", b.dataset.eco === id);
   }
+  if (!DOCF.length) $("dem-box").hidden = true;
+  else {
+    const ys = DOCF.map((q) => +q.data.slice(0, 4)), inEco = DOCF.filter((q) => q.ecomostro).length;
+    $("dem-what").innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dem-ring" cx="8" cy="8" r="5.5"/></svg>${DOCF.length} demolizioni di edifici abusivi dal ${Math.min(...ys)} al ${Math.max(...ys)}, raccontate dal ministero dell'Interno e dalle prefetture${inEco ? `; ${inEco} sono negli ecomostri e stanno nelle loro schede` : ""}. Sono i casi documentati, non tutte le demolizioni. <button type="button" data-open-fonti>Fonti</button>`;
+  }
+  $("dem-on").addEventListener("change", (e) => {
+    state.dem = e.target.checked;
+    if (map.getLayer("dem-pt")) map.setLayoutProperty("dem-pt", "visibility", state.dem ? "visible" : "none");
+    if (!state.dem && state.sel && state.sel.type === "dem") closeDetail();
+  });
   $("eco-on").addEventListener("change", (e) => {
     state.eco = e.target.checked;
     $("map").classList.toggle("eco-off", !state.eco);
@@ -491,6 +537,36 @@
     if (!state.eco && state.sel && state.sel.type === "eco") closeDetail();
   });
 
+  function showDem(ids, at) {
+    const ps = ids.map((id) => DOCBY[id]), p = ps[0];
+    const many = ps.length > 1;
+    const where = ps.every((q) => q.precisione === "localita")
+      ? `Il punto è «${esc(p.luogo)}» in OpenStreetMap, trovato cercando la località nominata dalla fonte: segna il luogo, non l'edificio.`
+      : "La fonte non nomina una località che OpenStreetMap ritrovi nel Comune: il punto è il Comune, non il luogo della demolizione.";
+    openDetail({ type: "dem", id: ids.join(" ") }, `
+      <p class="d-kicker">${many ? `${ps.length} demolizioni documentate` : "Demolizione documentata"}</p>
+      <h2 id="detail-ttl" tabindex="-1">${esc(p.comune)}</h2>
+      <p class="d-place">${esc(p.provincia)}, ${esc(p.regione)}</p>
+      ${ps.map((q) => `<div class="dem-ep">
+        <p class="d-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dem-ring" cx="8" cy="8" r="5.5"/></svg>${esc(demWhen(q))}${q.stato === "avviata" ? " · lavori avviati" : ""}</p>
+        <p class="d-text">${esc(q.tipo)}${q.edifici ? ` · ${q.edifici} ${q.edifici === 1 ? "edificio" : "edifici"}` : ""}${q.localita ? ` · ${esc(q.localita)}` : ""}</p>
+        <blockquote class="d-quote">«${esc(q.citazione)}»</blockquote>
+        <p class="d-from"><a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.fonte)}</a>${q.altre.map((u, i) => ` · <a href="${esc(u)}" target="_blank" rel="noopener">altra fonte${q.altre.length > 1 ? ` ${i + 1}` : ""}</a>`).join("")}</p>
+      </div>`).join("")}
+      <p class="d-note">${where}</p>
+      <p class="d-note">Dai comunicati del ministero dell'Interno e delle prefetture: sono le demolizioni documentate, non tutte quelle eseguite. <button type="button" class="linklike" data-open-fonti>Fonti</button></p>`);
+    if (at) {
+      const z = ps.every((q) => q.precisione === "localita") ? 15 : 12;
+      if (map.getZoom() < z - 0.5) map.flyTo({ center: at, zoom: z, padding: pad(), duration: reduce.matches ? 0 : 1800, essential: true });
+    }
+    $("detail-ttl").focus({ preventScroll: true });
+  }
+  function demList(c) {
+    const ps = DOCF.filter((q) => q.ecomostro === c.id);
+    if (!ps.length) return "";
+    return `<h3 class="d-h">Demolizioni documentate</h3>
+      <ul class="d-dem">${ps.map((q) => `<li><b>${esc(demWhen(q))}</b>${q.stato === "avviata" ? " · lavori avviati" : ""} · ${esc(q.tipo)}${q.edifici ? `, ${q.edifici} ${q.edifici === 1 ? "edificio" : "edifici"}` : ""}. <a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.fonte)}</a></li>`).join("")}</ul>`;
+  }
   function flyToCase(c, zi) {
     const p = pad();
     map.fitBounds(frameOf(c, zi), { padding: { ...p, top: p.top + 30 }, maxZoom: 17.5, duration: reduce.matches ? 0 : 2200, essential: true });
@@ -507,6 +583,7 @@
       <p class="d-text">${esc(c.testo)}</p>
       <button type="button" class="d-btn" id="eco-sat">${state.sat ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Torna alla mappa` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg>Guarda dal satellite`}</button>
       <p class="d-note">${esc(c.dove)} Le immagini satellitari non sono datate: dove si è demolito, la foto può mostrare il lotto vuoto oppure com'era prima.</p>
+      ${demList(c)}
       <h3 class="d-h">Fonti</h3>
       <ol class="d-src">${c.fonti.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titolo)}</a></li>`).join("")}</ol>`);
     $("eco-sat").addEventListener("click", () => { const on = !state.sat; setSat(on); if (on) flyToCase(c, zi); });
