@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="app.css?v=2026-12-05g">
+<link rel="stylesheet" href="app.css?v=2026-12-05h">
 </head>
 <body>
 
@@ -168,8 +168,9 @@
         <a href="data/fondo_comuni.csv" download>Fondo, Comuni, CSV</a>
         <a href="data/demolizioni_documentate.csv" download>Demolizioni documentate, CSV</a>
         <a href="data/ecomostri.json" download>Ecomostri, JSON</a>
+        <a href="data/ecomostri_citazioni.csv" download>Ecomostri, citazioni dalle fonti, CSV</a>
       </div>
-      <p>Gli script che scaricano e controllano i dati sono nella cartella <a href="pipeline/README.md">pipeline</a>: <a href="pipeline/build_data.py">build_data.py</a> per l'Istat, <a href="pipeline/build_fondo.py">build_fondo.py</a> per i decreti del ministero, <a href="pipeline/check_abbatti.py">check_abbatti.py</a> per le tabelle e le citazioni di Legambiente contro il PDF, <a href="pipeline/build_map.py">build_map.py</a> per i confini e per i conti delle province contro le regioni e dei capoluoghi contro le province. Per segnalare un errore o un caso da aggiungere, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
+      <p>Gli script che scaricano e controllano i dati sono nella cartella <a href="pipeline/README.md">pipeline</a>: <a href="pipeline/build_data.py">build_data.py</a> per l'Istat, <a href="pipeline/build_fondo.py">build_fondo.py</a> per i decreti del ministero, <a href="pipeline/check_abbatti.py">check_abbatti.py</a> per le tabelle e le citazioni di Legambiente contro il PDF, <a href="pipeline/build_map.py">build_map.py</a> per i confini e per i conti delle province contro le regioni e dei capoluoghi contro le province, <a href="pipeline/check_ecomostri.py">check_ecomostri.py</a> per le schede degli ecomostri contro le citazioni delle fonti. Per segnalare un errore o un caso da aggiungere, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
     </section>
 
     <section class="author">
@@ -180,6 +181,6 @@
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="app.js?v=2026-12-05g"></script>
+<script src="app.js?v=2026-12-05h"></script>
 </body>
 </html>
