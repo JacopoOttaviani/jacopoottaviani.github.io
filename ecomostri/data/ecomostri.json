@@ -1,6 +1,6 @@
 {
   "aggiornato": "2026-12-05",
-  "nota": "Casi scelti tra quelli per cui un atto pubblico consultabile (legge, sentenza, resoconto parlamentare, comunicato di un ministero, di una prefettura, di una Regione o di un Comune) dice l'edificio abusivo, ne dà lo stato e la località. Lo stato è quello documentato dalla fonte più recente, con l'anno: «demolizione ordinata» vuol dire che un giudice ha confermato l'ordine di demolire, non che le fonti dicano se è stato eseguito. Ogni anno e ogni cifra delle schede viene da un passo citato alla lettera in ecomostri_citazioni.csv, che lo script check_ecomostri.py confronta con la pagina della fonte. Ogni caso è un cerchio intorno alla sua località in OpenStreetMap; un clic sul cerchio avvicina la carta quanto le fonti consentono: all'area dell'edificio dove un oggetto di OpenStreetMap la identifica, altrimenti alla località. Ogni scheda dice come è stata scelta l'inquadratura. Le case dei privati non sono indicate una per una.",
+  "nota": "Casi scelti tra quelli per cui un atto pubblico consultabile (legge, sentenza, resoconto parlamentare, comunicato di un ministero, di una prefettura, di una Regione o di un Comune) dice l'edificio abusivo, ne dà lo stato e il luogo. Lo stato è quello documentato dalla fonte più recente, con l'anno: «demolizione ordinata» vuol dire che un giudice ha confermato l'ordine di demolire, non che le fonti dicano se è stato eseguito. Ogni anno e ogni cifra delle schede viene da un passo citato alla lettera in ecomostri_citazioni.csv, che lo script check_ecomostri.py confronta con la pagina della fonte. Ogni caso è un cerchio intorno alla sua località in OpenStreetMap; dove OpenStreetMap non ha il luogo che le fonti nominano (Ardea, Randazzo), il cerchio è intorno al centro del Comune e lo racchiude tutto, senza indicare dove sia l'edificio; un clic sul cerchio avvicina la carta quanto le fonti consentono: all'area dell'edificio dove un oggetto di OpenStreetMap la identifica, altrimenti alla località. Ogni scheda dice come è stata scelta l'inquadratura. Le due pagine del Comune di Ardea non sono più in rete: le fonti sono le loro copie nell'Internet Archive. Le case dei privati non sono indicate una per una.",
   "stati": {
     "abbattuto": "Abbattuto",
     "in corso": "Demolizioni avviate",
@@ -102,6 +102,25 @@
       "fonti": [
         { "titolo": "Roma Capitale, 21 novembre 2018", "url": "https://www.comune.roma.it/web/it/notizia.page?contentId=NWS200478" },
         { "titolo": "Roma Capitale, 7 marzo 2020", "url": "https://www.comune.roma.it/web/it/notizia.page?contentId=NWS545321" }
+      ]
+    },
+    {
+      "id": "lido-salzare",
+      "nome": "Il complesso Lido delle Salzare",
+      "comune": "Ardea",
+      "provincia": "RM",
+      "lat": 41.6113,
+      "lon": 12.5529,
+      "zone": [
+        { "nome": "Comune di Ardea", "lat": 41.6113, "lon": 12.5529, "raggio_m": 9700, "inquadra": [12.4872, 41.534, 12.6339, 41.6922] }
+      ],
+      "dove": "Le pagine del Comune nominano il complesso «Lido le Salzare», ma OpenStreetMap non ha la località: con quel nome segna solo una strada e un condominio. Il cerchio è intorno al centro del Comune e lo racchiude tutto; non indica il luogo del complesso.",
+      "stato": "in corso",
+      "etichetta": "Tre palazzine su quattro abbattute entro il 2018",
+      "testo": "Ad Ardea il complesso residenziale «Lido le Salzare» era stato costruito con una concessione edilizia regolare; «solo più tardi», scrive il Comune, ci si accorse che l'area era sotto un vincolo archeologico che la rendeva del tutto inedificabile. Nel 1997 la licenza fu annullata e fu ordinata la demolizione. Il Comune ha acquisito le prime quattro palazzine, quelle sull'area protetta: nel 2015 ha cominciato ad abbatterne una parte, una decina di appartamenti del corpo centrale, e nel 2018 ne dava tre abbattute, con la quarta «in attesa di demolizione totale». Alle altre tre palazzine, fuori dall'area vincolata, il Comune offriva ai proprietari di regolarizzarle pagando una sanzione.",
+      "fonti": [
+        { "titolo": "Comune di Ardea, 3 febbraio 2015 (copia d'archivio)", "url": "https://web.archive.org/web/20220813182933/https://comune.ardea.rm.it/notizie/ardea-demolizione-alle-salzare-per-appartamenti-corpo-centrale-complesso/" },
+        { "titolo": "Comune di Ardea, 25 maggio 2018 (copia d'archivio)", "url": "https://web.archive.org/web/20250515222328/https://comune.ardea.rm.it/notizie/ardea-savarese-agiamo-su-lido-delle-salzare-per-risolvere-questione-licenza-annullata/" }
       ]
     },
     {
@@ -278,6 +297,24 @@
       "fonti": [
         { "titolo": "Consiglio di Stato, sentenza 8873/2022", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=cds&nrg=202005545&nomeFile=202208873_11.html&subDir=Provvedimenti" },
         { "titolo": "Consiglio di Stato, sentenza 5504/2024", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=cds&nrg=202304202&nomeFile=202405504_11.html&subDir=Provvedimenti" }
+      ]
+    },
+    {
+      "id": "murazzorotto",
+      "nome": "L'ecomostro di Murazzorotto",
+      "comune": "Randazzo",
+      "provincia": "CT",
+      "lat": 37.8779,
+      "lon": 14.9359,
+      "zone": [
+        { "nome": "Comune di Randazzo", "lat": 37.8779, "lon": 14.9359, "raggio_m": 28700, "inquadra": [14.7058, 37.6813, 15.023, 37.9609] }
+      ],
+      "dove": "Il Comune lo colloca a Murazzorotto, con il nome di una strada che qui non si riporta; OpenStreetMap non ha la località. Il cerchio è intorno al centro del Comune e lo racchiude tutto; non indica il luogo dell'edificio.",
+      "stato": "in corso",
+      "etichetta": "Demolizione avviata nel 2026",
+      "testo": "Il Comune di Randazzo chiama «ecomostro» e «un simbolo di abusivismo» un edificio a Murazzorotto, che abbatte, scrive, «dopo 40 anni». Nel marzo 2026 la Commissione straordinaria che amministra il Comune ne ha avviato la demolizione, «a tutela del territorio e del patrimonio pubblico», con il supporto del ministero dell'Interno, della Prefettura di Catania e delle forze dell'ordine. La pagina del Comune non dice quanto sia grande l'edificio, e non ne abbiamo trovata una che dica finita la demolizione.",
+      "fonti": [
+        { "titolo": "Comune di Randazzo, 3 marzo 2026", "url": "https://www.comune.randazzo.ct.it/novita/notizie/novita_188.html" }
       ]
     },
     {
