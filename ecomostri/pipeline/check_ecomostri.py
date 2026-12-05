@@ -21,7 +21,8 @@ Si ferma se:
     (la data); e un anno del titolo di una fonte non è nella sua pagina;
   - un testo, una zona, il campo `dove` o una citazione contiene un indirizzo (via, piazza... con il
     numero civico) o il cognome di un privato che le fonti nominano (elenco COGNOMI);
-  - una zona non ha nome, coordinate e raggio, o la sua inquadratura non la contiene.
+  - una zona non ha nome, coordinate e raggio (o, se è tutto un Comune, il suo riquadro), o la sua
+    inquadratura non la contiene.
 
 Uso:  python3 check_ecomostri.py [--cache DIR]
 Libreria standard, più PyMuPDF per i PDF. Il sito del Senato risponde agli script con una verifica
@@ -158,8 +159,9 @@ def main():
         for z in c.get("zone", []):
             if ADDRESS.search(z.get("nome", "")):
                 errors.append("%s: un indirizzo nella zona %r" % (cid, z.get("nome")))
+            # una zona di tutto un Comune (la località non è in OpenStreetMap) non ha cerchio, ma il riquadro del Comune
             if not (z.get("nome") and isinstance(z.get("lat"), (int, float)) and isinstance(z.get("lon"), (int, float))
-                    and isinstance(z.get("raggio_m"), (int, float)) and z["raggio_m"] > 0):
+                    and (z.get("inquadra") if z.get("comune") else isinstance(z.get("raggio_m"), (int, float)) and z["raggio_m"] > 0)):
                 errors.append("%s: zona incompleta %r" % (cid, z.get("nome")))
                 continue
             box = z.get("inquadra")

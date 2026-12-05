@@ -34,7 +34,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-05j";
+  const V = "2026-12-05k";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420": it-IT drops the dot below 10.000
@@ -162,8 +162,9 @@
   const SITES = {};
   for (const f of DOC.features) if (!f.properties.ecomostro) { const k = f.geometry.coordinates.join(","); (SITES[k] = SITES[k] || []).push(f.properties.id); }
   const DOCSITES = { type: "FeatureCollection", features: Object.entries(SITES).map(([k, ids]) => ({ type: "Feature", properties: { ids: ids.join(" "), n: ids.length }, geometry: { type: "Point", coordinates: k.split(",").map(Number) } })) };
-  // each case is a circle around its locality (from OpenStreetMap); a click flies to the tightest frame its sources allow
-  const AREAS = { type: "FeatureCollection", features: CASI.flatMap((c) => c.zone.map((z, zi) => ({ type: "Feature", properties: { id: c.id, nome: z.nome, zi }, geometry: circle(z.lon, z.lat, z.raggio_m) }))) };
+  // each case is a circle around its locality (from OpenStreetMap); a click flies to the tightest frame its sources allow.
+  // A case placed only by its Comune (the locality is not in OpenStreetMap) gets no circle: a click frames the whole Comune
+  const AREAS = { type: "FeatureCollection", features: CASI.flatMap((c) => c.zone.flatMap((z, zi) => z.comune ? [] : [{ type: "Feature", properties: { id: c.id, nome: z.nome, zi }, geometry: circle(z.lon, z.lat, z.raggio_m) }])) };
   function frameOf(c, zi) {
     const box = (z) => {
       if (z.inquadra) return z.inquadra;
@@ -637,7 +638,7 @@
   const MK = {};
   for (const c of CASI) {
     const el = document.createElement("button");
-    el.type = "button"; el.className = c.zone.length > 1 ? "eco-mk multi" : "eco-mk"; el.dataset.eco = c.id;
+    el.type = "button"; el.className = c.zone.length > 1 ? "eco-mk multi" : c.zone.every((z) => z.comune) ? "eco-mk at-comune" : "eco-mk"; el.dataset.eco = c.id;
     el.setAttribute("aria-label", `${c.nome}, ${c.comune}: ${c.etichetta}`); el.setAttribute("aria-pressed", "false");
     el.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><rect class="ring" x="-2.5" y="-2.5" width="21" height="21"/>${SHAPE[c.stato] || SHAPE["in giudizio"]}</svg><span class="lbl">${esc(c.nome)}</span>`;
     el.addEventListener("click", (e) => { e.stopPropagation(); showEco(c.id, true); });
@@ -645,6 +646,7 @@
     MK[c.id] = { el, c, m: new maplibregl.Marker({ element: el }).setLngLat([c.lon, c.lat]).addTo(map), tags: [] };
     // close in, the sign leaves the centre: a tag on the top of each circle names it
     c.zone.forEach((z, zi) => {
+      if (z.comune) return;   // no circle, no tag: the sign itself stays in view
       const t = document.createElement("button");
       t.type = "button"; t.className = c.zone.length > 1 ? "eco-tag multi" : "eco-tag"; t.dataset.eco = c.id;
       t.innerHTML = `${shape(c.stato)}<span>${esc(c.zone.length > 1 ? z.nome : c.nome)}</span>`;
