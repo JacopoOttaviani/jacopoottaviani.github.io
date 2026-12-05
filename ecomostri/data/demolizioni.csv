@@ -1,7 +1,7 @@
-regione,comuni_interpellati,comuni_risposte_complete,ordinanze_emesse,ordinanze_eseguite,percentuale_eseguite,nota
-Sicilia,391,154,18409,3543,19.2,
-Lazio,378,98,18090,3017,17.2,"Il rapporto stampa 3.017 eseguite e il 17,2%: 3.017 su 18.090 fa 16,7%. Il 17,2% e il totale di 10.808 tornano con 3.107, che è anche la somma delle cinque province del Lazio nella tabella provinciale (p. 14)"
-Campania,550,110,23635,3107,13.1,
-Puglia,257,69,4420,453,10.2,
-Calabria,404,54,6197,598,9.6,
-Totale,1980,485,70751,10808,15.3,"Totale come pubblicato: le cinque righe sommano 10.718 eseguite (15,1%)"
+regione,comuni_interpellati,comuni_risposte_complete,ordinanze_emesse,ordinanze_eseguite,percentuale_eseguite,trascritti,percentuale_trascritti,pratiche_prefetto,percentuale_pratiche,nota
+Sicilia,391,154,18409,3543,19.2,2292,12.5,579,3.1,
+Lazio,378,98,18090,3017,17.2,917,5.1,615,3.4,"Il rapporto stampa 3.017 eseguite e il 17,2%: 3.017 su 18.090 fa 16,7%. Il 17,2% e il totale di 10.808 tornano con 3.107, che è anche la somma delle cinque province del Lazio nella tabella provinciale (p. 14)"
+Campania,550,110,23635,3107,13.1,625,2.6,107,0.5,
+Puglia,257,69,4420,453,10.2,68,1.5,108,2.4,
+Calabria,404,54,6197,598,9.6,75,1.2,84,1.4,
+Totale,1980,485,70751,10808,15.3,3977,5.6,1493,2.1,"Totale come pubblicato: le cinque righe sommano 10.718 eseguite (15,1%)"

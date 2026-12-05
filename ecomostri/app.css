@@ -117,6 +117,13 @@ button { font: inherit; color: inherit; }
 .tabs button + button { border-left: 1px solid var(--ink); }
 .tabs button:hover { background: var(--paper-2); }
 .tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+/* the province layer's three figures: lighter than the tabs above, one at a time */
+.pm { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; }
+.pm[hidden] { display: none; }
+.pm button { padding: 6px 2px 5px; border: 0; border-bottom: 2px solid var(--rule); background: none; font: 600 12.5px/1.1 var(--head); letter-spacing: .02em; color: var(--ink-2); cursor: pointer; }
+.pm button:hover { color: var(--ink); border-bottom-color: var(--ink-3); }
+.pm button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--red); }
+.pm + .what { margin-top: 10px; }
 
 .layer { padding-top: 11px; }
 .what { font: 600 14px/1.35 var(--sans); }
@@ -141,6 +148,8 @@ button { font: inherit; color: inherit; }
 .lg-extra span { display: inline-flex; align-items: center; gap: 6px; }
 .lg-extra i { width: 14px; height: 10px; flex: none; }
 .lg-extra .out { border: 1px solid var(--ink-3); background: transparent; }
+.lg-extra .capo { width: 12px; height: 12px; border-radius: 50%; background: var(--p3); border: 2px solid var(--paper); box-shadow: 0 0 0 1.5px var(--ink); }
+.lg-extra .capo.nd { background: var(--nodata); }
 .lg-circles { display: flex; align-items: flex-end; gap: 14px; }
 .lg-circles span { display: flex; flex-direction: column; align-items: center; gap: 4px; font: 500 11.5px/1 var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .lg-circles i { display: block; border-radius: 50%; background: color-mix(in srgb, var(--fondo) 80%, transparent); border: 1px solid var(--paper); box-shadow: 0 0 0 1px var(--fondo); }

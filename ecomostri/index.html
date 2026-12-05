@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="app.css?v=2026-12-05d">
+<link rel="stylesheet" href="app.css?v=2026-12-05g">
 </head>
 <body>
 
@@ -70,6 +70,11 @@
         <button type="button" role="tab" id="tab-comuni" data-layer="comuni" aria-selected="false" aria-controls="layer" tabindex="-1">Comuni</button>
       </div>
       <div class="layer" id="layer" role="tabpanel" aria-labelledby="tab-regioni">
+        <div class="pm" id="pm" role="group" aria-label="Dato delle province" hidden>
+          <button type="button" data-pm="pct" aria-pressed="true" title="Ordinanze di demolizione eseguite">Eseguite</button>
+          <button type="button" data-pm="pct_tr" aria-pressed="false" title="Immobili abusivi trascritti al patrimonio del Comune">Trascritti</button>
+          <button type="button" data-pm="pct_pr" aria-pressed="false" title="Pratiche trasmesse al prefetto">Al prefetto</button>
+        </div>
         <p class="what" id="what"></p>
         <div class="years" id="years" hidden>
           <button type="button" class="play" id="play" aria-pressed="false" aria-label="Fai scorrere gli anni" title="Fai scorrere gli anni"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
@@ -120,7 +125,9 @@
 
     <section>
       <h3>Province</h3>
-      <p>Legambiente, <a href="https://www.legambiente.it/wp-content/uploads/2023/10/Abbatti-Abuso_report2023.pdf">Abbatti l'abuso, rapporto 2023</a>, tabelle provinciali alle pagine 12 e 14: ordinanze di demolizione emesse ed eseguite dal 2004 al 2022, su dati forniti dai Comuni di Campania, Calabria, Lazio, Puglia e Sicilia. È un monitoraggio civico, non una statistica ufficiale: conta solo i Comuni che hanno risposto in modo completo, che non sono un campione casuale. Fuori da queste cinque regioni l'indagine non c'è.</p>
+      <p>Legambiente, <a href="https://www.legambiente.it/wp-content/uploads/2023/10/Abbatti-Abuso_report2023.pdf">Abbatti l'abuso, rapporto 2023</a>, su dati forniti dai Comuni di Campania, Calabria, Lazio, Puglia e Sicilia. È un monitoraggio civico, non una statistica ufficiale: conta solo i Comuni che hanno risposto in modo completo, che non sono un campione casuale. Fuori da queste cinque regioni l'indagine non c'è.</p>
+      <p>Le province hanno tre dati, dalle tabelle provinciali del rapporto: le ordinanze di demolizione emesse ed eseguite dal 2004 al 2022 (pagine 12 e 14); gli immobili abusivi trascritti al patrimonio del Comune nello stesso periodo (pagina 18), perché un'ordinanza non eseguita entro 90 giorni porta l'immobile al Comune e l'accertamento è il titolo per trascriverlo nei registri immobiliari (DPR 380/2001, articolo 31, commi 3 e 4); le pratiche delle ordinanze non eseguite che i Comuni hanno trasmesso al prefetto da settembre 2020 al 2022, come prevede la legge 120/2020, articolo 10-bis (pagina 20). Le ultime due sono in percentuale delle ordinanze emesse dal 2004 al 2022, come le calcola il rapporto. Le tabelle delle pratiche al prefetto vengono dai questionari del 2021 e del 2023, le altre uniscono anche quello del 2018. Uno script rilegge nel PDF i numeri delle tabelle alle pagine 14, 15 e dalla 17 alla 21 e le frasi citate, un altro controlla che le province di ogni regione sommino le tabelle regionali (pagine 13, 17 e 19); dove non tornano, lo dicono le note qui sotto.</p>
+      <p>I cerchi sono i 14 Comuni capoluogo che hanno risposto, dalle tabelle alle pagine 15, 19 e 21; dove la tabella lascia vuota la casella, la carta dice che il dato manca. La scheda di ogni capoluogo cita le frasi del rapporto che lo nominano, alla lettera; sei capoluoghi sono solo nelle tabelle. Il cerchio sta nel Comune, non in un luogo preciso. Sono numeri diversi da quelli della scheda Comuni: lì ci sono i soldi che il ministero ha assegnato per demolire, qui le ordinanze che il Comune ha dichiarato di aver eseguito.</p>
       <ul class="notes" id="notes-prov"></ul>
     </section>
 
@@ -155,12 +162,14 @@
         <a href="data/permessi.csv" download>Permessi di costruire, Italia, CSV</a>
         <a href="data/province_demolizioni.csv" download>Demolizioni per provincia, CSV</a>
         <a href="data/demolizioni.csv" download>Demolizioni per regione, CSV</a>
+        <a href="data/capoluoghi_demolizioni.csv" download>Demolizioni nei capoluoghi, CSV</a>
+        <a href="data/capoluoghi_citazioni.csv" download>Il rapporto sui capoluoghi, citazioni, CSV</a>
         <a href="data/fondo_interventi.csv" download>Fondo, interventi, CSV</a>
         <a href="data/fondo_comuni.csv" download>Fondo, Comuni, CSV</a>
         <a href="data/demolizioni_documentate.csv" download>Demolizioni documentate, CSV</a>
         <a href="data/ecomostri.json" download>Ecomostri, JSON</a>
       </div>
-      <p>Gli script che scaricano e controllano i dati sono nella cartella <a href="pipeline/README.md">pipeline</a>: <a href="pipeline/build_data.py">build_data.py</a> per l'Istat, <a href="pipeline/build_fondo.py">build_fondo.py</a> per i decreti del ministero, <a href="pipeline/build_map.py">build_map.py</a> per i confini e per i conti delle province contro le regioni. Per segnalare un errore o un caso da aggiungere, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
+      <p>Gli script che scaricano e controllano i dati sono nella cartella <a href="pipeline/README.md">pipeline</a>: <a href="pipeline/build_data.py">build_data.py</a> per l'Istat, <a href="pipeline/build_fondo.py">build_fondo.py</a> per i decreti del ministero, <a href="pipeline/check_abbatti.py">check_abbatti.py</a> per le tabelle e le citazioni di Legambiente contro il PDF, <a href="pipeline/build_map.py">build_map.py</a> per i confini e per i conti delle province contro le regioni e dei capoluoghi contro le province. Per segnalare un errore o un caso da aggiungere, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
     </section>
 
     <section class="author">
@@ -171,6 +180,6 @@
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="app.js?v=2026-12-05d"></script>
+<script src="app.js?v=2026-12-05g"></script>
 </body>
 </html>

@@ -1,0 +1,15 @@
+regione,comune,sigla,popolazione,ordinanze_emesse,cittadini_per_ordinanza,ordinanze_eseguite,percentuale_eseguite,trascritti,percentuale_trascritti,pratiche_prefetto,percentuale_pratiche,pagine,nota
+Campania,Avellino,AV,52198,1016,51.4,400,39.4,1,0.1,0,0.0,"15, 19, 21",
+Sicilia,Ragusa,RG,73159,111,659.1,31,27.9,8,7.2,0,0.0,"15, 19, 21",
+Lazio,Viterbo,VT,65949,244,270.3,63,25.8,0,0.0,0,0.0,"15, 19, 21",
+Sicilia,Enna,EN,25512,252,101.2,55,21.8,,,0,0.0,"15, 19, 21",
+Lazio,Frosinone,FR,43417,774,56.1,145,18.7,0,0.0,0,0.0,"15, 19, 21",
+Campania,Salerno,SA,127186,1524,83.5,208,13.6,,,,,"15, 19, 21",
+Lazio,Roma,RM,1217075,2676,454.8,323,12.1,138,5.2,2,0.1,"15, 19, 21","Il dato del Comune di Roma è stato fornito da 7 municipi su 15. La tabella delle pratiche al prefetto (p. 21), che viene dai questionari 2021 e 2023, stampa 1.045.185 abitanti invece di 1.217.075"
+Sicilia,Caltanissetta,CL,58532,436,134.2,24,5.5,0,0.0,0,0.0,"15, 19, 21",
+Sicilia,Messina,ME,218786,1950,112.2,105,5.4,,,0,0.0,"15, 19, 21",
+Puglia,Taranto,TA,188098,620,303.4,18,2.9,,,,,"15, 19, 21",
+Calabria,Vibo Valentia,VV,31092,460,67.6,6,1.3,0,0.0,,,"15, 19, 21",
+Calabria,Catanzaro,CZ,84670,442,191.6,3,0.7,43,9.7,,,"15, 19, 21",
+Puglia,Brindisi,BR,82694,409,202.2,1,0.2,0,0.0,0,0.0,"15, 19, 21",
+Campania,Benevento,BN,56201,15,3746.7,0,0.0,1,6.7,0,0.0,"15, 19, 21",

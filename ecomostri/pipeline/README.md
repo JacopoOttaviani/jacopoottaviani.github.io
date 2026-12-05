@@ -5,7 +5,7 @@ La pagina `../index.html` (jacopoottaviani.com/ecomostri) è una carta a tutto s
 | Strato | File letti dalla pagina | Da dove vengono |
 |---|---|---|
 | Regioni | `dati.json`, `mappa_regioni.geojson` | `build_data.py` (Istat) e `build_map.py` (confini) |
-| Province | `province_demolizioni.csv`, `demolizioni.csv`, `mappa_province.geojson` | trascritti a mano dal rapporto Legambiente; confini da `build_map.py` |
+| Province | `province_demolizioni.csv`, `demolizioni.csv`, `mappa_province.geojson`, `mappa_capoluoghi.geojson` | trascritti a mano dal rapporto Legambiente (anche `capoluoghi_demolizioni.csv` e `capoluoghi_citazioni.csv`) e riletti nel PDF da `check_abbatti.py` (pp. 14, 15 e 17-21; le pp. 12 e 13 no); confini e punti dei capoluoghi da `build_map.py` |
 | Comuni | `fondo_interventi.csv`, `mappa_comuni.geojson` | `build_fondo.py` (decreti del MIT) e `build_map.py` |
 | Demolizioni documentate | `demolizioni_punti.geojson` | `demolizioni_documentate.csv`, scritto a mano dai comunicati del ministero dell'Interno e delle prefetture; posizioni da `build_demolizioni.py` |
 | Ecomostri | `ecomostri.json` | scritto a mano |
@@ -17,11 +17,12 @@ La pagina `../index.html` (jacopoottaviani.com/ecomostri) è una carta a tutto s
 ```
 python3 build_data.py --cache /percorso/della/cache
 python3 build_fondo.py --cache /percorso/della/cache
+python3 check_abbatti.py --cache /percorso/della/cache
 python3 build_map.py --cache /percorso/della/cache
 python3 build_demolizioni.py --cache /percorso/della/cache
 ```
 
-Usano solo la libreria standard, tranne `build_fondo.py`, che legge i PDF con PyMuPDF. `build_map.py` va lanciato dopo `build_data.py` e `build_fondo.py`, perché legge i loro file; `build_demolizioni.py` usa i confini dei Comuni che `build_map.py` tiene in cache.
+Usano solo la libreria standard, tranne `build_fondo.py` e `check_abbatti.py`, che leggono i PDF con PyMuPDF. `build_map.py` va lanciato dopo `build_data.py` e `build_fondo.py`, perché legge i loro file; `build_demolizioni.py` usa i confini dei Comuni che `build_map.py` tiene in cache.
 
 ### build_data.py: la stima dell'Istat
 
@@ -44,12 +45,24 @@ Legge gli allegati dei decreti del ministero delle Infrastrutture che assegnano 
 
 Scrive `fondo_interventi.csv`, un intervento per riga con il decreto e il link alla sua pagina, e `fondo_comuni.csv`, i totali per Comune. Nei file e sulla carta non ci sono indirizzi.
 
+### check_abbatti.py: le tabelle di Legambiente rilette nel PDF
+
+Scarica il rapporto «Abbatti l'abuso» 2023 (legambiente.it) e confronta con il testo delle sue tabelle i file trascritti a mano: le regioni (immobili trascritti p. 17, pratiche al prefetto p. 19), le province (esecuzioni p. 14, trascrizioni p. 18, pratiche p. 20), i capoluoghi (pp. 15, 19 e 21) e le citazioni. Nel PDF ogni casella è una riga di testo e le caselle vuote mancano, quindi una riga comincia con la regione e il nome e prende i numeri che seguono. Si ferma se:
+
+- un numero non è quello stampato, o una casella vuota nel PDF è piena nel file, o il contrario (uno zero non è una casella vuota);
+- una tabella ha una provincia o un capoluogo in più o in meno del file, o la regione è un'altra;
+- una citazione di `capoluoghi_citazioni.csv` non si trova alla lettera nella sua pagina (i tagli segnati con « […] »), o non nomina il suo Comune.
+
+Due righe stampano un'altra popolazione, perché vengono dai soli questionari del 2021 e del 2023: Roma nelle pratiche al prefetto, 1.637.841 abitanti per la provincia (p. 20) e 1.045.185 per il Comune (p. 21). Lo script le controlla contro quei numeri; nei file c'è la popolazione delle altre tabelle, e la nota lo dice.
+
 ### build_map.py: i confini e i conti delle province
 
 Scarica i confini Istat di regioni, province e Comuni da openpolis/geojson-italy (CC BY 4.0), li semplifica con Douglas-Peucker e scrive i tre `mappa_*.geojson` in coordinate geografiche. Si ferma se:
 
 - per ogni regione, le province di `province_demolizioni.csv` non sommano i Comuni interpellati, le risposte e le ordinanze emesse ed eseguite della tabella regionale in `demolizioni.csv`. Per il Lazio le eseguite si controllano contro 3.107, perché la tabella regionale stampa 3.017 ma il 17,2% e il totale tornano con 3.107;
 - la percentuale stampata di una provincia non è eseguite/emesse;
+- gli immobili trascritti e le pratiche al prefetto delle province non sommano quelli della regione (pp. 17 e 19), o una loro percentuale, di una provincia o di una regione, non è il numero diviso le ordinanze emesse. Fa eccezione la riga di Roma per le pratiche al prefetto, che ha la nota (`nota_pratiche`): il rapporto stampa 5,0% dove 494 su 9.651 fa 5,1%;
+- per un capoluogo, una percentuale o i cittadini per ordinanza non tornano con i numeri della riga, o un numero (abitanti, emesse, eseguite, trascritti, pratiche) supera quello della sua provincia (a p. 14 il rapporto scrive che il dato provinciale di Benevento non comprende il capoluogo, che è a zero: il controllo regge anche così); o il Comune non si trova una sola volta nella sua provincia tra i confini Istat. Il punto è il baricentro del Comune, come per il fondo;
 - un Comune del fondo non si trova tra i confini. I Comuni sardi che hanno cambiato codice con le nuove province si abbinano per nome;
 - gli interventi di un Comune non sommano il suo totale.
 
@@ -67,8 +80,10 @@ La località nominata dalla fonte si cerca in OpenStreetMap con Nominatim (una r
 
 ## I file scritti a mano
 
-- `demolizioni.csv`: la tabella «Il rapporto tra ordinanze ed esecuzioni nelle cinque regioni (2004-2022)» del rapporto Legambiente «Abbatti l'abuso» 2023 (p. 13), come è stampata. La colonna `nota` dice dove non torna, e la pagina la mostra nelle fonti.
-- `province_demolizioni.csv`: le tabelle provinciali dello stesso rapporto, «Le risposte dei Comuni. La classifica su scala provinciale» (p. 12: Comuni e popolazione della provincia) e «Il rapporto tra ordinanze ed esecuzioni su scala provinciale» (p. 14). Crotone c'è con le colonne vuote, perché nessuno dei suoi Comuni ha risposto; per Roma la nota del rapporto dice che il dato del Comune viene da 7 municipi su 15.
+- `demolizioni.csv`: la tabella «Il rapporto tra ordinanze ed esecuzioni nelle cinque regioni (2004-2022)» del rapporto Legambiente «Abbatti l'abuso» 2023 (p. 13), come è stampata, con gli immobili trascritti (p. 17, «Le trascrizioni nel patrimonio immobiliare dei Comuni») e le pratiche al prefetto (p. 19, «Le pratiche trasmesse alle prefetture ex L.120/2020») di ogni regione. La colonna `nota` dice dove non torna, e la pagina la mostra nelle fonti.
+- `province_demolizioni.csv`: le tabelle provinciali dello stesso rapporto, «Le risposte dei Comuni. La classifica su scala provinciale» (p. 12: Comuni e popolazione della provincia), «Il rapporto tra ordinanze ed esecuzioni su scala provinciale» (p. 14), «Le trascrizioni nel patrimonio immobiliare dei Comuni su scala provinciale» (p. 18) e «Le pratiche trasmesse alle prefetture su scala provinciale» (p. 20, da settembre 2020 al 2022, dai questionari 2021 e 2023). Crotone c'è con le colonne vuote, perché nessuno dei suoi Comuni ha risposto; per Roma la nota del rapporto dice che il dato del Comune viene da 7 municipi su 15, e `nota_pratiche` dice dove la riga delle pratiche al prefetto non torna.
+- `capoluoghi_demolizioni.csv`: i 14 Comuni capoluogo che hanno risposto, dalle tabelle «Il rapporto tra ordinanze ed esecuzioni nei comuni capoluogo» (p. 15), «Le trascrizioni nel patrimonio immobiliare nei comuni capoluogo» (p. 19) e «Le pratiche trasmesse alle prefetture nei comuni capoluogo» (p. 21). Dove la tabella lascia vuota la casella (gli immobili trascritti di Enna, Salerno, Messina e Taranto; le pratiche di Catanzaro, Vibo Valentia, Salerno e Taranto) la colonna è vuota, non zero. `pagine` dice dove sono le righe.
+- `capoluoghi_citazioni.csv`: le frasi del rapporto che nominano un capoluogo, una riga per capoluogo e frase (la stessa frase si ripete se ne nomina più d'uno), con la pagina e il tema (`eseguite`, `trascritti`, `prefetto`, o `provincia` per le due frasi di p. 14, che parlano del dato della provincia e del suo capoluogo). La scheda le mostra nell'ordine del file, prima quelle sul Comune. I tagli sono segnati con « […] »: la frase di p. 17 su Roma si ferma prima di «le altre sono a zero», che la tabella di p. 19 non conferma (Avellino ha lo 0,1%, quattro caselle sono vuote). Frosinone, Salerno, Caltanissetta, Messina, Taranto e Vibo Valentia non sono nominati nel testo, e la loro scheda lo dice.
 - `demolizioni_documentate.csv`: una riga per ogni demolizione di un edificio abusivo, eseguita o avviata, raccontata da un comunicato del ministero dell'Interno (con le notizie dei Vigili del fuoco del suo archivio) o di una prefettura, con un passo citato alla lettera (`citazione`, i tagli segnati con « […] ») e la data dell'evento quando la fonte la dà (`data_evento`), altrimenti solo quella del comunicato (`data_fonte`). `localita` è il luogo come lo nomina la fonte, mai un indirizzo; `ecomostro` lega la riga a un caso di `ecomostri.json`. Non ci sono: le ordinanze non eseguite, i finanziamenti, i sequestri, gli sgomberi di insediamenti e baraccopoli, i manufatti minori. Non esiste un archivio pubblico delle demolizioni (la banca dati nazionale del ministero delle Infrastrutture non è consultabile e i siti delle prefetture tengono solo le notizie recenti), quindi il file raccoglie i casi documentati, non un censimento.
 - `ecomostri.json`: i casi. Ognuno ha almeno un atto pubblico tra le fonti (legge, sentenza, resoconto parlamentare, comunicato di un ministero, di una prefettura o di una Regione), e lo stato è quello della fonte più recente, con l'anno nell'etichetta. Le `zone` sono località di OpenStreetMap (cercate con Nominatim) con un raggio indicativo: la carta disegna un cerchio intorno alla località. Un clic sul cerchio porta la carta all'inquadratura della zona: `inquadra` ([ovest, sud, est, nord]) quando un oggetto di OpenStreetMap identifica l'area dell'edificio (Parco Perotti, la località e la spiaggia di Fuenti, la costa di Alimuri), altrimenti il cerchio stesso. Il campo `dove` dice, per ogni caso, da dove viene l'inquadratura e la pagina lo mostra nella scheda. Le case dei privati non sono indicate una per una.
 

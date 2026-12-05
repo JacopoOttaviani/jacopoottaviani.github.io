@@ -4,9 +4,12 @@
 Legge:
   - i confini di regioni, province e comuni (Istat, rielaborati da openpolis/geojson-italy,
     CC BY 4.0), scaricati nella cartella di lavoro (--cache) se non ci sono già;
-  - ../data/province_demolizioni.csv, trascritto a mano dalle due tabelle provinciali di
-    Legambiente, «Abbatti l'abuso» 2023 (pp. 12 e 14);
-  - ../data/demolizioni.csv, la tabella regionale dello stesso rapporto (p. 13);
+  - ../data/province_demolizioni.csv, trascritto a mano dalle tabelle provinciali di
+    Legambiente, «Abbatti l'abuso» 2023 (pp. 12 e 14; trascrizioni p. 18, pratiche al prefetto p. 20);
+  - ../data/demolizioni.csv, le tabelle regionali dello stesso rapporto (pp. 13, 17 e 19);
+  - ../data/capoluoghi_demolizioni.csv, le tabelle dei Comuni capoluogo (pp. 15, 19 e 21), e
+    ../data/capoluoghi_citazioni.csv, le frasi del rapporto su ciascuno (check_abbatti.py le rilegge
+    nel PDF, con le tabelle);
   - ../data/fondo_comuni.csv, scritto da build_fondo.py dai decreti del MIT.
 
 Scrive in ../data, in coordinate geografiche (WGS84), semplificate con Douglas-Peucker:
@@ -14,12 +17,20 @@ Scrive in ../data, in coordinate geografiche (WGS84), semplificate con Douglas-P
   mappa_province.geojson  tutte le province, con i dati di Legambiente dove ci sono
   mappa_comuni.geojson    i Comuni finanziati dal fondo per le demolizioni, con il totale e la parte
                           assegnata con riserva (elenco B del decreto 537/2021)
+  mappa_capoluoghi.geojson  i 14 Comuni capoluogo che hanno risposto a Legambiente, come punti
 
 Controlli che fermano lo script:
   - le province di ogni regione devono sommare i Comuni interpellati e le ordinanze emesse
     della tabella regionale; le eseguite devono sommare quelle stampate, salvo il Lazio,
     dove la tabella regionale ha un refuso (3.017 invece di 3.107) e si controlla 3.107;
   - la percentuale di ogni provincia deve essere eseguite/emesse arrotondata;
+  - gli immobili trascritti e le pratiche al prefetto delle province devono sommare quelli della
+    regione, e le loro percentuali devono essere il numero diviso le ordinanze emesse (salvo una
+    riga con la nota che spiega perché non torna: Roma per le pratiche al prefetto);
+  - per ogni capoluogo: le percentuali e i cittadini per ordinanza devono tornare con i numeri della
+    riga, e ogni numero (abitanti, emesse, eseguite, trascritti, pratiche) non può superare quello
+    della sua provincia (per Benevento il rapporto, a p. 14, dice che il dato provinciale non comprende
+    il capoluogo, che è a zero); il Comune deve trovarsi una sola volta nella sua provincia;
   - ogni Comune del fondo deve trovarsi tra i confini (per codice Istat o, per i Comuni
     sardi che hanno cambiato codice con le nuove province, per nome nella regione).
 
@@ -142,6 +153,19 @@ def intval(s):
     return int(s) if s not in ("", None) else None
 
 
+def numval(s):
+    return float(s) if s not in ("", None) else None
+
+
+def check_pct(errors, label, num, den, printed, digits=1):
+    """La percentuale stampata deve essere num/den arrotondata."""
+    if printed in ("", None):
+        return
+    pc = round(100 * int(num) / int(den), digits)
+    if abs(pc - float(printed)) > 0.51 * 10 ** -digits:
+        errors.append("%s: %s%% stampato, %.*f%% calcolato" % (label, printed, digits, pc))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", default=os.path.join(HERE, "cache"))
@@ -165,11 +189,45 @@ def main():
                                ("eseguite", es, want_es)]:
             if got != want:
                 errors.append("%s, %s: le province sommano %d, la regione %d" % (rn, lab, got, want))
+        for col in ["trascritti", "pratiche_prefetto"]:
+            got = sum(int(p[col] or 0) for p in ps)
+            if got != int(reg[rn][col]):
+                errors.append("%s, %s: le province sommano %d, la regione %s" % (rn, col, got, reg[rn][col]))
+    for r in reg.values():
+        check_pct(errors, "%s, trascritti" % r["regione"], r["trascritti"], r["ordinanze_emesse"], r["percentuale_trascritti"])
+        check_pct(errors, "%s, pratiche al prefetto" % r["regione"], r["pratiche_prefetto"], r["ordinanze_emesse"], r["percentuale_pratiche"])
     for p in prov:
         if p["ordinanze_emesse"]:
-            pc = round(100 * int(p["ordinanze_eseguite"]) / int(p["ordinanze_emesse"]), 1)
-            if abs(pc - float(p["percentuale_eseguite"])) > 0.051:
-                errors.append("%s: %s%% stampato, %.1f%% calcolato" % (p["provincia"], p["percentuale_eseguite"], pc))
+            check_pct(errors, p["provincia"], p["ordinanze_eseguite"], p["ordinanze_emesse"], p["percentuale_eseguite"])
+            check_pct(errors, "%s, trascritti" % p["provincia"], p["trascritti"], p["ordinanze_emesse"], p["percentuale_trascritti"])
+            if not p["nota_pratiche"]:
+                check_pct(errors, "%s, pratiche al prefetto" % p["provincia"], p["pratiche_prefetto"], p["ordinanze_emesse"], p["percentuale_pratiche"])
+        elif p["trascritti"] or p["pratiche_prefetto"]:
+            errors.append("%s: trascritti o pratiche senza ordinanze emesse" % p["provincia"])
+
+    # --- Legambiente: capoluoghi contro le loro province ---
+    capo = list(csv.DictReader(open(os.path.join(OUT, "capoluoghi_demolizioni.csv"), encoding="utf-8")))
+    byacr = {p["sigla"]: p for p in prov}
+    for c in capo:
+        pr = byacr.get(c["sigla"])
+        if pr is None or pr["regione"] != c["regione"]:
+            errors.append("%s: la provincia %s non è nel CSV delle province, o è in un'altra regione" % (c["comune"], c["sigla"]))
+            continue
+        check_pct(errors, c["comune"], c["ordinanze_eseguite"], c["ordinanze_emesse"], c["percentuale_eseguite"])
+        check_pct(errors, "%s, trascritti" % c["comune"], c["trascritti"] or 0, c["ordinanze_emesse"], c["percentuale_trascritti"])
+        check_pct(errors, "%s, pratiche al prefetto" % c["comune"], c["pratiche_prefetto"] or 0, c["ordinanze_emesse"], c["percentuale_pratiche"])
+        cpo = round(int(c["popolazione"]) / int(c["ordinanze_emesse"]), 1)
+        if abs(cpo - float(c["cittadini_per_ordinanza"])) > 0.051:
+            errors.append("%s: %s cittadini per ordinanza stampati, %.1f calcolati" % (c["comune"], c["cittadini_per_ordinanza"], cpo))
+        for cc, pc in [("popolazione", "popolazione_risposte"), ("ordinanze_emesse", "ordinanze_emesse"),
+                       ("ordinanze_eseguite", "ordinanze_eseguite"), ("trascritti", "trascritti"), ("pratiche_prefetto", "pratiche_prefetto")]:
+            if c[cc] and int(c[cc]) > int(pr[pc] or 0):
+                errors.append("%s: %s %s, più della sua provincia (%s)" % (c["comune"], cc, c[cc], pr[pc]))
+    cits = {}
+    for q in csv.DictReader(open(os.path.join(OUT, "capoluoghi_citazioni.csv"), encoding="utf-8")):
+        if q["sigla"] not in {c["sigla"] for c in capo}:
+            errors.append("citazione per %s, che non è tra i capoluoghi" % q["sigla"])
+        cits.setdefault(q["sigla"], []).append({"pagina": int(q["pagina"]), "tema": q["tema"], "testo": q["citazione"]})
 
     # --- regioni ---
     feats = []
@@ -180,7 +238,6 @@ def main():
     sr = write("mappa_regioni.geojson", feats)
 
     # --- province ---
-    byacr = {p["sigla"]: p for p in prov}
     feats = []
     seen = set()
     for f in fetch("provinces", a.cache)["features"]:
@@ -193,8 +250,10 @@ def main():
                 errors.append("%s: regione %s nei confini, %s nel CSV" % (d["sigla"], pr["reg_name"], d["regione"]))
             props.update({"comuni": int(d["comuni"]), "risposte": int(d["comuni_risposte_complete"]),
                           "emesse": intval(d["ordinanze_emesse"]), "eseguite": intval(d["ordinanze_eseguite"]),
-                          "pct": float(d["percentuale_eseguite"]) if d["percentuale_eseguite"] else None,
-                          "nota": d["nota"] or None})
+                          "pct": numval(d["percentuale_eseguite"]),
+                          "trascritti": intval(d["trascritti"]), "pct_tr": numval(d["percentuale_trascritti"]),
+                          "pratiche": intval(d["pratiche_prefetto"]), "pct_pr": numval(d["percentuale_pratiche"]),
+                          "nota": d["nota"] or None, "nota_pr": d["nota_pratiche"] or None})
         g = simplify(f["geometry"], 0.002, 4, 1e-5)
         feats.append({"type": "Feature", "properties": props, "geometry": g})
     for s in set(byacr) - seen:
@@ -236,13 +295,36 @@ def main():
             "decreti": r["decreti"],
             "lon": lon, "lat": lat}, "geometry": g})
     sc = write("mappa_comuni.geojson", feats)
+    nfondo, tot = len(feats), sum(f["properties"]["euro"] for f in feats)
+
+    # --- capoluoghi di Legambiente: un punto nel Comune, come quelli del fondo ---
+    byprov = {}
+    for f in mun:
+        byprov.setdefault((f["properties"]["prov_acr"], key(f["properties"]["name"])), []).append(f)
+    feats = []
+    for c in capo:
+        fs = byprov.get((c["sigla"], key(c["comune"])), [])
+        if len(fs) != 1:
+            errors.append("capoluogo %s (%s): %d Comuni con quel nome nella provincia" % (c["comune"], c["sigla"], len(fs)))
+            continue
+        f = fs[0]
+        lon, lat = label_point(f["geometry"])
+        feats.append({"type": "Feature", "properties": {
+            "codice": f["properties"]["com_istat_code"], "comune": c["comune"], "sigla": c["sigla"], "regione": c["regione"],
+            "provincia": f["properties"]["prov_name"], "popolazione": int(c["popolazione"]),
+            "emesse": int(c["ordinanze_emesse"]), "eseguite": int(c["ordinanze_eseguite"]), "pct": float(c["percentuale_eseguite"]),
+            "cpo": float(c["cittadini_per_ordinanza"]),
+            "trascritti": intval(c["trascritti"]), "pct_tr": numval(c["percentuale_trascritti"]),
+            "pratiche": intval(c["pratiche_prefetto"]), "pct_pr": numval(c["percentuale_pratiche"]),
+            "pagine": c["pagine"], "citazioni": cits.get(c["sigla"], []),
+            "nota": c["nota"] or None}, "geometry": {"type": "Point", "coordinates": [lon, lat]}})
+    sk = write("mappa_capoluoghi.geojson", feats)
 
     if errors:
         print("\n".join(errors))
         sys.exit(1)
-    tot = sum(f["properties"]["euro"] for f in feats)
-    print("regioni %d byte, province %d byte, comuni %d byte" % (sr, sp, sc))
-    print("%d Comuni del fondo sulla carta, %.2f euro" % (len(feats), tot))
+    print("regioni %d byte, province %d byte, comuni %d byte, capoluoghi %d byte" % (sr, sp, sc, sk))
+    print("%d Comuni del fondo sulla carta, %.2f euro; %d capoluoghi" % (nfondo, tot, len(feats)))
 
 
 if __name__ == "__main__":
