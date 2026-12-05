@@ -1,0 +1,74 @@
+<svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <!-- drawn at 92% about the middle, so the boom tip and the ground stay inside the narrowest band a card shows -->
+  <g transform="translate(260 112) scale(.92) translate(-260 -112)">
+  <circle cx="262" cy="110" r="86" fill="#FFDCC2" opacity=".45"/>
+  <g stroke="#1A1A1A" stroke-width="1.5" opacity=".35">
+    <path d="M468 52 h12 M474 46 v12"/>
+    <path d="M86 176 h12 M92 170 v12"/>
+  </g>
+  <!-- dust where the ball strikes -->
+  <g fill="#FFDCC2">
+    <circle cx="276" cy="98" r="15"/>
+    <circle cx="262" cy="114" r="11"/>
+    <circle cx="284" cy="120" r="9"/>
+  </g>
+  <!-- the ground -->
+  <path d="M100 170 H492" fill="none" stroke="#1A1A1A" stroke-width="2"/>
+  <!-- the skeleton: three floors of bare frame, the second already broken where the ball hits -->
+  <g fill="#1A1A1A">
+    <rect x="167" y="68" width="7" height="102"/>
+    <rect x="207" y="68" width="7" height="102"/>
+    <rect x="247" y="68" width="7" height="102"/>
+    <rect x="285" y="136" width="7" height="34"/>
+    <rect x="162" y="136" width="136" height="7"/>
+    <path d="M162 102 H270 L276 98 L279 104 L275 109 H162 Z"/>
+    <rect x="162" y="68" width="98" height="7"/>
+    <rect x="285" y="124" width="7" height="12" transform="rotate(12 288 136)"/>
+  </g>
+  <g fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-linecap="round">
+    <path d="M170.5 68 l -4 -10 M170.5 68 v -12 M170.5 68 l 4 -10"/>
+    <path d="M210.5 68 l -4 -10 M210.5 68 v -12 M210.5 68 l 4 -10"/>
+    <path d="M250.5 68 l -4 -10 M250.5 68 v -12 M250.5 68 l 4 -10"/>
+    <path d="M276 106 q 6 9 2 20"/>
+  </g>
+  <!-- chunks thrown off by the blow -->
+  <g fill="#1A1A1A">
+    <path d="M262 92 l 6 -3 l 3 5 l -6 3 Z"/>
+    <path d="M268 126 l 5 -1 l 1 5 l -5 1 Z"/>
+    <path d="M256 146 l 4 0 l 1 4 l -4 1 Z"/>
+    <path d="M276 152 l 4 -1 l 1 4 l -4 1 Z"/>
+  </g>
+  <!-- the swing, in the accent colour -->
+  <g fill="none" stroke="#FF7A29" stroke-width="2.5" stroke-linecap="round">
+    <path d="M307.7 109.7 A59.47071299343465 59.47071299343465 0 0 0 324.1 111.4"/>
+    <path d="M312.4 97.5 A46.47071299343465 46.47071299343465 0 0 0 322.0 98.5"/>
+    <path d="M309.5 123.4 A72.47071299343466 72.47071299343466 0 0 0 319.5 124.4"/>
+  </g>
+  <!-- the crane: tracks, cab and counterweight in the accent colour, lattice boom, pendant line, cable and ball -->
+  <path d="M324 52 L385 112" stroke="#1A1A1A" stroke-width="1.2"/>
+  <g stroke="#1A1A1A" stroke-width="2" stroke-linejoin="round" transform="translate(-73 0)">
+    <rect x="404" y="112" width="64" height="40" fill="#FF7A29"/>
+    <rect x="466" y="124" width="24" height="28" fill="#FF7A29"/>
+    <rect x="440" y="118" width="22" height="18" fill="#FFFFFF"/>
+    <rect x="392" y="152" width="98" height="18" rx="9" fill="#1A1A1A"/>
+  </g>
+  <g fill="none" stroke="#1A1A1A" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M355.7 130.3 L326.7 50.3 M346.3 133.7 L317.3 53.7" stroke-width="2.4"/>
+    <path d="M355.7 130.3 L343.1 124.8 L349.3 112.5 L336.6 107.0 L342.8 94.7 L330.2 89.3 L336.4 77.0 L323.7 71.5 L329.9 59.2 L317.3 53.7" stroke-width="1.2"/>
+    <path d="M322 52 L304.4 85.1" stroke-width="2.6" stroke-dasharray="3.2 1.6" stroke-linecap="butt"/>
+  </g>
+  <path d="M304.4 85.1 L303.0 87.7" stroke="#1A1A1A" stroke-width="3.5"/>
+  <circle cx="296" cy="101" r="15" fill="#1A1A1A"/>
+  <path d="M300 91 a 11 11 0 0 1 7 8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+  <g fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5">
+    <circle cx="322" cy="52" r="3.5"/>
+    <circle cx="351" cy="132" r="5"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5" transform="translate(-73 0)">
+    <circle cx="404" cy="161" r="4.5"/>
+    <circle cx="426" cy="161" r="4.5"/>
+    <circle cx="448" cy="161" r="4.5"/>
+    <circle cx="470" cy="161" r="4.5"/>
+  </g>
+  </g>
+</svg>
