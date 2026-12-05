@@ -1,9 +1,10 @@
 {
-  "aggiornato": "2026-12-04",
-  "nota": "Casi scelti tra quelli per cui esiste almeno un atto pubblico consultabile (legge, sentenza, resoconto parlamentare, comunicato di un ministero, di una prefettura o di una Regione). Lo stato è quello documentato dalla fonte più recente, con l'anno. Ogni caso è un cerchio intorno alla sua località in OpenStreetMap; un clic sul cerchio avvicina la carta quanto le fonti consentono: all'area dell'edificio dove un oggetto di OpenStreetMap la identifica, altrimenti alla località. Ogni scheda dice come è stata scelta l'inquadratura. Le case dei privati non sono indicate una per una.",
+  "aggiornato": "2026-12-05",
+  "nota": "Casi scelti tra quelli per cui un atto pubblico consultabile (legge, sentenza, resoconto parlamentare, comunicato di un ministero, di una prefettura, di una Regione o di un Comune) dice l'edificio abusivo, ne dà lo stato e la località. Lo stato è quello documentato dalla fonte più recente, con l'anno: «demolizione ordinata» vuol dire che un giudice ha confermato l'ordine di demolire, non che le fonti dicano se è stato eseguito. Ogni anno e ogni cifra delle schede viene da un passo citato alla lettera in ecomostri_citazioni.csv, che lo script check_ecomostri.py confronta con la pagina della fonte. Ogni caso è un cerchio intorno alla sua località in OpenStreetMap; un clic sul cerchio avvicina la carta quanto le fonti consentono: all'area dell'edificio dove un oggetto di OpenStreetMap la identifica, altrimenti alla località. Ogni scheda dice come è stata scelta l'inquadratura. Le case dei privati non sono indicate una per una.",
   "stati": {
     "abbattuto": "Abbattuto",
     "in corso": "Demolizioni avviate",
+    "ordinata": "Demolizione ordinata",
     "in giudizio": "Ricorsi pendenti"
   },
   "casi": [
@@ -27,6 +28,27 @@
       ]
     },
     {
+      "id": "rocca-priora",
+      "nome": "L'insediamento di Rocca Priora",
+      "comune": "Falconara Marittima",
+      "provincia": "AN",
+      "lat": 43.63953,
+      "lon": 13.36665,
+      "zone": [
+        { "nome": "Rocca Priora", "lat": 43.63953, "lon": 13.36665, "raggio_m": 600 }
+      ],
+      "dove": "Il Tar delle Marche colloca l'insediamento in località Rocca Priora, «tra il tracciato ferroviario Ancona-Bologna e la linea di costa», alla foce dell'Esino, senza indicare i singoli edifici: la carta inquadra la località come la segna OpenStreetMap.",
+      "stato": "in corso",
+      "etichetta": "Alcune demolizioni eseguite (Tar, 2026)",
+      "testo": "Alla foce dell'Esino, tra la ferrovia Ancona-Bologna e il mare, sorge da molti anni un insediamento abusivo: costruzioni in parte turistico-ricreative e in parte depositi per la pesca, in un'area che il piano di assetto idrogeologico classifica a pericolosità di esondazione elevata. I condoni sono stati negati nel 1989 e di nuovo nel 2022, e il Comune ha ordinato le demolizioni: il Tar delle Marche e il Consiglio di Stato hanno giudicato legittimi i suoi provvedimenti. Nel 2026 il Tar descrive l'insediamento come «ancora oggi completamente abusivo»: alcune ordinanze sono state eseguite, per le altre il Comune ha disposto l'acquisizione delle aree.",
+      "fonti": [
+        { "titolo": "Tar Marche, sentenza 124/2026", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=tar_an&nrg=202600008&nomeFile=202600124_20.html&subDir=Provvedimenti" },
+        { "titolo": "Consiglio di Stato, sentenza 4886/2026", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=cds&nrg=202404355&nomeFile=202604886_11.html&subDir=Provvedimenti" },
+        { "titolo": "Consiglio di Stato, sentenza 6150/2026", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=cds&nrg=202403911&nomeFile=202606150_11.html&subDir=Provvedimenti" },
+        { "titolo": "Tar Marche, sentenza 1477/2026", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=tar_an&nrg=202600970&nomeFile=202601477_20.pdf&subDir=Provvedimenti" }
+      ]
+    },
+    {
       "id": "feniglia",
       "nome": "Le case abusive della Feniglia",
       "comune": "Monte Argentario e Orbetello",
@@ -45,6 +67,25 @@
       ]
     },
     {
+      "id": "quadraro",
+      "nome": "Le villette del Quadraro",
+      "comune": "Roma",
+      "provincia": "RM",
+      "lat": 41.86616,
+      "lon": 12.54708,
+      "zone": [
+        { "nome": "Quadraro", "lat": 41.86616, "lon": 12.54708, "raggio_m": 900 }
+      ],
+      "dove": "Il Comune di Roma colloca le otto villette al Quadraro, nel Municipio VII: la carta inquadra il quartiere come lo segna OpenStreetMap, non le singole case.",
+      "stato": "abbattuto",
+      "etichetta": "Abbattute nel 2018",
+      "testo": "Al Quadraro, nella periferia est di Roma, otto villette erano state costruite abusivamente su circa 2.000 metri quadri, in un'area soggetta a vincolo archeologico, paesaggistico e ferroviario. Il Comune aveva contestato l'abusivismo già nel 1997, ma per oltre vent'anni non si era proceduto. Il 20 novembre 2018, dopo dieci mesi di pianificazione, la Polizia Locale di Roma Capitale ha sgomberato le case con circa 600 agenti e ha cominciato ad abbatterle; nel 2020 il Campidoglio scriveva che tutte e otto erano state abbattute.",
+      "fonti": [
+        { "titolo": "Roma Capitale, 21 novembre 2018", "url": "https://www.comune.roma.it/web/it/notizia.page?contentId=NWS200478" },
+        { "titolo": "Roma Capitale, 7 marzo 2020", "url": "https://www.comune.roma.it/web/it/notizia.page?contentId=NWS545321" }
+      ]
+    },
+    {
       "id": "punta-perotti",
       "nome": "Punta Perotti",
       "comune": "Bari",
@@ -60,8 +101,8 @@
       "testo": "Edifici sul lungomare di Bari, costruiti tra il febbraio 1996 e il 1997 con permessi del Comune. Nel 2001 la Cassazione ha riconosciuto illegittima la lottizzazione, su terreni dove la legge vietava di costruire, ma ha assolto gli imputati per un errore inevitabile e scusabile e ha confiscato terreni ed edifici, passati al Comune. Il complesso, 300.000 metri cubi di cemento secondo i Vigili del fuoco, è stato abbattuto nell'aprile 2006, a cominciare dal primo blocco, domenica 2 aprile. Nel 2009 la Corte europea dei diritti dell'uomo ha condannato l'Italia per la confisca, non per la demolizione, che a suo giudizio sarebbe bastata; nel 2012 ha liquidato alle tre società ricorrenti 49 milioni di euro. Nel luglio 2025 la Cassazione ha escluso altri risarcimenti.",
       "fonti": [
         { "titolo": "Vigili del fuoco, 6 aprile 2006", "url": "https://www1.interno.gov.it/mininterno/export/sites/default/it/sezioni/sala_stampa/notizie/vigili_fuoco/notizia_22122.html_50877169.html" },
-        { "titolo": "Cedu, Sud Fondi c. Italia, 20 gennaio 2009", "url": "https://internazionale.camera.it/sites/internazionale/files/osservatorio_cedu/sentenze/SUD__FONDI__SRL__ET__AUTRES.pdf" },
-        { "titolo": "Cedu, equa soddisfazione, 10 maggio 2012", "url": "https://internazionale.camera.it/sites/internazionale/files/osservatorio_cedu/sentenze/SUD_FONDI_SRL_E_ALTRI.pdf" },
+        { "titolo": "Cedu, Sud Fondi c. Italia, 20 gennaio 2009", "url": "https://internazionale.camera.it/sites/internazionale/files/osservatorio_cedu/sentenze/SUD_FONDI_SRL_E_ALTRI.pdf" },
+        { "titolo": "Cedu, equa soddisfazione, 10 maggio 2012", "url": "https://internazionale.camera.it/sites/internazionale/files/osservatorio_cedu/sentenze/SUD__FONDI__SRL__ET__AUTRES.pdf" },
         { "titolo": "Comune di Bari, 29 luglio 2025", "url": "https://www.comune.bari.it/-/corte-di-cassazione-nessun-ulteriore-risarcimento-alle-imprese-per-vicenda-punta-perotti" }
       ]
     },
@@ -84,6 +125,25 @@
         { "titolo": "Camera, Commissione d'inchiesta sul ciclo dei rifiuti, 17 gennaio 2001", "url": "http://legislature.camera.it/_dati/leg13/lavori/stenbic/39/2001/0117/s020.htm" },
         { "titolo": "Ministero dell'Interno, 20 dicembre 2022", "url": "https://www.interno.gov.it/it/notizie/caserta-contrasto-allabusivismo-edilizio-sul-litorale-castel-volturno" },
         { "titolo": "Regione Campania, comunicato n. 457, 24 luglio 2026", "url": "https://www.regione.campania.it/comunicazione/area-stampa/comunicati/24072026-comunicato-n-457-abusivismo-edilizio-libera-agli-abbattimenti-castel-volturno-autorizzati-circa-292mila-euro-demolizioni-litorale" }
+      ]
+    },
+    {
+      "id": "la-sonrisa",
+      "nome": "Il Grand Hotel La Sonrisa",
+      "comune": "Sant'Antonio Abate",
+      "provincia": "NA",
+      "lat": 40.7134,
+      "lon": 14.52591,
+      "zone": [
+        { "nome": "Grand Hotel La Sonrisa", "lat": 40.7134, "lon": 14.52591, "raggio_m": 300 }
+      ],
+      "dove": "OpenStreetMap segna il Grand Hotel La Sonrisa come albergo, con un punto: la carta disegna il cerchio intorno a quel punto. Le sentenze non danno la posizione degli edifici del complesso.",
+      "stato": "in giudizio",
+      "etichetta": "Ricorsi pendenti nel 2026",
+      "testo": "Un complesso alberghiero costruito tra il 1979 e il 2011 su circa 40.000 metri quadri, secondo le stesse società proprietarie, confiscato in sede penale per lottizzazione abusiva e passato al patrimonio del Comune. Nel 2026 il Tar della Campania ha scritto che la confisca è definitiva, «allo stato», per «l'acclarata assenza di regolarità urbanistica ed edilizia» del complesso, e non ha accolto nessuno dei ricorsi delle società contro gli atti del Comune, che nel dicembre 2024 aveva chiesto ai suoi uffici di trovare il modo di recuperare il complesso o, in via residuale, di demolirlo. Restano pendenti, scrive il Tar, i giudizi delle società contro la confisca: in sede penale e davanti alla Corte europea dei diritti dell'uomo.",
+      "fonti": [
+        { "titolo": "Tar Campania, sentenza 2989/2026", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=tar_na&nrg=202404350&nomeFile=202602989_01.html&subDir=Provvedimenti" },
+        { "titolo": "Tar Campania, sentenza 1859/2026", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=tar_na&nrg=202403197&nomeFile=202601859_01.html&subDir=Provvedimenti" }
       ]
     },
     {
@@ -125,6 +185,26 @@
       ]
     },
     {
+      "id": "pino-di-lenne",
+      "nome": "Il complesso turistico di Pino di Lenne",
+      "comune": "Palagiano",
+      "provincia": "TA",
+      "lat": 40.50659,
+      "lon": 17.01611,
+      "zone": [
+        { "nome": "Pino di Lenne", "lat": 40.50659, "lon": 17.01611, "raggio_m": 700 }
+      ],
+      "dove": "Le sentenze parlano del complesso turistico «nell'area boschiva vicina al fiume Lenne», senza un punto preciso: la carta inquadra la località Pino di Lenne come la segna OpenStreetMap.",
+      "stato": "ordinata",
+      "etichetta": "Ordini del 1986 non eseguiti (Tar, 2024)",
+      "testo": "Lungo il fiume Lenne, a Palagiano, un complesso turistico sorge in un'area boschiva vincolata. Il Comune ne ordinò la demolizione con quattro ordinanze nel 1986; il condono chiesto dalla società nel 1995 fu negato nel 2004 per il pericolo idrogeologico, e il Consiglio di Stato ha confermato il diniego. Nel 2013 lo stesso Consiglio ha dato ragione a Legambiente: «una lottizzazione abusiva che era stata oggetto di condanna penale fin dal 1987», con «una notevole devastazione di un bosco di pino d'Aleppo». Le aree sono passate al Comune perché gli ordini di demolizione non sono stati eseguiti; nel 2024 il Tar di Lecce ha respinto la domanda di risarcimento della società.",
+      "fonti": [
+        { "titolo": "Consiglio di Stato, sentenza 2484/2013", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=cds&nrg=201110008&nomeFile=201302484_11.html&subDir=Provvedimenti" },
+        { "titolo": "Tar Puglia, Lecce, sentenza 1530/2011", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=tar_le&nrg=200801782&nomeFile=201101530_01.html&subDir=Provvedimenti" },
+        { "titolo": "Tar Puglia, Lecce, sentenza 1050/2024", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=tar_le&nrg=202400717&nomeFile=202401050_01.html&subDir=Provvedimenti" }
+      ]
+    },
+    {
       "id": "torre-melissa",
       "nome": "L'ex mobilificio sulla statale 106",
       "comune": "Melissa",
@@ -163,6 +243,45 @@
       ]
     },
     {
+      "id": "caminia",
+      "nome": "Le case sul demanio di Caminia",
+      "comune": "Stalettì",
+      "provincia": "CZ",
+      "lat": 38.75029,
+      "lon": 16.56068,
+      "zone": [
+        { "nome": "Caminia", "lat": 38.75029, "lon": 16.56068, "raggio_m": 600 }
+      ],
+      "dove": "Il Consiglio di Stato parla dell'area demaniale «in loc. “Caminia” del Comune di Stalettì», «a valle del tracciato ferroviario», senza indicare le singole case: la carta inquadra la località.",
+      "stato": "ordinata",
+      "etichetta": "Demolizione confermata nel 2024",
+      "testo": "A Caminia, nel Comune di Stalettì, alcuni nuclei di cittadini hanno occupato un'area del demanio marittimo a valle della ferrovia Taranto-Reggio Calabria e vi hanno costruito senza titolo, tra il 1965 e il 1975. Il Comune ne ha ordinato lo sgombero e la demolizione, e il Consiglio di Stato ha respinto con numerose sentenze i ricorsi degli occupanti: l'invito a occupare di un bando comunale del 1964 non era un titolo edilizio, e su un'area pubblica, vincolata dal 1966, nessuna sanatoria è possibile. Nel 2024 ha confermato anche un'ingiunzione di demolizione. Le sentenze non dicono se le demolizioni siano state eseguite.",
+      "fonti": [
+        { "titolo": "Consiglio di Stato, sentenza 8873/2022", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=cds&nrg=202005545&nomeFile=202208873_11.html&subDir=Provvedimenti" },
+        { "titolo": "Consiglio di Stato, sentenza 5504/2024", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=cds&nrg=202304202&nomeFile=202405504_11.html&subDir=Provvedimenti" }
+      ]
+    },
+    {
+      "id": "triscina",
+      "nome": "Le case sul mare di Triscina",
+      "comune": "Castelvetrano",
+      "provincia": "TP",
+      "lat": 37.58512,
+      "lon": 12.78972,
+      "zone": [
+        { "nome": "Triscina", "lat": 37.58512, "lon": 12.78972, "raggio_m": 2000 }
+      ],
+      "dove": "Le fonti parlano degli immobili abusivi di Triscina entro i 150 metri dalla battigia, senza indicarli uno per uno: la carta inquadra la frazione come la segna OpenStreetMap.",
+      "stato": "in corso",
+      "etichetta": "Demolizioni avviate entro il 2019",
+      "testo": "Nella frazione costiera di Triscina, a Castelvetrano, l'abusivismo edilizio è «particolarmente diffuso», si legge nella relazione con cui nel 2018 il ministro dell'Interno ha proposto di prorogare la gestione commissariale del Comune. Le case costruite entro i 150 metri dalla battigia, dove non si può edificare, avevano ordini di demolizione mai eseguiti, e la loro proprietà è passata al Comune. Con un'anticipazione di tre milioni di euro della Cassa depositi e prestiti, riferiva il prefetto, il Comune ha approvato un accordo quadro per le demolizioni. La gara è stata bandita il 12 gennaio 2018; il 26 marzo 2019 il Comune chiedeva al responsabile di un abuso di pagare la demolizione eseguita.",
+      "fonti": [
+        { "titolo": "Gazzetta Ufficiale, 16 ottobre 2018", "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.versione=1&art.idGruppo=0&art.flagTipoArticolo=1&art.codiceRedazionale=18A06613&art.idArticolo=1&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=2018-10-16&art.progressivo=0" },
+        { "titolo": "Cga Regione siciliana, parere 629/2022", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=cgacons&nrg=202200016&nomeFile=202200629_27.html&subDir=Provvedimenti" },
+        { "titolo": "Tar Sicilia, Palermo, sentenza 2523/2023", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=tar_pa&nrg=201800321&nomeFile=202302523_01.html&subDir=Provvedimenti" }
+      ]
+    },
+    {
       "id": "valle-dei-templi",
       "nome": "Valle dei Templi",
       "comune": "Agrigento",
@@ -178,6 +297,25 @@
       "testo": "Nel 2021 il Consiglio di giustizia amministrativa per la Regione siciliana scriveva che davanti a lui pendevano circa ottanta giudizi su immobili costruiti abusivamente nell'area della Valle dei Templi, iscritta dall'Unesco nella lista del patrimonio mondiale nel dicembre 1997. In uno di questi ha sospeso la decisione e mandato alla Corte costituzionale una norma regionale del 1994 (art. 5, comma 3, della legge regionale 17/1994), sul vincolo paesaggistico arrivato dopo la costruzione.",
       "fonti": [
         { "titolo": "Cga Regione siciliana, sentenza non definitiva 533/2021", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=cgagiur&nrg=201900250&nomeFile=202100533_11.html&subDir=Provvedimenti" }
+      ]
+    },
+    {
+      "id": "punta-grande",
+      "nome": "Lo scheletro di Punta Grande",
+      "comune": "Realmonte",
+      "provincia": "AG",
+      "lat": 37.28964,
+      "lon": 13.48391,
+      "zone": [
+        { "nome": "Punta Grande", "lat": 37.28964, "lon": 13.48391, "raggio_m": 700 }
+      ],
+      "dove": "Il Tar colloca il complesso «in località Punta Grande», senza un punto preciso: la carta inquadra la località come la segna OpenStreetMap.",
+      "stato": "abbattuto",
+      "etichetta": "Abbattuto dopo il 2013",
+      "testo": "Nel 1989 il Comune di Realmonte concesse di costruire un complesso turistico alberghiero in località Punta Grande. I lavori, fatti tra il 1989 e il 1990, si fermarono lì: nel 2013 il Tar di Palermo descriveva «una struttura di cemento armato grezza», con pilastri a vista e senza tamponature, in stato di abbandono. Il titolo edilizio non aveva più efficacia: il Comune ordinò la demolizione nel 2012 e nel 2013 il Tar respinse il ricorso della società proprietaria, chiamando l'edificio «struttura alberghiera abusiva». Dopo quella sentenza la società abbatté lo scheletro da sé; nel 2026 il Consiglio di giustizia amministrativa ha respinto la sua richiesta di risarcimento.",
+      "fonti": [
+        { "titolo": "Tar Sicilia, Palermo, sentenza 1481/2013", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=tar_pa&nrg=201300041&nomeFile=201301481_20.html&subDir=Provvedimenti" },
+        { "titolo": "Cga Regione siciliana, sentenza 493/2026", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=cgagiur&nrg=202200897&nomeFile=202600493_11.html&subDir=Provvedimenti" }
       ]
     },
     {

@@ -184,9 +184,10 @@ button { font: inherit; color: inherit; }
 .eco-list .nm { font: 600 14px/1.25 var(--serif); }
 .eco-list .pl { grid-column: 2; font: 400 12px/1.3 var(--sans); color: var(--ink-3); }
 
-/* status shapes, shared by the key, the list and the map markers: gone = outline, works started = half, standing in court = full */
+/* status shapes, shared by the key, the list and the map markers: gone = outline, works started = half, standing in court = full, demolition upheld = full with a cross */
 .mk-shape { fill: none; stroke: var(--ink); stroke-width: 2.2; }
 .mk-fill { fill: var(--ink); }
+.mk-cut { fill: none; stroke: var(--paper); stroke-width: 1.9; stroke-linecap: square; }
 
 /* ── map markers for the ecomostri ── */
 .eco-mk { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; }

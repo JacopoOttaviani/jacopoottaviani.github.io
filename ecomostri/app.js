@@ -34,7 +34,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-05g";
+  const V = "2026-12-05h";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420": it-IT drops the dot below 10.000
@@ -626,6 +626,8 @@
   const SHAPE = {
     abbattuto: `<rect class="mk-shape" x="2" y="2" width="12" height="12"/>`,
     "in corso": `<path class="mk-fill" d="M2 14 14 2V14Z"/><rect class="mk-shape" x="2" y="2" width="12" height="12"/>`,
+    // l'ordine di demolire confermato da un giudice, senza notizia che sia stato eseguito: il quadrato pieno, segnato da una croce
+    ordinata: `<rect class="mk-shape mk-fill" x="2" y="2" width="12" height="12"/><path class="mk-cut" d="M5 5 11 11M11 5 5 11"/>`,
     "in giudizio": `<rect class="mk-shape mk-fill" x="2" y="2" width="12" height="12"/>`
   };
   const shape = (s, cls = "") => `<svg viewBox="0 0 16 16" class="${cls}" aria-hidden="true">${SHAPE[s] || SHAPE["in giudizio"]}</svg>`;
