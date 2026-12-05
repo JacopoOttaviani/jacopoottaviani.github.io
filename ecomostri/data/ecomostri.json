@@ -49,6 +49,25 @@
       ]
     },
     {
+      "id": "le-vigne",
+      "nome": "Il complesso turistico di Le Vigne",
+      "comune": "Casole d'Elsa",
+      "provincia": "SI",
+      "lat": 43.27681,
+      "lon": 11.1019,
+      "zone": [
+        { "nome": "Le Vigne", "lat": 43.27681, "lon": 11.1019, "raggio_m": 400 }
+      ],
+      "dove": "Il Consiglio di Stato colloca il complesso «in località “Le Vigne”», in zona boschiva, senza un punto preciso: in OpenStreetMap il solo luogo con quel nome nel Comune è il Podere Le Vigne, e la carta disegna il cerchio intorno a quel punto.",
+      "stato": "in corso",
+      "etichetta": "Demolito in parte entro il 2021",
+      "testo": "In località Le Vigne, nel Comune di Casole d'Elsa, in una zona boschiva sotto vincolo paesaggistico, con un permesso di costruire del 2006 è stato realizzato, scrive il Consiglio di Stato, «un intero complesso immobiliare», da destinare a struttura turistico-ricettiva «con annesso bio-lago balneabile». Nel 2007 l'area è stata sequestrata. Nel 2011 il Comune ha annullato il permesso, e una sentenza penale dello stesso anno ha indicato i responsabili: il legale rappresentante della società proprietaria ha patteggiato la pena. Il Comune ha ordinato la demolizione nel 2013 e acquisito il complesso nel 2016. Il Consiglio comunale ha deciso di conservare due edifici, per pubblico interesse; gli altri il Comune li ha fatti abbattere con un anticipo della Cassa depositi e prestiti. Nel 2021 chiedeva ai responsabili 345.000 euro di spese: il Tar della Toscana ha annullato la richiesta nel 2022, il Consiglio di Stato nel 2025 ha dato ragione al Comune.",
+      "fonti": [
+        { "titolo": "Consiglio di Stato, sentenza 4471/2025", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=cds&nrg=202209939&nomeFile=202504471_11.html&subDir=Provvedimenti" },
+        { "titolo": "Tar Toscana, sentenza 1119/2022", "url": "https://mdp.giustizia-amministrativa.it/visualizza/?nodeRef=&schema=tar_fi&nrg=202101537&nomeFile=202201119_01.html&subDir=Provvedimenti" }
+      ]
+    },
+    {
       "id": "feniglia",
       "nome": "Le case abusive della Feniglia",
       "comune": "Monte Argentario e Orbetello",
