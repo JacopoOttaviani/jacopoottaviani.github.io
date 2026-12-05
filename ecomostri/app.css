@@ -67,6 +67,10 @@ button { font: inherit; color: inherit; }
 .bar a, .bar .bar-link { display: inline-flex; align-items: center; gap: 8px; padding: 7px 9px; text-decoration: none; color: var(--ink); background: none; border: 0; cursor: pointer; font: inherit; }
 .bar a:hover, .bar a:focus-visible, .bar .bar-link:hover, .bar .bar-link:focus-visible { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--red); }
 .bar-home { margin-left: -9px; font-weight: 600; font-size: 19px; letter-spacing: .01em; }
+/* where you are: JacopoOttaviani.com › Ecomostri */
+.bar-crumbs { display: flex; align-items: center; min-width: 0; }
+.bar-sep { padding: 0 6px 0 3px; font-size: 21px; line-height: 1; color: var(--ink-3); }
+.bar-here { padding: 7px 0; font-size: 19px; font-weight: 500; letter-spacing: .01em; white-space: nowrap; }
 .bar-mark { width: 30px; height: 30px; flex: none; }
 .bar-right { display: flex; align-items: center; gap: 6px; }
 .bar .ico { width: 17px; height: 17px; flex: none; }
@@ -77,7 +81,10 @@ button { font: inherit; color: inherit; }
 .bar-theme .i-sun, .bar-theme[aria-pressed="true"] .i-moon { display: none; }
 .bar-theme[aria-pressed="true"] .i-sun { display: block; }
 @media (max-width: 760px) { .bar a.bar-link span { display: none; } .bar { padding: 8px 14px; } }
-@media (max-width: 420px) { .bar-home span { display: none; } }
+/* with the crumb the bar is wider: the site name gives way to the Moka first, then the words of "Fonti e dati" */
+.bar .bar-link span { white-space: nowrap; }
+@media (max-width: 640px) { .bar-home span { display: none; } }
+@media (max-width: 460px) { #fonti-btn span { display: none; } }
 
 /* ── the map fills everything under the bar ── */
 .app { position: relative; flex: 1; min-height: 0; }
