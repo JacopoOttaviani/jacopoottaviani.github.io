@@ -63,14 +63,14 @@ button { font: inherit; color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ── menu bar (the same bar as the site's other projects) ── */
-.bar { position: relative; flex: none; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 24px; border-bottom: 1px solid var(--ink); background: var(--paper); font: 500 14px/1 var(--head); }
+.bar { position: relative; flex: none; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 24px; border-bottom: 2px solid var(--ink); background: var(--paper); font: 500 14px/1 var(--head); }
 .bar a, .bar .bar-link { display: inline-flex; align-items: center; gap: 8px; padding: 7px 9px; text-decoration: none; color: var(--ink); background: none; border: 0; cursor: pointer; font: inherit; }
 .bar a:hover, .bar a:focus-visible, .bar .bar-link:hover, .bar .bar-link:focus-visible { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--red); }
-.bar-home { margin-left: -9px; font-weight: 600; font-size: 19px; letter-spacing: .01em; }
+.bar .bar-home { margin-left: -9px; font-weight: 600; font-size: 19px; letter-spacing: .01em; }  /* .bar .bar-home, or ".bar a" (font: inherit) set it at 14px */
 /* where you are: JacopoOttaviani.com › Ecomostri */
 .bar-crumbs { display: flex; align-items: center; min-width: 0; }
 .bar-sep { padding: 0 6px 0 3px; font-size: 21px; line-height: 1; color: var(--ink-3); }
-.bar-here { padding: 7px 0; font-size: 19px; font-weight: 500; letter-spacing: .01em; white-space: nowrap; }
+.bar-here { padding: 7px 0; font-size: 19px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }  /* the project's name in the same type as the site's name */
 .bar-mark { width: 30px; height: 30px; flex: none; }
 .bar-right { display: flex; align-items: center; gap: 6px; }
 .bar .ico { width: 17px; height: 17px; flex: none; }
@@ -80,7 +80,16 @@ button { font: inherit; color: inherit; }
 .bar-theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .bar-theme .i-sun, .bar-theme[aria-pressed="true"] .i-moon { display: none; }
 .bar-theme[aria-pressed="true"] .i-sun { display: block; }
-@media (max-width: 760px) { .bar a.bar-link span { display: none; } .bar { padding: 8px 14px; } }
+/* tablets and phones: the smaller crumb of every project's bar (Bombe a Roma, Rome, PatrieGalere, StradeMortali, Italia Fragile) */
+@media (max-width: 900px) {
+  .bar { padding: 4px 12px; }
+  .bar a, .bar .bar-link { padding-top: 6px; padding-bottom: 6px; }
+  .bar .bar-home { margin-left: -6px; font-size: 15px; }
+  .bar-mark { width: 26px; height: 26px; }
+  .bar-sep { font-size: 17px; }
+  .bar-here { font-size: 15px; }
+}
+@media (max-width: 760px) { .bar a.bar-link span { display: none; } }
 /* with the crumb the bar is wider: the site name gives way to the Moka first, then the words of "Fonti e dati" */
 .bar .bar-link span { white-space: nowrap; }
 @media (max-width: 640px) { .bar-home span { display: none; } }
