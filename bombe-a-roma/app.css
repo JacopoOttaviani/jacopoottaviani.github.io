@@ -54,6 +54,10 @@ a { color: inherit; }
 .bar a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 9px; text-decoration: none; color: var(--ink); }
 .bar a:hover, .bar a:focus-visible { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--accent); }
 .bar-home { margin-left: -9px; font-weight: 600; font-size: 19px; letter-spacing: .01em; }  /* bigger since 2026-12-01, so it reads on TV */
+/* the breadcrumb, as on the other project pages (Ecomostri): Moka JacopoOttaviani.com › project name */
+.bar-crumbs { display: flex; align-items: center; min-width: 0; }
+.bar-sep { padding: 0 6px 0 3px; font-size: 21px; line-height: 1; color: var(--ink-3); }
+.bar-here { padding: 7px 0; font-size: 19px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }  /* same weight as the site name, so the two read the same size */
 .bar-mark { width: 30px; height: 30px; flex: none; }
 .bar-right { display: flex; gap: 6px; }
 html { scroll-behavior: smooth; }
@@ -403,6 +407,8 @@ h1 { font: 600 clamp(30px, 3.6vw, 46px)/1.04 var(--head); letter-spacing: -.01em
   #fonti, #dati { scroll-margin-top: 64px; }
   #map { scroll-margin-top: 48px; }
   .bar-home { margin-left: -6px; font-size: 15px; }
+  .bar-here { font-size: 15px; }
+  .bar-sep { font-size: 17px; }
   .bar-mark { width: 26px; height: 26px; }  /* the mark grows on phones too; the name stays 15px so the bar keeps one row */
   .site-foot .note { margin-left: 0; width: 100%; order: 1; }
   .site-foot .press { order: 2; margin-left: auto; }  /* the logos close the footer, at the right */
@@ -419,11 +425,14 @@ h1 { font: 600 clamp(30px, 3.6vw, 46px)/1.04 var(--head); letter-spacing: -.01em
   .totals b { font-size: 34px; }
   .totals span { margin-top: 3px; font-size: 10px; }
 }
-/* the bar stays one row: the link labels go below 820px, the language names shorten to IT / EN below 530px (520 before the bigger Moka mark),
-   and below 460px the home link keeps only the Moka mark (its name stays in aria-label) */
-@media (max-width: 819px) { .bar-link span { display: none; } }
+/* the bar stays one row: the link labels go below 1000px (820 before the breadcrumb), the language names shorten to IT / EN below 530px,
+   below 660px the home link keeps only the Moka mark, so the crumb reads Moka › Bombe a Roma (the name stays in aria-label),
+   below 440px the LinkedIn and Ko-fi icons leave the bar (both are in the footer), below 360px the share on X too */
+@media (max-width: 999px) { .bar-link span { display: none; } }
 @media (max-width: 529px) { .bar-lang .full { display: none; } .bar-lang .short { display: inline; } .bar-lang { margin-left: 2px; padding-left: 6px; } }
-@media (max-width: 459px) { .bar-home span { display: none; } .bar-home { margin-left: -6px; } }
+@media (max-width: 659px) { .bar-home span { display: none; } .bar-home { margin-left: -6px; } }
+@media (max-width: 439px) { .bar-link[href*="linkedin.com"], .bar-link[href*="ko-fi.com"] { display: none; } }
+@media (max-width: 359px) { .bar-link[href*="x.com"] { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (prefers-reduced-motion: reduce) { .mk, .cl { transition: none; } .boom .ring { animation: none; opacity: 0; } .boom svg { animation: none; } }
 @media (forced-colors: active) { .mk, .cl, .cl-demo, .map-legend i, .chip .sw, .item .sw { forced-color-adjust: none; } }

@@ -49,6 +49,8 @@ R = [
     ('>Cosa è stato colpito</p>', '>What was hit</p>'),
     ('aria-label="Elenco degli episodi"', 'aria-label="List of episodes"'), ('<span>dal più recente</span>', '<span>most recent first</span>'),
     # further reading (the headlines stay in Italian, marked lang="it"; the Camera card's label is ours, so it is translated)
+    ('<a class="bar-home" href="https://jacopoottaviani.com/it/"', '<a class="bar-home" href="https://jacopoottaviani.com/"'),  # each page's home link goes to its own language
+    ('<span class="bar-here" aria-current="page">Bombe a Roma</span>', '<span class="bar-here" aria-current="page">Bombs in Rome</span>'),
     ('<h2 id="rd-title">Approfondimenti</h2>', '<h2 id="rd-title">Further reading<span class="rd-lang">in Italian</span></h2>'),
     ('<span class="rd-t">Audizione dei presidenti dei Municipi VI e VII</span>', '<span class="rd-t">Hearing of the presidents of Municipi VI and VII</span>'),
     ('>26 novembre 2026</time>', '>26 November 2026</time>', 2),  # Il Foglio and Il Fatto Quotidiano
