@@ -199,6 +199,8 @@ button { font: inherit; color: inherit; }
 .show-labels .eco-mk .lbl { display: block; }
 .eco-off .eco-mk, .eco-off .eco-tag, .near .eco-mk, .eco-tag { display: none; }
 .near .eco-tag { display: inline-flex; }
+/* a case placed only by its Comune has no circle and no tag: its sign stays when the map closes in */
+.near:not(.eco-off) .eco-mk.at-comune { display: grid; }
 .eco-off.near .eco-tag { display: none; }
 .mid .eco-mk.multi { display: none; }
 .mid .eco-tag.multi { display: inline-flex; }
