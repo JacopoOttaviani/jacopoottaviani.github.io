@@ -84,4 +84,4 @@ La località nominata dalla fonte si cerca in OpenStreetMap con Nominatim (una r
 sips -s format jpeg -s formatOptions 82 /tmp/og.png --out ../og-image.jpg
 ```
 
-Dopo ogni nuova immagine va aggiornato il `?v=` di `og:image` e `twitter:image` in `../index.html`.
+Chrome senza finestra a volte fotografa la carta prima che arrivino le tessere e l'immagine esce bianca: in quel caso basta rilanciare il comando. Dopo ogni nuova immagine va aggiornato il `?v=` di `og:image` e `twitter:image` in `../index.html`.

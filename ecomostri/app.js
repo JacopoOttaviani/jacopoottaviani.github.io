@@ -33,7 +33,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-04k";
+  const V = "2026-12-05d";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420": it-IT drops the dot below 10.000
@@ -66,6 +66,56 @@
   }
 
   if (!window.maplibregl) { $("map-error").hidden = false; return; }
+
+  /* ── base map: OpenFreeMap (OpenStreetMap data, no key), positron in light mode, dark in dark mode,
+     made lighter and with fewer labels: only place names, the larger cities first, smaller places as you zoom in ── */
+  const sys = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" && sys.matches);
+  const styleURL = (dark) => `https://tiles.openfreemap.org/styles/${dark ? "dark" : "positron"}`;
+  const BIG_CITY = 5;   // OpenMapTiles rank of the cities named from the national view (inside Italy: see ITALIA)
+  const LIGHT = {        // positron, lighter: white land, pale sea, quiet roads and borders
+    background: { "background-color": "#FFFFFF" }, road_area_pier: { "fill-color": "#FFFFFF" }, road_pier: { "line-color": "#FFFFFF" },
+    water: { "fill-color": "#E4EAED" }, waterway: { "line-color": "#D5DEE2" }, building: { "fill-color": "#F3F3F0" },
+    highway_path: { "line-color": "#EFEFEC" }, highway_minor: { "line-color": "#E8E8E5" },
+    boundary_2: { "line-color": "#C4C4C0" }, boundary_disputed: { "line-color": "#C4C4C0" }
+  };
+  function tidy(style, dark) {
+    const name = ["coalesce", ["get", "name:it"], ["get", "name"]];
+    const out = [];
+    for (const l of style.layers) {
+      if (l.type === "symbol") {
+        // no road names, shields, sea or river names, airports, regions or countries: only towns and places
+        if (l["source-layer"] !== "place" || /country|state|continent/.test(l.id)) continue;
+        // the name alone, centred on the place: no city dots, which would read as data on this map
+        const { "icon-image": _i, "icon-size": _s, "icon-optional": _o, "icon-allow-overlap": _a, ...layout } = l.layout;
+        l.layout = { ...layout, "text-field": name, "text-anchor": "center", "text-offset": [0, 0] };
+        l.paint = { ...l.paint, "text-color": dark ? "#BDBAB3" : "#2E2E2C", "text-halo-color": dark ? "#121212" : "#FFFFFF", "text-halo-width": 1.5, "text-halo-blur": 0.4 };
+        if (/city/.test(l.id)) {
+          out.push({ ...l, id: l.id + "-big", minzoom: 4, maxzoom: 7, filter: ["all", l.filter, ["<=", ["get", "rank"], BIG_CITY]] });
+          l.minzoom = 7;
+        } else if (/town/.test(l.id)) l.minzoom = 9.5;
+        else if (/village/.test(l.id)) l.minzoom = 11.5;
+        else l.minzoom = 13;
+        out.push(l);
+        continue;
+      }
+      // the regions are drawn from Istat boundaries; no woods, parks or built-up tint under the data
+      if (/^(park|landcover_|landuse_|boundary_3$|boundary_state$)/.test(l.id)) continue;
+      if (!dark) {
+        if (LIGHT[l.id]) l.paint = { ...l.paint, ...LIGHT[l.id] };
+        else if (/casing/.test(l.id) && l.type === "line") l.paint = { ...l.paint, "line-color": "#E3E3E0" };
+      }
+      out.push(l);
+    }
+    style.layers = out;
+    return style;
+  }
+  const STYLES = {};
+  const baseStyle = (dark) => (STYLES[dark] ||= fetch(styleURL(dark)).then((r) => { if (!r.ok) throw new Error(styleURL(dark) + " " + r.status); return r.json(); })
+    .then((s) => tidy(s, dark)).catch((e) => { console.error(e); delete STYLES[dark]; return styleURL(dark); }));
+  const firstStyle = baseStyle(isDark());
+
+  const clone = (s) => (typeof s === "string" ? s : structuredClone(s));
   const get = (u, as) => fetch(u + "?v=" + V).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return as === "text" ? r.text() : r.json(); });
   let D, GR, GP, GC, E, FI, DEM, PV, DOC;
   try {
@@ -125,10 +175,7 @@
 
   const state = { layer: "regioni", year: LASTY, sat: false, eco: true, dem: DOCSITES.features.length > 0, hover: null, sel: null };
 
-  /* ── map: MapLibre + OpenFreeMap (no key), positron in light mode, dark in dark mode; Esri imagery as a raster layer ── */
-  const sys = matchMedia("(prefers-color-scheme: dark)");
-  const isDark = () => document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" && sys.matches);
-  const styleURL = () => `https://tiles.openfreemap.org/styles/${isDark() ? "dark" : "positron"}`;
+  /* ── map: MapLibre with the base map above; Esri imagery as a raster layer ── */
   const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
   const ITALY = [[6.6, 36.6], [18.55, 47.1]];
   const pad = () => {
@@ -138,7 +185,7 @@
     return { top: 24, bottom: 24, left: p.right - app.left + 16, right: det ? app.right - det.left + 16 : 60 };
   };
   const map = new maplibregl.Map({
-    container: "map", style: styleURL(), bounds: ITALY, fitBoundsOptions: { padding: 20 },
+    container: "map", style: clone(await firstStyle), bounds: ITALY, fitBoundsOptions: { padding: 20 },
     minZoom: 4, maxZoom: 18.5, maxBounds: [[-4, 31], [28, 52]], dragRotate: false, pitchWithRotate: false,
     attributionControl: { compact: true }
   });
@@ -160,22 +207,17 @@
   satBtn = document.querySelector(".ctl-text button");
 
   // the system theme or the menu-bar button switches the base map; diff:false reloads the style, so "style.load" adds everything back
-  let styleNow = styleURL();
-  const restyle = () => { if (styleURL() !== styleNow) { styleNow = styleURL(); map.setStyle(styleNow, { diff: false }); } };
+  let darkNow = isDark();
+  const restyle = async () => {
+    const d = isDark();
+    if (d === darkNow) return;
+    darkNow = d;
+    const s = await baseStyle(d);
+    if (darkNow === d) map.setStyle(clone(s), { diff: false });
+  };
   sys.addEventListener("change", restyle);
   new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   map.on("style.load", addLayers);
-  // Italian names where OpenStreetMap has them; no country names ("Italia" and "Città del Vaticano" would sit on the data)
-  map.on("styledata", () => {
-    for (const l of map.getStyle().layers) {
-      if (l.type !== "symbol") continue;
-      if (/country/.test(l.id)) { if (map.getLayoutProperty(l.id, "visibility") !== "none") map.setLayoutProperty(l.id, "visibility", "none"); continue; }
-      const tf = map.getLayoutProperty(l.id, "text-field");
-      if (tf && JSON.stringify(tf).includes("name") && !JSON.stringify(tf).includes("name:it")) {
-        map.setLayoutProperty(l.id, "text-field", ["coalesce", ["get", "name:it"], ["get", "name"]]);
-      }
-    }
-  });
 
   /* ── layers ── */
   const LAYERS = {
@@ -188,15 +230,22 @@
   const R_VARS = ["--r1", "--r2", "--r3", "--r4", "--r5"], P_VARS = ["--p1", "--p2", "--p3", "--p4", "--p5"];
   const regColor = () => ["case", ["==", ["get", "y" + state.year], null], css("--nodata"), step(["get", "y" + state.year], REG_BREAKS, R_VARS)];
   const provColor = () => ["case", ["!=", ["get", "pct"], null], step(["get", "pct"], PROV_BREAKS, P_VARS), ["==", ["get", "risposte"], 0], css("--nodata"), "rgba(0,0,0,0)"];
-  // fills fade as you zoom in, so the streets and the imagery show through; the outlines stay
-  const fade = (hi) => ["interpolate", ["linear"], ["zoom"], 6, hi, 9, hi * 0.75, 12, 0.05];
+  // fills fade as you zoom in, so the streets and the imagery show through, and go from zoom 13, where their simplified edge
+  // would show on the sea; the outlines stay
+  const fade = (hi) => ["interpolate", ["linear"], ["zoom"], 6, hi, 9, hi * 0.75, 12, 0.05, 13, 0];
   // region and province borders are simplified (about 200 m): fade them out once the map is close enough to show the offset from the coast
   const lineFade = (hi) => ["interpolate", ["linear"], ["zoom"], 9, hi, 12, hi * 0.2];
   const edge = () => (state.sat ? "rgba(255,255,255,.75)" : css("--edge"));
   const hiColor = () => (state.sat ? "#FFFFFF" : css("--ink"));
 
+  // Italy as one shape, from the Istat region boundaries: the cities named from the national view are the Italian ones
+  const ITALIA = { type: "MultiPolygon", coordinates: GR.features.flatMap((f) => (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates)) };
+
   function addLayers() {
     const before = map.getStyle().layers.find((l) => l.type === "symbol")?.id;
+    for (const l of map.getStyle().layers) {
+      if (l.id.endsWith("-big") && !JSON.stringify(l.filter).includes("within")) map.setFilter(l.id, ["all", l.filter, ["within", ITALIA]]);
+    }
     const vis = (layer) => (state.layer === layer ? "visible" : "none");
     map.addSource("sat", { type: "raster", tiles: [ESRI], tileSize: 256, maxzoom: 18, attribution: "Immagini © Esri, Maxar, Earthstar Geographics e la comunità degli utenti GIS" });
     map.addLayer({ id: "sat", type: "raster", source: "sat", layout: { visibility: state.sat ? "visible" : "none" } }, before);
