@@ -1,5 +1,6 @@
 /* Ecomostri — a full-screen map of illegal building in Italy.
-   Three layers, one at a time: regions (Istat's estimate, by year), provinces (Legambiente's survey of demolition orders),
+   Three layers, one at a time: regions (Istat's estimate, by year), provinces (Legambiente's survey of demolition orders:
+   carried out, properties registered to the Comune, files sent to the prefect; with the 14 provincial capitals as circles),
    comuni (the ministry's demolition fund). The ecomostri sit on top of all three; satellite imagery on request.
    Every figure on screen is read from the files in data/; none is typed here. */
 
@@ -33,7 +34,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-05d";
+  const V = "2026-12-05g";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420": it-IT drops the dot below 10.000
@@ -117,13 +118,14 @@
 
   const clone = (s) => (typeof s === "string" ? s : structuredClone(s));
   const get = (u, as) => fetch(u + "?v=" + V).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return as === "text" ? r.text() : r.json(); });
-  let D, GR, GP, GC, E, FI, DEM, PV, DOC;
+  let D, GR, GP, GC, E, FI, DEM, PV, DOC, GK;
   try {
-    [D, GR, GP, GC, E, FI, DEM, PV, DOC] = await Promise.all([
+    [D, GR, GP, GC, E, FI, DEM, PV, DOC, GK] = await Promise.all([
       get("data/dati.json"), get("data/mappa_regioni.geojson"), get("data/mappa_province.geojson"), get("data/mappa_comuni.geojson"),
       get("data/ecomostri.json"), get("data/fondo_interventi.csv", "text").then(parseCSV), get("data/demolizioni.csv", "text").then(parseCSV),
       get("data/province_demolizioni.csv", "text").then(parseCSV),
-      get("data/demolizioni_punti.geojson").catch((e) => { console.error(e); return { type: "FeatureCollection", features: [] }; })
+      get("data/demolizioni_punti.geojson").catch((e) => { console.error(e); return { type: "FeatureCollection", features: [] }; }),
+      get("data/mappa_capoluoghi.geojson").catch((e) => { console.error(e); return { type: "FeatureCollection", features: [] }; })
     ]);
   } catch (e) { console.error(e); $("map-error").hidden = false; return; }
 
@@ -136,7 +138,15 @@
     YEARS.forEach((y, i) => { f.properties["y" + y] = u.valori[i]; });
   }
   const REG_BREAKS = [5, 10, 20, 40];          // abitazioni abusive ogni 100 autorizzate
-  const PROV_BREAKS = [10, 15, 20, 30];        // % delle ordinanze eseguite
+  // the province layer shows one of three shares of the orders issued, chosen in the panel; the capitals take the same colours
+  const PM = {
+    pct: { breaks: [10, 15, 20, 30], n: "eseguite", reg: "percentuale_eseguite" },       // ordinanze eseguite
+    pct_tr: { breaks: [1, 3, 10, 20], n: "trascritti", reg: "percentuale_trascritti" },  // immobili trascritti al patrimonio
+    pct_pr: { breaks: [0.1, 1, 3, 5], n: "pratiche", reg: "percentuale_pratiche" }        // pratiche trasmesse al prefetto
+  };
+  const CAPO = GK.features.map((f) => f.properties);
+  const CAPOBY = Object.fromEntries(CAPO.map((c) => [c.codice, c]));
+  const CAPOOF = Object.fromEntries(CAPO.map((c) => [c.sigla, c]));
   const DEMR = Object.fromEntries(DEM.map((r) => [r.regione, r]));
   const PROVROWS = Object.fromEntries(PV.map((r) => [r.sigla, r]));
   const BYCOM = {};
@@ -173,7 +183,7 @@
     return { type: "Polygon", coordinates: [pts] };
   }
 
-  const state = { layer: "regioni", year: LASTY, sat: false, eco: true, dem: DOCSITES.features.length > 0, hover: null, sel: null };
+  const state = { layer: "regioni", pm: "pct", year: LASTY, sat: false, eco: true, dem: DOCSITES.features.length > 0, hover: null, sel: null };
 
   /* ── map: MapLibre with the base map above; Esri imagery as a raster layer ── */
   const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
@@ -222,14 +232,18 @@
   /* ── layers ── */
   const LAYERS = {
     regioni: ["reg-fill", "reg-line", "reg-hi"],
-    province: ["prov-fill", "prov-line", "reg-outline", "prov-hi"],
+    province: ["prov-fill", "prov-line", "reg-outline", "prov-hi", "capo-halo", "capo-pt", "capo-hi"],
     comuni: ["com-fill", "com-line", "reg-outline", "com-pt", "com-hi"]
   };
-  const PICK = { regioni: ["reg-fill"], province: ["prov-fill"], comuni: ["com-pt", "com-fill"] };
+  const PICK = { regioni: ["reg-fill"], province: ["capo-pt", "prov-fill"], comuni: ["com-pt", "com-fill"] };
   const step = (prop, breaks, vars) => ["step", prop, css(vars[0]), ...breaks.flatMap((b, i) => [b, css(vars[i + 1])])];
   const R_VARS = ["--r1", "--r2", "--r3", "--r4", "--r5"], P_VARS = ["--p1", "--p2", "--p3", "--p4", "--p5"];
   const regColor = () => ["case", ["==", ["get", "y" + state.year], null], css("--nodata"), step(["get", "y" + state.year], REG_BREAKS, R_VARS)];
-  const provColor = () => ["case", ["!=", ["get", "pct"], null], step(["get", "pct"], PROV_BREAKS, P_VARS), ["==", ["get", "risposte"], 0], css("--nodata"), "rgba(0,0,0,0)"];
+  const provColor = () => ["case", ["!=", ["get", state.pm], null], step(["get", state.pm], PM[state.pm].breaks, P_VARS), ["==", ["get", "risposte"], 0], css("--nodata"), "rgba(0,0,0,0)"];
+  // a capital is a filled circle in a white ring with a thin dark edge, unlike the hollow rings of the documented demolitions;
+  // grey where the report's box is empty
+  const capoColor = () => ["case", ["!=", ["get", state.pm], null], step(["get", state.pm], PM[state.pm].breaks, P_VARS), css("--nodata")];
+  const capoR = ["interpolate", ["linear"], ["zoom"], 5, 5, 10, 8.5];
   // fills fade as you zoom in, so the streets and the imagery show through, and go from zoom 13, where their simplified edge
   // would show on the sea; the outlines stay
   const fade = (hi) => ["interpolate", ["linear"], ["zoom"], 6, hi, 9, hi * 0.75, 12, 0.05, 13, 0];
@@ -254,6 +268,7 @@
     map.addSource("com", { type: "geojson", data: GC });
     map.addSource("com-pt", { type: "geojson", data: PTS });
     map.addSource("eco-area", { type: "geojson", data: AREAS });
+    map.addSource("capo", { type: "geojson", data: GK });
 
     map.addLayer({ id: "reg-fill", type: "fill", source: "reg", layout: { visibility: vis("regioni") }, paint: { "fill-color": regColor(), "fill-opacity": fade(state.sat ? 0.55 : 0.85) } }, before);
     map.addLayer({ id: "reg-line", type: "line", source: "reg", layout: { visibility: vis("regioni") }, paint: { "line-color": edge(), "line-opacity": lineFade(1), "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.7, 10, 1.6] } }, before);
@@ -272,6 +287,14 @@
     } });
     map.addLayer({ id: "reg-hi", type: "line", source: "reg", layout: { visibility: vis("regioni") }, filter: ["==", ["get", "unita"], ""], paint: { "line-color": hiColor(), "line-opacity": lineFade(1), "line-width": 2.2 } });
     map.addLayer({ id: "prov-hi", type: "line", source: "prov", layout: { visibility: vis("province") }, filter: ["==", ["get", "sigla"], ""], paint: { "line-color": hiColor(), "line-opacity": lineFade(1), "line-width": 2.2 } });
+    map.addLayer({ id: "capo-halo", type: "circle", source: "capo", layout: { visibility: vis("province") }, paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 8.3, 10, 12.3], "circle-color": state.sat ? "#FFFFFF" : css("--ink") } });
+    map.addLayer({ id: "capo-pt", type: "circle", source: "capo", layout: { visibility: vis("province") }, paint: {
+      "circle-radius": capoR, "circle-color": capoColor(),
+      "circle-stroke-color": state.sat ? "#121212" : css("--paper"), "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 2, 10, 2.5]
+    } });
+    map.addLayer({ id: "capo-hi", type: "circle", source: "capo", layout: { visibility: vis("province") }, filter: ["==", ["get", "codice"], ""], paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, 11, 10, 15], "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": hiColor(), "circle-stroke-width": 2.2 } });
     map.addLayer({ id: "com-hi", type: "circle", source: "com-pt", layout: { visibility: vis("comuni") }, filter: ["==", ["get", "codice"], ""], paint: {
       "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["max", 2.5, ["*", K, ["sqrt", ["get", "euro"]]]], 10, ["max", 5, ["*", K * 1.7, ["sqrt", ["get", "euro"]]]]],
       "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": hiColor(), "circle-stroke-width": 2.5 } });
@@ -300,9 +323,19 @@
       for (const id of all) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", LAYERS[layer].includes(id) ? "visible" : "none");
     }
     tt.remove();
-    if (state.sel && state.sel.type !== "eco" && state.sel.type !== layer) closeDetail();
+    if (state.sel && state.sel.type !== "eco" && selLayer(state.sel.type) !== layer) closeDetail();
     stopPlay();
     renderLegend();
+  }
+  const selLayer = (t) => (t === "capo" ? "province" : t);
+  function setPM(pm) {
+    state.pm = pm;
+    for (const b of document.querySelectorAll("#pm button")) b.setAttribute("aria-pressed", b.dataset.pm === pm);
+    if (map.getLayer("prov-fill")) map.setPaintProperty("prov-fill", "fill-color", provColor());
+    if (map.getLayer("capo-pt")) map.setPaintProperty("capo-pt", "circle-color", capoColor());
+    renderLegend();
+    if (state.sel && state.sel.type === "province") showProvince(state.sel.id);
+    if (state.sel && state.sel.type === "capo") showCapo(state.sel.id);
   }
   function setYear(y) {
     state.year = y;
@@ -318,7 +351,7 @@
     // the colours under the imagery change with it, so the layers are rebuilt from the same state
     if (map.getLayer("sat")) {
       for (const id of [...new Set(Object.values(LAYERS).flat()), "eco-hit", "eco-area", "dem-pt", "sat"]) if (map.getLayer(id)) map.removeLayer(id);
-      for (const s of ["sat", "reg", "prov", "com", "com-pt", "eco-area", "dem"]) if (map.getSource(s)) map.removeSource(s);
+      for (const s of ["sat", "reg", "prov", "com", "com-pt", "eco-area", "dem", "capo"]) if (map.getSource(s)) map.removeSource(s);
       addLayers();
     }
     if (state.sel && state.sel.type === "eco") showEco(state.sel.id, false, state.sel.zi);
@@ -332,26 +365,35 @@
     const fs = map.queryRenderedFeatures(point, { layers: ids });
     return fs.length ? fs[0] : null;
   }
-  function tipHTML(p) {
+  const PM_TIP = {
+    pct: (p) => `<b>${f1(p.pct)}%</b> delle ordinanze di demolizione eseguite<br>${fInt(p.eseguite)} su ${fInt(p.emesse)}`,
+    pct_tr: (p) => `<b>${f1(p.pct_tr)}%</b>: ${fInt(p.trascritti)} ${p.trascritti === 1 ? "immobile trascritto" : "immobili trascritti"} al patrimonio del Comune su ${fInt(p.emesse)} ordinanze`,
+    pct_pr: (p) => `<b>${f1(p.pct_pr)}%</b>: ${fInt(p.pratiche)} ${p.pratiche === 1 ? "pratica trasmessa" : "pratiche trasmesse"} al prefetto su ${fInt(p.emesse)} ordinanze`
+  };
+  const PM_NONE = { pct_tr: "Nel rapporto la casella degli immobili trascritti è vuota", pct_pr: "Nel rapporto la casella delle pratiche al prefetto è vuota" };
+  function tipHTML(p, layer) {
+    if (layer === "capo-pt") return `<b>${esc(p.comune)}</b> · Comune capoluogo<br>${p[state.pm] == null ? PM_NONE[state.pm] : PM_TIP[state.pm](p)}`;
     if (state.layer === "regioni") {
       const u = UNIT[p.unita], v = p["y" + state.year];
       const pair = u.regioni.length > 1 ? `<br><span>Un solo valore per ${esc(u.nome)}</span>` : "";
       return `<b>${esc(p.regione)}</b> · ${state.year}<br>${v == null ? "Nessuna stima" : `<b>${f1(v)}</b> abitazioni abusive ogni 100 autorizzate`}${pair}`;
     }
     if (state.layer === "province") {
-      if (p.pct != null) return `<b>${esc(p.provincia)}</b><br><b>${f1(p.pct)}%</b> delle ordinanze di demolizione eseguite<br>${p.risposte} Comuni su ${p.comuni} hanno risposto`;
+      if (p[state.pm] != null) return `<b>${esc(p.provincia)}</b><br>${PM_TIP[state.pm](p)}<br>${p.risposte} Comuni su ${p.comuni} hanno risposto`;
       if (p.risposte === 0) return `<b>${esc(p.provincia)}</b><br>Nessuno dei ${p.comuni} Comuni ha risposto`;
       return `<b>${esc(p.provincia)}</b><br>Fuori dall'indagine di Legambiente`;
     }
     const ris = p.solo_riserva ? "<br>Assegnati con riserva" : p.euro_riserva > 0 ? `<br>Di cui ${fEur(p.euro_riserva)} con riserva` : "";
     return `<b>${esc(p.comune)}</b> (${esc(p.sigla)})<br><b>${fEur(p.euro)}</b> assegnati per demolire<br>${p.interventi} ${p.interventi === 1 ? "intervento" : "interventi"}${ris}`;
   }
-  const keyOf = (p) => (state.layer === "regioni" ? p.unita : state.layer === "province" ? p.sigla : p.codice);
+  const keyOf = (p, layer) => (layer === "capo-pt" ? "c:" + p.codice : state.layer === "regioni" ? p.unita : state.layer === "province" ? p.sigla : p.codice);
   function setHi() {
-    const sel = state.sel && state.sel.type === state.layer ? state.sel.id : null;
+    const sel = state.sel && state.sel.type === state.layer ? state.sel.id : state.sel && state.sel.type === "capo" ? "c:" + state.sel.id : null;
     const id = state.hover || sel || "";
+    const capo = id.startsWith("c:");
     if (map.getLayer("reg-hi")) map.setFilter("reg-hi", ["==", ["get", "unita"], state.layer === "regioni" ? id : ""]);
-    if (map.getLayer("prov-hi")) map.setFilter("prov-hi", ["==", ["get", "sigla"], state.layer === "province" ? id : ""]);
+    if (map.getLayer("prov-hi")) map.setFilter("prov-hi", ["==", ["get", "sigla"], state.layer === "province" && !capo ? id : ""]);
+    if (map.getLayer("capo-hi")) map.setFilter("capo-hi", ["==", ["get", "codice"], state.layer === "province" && capo ? id.slice(2) : ""]);
     if (map.getLayer("com-hi")) map.setFilter("com-hi", ["==", ["get", "codice"], state.layer === "comuni" ? id : ""]);
   }
   const pickEco = (point) => {
@@ -393,10 +435,10 @@
     const f = pick(e.point);
     if (!f) { if (state.hover) { state.hover = null; setHi(); } tt.remove(); map.getCanvas().style.cursor = ""; return; }
     const p = f.properties;
-    const clickable = state.layer !== "province" || p.pct != null;
+    const clickable = state.layer !== "province" || f.layer.id === "capo-pt" || p.pct != null;
     map.getCanvas().style.cursor = clickable ? "pointer" : "";
-    tt.setLngLat(e.lngLat).setHTML(tipHTML(p)).addTo(map);
-    const k = keyOf(p);
+    tt.setLngLat(e.lngLat).setHTML(tipHTML(p, f.layer.id)).addTo(map);
+    const k = keyOf(p, f.layer.id);
     if (k !== state.hover) { state.hover = k; setHi(); }
   });
   map.getCanvas().addEventListener("mouseleave", () => { tt.remove(); state.hover = null; setHi(); });
@@ -413,6 +455,7 @@
     if (!f) return;
     const p = f.properties;
     if (state.layer === "regioni") showRegion(p.unita);
+    else if (f.layer.id === "capo-pt") showCapo(p.codice);
     else if (state.layer === "province" && p.pct != null) showProvince(p.sigla);
     else if (state.layer === "comuni") showComune(p.codice);
   });
@@ -482,28 +525,80 @@
     hit.addEventListener("click", (ev) => setYear(YEARS[at(ev)]));
   }
 
+  // the card leads with the share chosen in the panel; the rows give all three
+  const pmRow = (n, v) => (n == null ? "casella vuota" : `${fInt(n)} · ${f1(v)}%`);
+  function bigHTML(p, prov) {
+    const v = p[state.pm], who = prov ? ", nei Comuni che hanno risposto" : "";
+    if (v == null) return `<p class="d-big">–<small>${PM_NONE[state.pm]}.</small></p>`;
+    const txt = {
+      pct: prov ? "delle ordinanze di demolizione emesse dai Comuni che hanno risposto è stato eseguito, dal 2004 al 2022" : "delle ordinanze di demolizione emesse dal Comune è stato eseguito, dal 2004 al 2022",
+      pct_tr: `il rapporto tra gli immobili abusivi trascritti al patrimonio del Comune e le ordinanze di demolizione emesse, dal 2004 al 2022${who}`,
+      pct_pr: `il rapporto tra le pratiche trasmesse al prefetto da settembre 2020 al 2022 (legge 120/2020, art. 10-bis) e le ordinanze di demolizione emesse dal 2004 al 2022${who}`
+    }[state.pm];
+    const num = p[PM[state.pm].n];
+    return `<p class="d-big">${f1(v)}%<small>${txt}</small></p>
+      <div class="dem-bar" role="img" aria-label="${fInt(num)} su ${fInt(p.emesse)} ordinanze emesse"><i class="ese" style="width:${Math.min(100, (100 * num) / p.emesse).toFixed(1)}%"></i><i class="rest"></i></div>`;
+  }
+  const pmVal = (v) => (v == null ? "–" : f1(v) + "%");
   function showProvince(sigla) {
     const f = GP.features.find((g) => g.properties.sigla === sigla);
     if (!f) return;
     const p = f.properties, r = DEMR[p.regione];
-    const PD = PROVROWS[sigla];
+    const PD = PROVROWS[sigla], cap = CAPOOF[sigla];
+    const star = state.pm === "pct" && r && r.nota;
     openDetail({ type: "province", id: sigla }, `
       <p class="d-kicker">Provincia · indagine Legambiente</p>
       <h2 id="detail-ttl" tabindex="-1">${esc(p.provincia)}</h2>
       <p class="d-place">${esc(p.regione)}</p>
-      <p class="d-big">${f1(p.pct)}%<small>delle ordinanze di demolizione emesse dai Comuni che hanno risposto è stato eseguito, dal 2004 al 2022</small></p>
-      <div class="dem-bar" role="img" aria-label="${fInt(p.eseguite)} eseguite su ${fInt(p.emesse)} emesse"><i class="ese" style="width:${(100 * p.eseguite / p.emesse).toFixed(1)}%"></i><i class="rest"></i></div>
+      ${bigHTML(p, true)}
       <dl class="d-rows">
         <dt>Ordinanze emesse</dt><dd>${fInt(p.emesse)}</dd>
-        <dt>Ordinanze eseguite</dt><dd>${fInt(p.eseguite)}</dd>
+        <dt>Ordinanze eseguite</dt><dd>${pmRow(p.eseguite, p.pct)}</dd>
+        <dt>Immobili trascritti al patrimonio</dt><dd>${pmRow(p.trascritti, p.pct_tr)}</dd>
+        <dt>Pratiche trasmesse al prefetto</dt><dd>${pmRow(p.pratiche, p.pct_pr)}</dd>
         <dt>Comuni che hanno risposto</dt><dd>${p.risposte} su ${p.comuni}</dd>
         <dt>Abitanti di quei Comuni</dt><dd>${fInt(PD.popolazione_risposte)} su ${fInt(PD.popolazione)}</dd>
-        ${r ? `<dt>${esc(p.regione)}, tutta la regione</dt><dd>${f1(+r.percentuale_eseguite)}%${r.nota ? "*" : ""}</dd>` : ""}
+        ${r ? `<dt>${esc(p.regione)}, tutta la regione</dt><dd>${pmVal(+r[PM[state.pm].reg])}${star ? "*" : ""}</dd>` : ""}
+        ${cap ? `<dt>${esc(cap.comune)}, il capoluogo</dt><dd><button type="button" class="linklike" data-capo="${esc(cap.codice)}">${pmVal(cap[state.pm])}</button></dd>` : ""}
       </dl>
       ${p.nota ? `<p class="d-note">${esc(p.nota)}.</p>` : ""}
-      ${r && r.nota ? `<p class="d-note">* ${esc(r.nota)}.</p>` : ""}
+      ${p.nota_pr ? `<p class="d-note">${esc(p.nota_pr)}.</p>` : ""}
+      ${star ? `<p class="d-note">* ${esc(r.nota)}.</p>` : ""}
       <p class="d-note">Fonte: Legambiente, Abbatti l'abuso 2023, su dati forniti dai Comuni. Monitoraggio civico: conta solo i Comuni che hanno risposto. <button type="button" class="linklike" data-open-fonti>Fonti</button></p>`);
   }
+
+  function showCapo(code) {
+    const c = CAPOBY[code];
+    if (!c) return;
+    const pf = GP.features.find((g) => g.properties.sigla === c.sigla), pp = pf && pf.properties;
+    openDetail({ type: "capo", id: code }, `
+      <p class="d-kicker">Comune capoluogo · indagine Legambiente</p>
+      <h2 id="detail-ttl" tabindex="-1">${esc(c.comune)}</h2>
+      <p class="d-place">${esc(c.sigla)}, ${esc(c.regione)}</p>
+      ${bigHTML(c, false)}
+      <dl class="d-rows">
+        <dt>Ordinanze emesse</dt><dd>${fInt(c.emesse)}</dd>
+        <dt>Ordinanze eseguite</dt><dd>${pmRow(c.eseguite, c.pct)}</dd>
+        <dt>Immobili trascritti al patrimonio</dt><dd>${pmRow(c.trascritti, c.pct_tr)}</dd>
+        <dt>Pratiche trasmesse al prefetto</dt><dd>${pmRow(c.pratiche, c.pct_pr)}</dd>
+        <dt>Abitanti, come nel rapporto</dt><dd>${fInt(c.popolazione)}${c.nota ? "*" : ""}</dd>
+        <dt>Abitanti per ordinanza emessa</dt><dd>${f1(c.cpo)}</dd>
+        ${pp && pp.pct != null ? `<dt>Provincia di ${esc(pp.provincia)}, i Comuni che hanno risposto</dt><dd><button type="button" class="linklike" data-prov="${esc(pp.sigla)}">${pmVal(pp[state.pm])}</button></dd>` : ""}
+      </dl>
+      ${c.nota ? `<p class="d-note">* ${esc(c.nota)}.</p>` : ""}
+      <h3 class="d-h">Cosa scrive il rapporto</h3>
+      ${c.citazioni.length ? c.citazioni.map((q) => `
+        <blockquote class="d-quote">«${esc(q.testo)}»</blockquote>
+        <p class="d-from">Abbatti l'abuso 2023, p. ${q.pagina} · ${TEMA[q.tema]}</p>`).join("")
+        : `<p class="d-note">Il testo del rapporto non nomina ${esc(c.comune)}: le sue cifre sono solo nelle tabelle.</p>`}
+      <p class="d-note">Fonte: Legambiente, Abbatti l'abuso 2023 (pagine ${esc(c.pagine.replace(/, (\d+)$/, " e $1"))}), su dati forniti dal Comune. Monitoraggio civico, non un censimento: sono i numeri che il Comune ha dato a Legambiente. Il cerchio sta nel Comune, non in un luogo preciso. <button type="button" class="linklike" data-open-fonti>Fonti</button></p>`);
+  }
+  const TEMA = { eseguite: "sulle ordinanze eseguite", provincia: "sulle ordinanze eseguite nella provincia", trascritti: "sugli immobili trascritti", prefetto: "sulle pratiche al prefetto" };
+  body.addEventListener("click", (e) => {
+    const c = e.target.closest("[data-capo]"), pv = e.target.closest("[data-prov]");
+    if (c) showCapo(c.dataset.capo);
+    else if (pv) showProvince(pv.dataset.prov);
+  });
 
   function showComune(code) {
     const f = GC.features.find((g) => g.properties.codice === code);
@@ -645,14 +740,21 @@
     const steps = (vars, breaks, unit) => `<div class="lg-steps">${vars.map((v) => `<i style="background:var(${v})"></i>`).join("")}</div>
       <div class="lg-ticks">${breaks.map((b, i) => `<span style="left:${(100 * (i + 1)) / 5}%">${f1(b).replace(",0", "")}${unit}</span>`).join("")}</div>`;
     $("years").hidden = L !== "regioni";
+    $("pm").hidden = L !== "province";
     if (L === "regioni") {
       $("what").innerHTML = `Abitazioni abusive costruite ogni 100 autorizzate, ${state.year}<small>Stima dell'Istat per regione. Le regioni accoppiate hanno un solo valore.</small>`;
       $("legend").innerHTML = steps(R_VARS, REG_BREAKS, "");
       $("src").innerHTML = `Fonte: Istat, Bes 2024 (stima Cresme). Serie interrotta dopo il ${LASTY}. <button type="button" data-open-fonti>Fonti</button>`;
     } else if (L === "province") {
-      const n = GP.features.filter((f) => f.properties.pct != null).length;
-      $("what").innerHTML = `Ordinanze di demolizione eseguite, in % delle emesse<small>Nei Comuni che hanno risposto all'indagine di Legambiente, in ${n} province di cinque regioni.</small>`;
-      $("legend").innerHTML = steps(P_VARS, PROV_BREAKS, "%") + `<div class="lg-extra"><span><i style="background:var(--nodata)"></i>Nessun Comune ha risposto</span><span><i class="out"></i>Fuori dall'indagine</span></div>`;
+      const pm = state.pm, n = GP.features.filter((f) => f.properties[pm] != null).length;
+      const k = CAPO.length, kNone = CAPO.filter((c) => c[pm] == null).length;
+      const circles = k ? ` I cerchi sono i ${k} capoluoghi che hanno risposto.` : "";
+      $("what").innerHTML = {
+        pct: `Ordinanze di demolizione eseguite, in % delle emesse<small>Dal 2004 al 2022, nei Comuni che hanno risposto all'indagine di Legambiente, in ${n} province di cinque regioni.${circles}</small>`,
+        pct_tr: `Immobili abusivi trascritti al patrimonio del Comune, in % delle ordinanze emesse<small>Se l'ordinanza non è eseguita entro 90 giorni, l'immobile passa al Comune e va trascritto nei registri immobiliari. Dal 2004 al 2022, nei Comuni che hanno risposto, in ${n} province.${circles}</small>`,
+        pct_pr: `Pratiche trasmesse al prefetto, in % delle ordinanze emesse<small>Le ordinanze che il Comune non riesce a eseguire passano al prefetto (legge 120/2020, art. 10-bis). Pratiche da settembre 2020 al 2022, ordinanze dal 2004 al 2022, in ${n} province.${circles}</small>`
+      }[pm];
+      $("legend").innerHTML = steps(P_VARS, PM[pm].breaks, "%") + `<div class="lg-extra"><span><i style="background:var(--nodata)"></i>Nessun Comune ha risposto</span><span><i class="out"></i>Fuori dall'indagine</span>${k ? `<span><i class="capo"></i>Comune capoluogo</span>` : ""}${kNone ? `<span><i class="capo nd"></i>Capoluogo senza il dato</span>` : ""}</div>`;
       $("src").innerHTML = `Fonte: Legambiente, Abbatti l'abuso 2023, su dati dei Comuni. <button type="button" data-open-fonti>Fonti</button>`;
     } else {
       const tot = GC.features.reduce((s, f) => s + f.properties.euro, 0), nI = FI.length;
@@ -664,6 +766,7 @@
     }
   }
   document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-layer]"); if (b) setLayer(b.dataset.layer); });
+  $("pm").addEventListener("click", (e) => { const b = e.target.closest("[data-pm]"); if (b) setPM(b.dataset.pm); });
   document.querySelector(".tabs").addEventListener("keydown", (e) => {
     const bs = [...document.querySelectorAll(".tabs button")], i = bs.indexOf(document.activeElement);
     if (i < 0 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
@@ -691,9 +794,10 @@
   $("panel-fold").addEventListener("click", () => foldPanel($("panel").classList.contains("open")));
 
   /* ── notes in the sources dialog, from the same files ── */
-  const provNotes = Object.values(PROVROWS).filter((r) => r.nota).map((r) => `${r.provincia}: ${r.nota}.`);
+  const provNotes = Object.values(PROVROWS).flatMap((r) => [r.nota, r.nota_pratiche].filter(Boolean).map((t) => `${r.provincia}: ${t}.`));
+  const capoNotes = CAPO.filter((c) => c.nota).map((c) => `${c.comune}, il Comune capoluogo: ${c.nota}.`);
   const regNotes = DEM.filter((r) => r.nota).map((r) => `${r.regione === "Totale" ? "Totale delle cinque regioni" : r.regione}: ${r.nota}.`);
-  $("notes-prov").innerHTML = [...provNotes, ...regNotes].map((t) => `<li>${esc(t)}</li>`).join("");
+  $("notes-prov").innerHTML = [...provNotes, ...capoNotes, ...regNotes].map((t) => `<li>${esc(t)}</li>`).join("");
   const decs = [];
   for (const r of FI) {
     let d = decs.find((x) => x.decreto === r.decreto);
