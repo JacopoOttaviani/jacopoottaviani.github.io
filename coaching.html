@@ -381,19 +381,20 @@ nav ul a.nav-icon.kofi:hover svg { fill: none; }
 .lang-switch .sep { color: color-mix(in srgb, var(--chalk) 35%, transparent); }
 /* the bar stays one row at every width: in Jost the full row needs ~1292px (accent dot folded), so below that, as on
    the home page, the gaps and letter-spacing tighten, then the "/ coaching" tag goes (~1134px), then the section links
-   leave the bar (~1042px), then below ~600px the page links too (they need ~576px). These are Teaching's breakpoints:
-   the rows here are a few pixels narrower, ~594px at most once the section links have gone */
+   leave the bar (~1042px), then the page links too (~576px). Each breakpoint sits at least ~27px above its row, room for
+   a classic scrollbar. These are Teaching's breakpoints: the rows here are a few pixels narrower, except once the section
+   links have gone (~594px in Italian), which sets the 625px step */
 nav ul { margin-left: 20px; }  /* the links keep clear of the logo; the accent dots fold rather than close this up */
 nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the social icons sit as a cluster, 12px apart, not at the bar's gap */
-@media (max-width: 1295px) {
+@media (max-width: 1320px) {
   nav ul { --gap: 14px; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -6px; }
   nav ul li:not(.nav-icon-item):not(.lang-item) a { letter-spacing: .08em; }
 }
-@media (max-width: 1135px) {  /* below this the "/ coaching" tag makes way for the links */
+@media (max-width: 1165px) {  /* below this the "/ coaching" tag makes way for the links */
   nav .logo .sub { display: none; }
 }
-@media (max-width: 1045px) {
+@media (max-width: 1070px) {
   nav ul { --gap: 18px; margin-left: 0; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -8px; }
   nav ul li:not(.page-item):not(.lang-item):not(.nav-icon-item) { display: none; }
@@ -403,7 +404,7 @@ nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the socia
 @media (max-width: 720px) {  /* phones keep only Ko-fi (accent.css), at the bar's own gap from the dot */
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: 0; }
 }
-@media (max-width: 600px) {  /* phones: the page links go too (the logo still goes home), leaving the home page's row */
+@media (max-width: 625px) {  /* phones: the page links go too (the logo still goes home), leaving the home page's row */
   nav ul li.page-item { display: none; }
 }
 @media (max-width: 480px) {  /* logo, language switch, accent dot and Ko-fi share one row on phones, sized as on the home page */
