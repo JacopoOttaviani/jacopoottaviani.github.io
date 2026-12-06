@@ -1,6 +1,6 @@
 {
   "aggiornato": "2026-12-05",
-  "nota": "Casi scelti tra quelli per cui un atto pubblico consultabile (legge, sentenza, resoconto parlamentare, comunicato di un ministero, di una prefettura, di una Regione o di un Comune) dice l'edificio abusivo, ne dà lo stato e il luogo. Lo stato è quello documentato dalla fonte più recente, con l'anno: «demolizione ordinata» vuol dire che un giudice ha confermato l'ordine di demolire, non che le fonti dicano se è stato eseguito. Ogni anno e ogni cifra delle schede viene da un passo citato alla lettera in ecomostri_citazioni.csv, che lo script check_ecomostri.py confronta con la pagina della fonte. Ogni caso è un cerchio intorno alla sua località in OpenStreetMap; dove OpenStreetMap non ha il luogo che le fonti nominano (Ardea, Randazzo), il segno sta sul punto con cui OpenStreetMap indica il Comune, senza cerchio, e non dice dove sia l'edificio; un clic sul cerchio avvicina la carta quanto le fonti consentono: all'area dell'edificio dove un oggetto di OpenStreetMap la identifica, altrimenti alla località. Ogni scheda dice come è stata scelta l'inquadratura. Le due pagine del Comune di Ardea non sono più in rete: le fonti sono le loro copie nell'Internet Archive. Le case dei privati non sono indicate una per una.",
+  "nota": "Casi scelti tra quelli per cui un atto pubblico consultabile (legge, sentenza, resoconto parlamentare, comunicato di un ministero, di una prefettura, di una Regione o di un Comune) dice l'edificio abusivo, ne dà lo stato e il luogo. Lo stato è quello documentato dalla fonte più recente, con l'anno: «demolizione ordinata» vuol dire che un giudice ha confermato l'ordine di demolire, non che le fonti dicano se è stato eseguito. Ogni anno e ogni cifra delle schede viene da un passo citato alla lettera in ecomostri_citazioni.csv, che lo script check_ecomostri.py confronta con la pagina della fonte. Ogni caso è un cerchio intorno alla sua località in OpenStreetMap; dove OpenStreetMap non ha il luogo che le fonti nominano (Ardea, Randazzo), o lo ha fuori dal Comune che le fonti dicono (Alimuri, nei confini Istat), il segno sta sul punto con cui OpenStreetMap indica il Comune, senza cerchio, e non dice dove sia l'edificio; un clic sul cerchio avvicina la carta alla località: all'area che OpenStreetMap chiama con il nome del luogo, dove c'è (nessuna fonte consultata dice che gli edifici stavano proprio lì), altrimenti al cerchio stesso. Ogni scheda dice come è stata scelta l'inquadratura. Il pulsante «Guarda dal satellite» compare solo nelle schede in cui un oggetto di OpenStreetMap porta il nome del complesso, e inquadra i dintorni di quell'oggetto; altrove le immagini satellitari si accendono dal pulsante sulla carta. Le due pagine del Comune di Ardea non sono più in rete: le fonti sono le loro copie nell'Internet Archive. Le case dei privati non sono indicate una per una.",
   "stati": {
     "abbattuto": "Abbattuto",
     "in corso": "Demolizioni avviate",
@@ -175,7 +175,8 @@
       "zone": [
         { "nome": "Grand Hotel La Sonrisa", "lat": 40.7134, "lon": 14.52591, "raggio_m": 300 }
       ],
-      "dove": "OpenStreetMap segna il Grand Hotel La Sonrisa come albergo, con un punto: la carta disegna il cerchio intorno a quel punto. Le sentenze non danno la posizione degli edifici del complesso.",
+      "satellite": { "osm": ["node/2980327710"], "inquadra": [14.52412, 40.71205, 14.52769, 40.71476] },
+      "dove": "OpenStreetMap segna il Grand Hotel La Sonrisa come albergo, con un punto: la carta disegna il cerchio intorno a quel punto, e la vista dal satellite ne inquadra i dintorni. Le sentenze non danno la posizione né i confini degli edifici del complesso: il riquadro non dice quali edifici riguardino, e può comprenderne anche altri.",
       "stato": "in giudizio",
       "etichetta": "Ricorsi pendenti nel 2026",
       "testo": "Un complesso alberghiero costruito tra il 1979 e il 2011 su circa 40.000 metri quadri, secondo le stesse società proprietarie, confiscato in sede penale per lottizzazione abusiva e passato al patrimonio del Comune. Nel 2026 il Tar della Campania ha scritto che la confisca è definitiva, «allo stato», per «l'acclarata assenza di regolarità urbanistica ed edilizia» del complesso, e non ha accolto nessuno dei ricorsi delle società contro gli atti del Comune, che nel dicembre 2024 aveva chiesto ai suoi uffici di trovare il modo di recuperare il complesso o, in via residuale, di demolirlo. Restano pendenti, scrive il Tar, i giudizi delle società contro la confisca: in sede penale e davanti alla Corte europea dei diritti dell'uomo.",
@@ -208,12 +209,12 @@
       "nome": "L'albergo di Alimuri",
       "comune": "Vico Equense",
       "provincia": "NA",
-      "lat": 40.64896,
-      "lon": 14.40949,
+      "lat": 40.66234,
+      "lon": 14.42647,
       "zone": [
-        { "nome": "Alimuri", "lat": 40.64896, "lon": 14.40949, "raggio_m": 500, "inquadra": [14.4055, 40.6463, 14.4096, 40.6508] }
+        { "nome": "Comune di Vico Equense", "lat": 40.66234, "lon": 14.42647, "comune": true, "inquadra": [14.4035, 40.6178, 14.5019, 40.6834] }
       ],
-      "dove": "La carta inquadra il tratto di costa della località Alimuri, con le spiagge e le scale che OpenStreetMap segna. Il Senato parla del «fronte a mare» e del «costone alle spalle del manufatto», non di un punto preciso.",
+      "dove": "Il Senato colloca l'edificio «nel Comune di Vico Equense», ma i luoghi che OpenStreetMap chiama Alimuri stanno, secondo i confini Istat, nel Comune di Meta. Il segno sta perciò sul punto con cui OpenStreetMap indica il Comune di Vico Equense e non dice dove fosse l'edificio; non c'è un cerchio, e un clic mostra tutto il Comune.",
       "stato": "abbattuto",
       "etichetta": "Abbattuto nel 2014",
       "testo": "Lo scheletro di un albergo sulla costiera sorrentina, con licenza del 1964. Nel 1971 il Comune ne ordinò la demolizione; nel 1976 la Regione annullò le licenze perché contrarie al piano urbanistico, ma il Tar della Campania (1979) e il Consiglio di Stato (1982) dichiararono l'annullamento illegittimo perché arrivato oltre i diciotto mesi previsti. Nelle more del contenzioso i lavori erano andati avanti. Con un accordo del 19 luglio 2007 il ministero per i Beni culturali si è preso l'abbattimento, stimato in 300.000 euro; la demolizione, con microcariche, è del 2014. Più che un abuso accertato, è un ecomostro rimasto in piedi, incompiuto, per più di quarant'anni: l'annullamento delle licenze è caduto per una questione di termini.",
