@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<!-- Analytics counts only the live site: previews on localhost or file:// stay out of the numbers. The Google tag below stays as is, since Search Console verifies ownership through it. -->
+<script>if (location.hostname !== "jacopoottaviani.com") window["ga-disable-G-8NHK2YNN9T"] = true;</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8NHK2YNN9T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8NHK2YNN9T');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentorship per neolaureati — Jacopo Ottaviani</title>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+<!-- ═══ PRIMARY META ═══ -->
+<meta name="description" content="Sessioni di mentorship con Jacopo Ottaviani per neolaureati che si orientano nel mondo del lavoro: dove cercare e come, le tue competenze mappate su quelle richieste dall'industria, CV, LinkedIn e sito personale, partire da freelance, mobilità e convegni. A partire da 99 €, tasse incluse.">
+<meta name="author" content="Jacopo Ottaviani">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://jacopoottaviani.com/it/mentorship">
+<link rel="alternate" hreflang="en" href="https://jacopoottaviani.com/mentorship">
+<link rel="alternate" hreflang="it" href="https://jacopoottaviani.com/it/mentorship">
+
+<!-- ═══ OPEN GRAPH ═══ -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jacopo Ottaviani">
+<meta property="og:title" content="Mentorship per neolaureati — Jacopo Ottaviani">
+<meta property="og:description" content="Mentorship per neolaureati: dove cercare lavoro e come, le tue competenze mappate su quelle dell'industria, CV e LinkedIn senza fuffa, partire da freelance. A partire da 99 €, tasse incluse.">
+<meta property="og:url" content="https://jacopoottaviani.com/it/mentorship">
+<meta property="og:image" content="https://jacopoottaviani.com/assets/og-image-it.jpg?v=2026-10-31">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Jacopo Ottaviani, data journalist e informatico, accanto al disegno tecnico di una moka in sezione, con il caffè che sale lungo la colonna nel raccoglitore.">
+<meta property="og:locale" content="it_IT">
+
+<!-- ═══ TWITTER / X ═══ -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@JacopoOttaviani">
+<meta name="twitter:creator" content="@JacopoOttaviani">
+<meta name="twitter:title" content="Mentorship per neolaureati — Jacopo Ottaviani">
+<meta name="twitter:description" content="Mentorship per neolaureati: dove cercare lavoro e come, le tue competenze mappate su quelle dell'industria, CV e LinkedIn senza fuffa, partire da freelance. A partire da 99 €, tasse incluse.">
+<meta name="twitter:image" content="https://jacopoottaviani.com/assets/og-image-it.jpg?v=2026-10-31">
+<meta name="twitter:image:alt" content="Jacopo Ottaviani, data journalist e informatico, accanto al disegno tecnico di una moka in sezione, con il caffè che sale lungo la colonna nel raccoglitore.">
+
+<!-- ═══ STRUCTURED DATA ═══ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Mentorship per neolaureati di Jacopo Ottaviani",
+  "description": "Sessioni di mentorship che aiutano i neolaureati a orientarsi nel mondo del lavoro, con un programma su misura per ciascuno.",
+  "provider": { "@type": "Person", "name": "Jacopo Ottaviani", "url": "https://jacopoottaviani.com" },
+  "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 99, "priceCurrency": "EUR" } }
+}
+</script>
+
+<link rel="preload" href="/assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/accent.css?v=2026-10-31">
+<script>try{document.documentElement.setAttribute("data-accent",localStorage.getItem("accent")||"coral")}catch(e){document.documentElement.setAttribute("data-accent","coral")}</script>
+<script src="/assets/accent.js?v=2026-10-31" defer></script>
+<style>
+:root {
+  /* the page's own colours: blu notte, option B of three in the untracked mentorship-options.html (A espresso, C melanzana).
+     Every colour below goes through these tokens, so swapping the background is these four lines */
+  --board: #16213A;
+  --board-deep: #0F182B;
+  --chalk: #F3F1EA;
+  --chalk-dim: #B6C0D3;
+  --ink: #1A1A1A;
+  --ink-dim: #5F574F;        /* secondary text on the paper pieces: the notes and the ticket */
+  --orange: #FF7A29;         /* authored in orange, as everywhere on the site: accent.css replaces it with the visitor's accent */
+  --peach: #FFDCC2;
+  --mono: "SF Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bar: "Jost", "Futura", "Helvetica Neue", Arial, sans-serif;  /* the menu bar: logo, links, EN / IT, Ko-fi tip (self-hosted, below) */
+}
+@font-face {  /* Jost, the Bauhaus geometric, for the menu bar: variable 400-700, the latin subset as Google Fonts cuts it
+                 (self-hosted: the site makes no third-party requests); Jost has no arrows, so ↗ and ← fall back to the system font */
+  font-family: "Jost"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("/assets/fonts/jost-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--board);  /* a fine grain, as on Teaching's board, and two soft pools of light that stay put while the page scrolls */
+  color: var(--chalk);
+  font-family: var(--sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .97  0 0 0 0 .97  0 0 0 0 .97  1.6 0 0 0 -.78'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.14'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 46% 34% at 22% 28%, color-mix(in srgb, var(--chalk) 5%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 78% 74%, color-mix(in srgb, var(--chalk) 4%, transparent), transparent 70%);
+  background-size: 240px 240px, 100% 100%, 100% 100%;
+  background-attachment: scroll, fixed, fixed;
+}
+::selection { background: var(--peach); color: var(--ink); }
+
+/* ---------- nav ---------- */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 32px;
+  background: color-mix(in srgb, var(--board-deep) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--chalk);
+}
+nav .logo {
+  font-family: var(--bar); font-weight: 600; font-size: 19px;
+  text-decoration: none; color: var(--chalk); letter-spacing: .02em;
+  display: flex; align-items: center; gap: 11px;
+}
+nav .logo span { color: var(--orange); }
+nav .logo svg { display: block; flex-shrink: 0; overflow: visible; }  /* the footer's Moka, built from Bauhaus shapes, in the accent colour */
+/* hover: the Moka brews. The lid and its knob tip open on the hinge by the handle, as a Moka lid does,
+   and steam puffs out of the opening in three dots, up and away from the lid, for as long as the pointer stays */
+nav .logo .cap { transform-box: fill-box; transform-origin: 100% 100%; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+nav .logo:hover .cap, nav .logo:focus-visible .cap { transform: rotate(24deg); }
+nav .logo .steam circle { fill: currentColor; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+nav .logo:hover .steam circle, nav .logo:focus-visible .steam circle { animation: moka-steam 1.8s ease-out .3s infinite; }
+nav .logo:hover .steam circle:nth-child(2), nav .logo:focus-visible .steam circle:nth-child(2) { animation-delay: .9s; }
+nav .logo:hover .steam circle:nth-child(3), nav .logo:focus-visible .steam circle:nth-child(3) { animation-delay: 1.5s; }
+@keyframes moka-steam { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 30% { opacity: .55; } 100% { opacity: 0; transform: translate(-12px, -9px) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) {
+  nav .logo .cap { transition: none; }
+  nav .logo:hover .steam circle, nav .logo:focus-visible .steam circle { animation: none; opacity: .4; transform: translateY(-7px); }
+}
+nav .logo .sub {
+  color: var(--chalk-dim); font-weight: 400; font-size: 14px;
+  margin-left: 2px; letter-spacing: .12em;
+}
+nav ul { display: flex; gap: 26px; list-style: none; align-items: center; }
+nav ul li { display: flex; align-items: center; }
+nav ul a {
+  font-family: var(--bar); font-weight: 500; font-size: 14.5px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--chalk); text-decoration: none; position: relative;
+}
+/* hover: the stamp. The word snaps into a chalk tile with the accent's hard shadow, no easing, as the buttons do;
+   padding and negative margin cancel out, so the tile grows around the word without moving its neighbours */
+nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a { padding: 4px 8px; margin: -4px -8px; }
+nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a:hover,
+nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a:focus-visible { background: var(--chalk); color: var(--board); box-shadow: 3px 3px 0 var(--orange); }
+nav ul a.home-link { color: var(--peach); white-space: nowrap; }
+nav ul a.nav-icon { display: flex; align-items: center; }
+nav ul a.nav-icon svg { width: 16.8px; height: 16.8px; display: block; fill: var(--chalk); transition: fill .25s ease; }
+nav ul a.nav-icon:hover svg { fill: var(--orange); }
+/* Ko-fi: the espresso cup from the home page, drawn in chalk; hover fills it to the brim and the steam turns into a heart */
+nav ul a.nav-icon.kofi { position: relative; }
+nav ul a.nav-icon.kofi svg { width: 26.4px; height: 26.4px; margin: -8.4px -2.4px 0; overflow: visible; fill: none; }
+nav ul a.nav-icon.kofi:hover svg { fill: none; }
+.kofi .cup, .kofi .handle, .kofi .saucer { fill: none; stroke: var(--chalk); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.kofi .cup-bg { fill: var(--board-deep); }
+.kofi .coffee { fill: var(--orange); transform: translateY(3.5px); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.kofi .crema { fill: var(--peach); }
+.kofi .steam { transition: opacity .25s ease; }
+.kofi .steam path { fill: none; stroke: var(--chalk); stroke-width: 1.3; stroke-linecap: round; opacity: 0; animation: kofi-steam 3s ease-in-out infinite; }
+.kofi .steam path:nth-child(2) { animation-delay: -2s; }
+.kofi .steam path:nth-child(3) { animation-delay: -1s; }
+.kofi .heart { fill: var(--orange); opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+.kofi:hover .coffee, .kofi:focus-visible .coffee { transform: translateY(0); }
+.kofi:hover .steam, .kofi:focus-visible .steam { opacity: 0; }
+.kofi:hover .heart, .kofi:focus-visible .heart { animation: kofi-heart-in .7s cubic-bezier(.2,.7,.2,1) .15s both, kofi-beat 1.3s ease-in-out 1s infinite; }
+@keyframes kofi-steam { 0% { opacity: 0; transform: translateY(2px); } 35% { opacity: .55; } 100% { opacity: 0; transform: translateY(-3px); } }
+@keyframes kofi-heart-in { 0% { opacity: 0; transform: translateY(5px) scale(.4); } 60% { opacity: 1; transform: translateY(-1px) scale(1.45); } 100% { opacity: 1; transform: translateY(0) scale(1.3); } }
+@keyframes kofi-beat { 0%, 30%, 60%, 100% { transform: translateY(0) scale(1.3); } 15% { transform: translateY(0) scale(1.5); } 45% { transform: translateY(0) scale(1.42); } }
+.kofi-tip {
+  position: absolute; top: calc(100% + 28px); right: -12px;
+  font-family: var(--bar); font-size: 13px; letter-spacing: .08em; white-space: nowrap;
+  background: var(--chalk); color: var(--board-deep); padding: 6px 10px;
+  box-shadow: 4px 4px 0 var(--orange);
+  opacity: 0; transform: translateY(-4px); pointer-events: none;
+  transition: opacity .2s ease, transform .25s cubic-bezier(.2,.7,.2,1);
+}
+.kofi-tip::before { content: ''; position: absolute; top: -4px; right: 17px; width: 9px; height: 9px; background: var(--chalk); transform: rotate(45deg); }
+.kofi:hover .kofi-tip, .kofi:focus-visible .kofi-tip { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .kofi .steam path { animation: none; opacity: .45; }
+  .kofi .coffee, .kofi-tip { transition: none; }
+  .kofi:hover .heart, .kofi:focus-visible .heart { animation: none; opacity: 1; transform: scale(1.3); }
+}
+.lang-switch {
+  font-family: var(--bar); font-weight: 500; font-size: 14px; letter-spacing: .14em;
+  display: flex; align-items: center; gap: 4px;
+}
+.lang-switch a {
+  color: var(--chalk); text-decoration: none; padding: 2px 5px;
+  transition: color .2s ease;
+}
+.lang-switch a:hover { color: var(--orange); }
+.lang-switch a.active {
+  color: var(--orange); font-weight: 700;
+  border-bottom: 2px solid var(--orange);
+}
+.lang-switch .sep { color: color-mix(in srgb, var(--chalk) 35%, transparent); }
+/* the bar stays one row at every width: in Jost the full row needs ~1159px (accent dot folded), so below that, as on
+   the home page, the gaps and letter-spacing tighten, then the "/ mentorship" tag goes (~1030px), then the section links
+   leave the bar as on phones (~939px) */
+nav ul { margin-left: 20px; }  /* the links keep clear of the logo; the accent dots fold rather than close this up */
+nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the social icons sit as a cluster, 12px apart, not at the bar's gap */
+@media (max-width: 1200px) {
+  nav ul { gap: 14px; }
+  nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -6px; }
+  nav ul li:not(.nav-icon-item):not(.lang-item) a { letter-spacing: .08em; }
+}
+@media (max-width: 1075px) {  /* below this the "/ mentorship" tag makes way for the links */
+  nav .logo .sub { display: none; }
+}
+@media (max-width: 970px) {
+  nav ul { gap: 18px; margin-left: 0; }
+  nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -8px; }
+  nav ul li:not(.home-item):not(.lang-item):not(.nav-icon-item) { display: none; }
+  nav .logo .sub { display: none; }
+}
+@media (max-width: 720px) {  /* phones keep only Ko-fi (accent.css), at the bar's own gap from the dot */
+  nav ul li.nav-icon-item + li.nav-icon-item { margin-left: 0; }
+}
+@media (max-width: 480px) {  /* logo, ←, language switch, accent dot and Ko-fi share one row on phones: the Home link keeps only its arrow (the logo goes home too) */
+  nav { padding: 14px 16px; }
+  nav ul { gap: 12px; }
+  nav ul a.home-link span { display: none; }
+  nav .logo { font-size: 16.5px; gap: 8px; }
+}
+@media (max-width: 400px) {  /* the wordmark steps down so ← Home stays on one line beside the accent dot */
+  nav .logo { font-size: 15.2px; gap: 7px; }
+  .lang-switch a { padding: 2px 4px; }
+}
+@media (max-width: 380px) {
+  nav ul { gap: 9px; }
+  nav .logo { font-size: 12.5px; gap: 6px; }
+  .lang-switch a { padding: 2px; }
+}
+@media (max-width: 340px) {
+  nav ul { gap: 7px; }
+  nav .logo { font-size: 12.7px; }
+  nav .logo svg { width: 17.8px; height: 22px; }  /* the Moka keeps its 47:58 proportions */
+}
+
+/* ---------- hero ---------- */
+.hero {
+  min-height: 92vh;
+  display: flex; flex-direction: column; justify-content: center;
+  max-width: 1200px; margin: 0 auto; padding: 130px 32px 64px; position: relative;
+}
+.hero-grid { display: flex; align-items: center; gap: 48px; }
+.hero-text { flex: 1.15; min-width: 0; }
+.hero-art { flex: 1; max-width: 430px; opacity: 0; animation: fadeUp .9s ease .7s forwards; }
+.hero .section-tag { margin-bottom: 20px; }
+.hero h1 {
+  font-size: clamp(40px, 6.4vw, 78px);
+  font-weight: 800; line-height: 1.02; letter-spacing: -0.025em;
+  color: var(--chalk);
+}
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: .04em; }
+.hero h1 .line > span { display: inline-block; transform: translateY(110%); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+.hero h1 .line:nth-child(2) > span { animation-delay: .15s; }
+.hero h1 .line:nth-child(3) > span { animation-delay: .3s; }
+@keyframes rise { to { transform: translateY(0); } }
+.hero .mark {
+  white-space: nowrap;
+  padding: 0 .06em; margin: 0 -.06em;
+  background-image: linear-gradient(var(--peach), var(--peach));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: 0 50%;
+  animation: paint .5s ease 1s forwards, inkin .5s ease 1s forwards;
+}
+@keyframes paint { to { background-size: 100% 100%; } }
+@keyframes inkin { to { color: var(--ink); } }
+.hero p.tag {
+  margin-top: 28px; font-size: clamp(17px, 2.2vw, 21px); max-width: 46ch; color: var(--chalk-dim);
+  opacity: 0; animation: fadeUp .8s ease .6s forwards;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.hero .cta-row { margin-top: 36px; display: flex; gap: 16px 24px; flex-wrap: wrap; align-items: center; opacity: 0; animation: fadeUp .8s ease .85s forwards; }
+.price-chip { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: var(--chalk-dim); }
+.price-chip b { color: var(--chalk); font-size: 15px; }
+.hero .scroll-hint {
+  position: absolute; bottom: 28px; left: 32px;
+  font-family: var(--mono); font-size: 12px; color: var(--chalk-dim);
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+@media (max-width: 960px) {  /* the compass moves under the text rather than leaving, as it is how the page says "orientation" */
+  .hero { min-height: 0; padding-bottom: 72px; }
+  .hero-grid { flex-direction: column; align-items: stretch; gap: 36px; }
+  .hero-art { max-width: 340px; width: 100%; align-self: center; }
+  .hero .scroll-hint { display: none; }
+}
+
+/* the compass: one direction per topic below, a needle that swings on a spring and settles; drawn by the script at the end of the page */
+.compass { width: 100%; height: auto; display: block; overflow: visible; }
+.cmp-ring { fill: none; stroke: var(--chalk); stroke-width: 3; }
+.cmp-ring2 { fill: none; stroke: var(--chalk); stroke-width: 1.2; stroke-opacity: .5; }
+.cmp-tick { stroke: var(--chalk); stroke-width: 1.3; stroke-opacity: .5; }
+.cmp-tick.big { stroke-width: 2.4; stroke-opacity: .9; }
+.cmp-oct { fill: none; stroke: var(--chalk); stroke-width: 1.2; stroke-opacity: .32; stroke-dasharray: 3 5; }
+.cmp-rose { stroke: var(--chalk); stroke-width: 1; stroke-opacity: .35; stroke-linejoin: round; }
+.cmp-rose-a { fill: var(--chalk); fill-opacity: .14; }
+.cmp-rose-b { fill: none; }
+.cmp-pip { fill: var(--board); stroke: var(--chalk); stroke-width: 2; transition: fill .2s ease, stroke .2s ease; }
+.cmp-pip.on { fill: var(--orange); stroke: var(--orange); }
+.cmp-a { cursor: pointer; }
+.cmp-a:focus { outline: none; }
+.cmp-label { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .1em; fill: var(--chalk-dim); transition: fill .2s ease; }
+.cmp-label.on, .cmp-a:hover .cmp-label { fill: var(--chalk); }
+.cmp-a:focus-visible .cmp-label { fill: var(--chalk); text-decoration: underline; }
+.cmp-needle-n { fill: var(--orange); }
+.cmp-needle-s { fill: var(--chalk); }
+.cmp-needle path { stroke: var(--board-deep); stroke-width: 1.5; stroke-linejoin: round; }
+.cmp-hub { fill: var(--board-deep); stroke: var(--chalk); stroke-width: 3; stroke-linejoin: round; }
+.cmp-knob { fill: var(--orange); }
+.cmp-d { stroke-dasharray: 1 1.2; stroke-dashoffset: 1.01; animation: cmpDraw 1.1s cubic-bezier(.4,0,.2,1) var(--t, 0s) both; }
+.cmp-f { opacity: 0; animation: cmpFade .6s ease var(--t, 0s) both; }
+@keyframes cmpDraw { to { stroke-dashoffset: 0; } }
+@keyframes cmpFade { to { opacity: 1; } }
+.cmp-read { margin-top: 12px; text-align: center; font-family: var(--mono); font-size: 13.5px; color: var(--chalk-dim); min-height: 3.2em; }
+.cmp-read b { color: var(--peach); margin-right: 8px; }
+
+/* ---------- shared ---------- */
+.section-tag {
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--peach);
+  display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+}
+.section-tag::before { content: ""; width: 28px; height: 3px; background: var(--orange); flex-shrink: 0; }
+section { max-width: 1200px; margin: 0 auto; padding: 80px 32px; scroll-margin-top: 40px; }
+h2 {
+  font-size: clamp(34px, 5vw, 56px); font-weight: 800; line-height: 1.12;
+  letter-spacing: -0.02em; margin-bottom: 20px; color: var(--chalk);
+}
+h2 .accent { color: var(--orange); }
+.section-lede { max-width: 62ch; color: var(--chalk-dim); font-size: 17.5px; margin-bottom: 44px; }
+.textlink { font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: .03em; color: var(--peach); text-decoration: none; border-bottom: 2px solid var(--orange); padding-bottom: 2px; }
+.textlink:hover, .textlink:focus-visible { color: var(--orange); }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-weight: 700; font-size: 14px; letter-spacing: .03em;
+  padding: 14px 28px; border: 2px solid var(--chalk);
+  background: var(--board-deep); color: var(--chalk); text-decoration: none;
+  box-shadow: 5px 5px 0 var(--orange); position: relative;
+}
+.btn.solid { background: var(--peach); color: var(--ink); border-color: var(--chalk); }
+.btn svg { width: 20px; height: 20px; fill: currentColor; }
+/* hover: Riso (chosen 2026-12-04, option 02 in the untracked button-options.html), a two-colour print slightly out of register.
+   The button snaps up with no easing, as the menu bar's stamp does; its flat shadow turns into a halftone screen in chalk dust
+   (two dot screens at 45°, an ::after clipped to the part outside the button) and the label takes a second plate that shakes into place.
+   Pressing registers the print: the ghost lines up and the screen tucks in */
+.btn::after {
+  content: ""; position: absolute; inset: -2px; pointer-events: none; visibility: hidden;
+  background: radial-gradient(var(--chalk) 1.25px, transparent 1.55px) 0 0 / 6px 6px, radial-gradient(var(--chalk) 1.25px, transparent 1.55px) 3px 3px / 6px 6px;
+}
+.btn:hover, .btn:focus-visible { transform: translate(-2px,-2px); box-shadow: none; text-shadow: 1.5px 1px 0 var(--orange); animation: riso-jit .32s steps(1, end); }
+.btn:hover svg, .btn:focus-visible svg { filter: drop-shadow(1.5px 1px 0 var(--orange)); }
+.btn:hover::after, .btn:focus-visible::after { visibility: visible; transform: translate(9px,9px); clip-path: polygon(calc(100% - 9px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 9px), calc(100% - 9px) calc(100% - 9px)); }
+.btn:active { transform: translate(3px,3px); text-shadow: none; animation: none; }
+.btn:active svg { filter: none; }
+.btn:active::after { transform: translate(3px,3px); clip-path: polygon(calc(100% - 3px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 3px), calc(100% - 3px) calc(100% - 3px)); }
+@keyframes riso-jit { 0% { text-shadow: 4px -1px 0 var(--orange); } 33% { text-shadow: -2px 2px 0 var(--orange); } 66% { text-shadow: 2.5px 2px 0 var(--orange); } 100% { text-shadow: 1.5px 1px 0 var(--orange); } }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ---------- 01 / topics ---------- */
+.topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+@media (max-width: 960px) { .topics { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .topics { grid-template-columns: 1fr; } }
+.topic {
+  position: relative; background: var(--board-deep); border: 2px solid var(--chalk);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--peach) 45%, transparent);
+  padding: 24px 24px 26px; scroll-margin-top: 120px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.topic:hover { transform: translate(-3px,-3px); box-shadow: 10px 10px 0 var(--orange); }
+.topic .deg { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--peach); }
+.topic h3 { margin: 10px 0 8px; padding-right: 44px; font-size: clamp(19px, 2.2vw, 23px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; color: var(--chalk); }
+.topic p { color: var(--chalk-dim); font-size: 15px; }
+/* each card carries a small compass pointing at its direction; hovering the card spins it once round, with a little overshoot */
+.mini { position: absolute; top: 18px; right: 18px; width: 34px; height: 34px; overflow: visible; }
+.mini circle { fill: none; stroke: var(--chalk); stroke-opacity: .5; stroke-width: 1.5; }
+.mini .nd { transform-box: view-box; transform-origin: 17px 17px; transform: rotate(var(--deg)); transition: transform 1s cubic-bezier(.3,1.5,.5,1); }
+.mini .nd path:first-child { fill: var(--orange); }
+.mini .nd path:last-child { fill: var(--chalk); }
+.topic:hover .mini .nd { transform: rotate(calc(var(--deg) + 360deg)); }
+.topic.ping { animation: ping 1.3s ease; }
+@keyframes ping { 0%, 100% { outline: 0 solid transparent; } 15%, 60% { outline: 4px solid var(--orange); outline-offset: 4px; } }
+
+/* ---------- 02 / how it works ---------- */
+.route { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 8px; }
+.trail { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.trail .ghost { fill: none; stroke: var(--chalk); stroke-opacity: .28; stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; }
+.trail .ink { fill: none; stroke: var(--orange); stroke-width: 3; stroke-linecap: round; }
+.trail .head { fill: var(--orange); transition: opacity .2s ease; }
+.step { position: relative; }
+.pin {
+  position: relative; width: 52px; height: 52px; border-radius: 50%; margin-bottom: 18px;
+  display: grid; place-items: center;
+  font-family: var(--mono); font-weight: 700; font-size: 17px;
+  background: var(--board-deep); color: var(--chalk); border: 2px solid var(--chalk);
+  transition: background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.step.on .pin { background: var(--peach); color: var(--ink); border-color: var(--orange); box-shadow: 4px 4px 0 var(--orange); }
+.step h3 { font-size: 20px; font-weight: 800; line-height: 1.25; color: var(--chalk); margin-bottom: 6px; }
+.step p { color: var(--chalk-dim); font-size: 15px; max-width: 30ch; }
+@media (max-width: 860px) {
+  .route { grid-template-columns: 1fr; gap: 40px; }
+  .step { display: grid; grid-template-columns: 52px 1fr; column-gap: 20px; align-items: start; }
+  .pin { margin: 0; grid-row: span 2; }
+  .step h3 { padding-top: 12px; }
+}
+
+/* ---------- 03 / about ---------- */
+.about-grid { display: grid; grid-template-columns: 250px 1fr; gap: 64px; align-items: center; }
+/* the portrait: a circle in black and white, the accent's hard shadow behind it, and a dashed ring turning slowly round it like the compass's bezel */
+.portrait { position: relative; width: 250px; aspect-ratio: 1; margin: 0; }
+.portrait img {
+  display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+  filter: grayscale(1) contrast(1.06);
+  border: 3px solid var(--chalk); box-shadow: 10px 10px 0 var(--orange);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.portrait:hover img { transform: translate(3px,3px); box-shadow: 5px 5px 0 var(--orange); }
+.portrait::after {
+  content: ""; position: absolute; inset: -17px; border-radius: 50%; pointer-events: none;
+  border: 1.5px dashed color-mix(in srgb, var(--chalk) 45%, transparent);
+  animation: orbit 60s linear infinite;
+}
+@keyframes orbit { to { transform: rotate(360deg); } }
+@media (max-width: 760px) {
+  .about-grid { grid-template-columns: 1fr; gap: 44px; }
+  .portrait { width: 190px; margin-left: 17px; }
+}
+.about p { max-width: 62ch; color: var(--chalk-dim); font-size: 17.5px; }
+.about p + p { margin-top: 14px; }
+.about .textlink { display: inline-block; margin-top: 26px; }
+
+/* ---------- 04 / voices: two notes taped to the board, swinging into place ---------- */
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; margin-top: 34px; }
+@media (max-width: 800px) { .quotes { grid-template-columns: 1fr; gap: 40px; } }
+.quote {
+  --r: -1.4deg;
+  position: relative; background: var(--chalk); color: var(--ink);
+  padding: 38px 32px 28px;
+  box-shadow: 8px 8px 0 color-mix(in srgb, var(--board-deep) 70%, #000);
+  transform: rotate(var(--r));
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.quote:nth-child(2) { --r: 1.2deg; }
+.quote::before {  /* the tape */
+  content: ""; position: absolute; top: -13px; left: 50%; width: 112px; height: 26px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: color-mix(in srgb, var(--peach) 78%, transparent);
+}
+.quote:nth-child(2)::before { transform: translateX(-50%) rotate(2.5deg); }
+.quote .qm { display: block; height: 30px; font-family: Georgia, "Times New Roman", serif; font-size: 82px; line-height: .8; color: var(--orange); }
+.quote blockquote p { font-size: 18px; line-height: 1.55; }
+.quote figcaption { margin-top: 18px; font-family: var(--mono); font-size: 13.5px; font-weight: 700; letter-spacing: .04em; }
+.quote figcaption small { display: block; margin-top: 2px; font-weight: 400; font-size: 12px; color: var(--ink-dim); }
+.reveal .quote { opacity: 0; transform: translateY(26px) rotate(calc(var(--r) * 5)); transition: opacity .6s ease, transform .9s cubic-bezier(.2,1.4,.4,1); }
+.reveal.visible .quote { opacity: 1; transform: rotate(var(--r)); }
+.reveal.visible .quote:nth-child(2) { transition-delay: .18s; }
+.reveal.visible .quote:hover { transform: rotate(0deg) translateY(-4px); transition: transform .35s cubic-bezier(.2,.7,.2,1); transition-delay: 0s; }
+
+/* ---------- 05 / book: a boarding pass, from graduation to the world of work ---------- */
+.book { text-align: center; padding-bottom: 120px; }  /* a class, not the id: the section is #book in English and #prenota in Italian */
+.book .section-tag { justify-content: center; }
+.book h2 { margin-bottom: 40px; }
+.book .also { margin: 44px auto 0; font-family: var(--mono); font-size: 14px; line-height: 2; color: var(--chalk-dim); }  /* the way to Teaching: a text link, not a second button */
+.pass { display: flex; max-width: 880px; margin: 0 auto; text-align: left; filter: drop-shadow(8px 8px 0 var(--orange)); }
+.pass-main, .pass-stub { background: var(--chalk); color: var(--ink); }
+.pass-main {
+  flex: 1; min-width: 0; padding: 26px 34px 26px; border-radius: 14px 0 0 14px;
+  -webkit-mask: radial-gradient(circle 14px at 100% 0, transparent 13.5px, #000 14px) top / 100% 51% no-repeat, radial-gradient(circle 14px at 100% 100%, transparent 13.5px, #000 14px) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 14px at 100% 0, transparent 13.5px, #000 14px) top / 100% 51% no-repeat, radial-gradient(circle 14px at 100% 100%, transparent 13.5px, #000 14px) bottom / 100% 51% no-repeat;
+}
+.pass-stub {
+  width: 304px; flex-shrink: 0; padding: 26px 26px 22px; border-radius: 0 14px 14px 0;
+  border-left: 3px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+  display: flex; flex-direction: column; gap: 16px; align-items: flex-start;
+  transform-origin: 0 0;
+  -webkit-mask: radial-gradient(circle 14px at 0 0, transparent 13.5px, #000 14px) top / 100% 51% no-repeat, radial-gradient(circle 14px at 0 100%, transparent 13.5px, #000 14px) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 14px at 0 0, transparent 13.5px, #000 14px) top / 100% 51% no-repeat, radial-gradient(circle 14px at 0 100%, transparent 13.5px, #000 14px) bottom / 100% 51% no-repeat;
+}
+.pass small { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+.pass-head { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.pass-head small:first-child { color: var(--ink); font-weight: 700; }
+.pass-route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; margin: 18px 0 16px; }
+.pass-route .code { font-size: clamp(40px, 6vw, 60px); font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.pass-route .end { text-align: right; }
+.pass-route small { margin-top: 6px; }
+.flight { width: 100%; height: 46px; overflow: visible; }
+.flight .arc { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 3 6; stroke-opacity: .45; }
+.flight .dot { fill: var(--orange); stroke: var(--ink); stroke-width: 1.5; }
+.pass-grid { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px 24px; padding-top: 14px; border-top: 2px dashed color-mix(in srgb, var(--ink) 25%, transparent); }
+.pass-grid b { display: block; margin-top: 2px; font-size: 19px; font-weight: 800; line-height: 1.2; }
+.pass-grid .fare b { font-size: 27px; }
+.pass-grid .fare b span { background: var(--peach); padding: 0 .12em; white-space: nowrap; }
+.pass-grid em { display: block; margin-top: 2px; font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--ink-dim); }
+.pass-note { margin-top: 18px; font-size: 16px; color: var(--ink); }
+.pass-stub b { display: block; font-size: 17px; font-weight: 800; margin-top: 2px; }
+/* the stub's button: a big tap target, the envelope above the label */
+.pass .btn { border-color: var(--ink); width: 100%; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 14px 16px; font-size: 15px; white-space: nowrap; }
+.pass .btn svg { width: 32px; height: 32px; }
+.pass .btn::after { background: radial-gradient(var(--ink) 1.25px, transparent 1.55px) 0 0 / 6px 6px, radial-gradient(var(--ink) 1.25px, transparent 1.55px) 3px 3px / 6px 6px; }
+.barcode { display: block; width: 100%; height: 54px; margin-top: auto; }
+.barcode rect { fill: var(--ink); }
+.reveal.visible .pass-stub { animation: tear 1.5s cubic-bezier(.3,1.4,.5,1) .6s both; }  /* once, as the pass comes into view: the stub tugs at its perforation and settles */
+@keyframes tear { 0% { transform: none; } 28% { transform: rotate(4deg) translate(5px, 2px); } 100% { transform: none; } }
+@media (max-width: 760px) {
+  .pass { flex-direction: column; }
+  .pass-main {
+    padding: 22px 22px 24px; border-radius: 14px 14px 0 0;
+    -webkit-mask: radial-gradient(circle 14px at 0 100%, transparent 13.5px, #000 14px) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 100%, transparent 13.5px, #000 14px) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 14px at 0 100%, transparent 13.5px, #000 14px) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 100%, transparent 13.5px, #000 14px) right / 51% 100% no-repeat;
+  }
+  .pass-stub {
+    width: auto; padding: 22px; border-left: 0; border-top: 3px dashed color-mix(in srgb, var(--ink) 28%, transparent); border-radius: 0 0 14px 14px; align-items: stretch;
+    -webkit-mask: radial-gradient(circle 14px at 0 0, transparent 13.5px, #000 14px) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 0, transparent 13.5px, #000 14px) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 14px at 0 0, transparent 13.5px, #000 14px) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 0, transparent 13.5px, #000 14px) right / 51% 100% no-repeat;
+  }
+  .pass-route { gap: 10px; }
+  .pass-grid { grid-template-columns: 1fr 1fr; }
+  .pass-grid .fare { grid-column: 1 / -1; }
+  .barcode { height: 40px; }
+}
+
+footer {
+  border-top: 2px solid var(--chalk); padding: 20px 32px; text-align: center;
+  font-family: var(--mono); font-size: 12px; background: var(--board-deep); color: var(--chalk-dim);
+}
+footer .mark { display: inline-block; width: 22px; height: 22px; vertical-align: -6px; margin-right: 6px; }  /* the Moka built from Bauhaus shapes, in the accent colour */
+footer a { color: var(--peach); text-decoration: none; }
+footer a:hover { color: var(--orange); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal, .hero h1 .line > span, .hero p.tag, .hero .cta-row, .hero-art, .reveal .quote { opacity: 1; transform: none; }
+  .reveal .quote { transform: rotate(var(--r)); }
+  .hero .mark { background-size: 100% 100%; color: var(--ink); }
+  .cmp-d { stroke-dashoffset: 0; } .cmp-f { opacity: 1; }
+}
+/* ---------- load bar ---------- */
+.load-bar {
+  position: absolute; left: 0; top: 100%; height: 3px; width: 0;
+  background: var(--orange); pointer-events: none;
+  transition: width 2.4s cubic-bezier(.1,.7,.3,1);
+}
+.load-bar.done { width: 100% !important; transition: width .4s ease-out; }
+.load-bar.gone { opacity: 0; transition: opacity .35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .load-bar, .load-bar.done, .load-bar.gone { transition: none; } }
+</style>
+</head>
+<body>
+<nav>
+  <span class="load-bar" id="load-bar" aria-hidden="true"></span>
+  <script>(function(){var b=document.getElementById('load-bar');function done(){b.classList.add('done');setTimeout(function(){b.classList.add('gone');},450);}requestAnimationFrame(function(){requestAnimationFrame(function(){b.style.width='75%';});});if(document.readyState==='complete')done();else window.addEventListener('load',done);})();</script>
+  <a class="logo" href="/it/"><svg class="moka" width="21.4" height="26.4" viewBox="8.5 2.5 47 58" aria-hidden="true"><g class="steam"><circle cx="23" cy="16.2" r="2.2"/><circle cx="27" cy="16.2" r="1.8"/><circle cx="31" cy="16.2" r="1.4"/></g><path class="cap" fill="#FF7A29" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15Z"/><path fill="#FF7A29" d="M18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg><b>jacopo<span>.</span>ottaviani</b><span class="sub">/ mentorship</span></a>
+  <ul>
+    <li><a href="#temi">Temi</a></li>
+    <li><a href="#come">Come funziona</a></li>
+    <li><a href="#voci">Voci</a></li>
+    <li><a href="#prenota">Prenota</a></li>
+    <li class="home-item"><a class="home-link" href="/it/" aria-label="Home">← <span>Home</span></a></li>
+    <li class="lang-item">
+      <div class="lang-switch">
+        <a href="/mentorship">EN</a>
+        <span class="sep">/</span>
+        <a href="/it/mentorship" class="active">IT</a>
+      </div>
+    </li>
+    <li class="nav-icon-item"><a class="nav-icon" href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+    </a></li>
+    <li class="nav-icon-item"><a class="nav-icon" href="https://www.instagram.com/jacopoottaviani/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.72 3.72 0 0 1-1.38-.9c-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.88 5.88 0 0 0-2.13 1.38A5.88 5.88 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.88 5.88 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.88 5.88 0 0 0 2.13-1.38 5.88 5.88 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.88 5.88 0 0 0-1.38-2.13A5.88 5.88 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
+    </a></li>
+    <li class="nav-icon-item"><a class="nav-icon" href="https://x.com/JacopoOttaviani" target="_blank" rel="noopener" aria-label="X">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.9.79h3.68l-8.04 9.19L24 22.5h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 .79h7.59l5.24 6.93L18.9.79zm-1.29 19.5h2.04L6.49 2.88H4.3l13.31 17.41z"/></svg>
+    </a></li>
+    <li class="nav-icon-item"><a class="nav-icon kofi" href="https://ko-fi.com/jacopoottaviani" target="_blank" rel="noopener" aria-label="Offrimi un caffè su Ko-fi">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="kofi-cup"><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/></clipPath></defs><g class="steam"><path d="M7.5 8q-1.3-1.5 0-3t0-3"/><path d="M10.5 8q-1.3-1.5 0-3t0-3"/><path d="M13.5 8q-1.3-1.5 0-3t0-3"/></g><path class="heart" d="M10.5 7.6c-2.3-1.5-2.9-2.5-2.9-3.4a1.45 1.45 0 0 1 2.9-.4 1.45 1.45 0 0 1 2.9.4c0 .9-.6 1.9-2.9 3.4z"/><path class="cup-bg" d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><g clip-path="url(#kofi-cup)"><g class="coffee"><rect x="3" y="11" width="15" height="10"/><rect class="crema" x="3" y="11" width="15" height="1.1"/></g></g><path class="handle" d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9"/><path class="cup" d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path class="saucer" d="M2 21.8h17"/></svg>
+      <span class="kofi-tip" aria-hidden="true">Offrimi un caffè</span>
+    </a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="section-tag">Mentorship · Per neolaureati</div>
+      <h1>
+        <span class="line"><span>Studi finiti?</span></span>
+        <span class="line"><span>Troviamo</span></span>
+        <span class="line"><span>la tua <span class="mark">rotta.</span></span></span>
+      </h1>
+      <p class="tag">I mesi dopo gli studi sono una fase critica. Aiuto i neolaureati a orientarsi nel mondo del lavoro: dove cercare, cosa offrire, come farsi trovare. Senza giri di parole e senza fuffa.</p>
+      <div class="cta-row">
+        <a class="btn solid" href="mailto:j.ottaviani@gmail.com?subject=Sessione%20di%20mentorship">Prenota una sessione</a>
+        <span class="price-chip">da <b>99 €</b> · tasse incluse</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <!-- the compass: one direction per topic card below, a needle on a spring. Drawn by the script at the end of the page -->
+      <svg class="compass" id="compass" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Una bussola disegnata col gesso: sei direzioni, una per ogni tema della mentorship, e un ago che passa dall'una all'altra"></svg>
+      <p class="cmp-read" id="cmp-read">6 direzioni · un programma su misura per te</p>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ il nord è da questa parte</div>
+</header>
+
+<section id="temi" class="reveal">
+  <div class="section-tag">01 / Il programma</div>
+  <h2>Su cosa lavoriamo<span class="accent">.</span></h2>
+  <p class="section-lede">Sei direzioni. Il tuo programma si costruisce con quelle che ti servono.</p>
+  <div class="topics">
+    <article class="topic" id="tema-1" data-deg="0" data-short="CERCA">
+      <svg class="mini" viewBox="0 0 34 34" style="--deg:0deg" aria-hidden="true"><circle cx="17" cy="17" r="15"/><g class="nd"><path d="M17 4 L20.5 17 L13.5 17 Z"/><path d="M17 30 L20.5 17 L13.5 17 Z"/></g></svg>
+      <span class="deg">000°</span>
+      <h3>Dove cercare, come cercare</h3>
+      <p>Senza giri di parole: dove vengono pubblicate davvero le offerte nel tuo campo, a quali porte vale la pena bussare e come cercare con metodo, invece di spedire CV nel vuoto.</p>
+    </article>
+    <article class="topic" id="tema-2" data-deg="60" data-short="SKILLS">
+      <svg class="mini" viewBox="0 0 34 34" style="--deg:60deg" aria-hidden="true"><circle cx="17" cy="17" r="15"/><g class="nd"><path d="M17 4 L20.5 17 L13.5 17 Z"/><path d="M17 30 L20.5 17 L13.5 17 Z"/></g></svg>
+      <span class="deg">060°</span>
+      <h3>Le tue competenze, mappate</h3>
+      <p>Mettiamo le tue hard e soft skills accanto a quelle richieste dall'industria, vediamo dove combaciano e dove ci sono dei buchi, e mappiamo i settori e gli employer che potrebbero essere interessati a lavorare con te.</p>
+    </article>
+    <article class="topic" id="tema-3" data-deg="120" data-short="VALORE">
+      <svg class="mini" viewBox="0 0 34 34" style="--deg:120deg" aria-hidden="true"><circle cx="17" cy="17" r="15"/><g class="nd"><path d="M17 4 L20.5 17 L13.5 17 Z"/><path d="M17 30 L20.5 17 L13.5 17 Z"/></g></svg>
+      <span class="deg">120°</span>
+      <h3>Che problemi risolvi</h3>
+      <p>Che genere di servizi puoi offrire, quali problemi risolvi e perché qualcuno deve pagarti o assumerti: detto in modo semplice, con parole tue.</p>
+    </article>
+    <article class="topic" id="tema-4" data-deg="180" data-short="PROFILO">
+      <svg class="mini" viewBox="0 0 34 34" style="--deg:180deg" aria-hidden="true"><circle cx="17" cy="17" r="15"/><g class="nd"><path d="M17 4 L20.5 17 L13.5 17 Z"/><path d="M17 30 L20.5 17 L13.5 17 Z"/></g></svg>
+      <span class="deg">180°</span>
+      <h3>CV, LinkedIn e sito personale</h3>
+      <p>Perché l'industria possa trovarti: un CV, un profilo LinkedIn e, se serve, un sito personale che mostrino cosa sai fare, senza la fuffa del personal branding e degli influencer. Compreso come funziona davvero la ricerca di lavoro su LinkedIn.</p>
+    </article>
+    <article class="topic" id="tema-5" data-deg="240" data-short="FREELANCE">
+      <svg class="mini" viewBox="0 0 34 34" style="--deg:240deg" aria-hidden="true"><circle cx="17" cy="17" r="15"/><g class="nd"><path d="M17 4 L20.5 17 L13.5 17 Z"/><path d="M17 30 L20.5 17 L13.5 17 Z"/></g></svg>
+      <span class="deg">240°</span>
+      <h3>Partire da freelance</h3>
+      <p>Se vuoi partire come freelance, ti do dritte anche su questo: da dove cominciare e a cosa fare attenzione.</p>
+    </article>
+    <article class="topic" id="tema-6" data-deg="300" data-short="MOBILITÀ">
+      <svg class="mini" viewBox="0 0 34 34" style="--deg:300deg" aria-hidden="true"><circle cx="17" cy="17" r="15"/><g class="nd"><path d="M17 4 L20.5 17 L13.5 17 Z"/><path d="M17 30 L20.5 17 L13.5 17 Z"/></g></svg>
+      <span class="deg">300°</span>
+      <h3>Mobilità, conferenze, fiere</h3>
+      <p>Consigli sulla mobilità, anche all'estero, e su conferenze, fiere e convegni che valgono il tuo tempo.</p>
+    </article>
+  </div>
+</section>
+
+<section id="come" class="reveal">
+  <div class="section-tag">02 / Come funziona</div>
+  <h2>Quattro passi, senza deviazioni<span class="accent">.</span></h2>
+  <p class="section-lede">Dal tuo primo messaggio a un programma fatto per te.</p>
+  <div class="route">
+    <svg class="trail" aria-hidden="true"><path class="ghost"/><path class="ink"/><circle class="head" r="6" cx="0" cy="0" style="opacity:0"/></svg>
+    <div class="step">
+      <span class="pin">1</span>
+      <h3>Scrivimi</h3>
+      <p>Raccontami cosa hai studiato, a che punto sei e dove vorresti arrivare.</p>
+    </div>
+    <div class="step">
+      <span class="pin">2</span>
+      <h3>Preparo un programma</h3>
+      <p>Da quello che mi racconti costruisco un programma su misura per te.</p>
+    </div>
+    <div class="step">
+      <span class="pin">3</span>
+      <h3>Scegli tu</h3>
+      <p>Prendi le parti che ti servono, niente di più.</p>
+    </div>
+    <div class="step">
+      <span class="pin">4</span>
+      <h3>Ci mettiamo al lavoro</h3>
+      <p>Senza giri di parole, sulle parti che hai scelto.</p>
+    </div>
+  </div>
+</section>
+
+<section id="chi-sono" class="reveal about">
+  <div class="about-grid">
+    <figure class="portrait"><img src="/assets/jacopo-portrait.jpg" alt="Jacopo Ottaviani, sorridente, in un ritratto in bianco e nero" width="640" height="640" loading="lazy"></figure>
+    <div>
+      <div class="section-tag">03 / Chi sono</div>
+      <h2>Con chi parlerai<span class="accent">?</span></h2>
+      <p>Sono Jacopo, data journalist con una formazione da informatico. Sono Chief Data Officer di Code for Africa, la più grande rete africana di civic technology e laboratori di data journalism, e ho lavorato con Der Spiegel, El País, The Guardian, Daily Maverick e Internazionale.</p>
+      <p>Formo e affianco giornalisti e comunicatori in tutto il mondo. In queste sessioni condivido quello che ho imparato strada facendo, perché tu possa trovare la tua.</p>
+      <a class="textlink" href="/it/#bio">Di più su di me →</a>
+    </div>
+  </div>
+</section>
+
+<section id="voci" class="reveal">
+  <div class="section-tag">04 / Voci</div>
+  <h2>Cosa dicono<span class="accent">.</span></h2>
+  <div class="quotes">
+    <figure class="quote">
+      <span class="qm" aria-hidden="true">“</span>
+      <blockquote><p>Mi serviva l’opinione di una persona esperta. È stato un momento molto utile per essere ancora più convinta del percorso che voglio intraprendere. È raro trovare persone disposte ad aiutare i giovani con consigli, specialmente per lavori in Africa.</p></blockquote>
+      <figcaption>Maddalena P.</figcaption>
+    </figure>
+    <figure class="quote">
+      <span class="qm" aria-hidden="true">“</span>
+      <blockquote><p>Jacopo mi ha aiutato a capire come funziona la ricerca del lavoro attraverso LinkedIn, qualcosa che l’università non mi ha mai insegnato. Consiglio a tutti i neolaureati che si sentono smarriti di prenotare una sessione con lui.</p></blockquote>
+      <figcaption>Angelo B.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="prenota" class="reveal book">
+  <div class="section-tag">05 / Prenota una sessione</div>
+  <h2>Si parte<span class="accent">?</span></h2>
+  <div class="pass">
+    <div class="pass-main">
+      <div class="pass-head"><small>Mentorship</small><small>Carta d'imbarco</small></div>
+      <div class="pass-route">
+        <div><span class="code">UNI</span><small>Laurea</small></div>
+        <svg class="flight" viewBox="0 0 200 46" aria-hidden="true">
+          <path class="arc" id="flight-arc" d="M6 40 Q100 -14 194 40"/>
+          <circle class="dot" r="5" cx="0" cy="0"><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .3 1"><mpath href="#flight-arc"/></animateMotion></circle>
+        </svg>
+        <div class="end"><span class="code">JOB</span><small>Mondo del lavoro</small></div>
+      </div>
+      <div class="pass-grid">
+        <div><small>Passeggero</small><b>Tu</b></div>
+        <div><small>Programma</small><b>Su misura</b></div>
+        <div class="fare"><small>Tariffa</small><b><span>da 99 €</span></b><em>tasse incluse</em></div>
+      </div>
+      <p class="pass-note">A partire da 99 €, tasse incluse, preparo per te un programma su misura, e scegli tu cosa ti serve.</p>
+    </div>
+    <div class="pass-stub">
+      <div><small>Gate</small><b>La tua casella email</b></div>
+      <a class="btn solid" href="mailto:j.ottaviani@gmail.com?subject=Sessione%20di%20mentorship">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Prenota una sessione
+      </a>
+      <svg class="barcode" viewBox="0 0 404 54" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="3" height="54"/><rect x="6" y="0" width="3" height="54"/><rect x="11" y="0" width="1" height="54"/><rect x="14" y="0" width="2" height="54"/><rect x="19" y="0" width="2" height="54"/><rect x="24" y="0" width="2" height="54"/><rect x="27" y="0" width="3" height="54"/><rect x="32" y="0" width="3" height="54"/><rect x="38" y="0" width="3" height="54"/><rect x="44" y="0" width="1" height="54"/><rect x="47" y="0" width="1" height="54"/><rect x="49" y="0" width="1" height="54"/><rect x="52" y="0" width="3" height="54"/><rect x="58" y="0" width="2" height="54"/><rect x="61" y="0" width="2" height="54"/><rect x="64" y="0" width="1" height="54"/><rect x="67" y="0" width="1" height="54"/><rect x="70" y="0" width="1" height="54"/><rect x="73" y="0" width="3" height="54"/><rect x="79" y="0" width="3" height="54"/><rect x="84" y="0" width="3" height="54"/><rect x="90" y="0" width="2" height="54"/><rect x="93" y="0" width="2" height="54"/><rect x="98" y="0" width="2" height="54"/><rect x="101" y="0" width="1" height="54"/><rect x="104" y="0" width="1" height="54"/><rect x="107" y="0" width="3" height="54"/><rect x="112" y="0" width="3" height="54"/><rect x="118" y="0" width="2" height="54"/><rect x="121" y="0" width="1" height="54"/><rect x="123" y="0" width="2" height="54"/><rect x="126" y="0" width="1" height="54"/><rect x="129" y="0" width="1" height="54"/><rect x="132" y="0" width="2" height="54"/><rect x="135" y="0" width="1" height="54"/><rect x="138" y="0" width="3" height="54"/><rect x="144" y="0" width="3" height="54"/><rect x="150" y="0" width="3" height="54"/><rect x="155" y="0" width="3" height="54"/><rect x="160" y="0" width="3" height="54"/><rect x="165" y="0" width="1" height="54"/><rect x="168" y="0" width="1" height="54"/><rect x="171" y="0" width="1" height="54"/><rect x="174" y="0" width="1" height="54"/><rect x="177" y="0" width="1" height="54"/><rect x="180" y="0" width="3" height="54"/><rect x="186" y="0" width="3" height="54"/><rect x="191" y="0" width="3" height="54"/><rect x="197" y="0" width="3" height="54"/><rect x="203" y="0" width="2" height="54"/><rect x="208" y="0" width="3" height="54"/><rect x="214" y="0" width="3" height="54"/><rect x="219" y="0" width="3" height="54"/><rect x="224" y="0" width="1" height="54"/><rect x="227" y="0" width="2" height="54"/><rect x="230" y="0" width="2" height="54"/><rect x="235" y="0" width="2" height="54"/><rect x="238" y="0" width="2" height="54"/><rect x="241" y="0" width="2" height="54"/><rect x="246" y="0" width="2" height="54"/><rect x="251" y="0" width="3" height="54"/><rect x="256" y="0" width="3" height="54"/><rect x="261" y="0" width="3" height="54"/><rect x="267" y="0" width="3" height="54"/><rect x="272" y="0" width="3" height="54"/><rect x="277" y="0" width="1" height="54"/><rect x="280" y="0" width="1" height="54"/><rect x="282" y="0" width="1" height="54"/><rect x="284" y="0" width="2" height="54"/><rect x="287" y="0" width="1" height="54"/><rect x="289" y="0" width="2" height="54"/><rect x="294" y="0" width="3" height="54"/><rect x="299" y="0" width="3" height="54"/><rect x="305" y="0" width="3" height="54"/><rect x="311" y="0" width="3" height="54"/><rect x="317" y="0" width="2" height="54"/><rect x="320" y="0" width="2" height="54"/><rect x="323" y="0" width="1" height="54"/><rect x="325" y="0" width="1" height="54"/><rect x="328" y="0" width="3" height="54"/><rect x="333" y="0" width="3" height="54"/><rect x="339" y="0" width="1" height="54"/><rect x="341" y="0" width="2" height="54"/><rect x="346" y="0" width="3" height="54"/><rect x="352" y="0" width="1" height="54"/><rect x="354" y="0" width="2" height="54"/><rect x="359" y="0" width="3" height="54"/><rect x="364" y="0" width="3" height="54"/><rect x="370" y="0" width="2" height="54"/><rect x="375" y="0" width="3" height="54"/><rect x="380" y="0" width="3" height="54"/><rect x="385" y="0" width="3" height="54"/><rect x="391" y="0" width="2" height="54"/><rect x="396" y="0" width="2" height="54"/><rect x="399" y="0" width="1" height="54"/><rect x="402" y="0" width="1" height="54"/></svg>
+    </div>
+  </div>
+  <p class="also">Devi formare un team, una redazione o una classe? <a class="textlink" href="/it/teaching">Workshop e masterclass sono su Formazione →</a></p>
+</section>
+
+<footer>
+  <svg class="mark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF7A29" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>© <span id="year"></span> Jacopo Ottaviani · Fatto con dati, codice &amp; espresso · <a href="/it/">jacopoottaviani.com</a> · <a href="/it/teaching">Formazione</a> · <a href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">LinkedIn</a>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealIO.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+
+// the compass in the hero: one direction per topic card (its data-deg and data-short), a six-point rose, the Moka's eight sides
+// faint inside it and on the hub. The needle swings on a damped spring: it spins in, settles on the first direction, then
+// tours the six every few seconds while the compass is in view; hovering or focusing a direction holds it there, a click
+// takes you to that card. With reduced motion the needle just points.
+(() => {
+  const svg = document.getElementById('compass');
+  if (!svg) return;
+  const read = document.getElementById('cmp-read');
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  };
+  const topics = [...document.querySelectorAll('.topic')].map(t => ({
+    el: t, id: t.id, deg: +t.dataset.deg, short: t.dataset.short, title: t.querySelector('h3').textContent.trim()
+  }));
+  if (!topics.length) return;
+  const cx = 240, cy = 240, R = 150;
+  const P = (deg, r) => [cx + r * Math.sin(deg * Math.PI / 180), cy - r * Math.cos(deg * Math.PI / 180)];
+  const pts = arr => arr.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const t = s => '--t:' + s + 's';
+
+  const rose = el('g', { class: 'cmp-f', style: t(1.0) });
+  topics.forEach(tp => {
+    const tip = P(tp.deg, 112), c = [cx, cy];
+    el('polygon', { class: 'cmp-rose cmp-rose-a', points: pts([tip, c, P(tp.deg - 30, 24)]) }, rose);
+    el('polygon', { class: 'cmp-rose cmp-rose-b', points: pts([tip, c, P(tp.deg + 30, 24)]) }, rose);
+  });
+  el('polygon', { class: 'cmp-oct cmp-f', style: t(0.9), points: pts(Array.from({ length: 8 }, (_, i) => P(22.5 + i * 45, 84))) });
+  el('circle', { class: 'cmp-ring cmp-d', pathLength: 1, cx, cy, r: R, style: t(0.2) });
+  el('circle', { class: 'cmp-ring2 cmp-d', pathLength: 1, cx, cy, r: R - 10, style: t(0.45) });
+  const ticks = el('g', { class: 'cmp-f', style: t(0.7) });
+  for (let a = 0; a < 360; a += 5) {
+    const big = a % 30 === 0, [x1, y1] = P(a, R - 10), [x2, y2] = P(a, R - (big ? 24 : 16));
+    el('line', { class: 'cmp-tick' + (big ? ' big' : ''), x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1) }, ticks);
+  }
+
+  let ang = -150, vel = 0, target = 0, raf = 0, last = 0, cur = -1, hold = false, inView = true;
+  const pips = [], labels = [];
+  const needle = el('g', { class: 'cmp-needle cmp-f', style: t(1.4) });
+  el('path', { class: 'cmp-needle-n', d: 'M' + cx + ' ' + (cy - 116) + ' L' + (cx + 13) + ' ' + cy + ' L' + (cx - 13) + ' ' + cy + ' Z' }, needle);
+  el('path', { class: 'cmp-needle-s', d: 'M' + cx + ' ' + (cy + 116) + ' L' + (cx + 13) + ' ' + cy + ' L' + (cx - 13) + ' ' + cy + ' Z' }, needle);
+  el('polygon', { class: 'cmp-hub cmp-f', style: t(1.4), points: pts(Array.from({ length: 8 }, (_, i) => P(22.5 + i * 45, 17))) });
+  el('circle', { class: 'cmp-knob cmp-f', style: t(1.5), cx, cy, r: 5 });
+
+  const draw = () => needle.setAttribute('transform', 'rotate(' + ang.toFixed(2) + ' ' + cx + ' ' + cy + ')');
+  const frame = now => {
+    const dt = Math.min(0.032, (now - last) / 1000 || 0.016);
+    last = now;
+    vel += (90 * (target - ang) - 9 * vel) * dt;
+    ang += vel * dt;
+    draw();
+    if (Math.abs(target - ang) < 0.05 && Math.abs(vel) < 0.05) { ang = target; draw(); raf = 0; return; }
+    raf = requestAnimationFrame(frame);
+  };
+  const turnTo = deg => {
+    target = ang + (((deg - ang) % 360 + 540) % 360 - 180);  // the short way round
+    if (still.matches) { ang = target; vel = 0; draw(); return; }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  };
+  const point = i => {
+    cur = i;
+    turnTo(topics[i].deg);
+    pips.forEach((p, j) => p.classList.toggle('on', j === i));
+    labels.forEach((l, j) => l.classList.toggle('on', j === i));
+    const b = document.createElement('b');
+    b.textContent = String(topics[i].deg).padStart(3, '0') + '°';
+    read.replaceChildren(b, document.createTextNode(topics[i].title));
+  };
+  const go = i => {
+    const c = topics[i].el;
+    c.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
+    c.classList.remove('ping'); void c.offsetWidth; c.classList.add('ping');
+  };
+
+  topics.forEach((tp, i) => {
+    const [px, py] = P(tp.deg, R + 12);
+    pips.push(el('circle', { class: 'cmp-pip cmp-f', cx: px.toFixed(1), cy: py.toFixed(1), r: 5, style: t(1.2 + i * 0.08) }));
+    const [lx, ly] = P(tp.deg, R + 32), s = Math.sin(tp.deg * Math.PI / 180);
+    const a = el('a', { href: '#' + tp.id, class: 'cmp-a' });
+    const tx = el('text', {
+      class: 'cmp-label cmp-f', x: lx.toFixed(1), y: ly.toFixed(1), style: t(1.3 + i * 0.08),
+      'text-anchor': Math.abs(s) < 0.3 ? 'middle' : s > 0 ? 'start' : 'end', 'dominant-baseline': 'middle'
+    }, a);
+    tx.textContent = tp.short;
+    labels.push(tx);
+    a.addEventListener('mouseenter', () => { hold = true; point(i); });
+    a.addEventListener('mouseleave', () => { hold = false; });
+    a.addEventListener('focus', () => { hold = true; point(i); });
+    a.addEventListener('blur', () => { hold = false; });
+    a.addEventListener('click', e => { e.preventDefault(); point(i); go(i); });
+  });
+
+  draw();
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; }).observe(svg);
+  setTimeout(() => { if (cur < 0) point(0); }, still.matches ? 0 : 1500);
+  if (!still.matches) setInterval(() => { if (!hold && inView && !document.hidden && cur >= 0) point((cur + 1) % topics.length); }, 4200);
+})();
+
+// how it works: a route runs through the four pins and draws itself as the section scrolls up the screen, a dot at its head;
+// each pin lights up when the line reaches it. The path is rebuilt from where the pins sit, across on wide screens and down on
+// narrow ones. With reduced motion the route is drawn whole
+(() => {
+  const route = document.querySelector('.route');
+  if (!route) return;
+  const svg = route.querySelector('.trail'), ghost = svg.querySelector('.ghost'), ink = svg.querySelector('.ink'), head = svg.querySelector('.head');
+  const steps = [...route.querySelectorAll('.step')], pins = steps.map(s => s.querySelector('.pin'));
+  let len = 0;
+  const update = () => {
+    if (!len) return;
+    const r = route.getBoundingClientRect(), vh = innerHeight;
+    const p = still.matches ? 1 : Math.min(1, Math.max(0, (vh * 0.9 - r.top) / Math.max(vh * 0.35, r.height * 0.85)));
+    ink.style.strokeDashoffset = len * (1 - p);
+    const pt = ink.getPointAtLength(len * p);
+    head.setAttribute('cx', pt.x.toFixed(1)); head.setAttribute('cy', pt.y.toFixed(1));
+    head.style.opacity = p > 0 && p < 1 ? 1 : 0;
+    steps.forEach((s, i) => s.classList.toggle('on', p > 0 && p >= i / (steps.length - 1) - 0.02));
+  };
+  const layout = () => {
+    const box = route.getBoundingClientRect();
+    if (!box.width) return;
+    const c = pins.map(p => { const q = p.getBoundingClientRect(); return [q.left + q.width / 2 - box.left, q.top + q.height / 2 - box.top]; });
+    const down = Math.abs(c[1][0] - c[0][0]) < 4;
+    let d = 'M' + c[0][0].toFixed(1) + ' ' + c[0][1].toFixed(1);
+    for (let i = 1; i < c.length; i++) {
+      const [x0, y0] = c[i - 1], [x1, y1] = c[i], s = i % 2 ? 1 : -1, amp = 34;
+      const k = down ? [x0 + amp * s, (y0 + y1) / 2, x1 + amp * s, (y0 + y1) / 2] : [(x0 + x1) / 2, y0 - amp * s, (x0 + x1) / 2, y1 - amp * s];
+      d += ' C' + k.map(v => v.toFixed(1)).join(' ') + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1);
+    }
+    svg.setAttribute('viewBox', '0 0 ' + box.width.toFixed(1) + ' ' + box.height.toFixed(1));
+    ghost.setAttribute('d', d); ink.setAttribute('d', d);
+    len = ink.getTotalLength();
+    ink.style.strokeDasharray = len;
+    update();
+  };
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
+  new ResizeObserver(layout).observe(route);
+  layout();
+})();
+
+// the ticket's little flight: with reduced motion the dot stays put at the start of the arc
+if (still.matches) document.querySelectorAll('.flight').forEach(s => s.pauseAnimations());
+</script>
+</body>
+</html>
