@@ -241,6 +241,8 @@
 <link rel="stylesheet" href="/assets/accent.css?v=2026-10-31">
 <script>try{document.documentElement.setAttribute("data-accent",localStorage.getItem("accent")||"coral")}catch(e){document.documentElement.setAttribute("data-accent","coral")}</script>
 <script src="/assets/accent.js?v=2026-10-31" defer></script>
+<link rel="stylesheet" href="/assets/menu.css?v=2026-12-06e">
+<script src="/assets/menu.js?v=2026-12-06e" defer></script>
 <style>
 :root {
   /* the page's own colours: blu notte, option B of three in the untracked mentorship-options.html (A espresso, C melanzana).
@@ -400,13 +402,13 @@ nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the socia
   nav ul li.page-item::before { display: none; }  /* the section links are gone: nothing left to set the page links apart from */
   nav .logo .sub { display: none; }
 }
-@media (max-width: 720px) {  /* phones keep only Ko-fi (accent.css), at the bar's own gap from the dot */
+@media (max-width: 720px) {  /* phones: the language switch, the dots, the icons and the page links move into the burger's sheet (menu.css) */
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: 0; }
 }
 @media (max-width: 625px) {  /* phones: the page links go too (the logo still goes home), leaving the home page's row */
   nav ul li.page-item { display: none; }
 }
-@media (max-width: 480px) {  /* logo, language switch, accent dot and Ko-fi share one row on phones, sized as on the home page */
+@media (max-width: 480px) {  /* logo and burger share the row on phones, sized as on the home page */
   nav { padding: 14px 16px; }
   nav ul { --gap: 12px; }
   nav .logo { font-size: 16.5px; gap: 8px; }
@@ -653,6 +655,7 @@ h2 .accent { color: var(--orange); }
 .book .also { margin: 44px auto 0; font-family: var(--mono); font-size: 14px; line-height: 2; color: var(--chalk-dim); }  /* the way to Teaching: a text link, not a second button */
 /* the questions: what people ask before booking, as native disclosure widgets; the same words go into the FAQPage structured data */
 .faq-list { max-width: 860px; border-top: 2px solid color-mix(in srgb, var(--chalk) 22%, transparent); }
+h2 + .faq-list { margin-top: 44px; }  /* no lede above the questions: the list keeps the gap a lede would leave */
 .qa { border-bottom: 2px solid color-mix(in srgb, var(--chalk) 22%, transparent); }
 .qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 20px 2px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: var(--chalk); }
 .qa summary::-webkit-details-marker { display: none; }
@@ -913,7 +916,6 @@ footer a:hover { color: var(--orange); }
 <section id="domande" class="reveal">
   <div class="section-tag">05 / Domande</div>
   <h2>Domande e risposte<span class="accent">.</span></h2>
-  <p class="section-lede">Prima di scrivermi.</p>
   <div class="faq-list">
     <details class="qa">
       <summary>A chi si rivolge il coaching?</summary>
