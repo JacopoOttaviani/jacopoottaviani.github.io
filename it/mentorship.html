@@ -20,12 +20,13 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
 <!-- ═══ PRIMARY META ═══ -->
-<meta name="description" content="Sessioni di mentorship con Jacopo Ottaviani per neolaureati che si orientano nel mondo del lavoro: dove cercare e come, le tue competenze mappate su quelle richieste dall'industria, CV, LinkedIn e sito personale, partire da freelance, mobilità e convegni. A partire da 99 €, tasse incluse.">
+<meta name="description" content="Mentorship per neolaureati: dove cercare lavoro, le tue competenze mappate sull'industria, CV e LinkedIn senza fuffa. Da 99 €, tasse incluse.">
 <meta name="author" content="Jacopo Ottaviani">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://jacopoottaviani.com/it/mentorship">
 <link rel="alternate" hreflang="en" href="https://jacopoottaviani.com/mentorship">
 <link rel="alternate" hreflang="it" href="https://jacopoottaviani.com/it/mentorship">
+<link rel="alternate" hreflang="x-default" href="https://jacopoottaviani.com/mentorship">
 
 <!-- ═══ OPEN GRAPH ═══ -->
 <meta property="og:type" content="website">
@@ -52,12 +53,132 @@
 <!-- ═══ STRUCTURED DATA ═══ -->
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "Mentorship per neolaureati di Jacopo Ottaviani",
-  "description": "Sessioni di mentorship che aiutano i neolaureati a orientarsi nel mondo del lavoro, con un programma su misura per ciascuno.",
-  "provider": { "@type": "Person", "name": "Jacopo Ottaviani", "url": "https://jacopoottaviani.com" },
-  "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 99, "priceCurrency": "EUR" } }
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://jacopoottaviani.com/it/mentorship#webpage",
+   "url": "https://jacopoottaviani.com/it/mentorship",
+   "name": "Mentorship per neolaureati — Jacopo Ottaviani",
+   "description": "Mentorship per neolaureati: dove cercare lavoro, le tue competenze mappate sull'industria, CV e LinkedIn senza fuffa. Da 99 €, tasse incluse.",
+   "inLanguage": "it",
+   "isPartOf": {
+    "@id": "https://jacopoottaviani.com/#website"
+   },
+   "about": {
+    "@id": "https://jacopoottaviani.com/it/mentorship#service"
+   },
+   "author": {
+    "@id": "https://jacopoottaviani.com/#person"
+   },
+   "breadcrumb": {
+    "@id": "https://jacopoottaviani.com/it/mentorship#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://jacopoottaviani.com/it/mentorship#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Jacopo Ottaviani",
+     "item": "https://jacopoottaviani.com/it/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Mentorship",
+     "item": "https://jacopoottaviani.com/it/mentorship"
+    }
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://jacopoottaviani.com/it/mentorship#service",
+   "name": "Mentorship per neolaureati di Jacopo Ottaviani",
+   "description": "Sessioni di mentorship che aiutano i neolaureati a orientarsi nel mondo del lavoro, con un programma su misura per ciascuno.",
+   "serviceType": "Mentorship",
+   "url": "https://jacopoottaviani.com/it/mentorship",
+   "provider": {
+    "@id": "https://jacopoottaviani.com/#person"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Neolaureati"
+   },
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Sei temi",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Dove cercare, come cercare",
+       "description": "Senza giri di parole: dove vengono pubblicate davvero le offerte nel tuo campo, a quali porte vale la pena bussare e come cercare con metodo, invece di spedire CV nel vuoto."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Le tue competenze, mappate",
+       "description": "Mettiamo le tue hard e soft skills accanto a quelle richieste dall'industria, vediamo dove combaciano e dove ci sono dei buchi, e mappiamo i settori e gli employer che potrebbero essere interessati a lavorare con te."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Che problemi risolvi",
+       "description": "Che genere di servizi puoi offrire, quali problemi risolvi e perché qualcuno deve pagarti o assumerti: detto in modo semplice, con parole tue."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "CV, LinkedIn e sito personale",
+       "description": "Perché l'industria possa trovarti: un CV, un profilo LinkedIn e, se serve, un sito personale che mostrino cosa sai fare, senza la fuffa del personal branding e degli influencer. Compreso come funziona davvero la ricerca di lavoro su LinkedIn."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Partire da freelance",
+       "description": "Se vuoi partire come freelance, ti do dritte anche su questo: da dove cominciare e a cosa fare attenzione."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Mobilità, conferenze, fiere",
+       "description": "Consigli sulla mobilità, anche all'estero, e su conferenze, fiere e convegni che valgono il tuo tempo."
+      }
+     }
+    ]
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://jacopoottaviani.com/it/mentorship#prenota",
+    "description": "A partire da 99 €, tasse incluse, preparo per te un programma su misura, e scegli tu cosa ti serve.",
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 99,
+     "priceCurrency": "EUR"
+    }
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://jacopoottaviani.com/#person",
+   "name": "Jacopo Ottaviani",
+   "url": "https://jacopoottaviani.com/"
+  }
+ ]
 }
 </script>
 
