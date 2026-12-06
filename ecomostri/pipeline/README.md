@@ -108,14 +108,11 @@ Il sito del Senato risponde agli script con una verifica anti-bot: il PDF del re
 
 ## Immagine di condivisione
 
-`../og-image.jpg` è la pagina stessa fotografata a 1200x630. Con il server locale avviato sulla radice del sito (porta 8765):
+`../og-image.jpg` è la pagina stessa, come si apre (sulla vista Comuni), fotografata a 1200x630. Con il server locale avviato sulla radice del sito (porta 8765) e Node 22 o più recente:
 
 ```
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
-  --user-data-dir=/tmp/og-chrome --window-size=1200,630 --virtual-time-budget=20000 \
-  --use-angle=swiftshader --enable-unsafe-swiftshader \
-  --screenshot=/tmp/og.png "http://localhost:8765/ecomostri/"
+node og_image.mjs /tmp/og.png
 sips -s format jpeg -s formatOptions 82 /tmp/og.png --out ../og-image.jpg
 ```
 
-Chrome senza finestra a volte fotografa la carta prima che arrivino le tessere e l'immagine esce bianca: in quel caso basta rilanciare il comando. Dopo ogni nuova immagine va aggiornato il `?v=` di `og:image` e `twitter:image` in `../index.html`.
+`og_image.mjs` apre la pagina in Chrome senza finestra, guidandolo con il protocollo DevTools, e scatta dopo un'attesa vera di 15 secondi. Il vecchio comando con `--screenshot` e `--virtual-time-budget` scatta su un orologio virtuale e il 2026-12-06 ha fotografato la carta vuota sei volte su sei. Se l'immagine esce comunque senza carta, basta rilanciare lo script. Dopo ogni nuova immagine vanno aggiornati il `?v=` di `og:image` e `twitter:image` e, se la vista è cambiata, `og:image:alt` in `../index.html`.
