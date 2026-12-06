@@ -14,7 +14,7 @@ communicators worldwide.
 ## Pages on this site
 - Home, portfolio, projects and essays: https://jacopoottaviani.com/ (Italian: https://jacopoottaviani.com/it/)
 - Teaching, workshops, masterclasses and team training: https://jacopoottaviani.com/teaching (Italian: https://jacopoottaviani.com/it/teaching)
-- Mentorship for new graduates: https://jacopoottaviani.com/mentorship (Italian: https://jacopoottaviani.com/it/mentorship)
+- Coaching for new graduates: https://jacopoottaviani.com/coaching (Italian: https://jacopoottaviani.com/it/coaching)
 
 ## AI in his work
 - Uses AI and agentic workflows (Claude) at every stage of his data journalism:
@@ -44,8 +44,8 @@ Chiang Mai) and universities (Cambridge University, SISSA, San Raffaele, Aarhus 
 Rey Juan Carlos, Bicocca University, ISPI School).
 Booking by email: https://jacopoottaviani.com/teaching#book
 
-## Mentorship
-Mentorship sessions for new graduates, in the months after their studies, to step into the world
+## Coaching
+Coaching sessions for new graduates, in the months after their studies, to step into the world
 of work: where to look, what to offer, how to get found. Six topics, and each programme is built
 from the ones the person needs:
 - Where to look for work, and how
@@ -57,7 +57,7 @@ from the ones the person needs:
 How it works: you write with what you studied, where you are and where you'd like to go; he
 tailors a programme; you pick the parts you need; you work on those together.
 Price: starting from €99, tax included.
-Booking by email: https://jacopoottaviani.com/mentorship#book (Italian: https://jacopoottaviani.com/it/mentorship#prenota)
+Booking by email: https://jacopoottaviani.com/coaching#book (Italian: https://jacopoottaviani.com/it/coaching#prenota)
 
 ## Selected projects
 - Eyesores (Ecomostri) — full-screen map of illegal building in Italy: Istat's estimate of illegal homes per 100 authorised, region by region, 2004–2022; demolition orders carried out in the 29 provinces of Legambiente's civic survey; the infrastructure ministry's demolition fund by comune; ten ecomostri with their public acts and a satellite view; documented demolitions with their sources quoted word for word. In Italian: https://jacopoottaviani.com/ecomostri/

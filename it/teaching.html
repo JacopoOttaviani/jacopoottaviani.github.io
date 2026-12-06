@@ -198,10 +198,10 @@
     },
     {
      "@type": "Question",
-     "name": "Fai anche mentorship a chi cerca lavoro?",
+     "name": "Fai anche coaching a chi cerca lavoro?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Sì: la mentorship per neolaureati ha <a href=\"/it/mentorship\">una pagina tutta sua</a>, a partire da 99 €, tasse incluse."
+      "text": "Sì: il coaching per neolaureati ha <a href=\"/it/coaching\">una pagina tutta sua</a>, a partire da 99 €, tasse incluse."
      }
     }
    ]
@@ -291,7 +291,7 @@ nav .logo .sub {
   color: var(--chalk-dim); font-weight: 400; font-size: 14px;
   margin-left: 2px; letter-spacing: .12em;
 }
-nav ul { display: flex; gap: 26px; list-style: none; align-items: center; }
+nav ul { --gap: 26px; display: flex; gap: var(--gap); list-style: none; align-items: center; }
 nav ul li { display: flex; align-items: center; }
 nav ul a {
   font-family: var(--bar); font-weight: 500; font-size: 14.5px; letter-spacing: .14em;
@@ -302,7 +302,10 @@ nav ul a {
 nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a { padding: 4px 8px; margin: -4px -8px; }
 nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a:hover,
 nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a:focus-visible { background: var(--chalk); color: var(--board); box-shadow: 3px 3px 0 var(--orange); }
-nav ul a.home-link { color: var(--peach); white-space: nowrap; }
+/* the links to the site's other pages, in peach, after a thin chalk rule centred in the gap that sets them apart
+   from the links that only scroll this page */
+nav ul a.page-link { color: var(--peach); white-space: nowrap; }
+nav ul li:not(.page-item) + li.page-item::before { content: ""; flex-shrink: 0; width: 1.5px; height: 15px; margin-right: var(--gap); background: color-mix(in srgb, var(--chalk) 32%, transparent); }
 nav ul a.nav-icon { display: flex; align-items: center; }
 nav ul a.nav-icon svg { width: 16.8px; height: 16.8px; display: block; fill: var(--chalk); transition: fill .25s ease; }
 nav ul a.nav-icon:hover svg { fill: var(--orange); }
@@ -354,47 +357,45 @@ nav ul a.nav-icon.kofi:hover svg { fill: none; }
   border-bottom: 2px solid var(--orange);
 }
 .lang-switch .sep { color: rgba(247,244,234,.35); }
-/* the bar stays one row at every width: in Jost the full row needs ~1142px (accent dot folded), so below that, as on
-   the home page, the gaps and letter-spacing tighten, then the "/ formazione" tag goes (~1016px), then the section links
-   leave the bar as on phones (~905px) */
+/* the bar stays one row at every width: in Jost the full row needs ~1274px (accent dot folded), so below that, as on
+   the home page, the gaps and letter-spacing tighten, then the "/ formazione" tag goes (~1119px), then the section links
+   leave the bar (~1008px), then below ~600px the page links too (they need ~577px) */
 nav ul { margin-left: 20px; }  /* the links keep clear of the logo; the accent dots fold rather than close this up */
 nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the social icons sit as a cluster, 12px apart, not at the bar's gap */
-@media (max-width: 1155px) {
-  nav ul { gap: 14px; }
+@media (max-width: 1275px) {
+  nav ul { --gap: 14px; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -6px; }
   nav ul li:not(.nav-icon-item):not(.lang-item) a { letter-spacing: .08em; }
 }
-@media (max-width: 1030px) {  /* below this the "/ formazione" tag makes way for the links */
+@media (max-width: 1120px) {  /* below this the "/ formazione" tag makes way for the links */
   nav .logo .sub { display: none; }
 }
-@media (max-width: 935px) {
-  nav ul { gap: 18px; margin-left: 0; }
+@media (max-width: 1010px) {
+  nav ul { --gap: 18px; margin-left: 0; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -8px; }
-  nav ul li:not(.home-item):not(.lang-item):not(.nav-icon-item) { display: none; }
+  nav ul li:not(.page-item):not(.lang-item):not(.nav-icon-item) { display: none; }
+  nav ul li.page-item::before { display: none; }  /* the section links are gone: nothing left to set the page links apart from */
   nav .logo .sub { display: none; }
 }
 @media (max-width: 720px) {  /* phones keep only Ko-fi (accent.css), at the bar's own gap from the dot */
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: 0; }
 }
-@media (max-width: 480px) {  /* logo, ←, language switch, accent dot and Ko-fi share one row on phones: the Home link keeps only its arrow (the logo goes home too) */
+@media (max-width: 600px) {  /* phones: the page links go too (the logo still goes home), leaving the home page's row */
+  nav ul li.page-item { display: none; }
+}
+@media (max-width: 480px) {  /* logo, language switch, accent dot and Ko-fi share one row on phones, sized as on the home page */
   nav { padding: 14px 16px; }
-  nav ul { gap: 12px; }
-  nav ul a.home-link span { display: none; }
+  nav ul { --gap: 12px; }
   nav .logo { font-size: 16.5px; gap: 8px; }
 }
-@media (max-width: 400px) {  /* the wordmark steps down so ← Home stays on one line beside the accent dot */
-  nav .logo { font-size: 15.2px; gap: 7px; }
-  .lang-switch a { padding: 2px 4px; }
-}
 @media (max-width: 380px) {
-  nav ul { gap: 9px; }
-  nav .logo { font-size: 12.5px; gap: 6px; }
-  .lang-switch a { padding: 2px; }
+  nav ul { --gap: 9px; }
+  nav .logo { font-size: 15.2px; gap: 7px; }
+  .lang-switch a { padding: 2px 3px; }
 }
-@media (max-width: 340px) {
-  nav ul { gap: 7px; }
-  nav .logo { font-size: 12.7px; }
-  nav .logo svg { width: 17.8px; height: 22px; }  /* the Moka keeps its 47:58 proportions */
+@media (max-width: 340px) {  /* the narrowest phones: the wordmark steps down so Ko-fi stays on screen */
+  nav ul { --gap: 7px; }
+  nav .logo { font-size: 13.2px; gap: 6px; }
 }
 
 /* ---------- hero ---------- */
@@ -622,7 +623,7 @@ h2 .accent { color: var(--orange); }
 #prenota .moka { display: block; width: 170px; height: auto; margin: 0 auto 8px; }  /* the home's Say hi pot on the stove, in chalk */
 #prenota h2 { margin-bottom: 16px; }
 #prenota p { max-width: 52ch; margin: 0 auto 40px; font-size: 17.5px; color: var(--chalk-dim); }
-#prenota .also { max-width: none; margin: 36px auto 0; font-family: var(--mono); font-size: 14px; color: var(--chalk-dim); }  /* the way to the mentorship page, a link and not a second button */
+#prenota .also { max-width: none; margin: 36px auto 0; font-family: var(--mono); font-size: 14px; color: var(--chalk-dim); }  /* the way to the coaching page, a link and not a second button */
 #prenota .also a { color: var(--peach); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--orange); padding-bottom: 2px; }
 #prenota .also a:hover, #prenota .also a:focus-visible { color: var(--orange); }
 #prenota .cta-row { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
@@ -665,7 +666,8 @@ footer a:hover { color: var(--orange); }
     <li><a href="#eventi">Eventi</a></li>
     <li><a href="#universita">Università</a></li>
     <li><a href="#prenota">Prenota</a></li>
-    <li class="home-item"><a class="home-link" href="/it/" aria-label="Home">← <span>Home</span></a></li>
+    <li class="page-item"><a class="page-link" href="/it/">Home</a></li>
+    <li class="page-item"><a class="page-link" href="/it/coaching">Coaching</a></li>
     <li class="lang-item">
       <div class="lang-switch">
         <a href="/teaching">EN</a>
@@ -868,8 +870,8 @@ footer a:hover { color: var(--orange); }
       <p>Scrivimi per email: il pulsante nella <a href="#prenota">sezione Prenota</a> apre un messaggio per me.</p>
     </details>
     <details class="qa">
-      <summary>Fai anche mentorship a chi cerca lavoro?</summary>
-      <p>Sì: la mentorship per neolaureati ha <a href="/it/mentorship">una pagina tutta sua</a>, a partire da 99 €, tasse incluse.</p>
+      <summary>Fai anche coaching a chi cerca lavoro?</summary>
+      <p>Sì: il coaching per neolaureati ha <a href="/it/coaching">una pagina tutta sua</a>, a partire da 99 €, tasse incluse.</p>
     </details>
   </div>
 </section>
@@ -885,11 +887,11 @@ footer a:hover { color: var(--orange); }
       Prenota una sessione
     </a>
   </div>
-  <p class="also">Cerchi lavoro? <a href="/it/mentorship">La mentorship ha una pagina tutta sua →</a></p>
+  <p class="also">Cerchi lavoro? <a href="/it/coaching">Il coaching ha una pagina tutta sua →</a></p>
 </section>
 
 <footer>
-  <svg class="mark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF7A29" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>© <span id="year"></span> Jacopo Ottaviani · Fatto con dati, codice &amp; espresso · <a href="/it/">jacopoottaviani.com</a> · <a href="/it/mentorship">Mentorship</a> · <a href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">LinkedIn</a>
+  <svg class="mark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF7A29" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>© <span id="year"></span> Jacopo Ottaviani · Fatto con dati, codice &amp; espresso · <a href="/it/">jacopoottaviani.com</a> · <a href="/it/coaching">Coaching</a> · <a href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">LinkedIn</a>
 </footer>
 
 <script>

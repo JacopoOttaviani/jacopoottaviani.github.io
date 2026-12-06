@@ -199,10 +199,10 @@
     },
     {
      "@type": "Question",
-     "name": "Do you also mentor people looking for a job?",
+     "name": "Do you also coach people looking for a job?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes: mentorship for new graduates has <a href=\"/mentorship\">its own page</a>, starting from €99, tax included."
+      "text": "Yes: coaching for new graduates has <a href=\"/coaching\">its own page</a>, starting from €99, tax included."
      }
     }
    ]
@@ -292,7 +292,7 @@ nav .logo .sub {
   color: var(--chalk-dim); font-weight: 400; font-size: 14px;
   margin-left: 2px; letter-spacing: .12em;
 }
-nav ul { display: flex; gap: 26px; list-style: none; align-items: center; }
+nav ul { --gap: 26px; display: flex; gap: var(--gap); list-style: none; align-items: center; }
 nav ul li { display: flex; align-items: center; }
 nav ul a {
   font-family: var(--bar); font-weight: 500; font-size: 14.5px; letter-spacing: .14em;
@@ -303,7 +303,10 @@ nav ul a {
 nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a { padding: 4px 8px; margin: -4px -8px; }
 nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a:hover,
 nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a:focus-visible { background: var(--chalk); color: var(--board); box-shadow: 3px 3px 0 var(--orange); }
-nav ul a.home-link { color: var(--peach); white-space: nowrap; }
+/* the links to the site's other pages, in peach, after a thin chalk rule centred in the gap that sets them apart
+   from the links that only scroll this page */
+nav ul a.page-link { color: var(--peach); white-space: nowrap; }
+nav ul li:not(.page-item) + li.page-item::before { content: ""; flex-shrink: 0; width: 1.5px; height: 15px; margin-right: var(--gap); background: color-mix(in srgb, var(--chalk) 32%, transparent); }
 nav ul a.nav-icon { display: flex; align-items: center; }
 nav ul a.nav-icon svg { width: 16.8px; height: 16.8px; display: block; fill: var(--chalk); transition: fill .25s ease; }
 nav ul a.nav-icon:hover svg { fill: var(--orange); }
@@ -355,47 +358,46 @@ nav ul a.nav-icon.kofi:hover svg { fill: none; }
   border-bottom: 2px solid var(--orange);
 }
 .lang-switch .sep { color: rgba(247,244,234,.35); }
-/* the bar stays one row at every width: in Jost the full row needs ~1159px (accent dot folded), so below that, as on
-   the home page, the gaps and letter-spacing tighten, then the "/ teaching" tag goes (~1030px), then the section links
-   leave the bar as on phones (~939px) */
+/* the bar stays one row at every width: in Jost the full row needs ~1292px (accent dot folded), so below that, as on
+   the home page, the gaps and letter-spacing tighten, then the "/ teaching" tag goes (~1134px), then the section links
+   leave the bar (~1042px), then below ~600px the page links too (they need ~576px). Coaching uses these breakpoints:
+   its rows are a few pixels narrower, ~594px at most once the section links have gone */
 nav ul { margin-left: 20px; }  /* the links keep clear of the logo; the accent dots fold rather than close this up */
 nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the social icons sit as a cluster, 12px apart, not at the bar's gap */
-@media (max-width: 1200px) {
-  nav ul { gap: 14px; }
+@media (max-width: 1295px) {
+  nav ul { --gap: 14px; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -6px; }
   nav ul li:not(.nav-icon-item):not(.lang-item) a { letter-spacing: .08em; }
 }
-@media (max-width: 1075px) {  /* below this the "/ teaching" tag makes way for the links */
+@media (max-width: 1135px) {  /* below this the "/ teaching" tag makes way for the links */
   nav .logo .sub { display: none; }
 }
-@media (max-width: 970px) {
-  nav ul { gap: 18px; margin-left: 0; }
+@media (max-width: 1045px) {
+  nav ul { --gap: 18px; margin-left: 0; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -8px; }
-  nav ul li:not(.home-item):not(.lang-item):not(.nav-icon-item) { display: none; }
+  nav ul li:not(.page-item):not(.lang-item):not(.nav-icon-item) { display: none; }
+  nav ul li.page-item::before { display: none; }  /* the section links are gone: nothing left to set the page links apart from */
   nav .logo .sub { display: none; }
 }
 @media (max-width: 720px) {  /* phones keep only Ko-fi (accent.css), at the bar's own gap from the dot */
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: 0; }
 }
-@media (max-width: 480px) {  /* logo, ←, language switch, accent dot and Ko-fi share one row on phones: the Home link keeps only its arrow (the logo goes home too) */
+@media (max-width: 600px) {  /* phones: the page links go too (the logo still goes home), leaving the home page's row */
+  nav ul li.page-item { display: none; }
+}
+@media (max-width: 480px) {  /* logo, language switch, accent dot and Ko-fi share one row on phones, sized as on the home page */
   nav { padding: 14px 16px; }
-  nav ul { gap: 12px; }
-  nav ul a.home-link span { display: none; }
+  nav ul { --gap: 12px; }
   nav .logo { font-size: 16.5px; gap: 8px; }
 }
-@media (max-width: 400px) {  /* the wordmark steps down so ← Home stays on one line beside the accent dot */
-  nav .logo { font-size: 15.2px; gap: 7px; }
-  .lang-switch a { padding: 2px 4px; }
-}
 @media (max-width: 380px) {
-  nav ul { gap: 9px; }
-  nav .logo { font-size: 12.5px; gap: 6px; }
-  .lang-switch a { padding: 2px; }
+  nav ul { --gap: 9px; }
+  nav .logo { font-size: 15.2px; gap: 7px; }
+  .lang-switch a { padding: 2px 3px; }
 }
-@media (max-width: 340px) {
-  nav ul { gap: 7px; }
-  nav .logo { font-size: 12.7px; }
-  nav .logo svg { width: 17.8px; height: 22px; }  /* the Moka keeps its 47:58 proportions */
+@media (max-width: 340px) {  /* the narrowest phones: the wordmark steps down so Ko-fi stays on screen */
+  nav ul { --gap: 7px; }
+  nav .logo { font-size: 13.2px; gap: 6px; }
 }
 
 /* ---------- hero ---------- */
@@ -623,7 +625,7 @@ h2 .accent { color: var(--orange); }
 #book .moka { display: block; width: 170px; height: auto; margin: 0 auto 8px; }  /* the home's Say hi pot on the stove, in chalk */
 #book h2 { margin-bottom: 16px; }
 #book p { max-width: 52ch; margin: 0 auto 40px; font-size: 17.5px; color: var(--chalk-dim); }
-#book .also { max-width: none; margin: 36px auto 0; font-family: var(--mono); font-size: 14px; color: var(--chalk-dim); }  /* the way to the mentorship page, a link and not a second button */
+#book .also { max-width: none; margin: 36px auto 0; font-family: var(--mono); font-size: 14px; color: var(--chalk-dim); }  /* the way to the coaching page, a link and not a second button */
 #book .also a { color: var(--peach); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--orange); padding-bottom: 2px; }
 #book .also a:hover, #book .also a:focus-visible { color: var(--orange); }
 #book .cta-row { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
@@ -666,7 +668,8 @@ footer a:hover { color: var(--orange); }
     <li><a href="#events">Events</a></li>
     <li><a href="#universities">Universities</a></li>
     <li><a href="#book">Book me</a></li>
-    <li class="home-item"><a class="home-link" href="/" aria-label="Home">← <span>Home</span></a></li>
+    <li class="page-item"><a class="page-link" href="/">Home</a></li>
+    <li class="page-item"><a class="page-link" href="/coaching">Coaching</a></li>
     <li class="lang-item">
       <div class="lang-switch">
         <a href="/teaching" class="active">EN</a>
@@ -869,8 +872,8 @@ footer a:hover { color: var(--orange); }
       <p>Tell me about your event by email: the button in the <a href="#book">booking section</a> opens a message to me, and we build the right session together.</p>
     </details>
     <details class="qa">
-      <summary>Do you also mentor people looking for a job?</summary>
-      <p>Yes: mentorship for new graduates has <a href="/mentorship">its own page</a>, starting from €99, tax included.</p>
+      <summary>Do you also coach people looking for a job?</summary>
+      <p>Yes: coaching for new graduates has <a href="/coaching">its own page</a>, starting from €99, tax included.</p>
     </details>
   </div>
 </section>
@@ -886,11 +889,11 @@ footer a:hover { color: var(--orange); }
       Book a session
     </a>
   </div>
-  <p class="also">Looking for a job? <a href="/mentorship">Mentorship has its own page →</a></p>
+  <p class="also">Looking for a job? <a href="/coaching">Coaching has its own page →</a></p>
 </section>
 
 <footer>
-  <svg class="mark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF7A29" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>© <span id="year"></span> Jacopo Ottaviani · Made with data, code &amp; espresso · <a href="/">jacopoottaviani.com</a> · <a href="/mentorship">Mentorship</a> · <a href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">LinkedIn</a>
+  <svg class="mark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF7A29" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>© <span id="year"></span> Jacopo Ottaviani · Made with data, code &amp; espresso · <a href="/">jacopoottaviani.com</a> · <a href="/coaching">Coaching</a> · <a href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">LinkedIn</a>
 </footer>
 
 <script>
