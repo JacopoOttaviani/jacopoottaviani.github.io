@@ -1,0 +1,186 @@
+/* The phone menu: a burger at the end of the bar opens a sheet under it with the page's sections, the links to the
+   site's other pages, a strip with the language switch, the accent colours and the social links, and Ko-fi (menu.css shows the burger
+   and the sheet only at 720px and below, where the bar keeps only the logo and the burger).
+   Everything in the sheet is read from the bar itself, so a label changed in the nav changes here too, in either language.
+   Loaded after accent.js (both deferred, in that order), whose dots it drives: a dot in the sheet clicks the bar's own. */
+(function () {
+  var nav = document.querySelector("nav");
+  var ul = nav && nav.querySelector("ul");
+  if (!ul) return;
+  var root = document.documentElement;
+  var phone = window.matchMedia("(max-width: 720px)");
+
+  /* ---------- the burger, last in the bar ---------- */
+  var item = document.createElement("li");
+  item.className = "burger-item";
+  var burger = document.createElement("button");
+  burger.type = "button";
+  burger.className = "burger";
+  burger.setAttribute("aria-label", "Menu");
+  burger.setAttribute("aria-expanded", "false");
+  burger.setAttribute("aria-controls", "site-menu");
+  burger.innerHTML = '<span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>';
+  item.appendChild(burger);
+  ul.appendChild(item);
+
+  /* ---------- the sheet, right after the nav ---------- */
+  var sheet = document.createElement("div");
+  sheet.id = "site-menu";
+  sheet.className = "site-menu";
+  sheet.setAttribute("role", "navigation");
+  sheet.setAttribute("aria-label", "Menu");
+  sheet.tabIndex = -1;
+  sheet.inert = true;
+  if (getComputedStyle(root).getPropertyValue("--chalk").trim()) sheet.classList.add("dark");
+  var inner = document.createElement("div");
+  inner.className = "sm-inner";
+  sheet.appendChild(inner);
+
+  var order = 0;
+  function el(tag, cls, parent) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function anim(e) {
+    e.classList.add("sm-anim");
+    e.style.setProperty("--i", order++);
+    return e;
+  }
+
+  // the sections, as the bar lists them
+  var sections = el("ul", "sm-sections", inner);
+  ul.querySelectorAll(":scope > li:not(.page-item):not(.lang-item):not(.accent-item):not(.nav-icon-item):not(.burger-item):not([hidden]) > a").forEach(function (a) {
+    var link = el("a", "", anim(el("li", "", sections)));
+    link.href = a.getAttribute("href");
+    el("span", "sm-label", link).textContent = a.textContent.trim();
+  });
+  if (!sections.children.length) sections.remove();
+
+  // the site's other pages
+  var pages = el("ul", "sm-pages");
+  ul.querySelectorAll(":scope > li.page-item > a").forEach(function (a) {
+    var link = el("a", "", el("li", "", pages));
+    link.href = a.getAttribute("href");
+    link.textContent = a.textContent.trim();
+  });
+  if (pages.children.length) inner.appendChild(anim(pages));
+
+  var foot = el("div", "sm-foot", inner);
+
+  // one strip for the three small things: the language switch, the accent colours and the social links.
+  // The switch and the links are copies of the bar's own, so they keep the page's colours; the colours are
+  // the bar's radios at one remove: these click them and mirror their state
+  var strip = anim(el("div", "sm-strip", foot));
+  var langSrc = nav.querySelector(".lang-switch");
+  if (langSrc) {
+    var lang = langSrc.cloneNode(true);
+    lang.classList.add("sm-lang");
+    strip.appendChild(lang);
+  }
+  var group = nav.querySelector("#accent-menu");
+  var source = group ? Array.prototype.slice.call(group.querySelectorAll('[role="radio"]')) : [];
+  var dots = [];
+  if (source.length) {
+    var row = el("div", "sm-dots", strip);
+    row.setAttribute("role", "radiogroup");
+    row.setAttribute("aria-label", group.getAttribute("aria-label"));
+    dots = source.map(function (s, i) {
+      var b = el("button", "", row);
+      b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-label", s.getAttribute("aria-label"));
+      b.title = s.title;
+      b.style.setProperty("--c", s.style.getPropertyValue("--c"));
+      b.addEventListener("click", function () { pick(i); });
+      return b;
+    });
+    row.addEventListener("keydown", function (e) {
+      var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      var now = 0;
+      source.forEach(function (s, i) { if (s.getAttribute("aria-checked") === "true") now = i; });
+      var next = (now + step + source.length) % source.length;
+      pick(next);
+      dots[next].focus();
+    });
+  }
+  var socialSrc = nav.querySelectorAll("li.nav-icon-item a.nav-icon:not(.kofi)");
+  if (socialSrc.length) {
+    var social = el("div", "sm-social", strip);
+    socialSrc.forEach(function (a) { social.appendChild(a.cloneNode(true)); });
+  }
+  if (!strip.children.length) strip.remove();
+  function pick(i) {
+    source[i].click();
+    syncDots();
+  }
+  function syncDots() {
+    dots.forEach(function (b, i) {
+      var on = source[i].getAttribute("aria-checked") === "true";
+      b.setAttribute("aria-checked", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+  }
+
+  // Ko-fi: the bar's cup, its clip path renamed so the copy does not point into the hidden original
+  var kofi = nav.querySelector("a.kofi");
+  if (kofi) {
+    var tile = anim(el("a", "sm-kofi kofi", foot));
+    tile.href = kofi.getAttribute("href");
+    tile.target = "_blank";
+    tile.rel = "noopener";
+    var cup = kofi.querySelector("svg");
+    if (cup) {
+      cup = cup.cloneNode(true);
+      cup.querySelectorAll("[id]").forEach(function (n) {
+        var id = n.id;
+        n.id = id + "-menu";
+        cup.querySelectorAll('[clip-path="url(#' + id + ')"]').forEach(function (u) { u.setAttribute("clip-path", "url(#" + id + "-menu)"); });
+      });
+      tile.appendChild(cup);
+    }
+    var tip = kofi.querySelector(".kofi-tip");
+    el("span", "", tile).textContent = (tip ? tip.textContent : kofi.getAttribute("aria-label") || "Ko-fi").trim();
+  }
+  if (!foot.children.length) foot.remove();
+
+  nav.insertAdjacentElement("afterend", sheet);
+
+  /* ---------- open and close ---------- */
+  var isOpen = false;
+  var stilled = [];
+  function place() { sheet.style.setProperty("--sm-top", Math.round(nav.getBoundingClientRect().bottom) + "px"); }
+  function setOpen(on, refocus) {
+    if (on === isOpen) return;
+    isOpen = on;
+    if (on) { place(); syncDots(); }
+    sheet.classList.toggle("open", on);
+    sheet.inert = !on;
+    burger.setAttribute("aria-expanded", on ? "true" : "false");
+    root.classList.toggle("sm-lock", on);
+    // while the sheet covers the page, the page behind it leaves the tab order
+    if (on) {
+      Array.prototype.forEach.call(document.body.children, function (c) {
+        if (c !== nav && c !== sheet && !c.inert && c.tagName !== "SCRIPT") { c.inert = true; stilled.push(c); }
+      });
+      sheet.focus({ preventScroll: true });
+    } else {
+      stilled.forEach(function (c) { c.inert = false; });
+      stilled = [];
+      if (refocus) burger.focus();
+    }
+  }
+  burger.addEventListener("click", function () { setOpen(!isOpen); });
+  // a link closes the sheet and then goes where it goes: the lock is off before the browser scrolls to a section
+  sheet.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen) setOpen(false, true); });
+  window.addEventListener("resize", function () { if (isOpen) place(); });
+  function leave(e) { if (!e.matches) setOpen(false); }
+  if (phone.addEventListener) phone.addEventListener("change", leave); else phone.addListener(leave);
+  // back from Ko-fi or another page through the history cache: start closed
+  window.addEventListener("pageshow", function (e) { if (e.persisted) setOpen(false); });
+})();
