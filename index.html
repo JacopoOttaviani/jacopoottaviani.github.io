@@ -21,12 +21,13 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
 <!-- ═══ PRIMARY META ═══ -->
-<meta name="description" content="Jacopo Ottaviani is an Italian data journalist and computer scientist. He builds investigative stories with code, data, maps and AI, published in The Guardian, Der Spiegel, El País and more, and writes on AI in journalism for the Reuters Institute.">
+<meta name="description" content="Jacopo Ottaviani, Italian data journalist and computer scientist: investigative stories with code, data, maps and AI, published in The Guardian and Der Spiegel.">
 <meta name="author" content="Jacopo Ottaviani">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://jacopoottaviani.com/">
 <link rel="alternate" hreflang="en" href="https://jacopoottaviani.com/">
 <link rel="alternate" hreflang="it" href="https://jacopoottaviani.com/it/">
+<link rel="alternate" hreflang="x-default" href="https://jacopoottaviani.com/">
 
 <!-- ═══ OPEN GRAPH ═══ -->
 <meta property="og:type" content="website">
@@ -53,23 +54,98 @@
 <!-- ═══ STRUCTURED DATA ═══ -->
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Jacopo Ottaviani",
-  "url": "https://jacopoottaviani.com",
-  "image": "https://jacopoottaviani.com/assets/og-image.jpg",
-  "jobTitle": "Data Journalist",
-  "description": "Italian data journalist and computer scientist, Chief Data Officer at Code for Africa. Stories built with code, data, maps and AI, with expertise in international development, AI-assisted and agentic workflows for newsrooms, and the application of data science to humanitarian and development storytelling.",
-  "worksFor": { "@type": "Organization", "name": "Code for Africa", "url": "https://codeforafrica.org" },
-  "nationality": { "@type": "Country", "name": "Italy" },
-  "knowsAbout": ["Data journalism", "Investigative journalism", "AI in journalism", "Agentic AI workflows", "Machine learning on satellite imagery", "Data visualization", "Digital cartography", "Computational linguistics", "Open data", "International development", "Data science for development", "Journalism training", "Python", "JavaScript", "R"],
-  "award": ["Lorenzo Natali Media Prize", "Sigma Awards", "Data Journalism Awards", "European Press Prize"],
-  "sameAs": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfilePage",
+   "@id": "https://jacopoottaviani.com/#profilepage",
+   "url": "https://jacopoottaviani.com/",
+   "name": "Jacopo Ottaviani — Data Journalist",
+   "description": "Jacopo Ottaviani, Italian data journalist and computer scientist: investigative stories with code, data, maps and AI, published in The Guardian and Der Spiegel.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://jacopoottaviani.com/#website"
+   },
+   "mainEntity": {
+    "@id": "https://jacopoottaviani.com/#person"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://jacopoottaviani.com/#website",
+   "url": "https://jacopoottaviani.com/",
+   "name": "Jacopo Ottaviani",
+   "inLanguage": [
+    "en",
+    "it"
+   ],
+   "publisher": {
+    "@id": "https://jacopoottaviani.com/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://jacopoottaviani.com/#person",
+   "name": "Jacopo Ottaviani",
+   "url": "https://jacopoottaviani.com/",
+   "image": "https://jacopoottaviani.com/assets/jacopo-portrait.jpg",
+   "jobTitle": "Data Journalist",
+   "description": "Italian data journalist and computer scientist, Chief Data Officer at Code for Africa. Stories built with code, data, maps and AI, with expertise in international development, AI-assisted and agentic workflows for newsrooms, and the application of data science to humanitarian and development storytelling.",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Code for Africa",
+    "url": "https://codeforafrica.org"
+   },
+   "nationality": {
+    "@type": "Country",
+    "name": "Italy"
+   },
+   "knowsAbout": [
+    "Data journalism",
+    "Investigative journalism",
+    "AI in journalism",
+    "Agentic AI workflows",
+    "Machine learning on satellite imagery",
+    "Data visualization",
+    "Digital cartography",
+    "Computational linguistics",
+    "Open data",
+    "International development",
+    "Data science for development",
+    "Journalism training",
+    "Python",
+    "JavaScript",
+    "R"
+   ],
+   "award": [
+    "Lorenzo Natali Media Prize",
+    "Sigma Awards",
+    "Data Journalism Awards",
+    "European Press Prize"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/in/jacopo-ottaviani/",
     "https://x.com/JacopoOttaviani",
     "https://twitter.com/JacopoOttaviani",
-    "https://www.linkedin.com/in/jacopo-ottaviani/",
-    "https://www.instagram.com/jacopoottaviani/"
-  ]
+    "https://www.instagram.com/jacopoottaviani/",
+    "https://ko-fi.com/jacopoottaviani"
+   ],
+   "makesOffer": [
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@id": "https://jacopoottaviani.com/teaching#service"
+     }
+    },
+    {
+     "@type": "Offer",
+     "itemOffered": {
+      "@id": "https://jacopoottaviani.com/mentorship#service"
+     }
+    }
+   ]
+  }
+ ]
 }
 </script>
 

@@ -21,18 +21,19 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
 <!-- ═══ PRIMARY META ═══ -->
-<meta name="description" content="Mentorship sessions with Jacopo Ottaviani for new graduates finding their way into the world of work: where to look and how, your skills mapped to the industry, CV, LinkedIn and personal website, going freelance, mobility and conferences. From €99, tax included.">
+<meta name="description" content="Mentorship for new graduates: where to look for work, your skills mapped to the industry, CV and LinkedIn without the fluff. From €99, tax included.">
 <meta name="author" content="Jacopo Ottaviani">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://jacopoottaviani.com/mentorship">
 <link rel="alternate" hreflang="en" href="https://jacopoottaviani.com/mentorship">
 <link rel="alternate" hreflang="it" href="https://jacopoottaviani.com/it/mentorship">
+<link rel="alternate" hreflang="x-default" href="https://jacopoottaviani.com/mentorship">
 
 <!-- ═══ OPEN GRAPH ═══ -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jacopo Ottaviani">
 <meta property="og:title" content="Mentorship for new graduates — Jacopo Ottaviani">
-<meta property="og:description" content="Mentorship for new graduates: where to look for work and how, your skills mapped to the industry, CV and LinkedIn without the fluff, going freelance. From €99, tax included.">
+<meta property="og:description" content="Mentorship for new graduates: where to look for work and how, your skills mapped to the industry, CV and LinkedIn without the fluff. From €99, tax included.">
 <meta property="og:url" content="https://jacopoottaviani.com/mentorship">
 <meta property="og:image" content="https://jacopoottaviani.com/assets/og-image.jpg?v=2026-10-31">
 <meta property="og:image:width" content="1200">
@@ -46,19 +47,139 @@
 <meta name="twitter:site" content="@JacopoOttaviani">
 <meta name="twitter:creator" content="@JacopoOttaviani">
 <meta name="twitter:title" content="Mentorship for new graduates — Jacopo Ottaviani">
-<meta name="twitter:description" content="Mentorship for new graduates: where to look for work and how, your skills mapped to the industry, CV and LinkedIn without the fluff, going freelance. From €99, tax included.">
+<meta name="twitter:description" content="Mentorship for new graduates: where to look for work and how, your skills mapped to the industry, CV and LinkedIn without the fluff. From €99, tax included.">
 <meta name="twitter:image" content="https://jacopoottaviani.com/assets/og-image.jpg?v=2026-10-31">
 <meta name="twitter:image:alt" content="Jacopo Ottaviani, data journalist and computer scientist, next to a technical drawing of a Moka pot cut in half, the coffee rising up the column into the top chamber.">
 
 <!-- ═══ STRUCTURED DATA ═══ -->
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "Mentorship for new graduates by Jacopo Ottaviani",
-  "description": "Mentorship sessions that help new graduates find their way into the world of work, with a programme tailored to each person.",
-  "provider": { "@type": "Person", "name": "Jacopo Ottaviani", "url": "https://jacopoottaviani.com" },
-  "offers": { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 99, "priceCurrency": "EUR" } }
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://jacopoottaviani.com/mentorship#webpage",
+   "url": "https://jacopoottaviani.com/mentorship",
+   "name": "Mentorship for new graduates — Jacopo Ottaviani",
+   "description": "Mentorship for new graduates: where to look for work, your skills mapped to the industry, CV and LinkedIn without the fluff. From €99, tax included.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://jacopoottaviani.com/#website"
+   },
+   "about": {
+    "@id": "https://jacopoottaviani.com/mentorship#service"
+   },
+   "author": {
+    "@id": "https://jacopoottaviani.com/#person"
+   },
+   "breadcrumb": {
+    "@id": "https://jacopoottaviani.com/mentorship#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://jacopoottaviani.com/mentorship#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Jacopo Ottaviani",
+     "item": "https://jacopoottaviani.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Mentorship",
+     "item": "https://jacopoottaviani.com/mentorship"
+    }
+   ]
+  },
+  {
+   "@type": "Service",
+   "@id": "https://jacopoottaviani.com/mentorship#service",
+   "name": "Mentorship for new graduates by Jacopo Ottaviani",
+   "description": "Mentorship sessions that help new graduates find their way into the world of work, with a programme tailored to each person.",
+   "serviceType": "Mentorship",
+   "url": "https://jacopoottaviani.com/mentorship",
+   "provider": {
+    "@id": "https://jacopoottaviani.com/#person"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "New graduates"
+   },
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Six topics",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Where to look, how to look",
+       "description": "No beating around the bush: where the openings in your field actually get posted, which doors are worth knocking on, and how to search with a method instead of sending CVs into the void."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Your skills, mapped",
+       "description": "We put your hard and soft skills side by side with the ones the industry asks for, see where they match and where the gaps are, and map the sectors and employers that might be interested in working with you."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "What problems you solve",
+       "description": "What kind of services you can offer, which problems you solve, and why someone should pay you or hire you, said plainly, in your own words."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "CV, LinkedIn and personal website",
+       "description": "So the industry can find you: a CV, a LinkedIn profile and, if it helps, a personal site that show what you can do, without the fluff of personal branding and influencers. Including how job hunting through LinkedIn actually works."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Going freelance",
+       "description": "If you want to start out as a freelancer, I’ll give you pointers on that too: where to begin and what to keep an eye on."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Mobility, conferences, fairs",
+       "description": "Advice on mobility, working abroad included, and on the conferences, trade fairs and conventions worth your time."
+      }
+     }
+    ]
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://jacopoottaviani.com/mentorship#book",
+    "description": "Starting from €99, tax included, I’ll tailor a programme for you to pick from.",
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 99,
+     "priceCurrency": "EUR"
+    }
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://jacopoottaviani.com/#person",
+   "name": "Jacopo Ottaviani",
+   "url": "https://jacopoottaviani.com/"
+  }
+ ]
 }
 </script>
 

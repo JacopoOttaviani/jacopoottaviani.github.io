@@ -1,11 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jacopoottaviani.com/</loc></url>
-  <url><loc>https://jacopoottaviani.com/it/</loc></url>
-  <url><loc>https://jacopoottaviani.com/teaching</loc></url>
-  <url><loc>https://jacopoottaviani.com/it/teaching</loc></url>
-  <url><loc>https://jacopoottaviani.com/mentorship</loc></url>
-  <url><loc>https://jacopoottaviani.com/it/mentorship</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://jacopoottaviani.com/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jacopoottaviani.com/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://jacopoottaviani.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jacopoottaviani.com/"/>
+  </url>
+  <url>
+    <loc>https://jacopoottaviani.com/it/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jacopoottaviani.com/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://jacopoottaviani.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jacopoottaviani.com/"/>
+  </url>
+  <url>
+    <loc>https://jacopoottaviani.com/teaching</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jacopoottaviani.com/teaching"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://jacopoottaviani.com/it/teaching"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jacopoottaviani.com/teaching"/>
+  </url>
+  <url>
+    <loc>https://jacopoottaviani.com/it/teaching</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jacopoottaviani.com/teaching"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://jacopoottaviani.com/it/teaching"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jacopoottaviani.com/teaching"/>
+  </url>
+  <url>
+    <loc>https://jacopoottaviani.com/mentorship</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jacopoottaviani.com/mentorship"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://jacopoottaviani.com/it/mentorship"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jacopoottaviani.com/mentorship"/>
+  </url>
+  <url>
+    <loc>https://jacopoottaviani.com/it/mentorship</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jacopoottaviani.com/mentorship"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://jacopoottaviani.com/it/mentorship"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jacopoottaviani.com/mentorship"/>
+  </url>
   <url><loc>https://jacopoottaviani.com/rome/</loc></url>
   <url><loc>https://jacopoottaviani.com/ecomostri/</loc></url>
 </urlset>

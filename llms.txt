@@ -11,6 +11,11 @@ Daily Maverick, Reuters, Columbia Journalism Review, and UNDP.
 He is a former ICFJ Knight Fellow and trains and mentors journalists and
 communicators worldwide.
 
+## Pages on this site
+- Home, portfolio, projects and essays: https://jacopoottaviani.com/ (Italian: https://jacopoottaviani.com/it/)
+- Teaching, workshops, masterclasses and team training: https://jacopoottaviani.com/teaching (Italian: https://jacopoottaviani.com/it/teaching)
+- Mentorship for new graduates: https://jacopoottaviani.com/mentorship (Italian: https://jacopoottaviani.com/it/mentorship)
+
 ## AI in his work
 - Uses AI and agentic workflows (Claude) at every stage of his data journalism:
   research, scraping, analysis, prototyping and maintenance of projects,
@@ -22,7 +27,37 @@ communicators worldwide.
   - "From weeks of work to days: How I rebuilt two data journalism projects with AI" (2026)
     https://reutersinstitute.politics.ox.ac.uk/news/weeks-work-days-how-i-rebuilt-two-data-journalism-projects-ai
 - Runs workshops on using AI in data journalism: https://jacopoottaviani.com/teaching
-- Offers mentorship sessions for new graduates finding their way into the world of work (from €99, tax included): https://jacopoottaviani.com/mentorship (Italian: https://jacopoottaviani.com/it/mentorship)
+
+## Teaching
+Workshops and trainings at companies, NGOs, festivals and universities, in English or Italian,
+on site or remote. Three hands-on modules, each as a half-day masterclass or combined into a
+multi-day bootcamp:
+- Make maps and data visualisations: the grammar of charts; maps that mean something (geocoding,
+  choropleths and point maps); finding, cleaning and interrogating data.
+- Use AI for data-driven storytelling: one AI-assisted pipeline, end to end, from research to
+  cleaning, visualisation and storytelling, with verification guardrails and an ethics checklist.
+- Win journalism grants and fund your projects: the funding map (Pulitzer Center, European
+  Journalism Centre, IJ4EU, foundations and innovation funds); the anatomy of a winning proposal;
+  from pitch to project.
+He has taught at festivals (Internazionale in Ferrara, Festival Gabo in Bogotá, Splice Media in
+Chiang Mai) and universities (Cambridge University, SISSA, San Raffaele, Aarhus University,
+Rey Juan Carlos, Bicocca University, ISPI School).
+Booking by email: https://jacopoottaviani.com/teaching#book
+
+## Mentorship
+Mentorship sessions for new graduates, in the months after their studies, to step into the world
+of work: where to look, what to offer, how to get found. Six topics, and each programme is built
+from the ones the person needs:
+- Where to look for work, and how
+- Your hard and soft skills mapped against the ones the industry asks for, sectors and employers included
+- What problems you solve, and why someone should pay you or hire you
+- CV, LinkedIn and personal website, without the fluff of personal branding and influencers
+- Going freelance
+- Mobility, working abroad included, and the conferences, trade fairs and conventions worth your time
+How it works: you write with what you studied, where you are and where you'd like to go; he
+tailors a programme; you pick the parts you need; you work on those together.
+Price: starting from €99, tax included.
+Booking by email: https://jacopoottaviani.com/mentorship#book (Italian: https://jacopoottaviani.com/it/mentorship#prenota)
 
 ## Selected projects
 - Eyesores (Ecomostri) — full-screen map of illegal building in Italy: Istat's estimate of illegal homes per 100 authorised, region by region, 2004–2022; demolition orders carried out in the 29 provinces of Legambiente's civic survey; the infrastructure ministry's demolition fund by comune; ten ecomostri with their public acts and a satellite view; documented demolitions with their sources quoted word for word. In Italian: https://jacopoottaviani.com/ecomostri/
