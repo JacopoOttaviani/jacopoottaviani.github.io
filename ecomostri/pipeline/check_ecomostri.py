@@ -22,14 +22,17 @@ Si ferma se:
   - un testo, una zona, il campo `dove` o una citazione contiene un indirizzo (via, piazza... con il
     numero civico) o il cognome di un privato che le fonti nominano (elenco COGNOMI);
   - una zona non ha nome, coordinate e raggio (o, se è tutto un Comune, il suo riquadro), o la sua
-    inquadratura non la contiene.
+    inquadratura non la contiene;
+  - un caso con la vista dal satellite (campo `satellite`) non la lega a un oggetto di OpenStreetMap
+    che esiste, sta nel riquadro e nel cerchio del caso e non è un'abitazione, o il riquadro supera
+    i 600 metri di lato. Gli oggetti si scaricano dall'API di OpenStreetMap e restano in cache.
 
 Uso:  python3 check_ecomostri.py [--cache DIR]
 Libreria standard, più PyMuPDF per i PDF. Il sito del Senato risponde agli script con una verifica
 anti-bot: il PDF della sua fonte va scaricato a mano, con il browser, nella cache
 (cache/ecomostri/ seguito dai primi 16 caratteri dello SHA-1 dell'indirizzo).
 """
-import argparse, csv, hashlib, html, json, os, re, sys, urllib.request
+import argparse, csv, hashlib, html, json, math, os, re, sys, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.normpath(os.path.join(HERE, "..", "data"))
@@ -45,6 +48,11 @@ ADDRESS = re.compile(r"\b(?i:via|viale|corso|piazza|piazzale|vico|vicolo|largo|t
 # cognomi di privati e nomi di società che compaiono nelle fonti e non devono finire nella carta
 COGNOMI = re.compile(r"\b(Casamonica|Mangeruca|Zagaria|Polese|Matarrese|Villaggio Bianco|Fretto|Scatur|Basetti)\b", re.I)
 NUMERO = re.compile(r"\d+(?:[.,]\d+)*")
+# la vista dal satellite inquadra il complesso, non la località: un oggetto di OpenStreetMap legato al complesso,
+# in un riquadro di al massimo 600 metri di lato; mai una casa d'abitazione
+SAT_MAX_M = 600
+ABITAZIONI = {"house", "detached", "residential", "apartments", "semidetached_house", "terrace", "bungalow", "cabin", "farm", "dormitory"}
+OSM_ID = re.compile(r"^(node|way|relation)/(\d+)$")
 
 
 def text_of(raw):
@@ -82,6 +90,28 @@ def page(url, cache):
             t = t.replace(k, v)
         return norm(t)
     return norm(text_of(data.decode("utf-8", errors="ignore")))
+
+
+def osm_obj(ref, cache):
+    """Bounds [w, s, e, n] and tags of an OpenStreetMap object, from the API (cached)."""
+    kind, num = OSM_ID.match(ref).groups()
+    url = "https://api.openstreetmap.org/api/0.6/%s/%s%s.json" % (kind, num, "" if kind == "node" else "/full")
+    path = os.path.join(cache, "osm", "%s-%s.json" % (kind, num))
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        req = urllib.request.Request(url, headers={"User-Agent": "ecomostri-check/1.0"})
+        with urllib.request.urlopen(req, timeout=90) as r:
+            open(path, "wb").write(r.read())
+    els = json.load(open(path, encoding="utf-8"))["elements"]
+    nodes = [e for e in els if e["type"] == "node"]
+    me = next(e for e in els if e["type"] == kind and str(e["id"]) == num)
+    return [min(n["lon"] for n in nodes), min(n["lat"] for n in nodes), max(n["lon"] for n in nodes), max(n["lat"] for n in nodes)], me.get("tags", {})
+
+
+def metri(box):
+    """Width and height of a [w, s, e, n] box, in metres."""
+    k = 111320 * math.cos(math.radians((box[1] + box[3]) / 2))
+    return (box[2] - box[0]) * k, (box[3] - box[1]) * 111320
 
 
 def main():
@@ -167,6 +197,32 @@ def main():
             box = z.get("inquadra")
             if box and not (box[0] <= z["lon"] <= box[2] and box[1] <= z["lat"] <= box[3]):
                 errors.append("%s: l'inquadratura della zona %r non la contiene" % (cid, z["nome"]))
+        sat = c.get("satellite")
+        if sat:
+            box, refs = sat.get("inquadra"), sat.get("osm") or []
+            if not (isinstance(box, list) and len(box) == 4 and refs and all(OSM_ID.match(r) for r in refs)):
+                errors.append("%s: la vista dal satellite vuole gli oggetti di OpenStreetMap e il riquadro" % cid)
+                continue
+            w, h = metri(box)
+            if max(w, h) > SAT_MAX_M:
+                errors.append("%s: il riquadro del satellite è di %d x %d metri, oltre %d" % (cid, w, h, SAT_MAX_M))
+            for r in refs:
+                try:
+                    b, tags = osm_obj(r, a.cache)
+                except Exception as e:  # noqa: BLE001
+                    errors.append("%s: %s non si scarica da OpenStreetMap (%s)" % (cid, r, e))
+                    continue
+                if not (box[0] <= b[0] and box[1] <= b[1] and b[2] <= box[2] and b[3] <= box[3]):
+                    errors.append("%s: %s esce dal riquadro del satellite" % (cid, r))
+                if tags.get("building") in ABITAZIONI:
+                    errors.append("%s: %s è un'abitazione (building=%s)" % (cid, r, tags["building"]))
+                lon, lat = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+                dentro = any(
+                    (z["inquadra"][0] <= lon <= z["inquadra"][2] and z["inquadra"][1] <= lat <= z["inquadra"][3]) if z.get("comune")
+                    else math.hypot((lon - z["lon"]) * 111320 * math.cos(math.radians(lat)), (lat - z["lat"]) * 111320) <= z["raggio_m"]
+                    for z in c["zone"])
+                if not dentro:
+                    errors.append("%s: %s non sta nel cerchio del caso" % (cid, r))
 
     if errors:
         print("\n".join(errors))
