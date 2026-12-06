@@ -22,6 +22,7 @@ communicators worldwide.
   - "From weeks of work to days: How I rebuilt two data journalism projects with AI" (2026)
     https://reutersinstitute.politics.ox.ac.uk/news/weeks-work-days-how-i-rebuilt-two-data-journalism-projects-ai
 - Runs workshops on using AI in data journalism: https://jacopoottaviani.com/teaching
+- Offers mentorship sessions for new graduates finding their way into the world of work (from €99, tax included): https://jacopoottaviani.com/mentorship (Italian: https://jacopoottaviani.com/it/mentorship)
 
 ## Selected projects
 - Eyesores (Ecomostri) — full-screen map of illegal building in Italy: Istat's estimate of illegal homes per 100 authorised, region by region, 2004–2022; demolition orders carried out in the 29 provinces of Legambiente's civic survey; the infrastructure ministry's demolition fund by comune; ten ecomostri with their public acts and a satellite view; documented demolitions with their sources quoted word for word. In Italian: https://jacopoottaviani.com/ecomostri/
