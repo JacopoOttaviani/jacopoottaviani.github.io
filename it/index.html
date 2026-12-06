@@ -139,7 +139,7 @@
     {
      "@type": "Offer",
      "itemOffered": {
-      "@id": "https://jacopoottaviani.com/it/mentorship#service"
+      "@id": "https://jacopoottaviani.com/it/coaching#service"
      }
     }
    ]
@@ -215,9 +215,13 @@ nav .logo:hover .steam circle:nth-child(3), nav .logo:focus-visible .steam circl
   nav .logo .cap { transition: none; }
   nav .logo:hover .steam circle, nav .logo:focus-visible .steam circle { animation: none; opacity: .4; transform: translateY(-7px); }
 }
-nav ul { display: flex; gap: 26px; list-style: none; align-items: center; }
+nav ul { --gap: 26px; display: flex; gap: var(--gap); list-style: none; align-items: center; }
 nav ul li { display: flex; align-items: center; }
 nav ul li[hidden] { display: none; }
+/* the links to the site's other pages, in the accent colour, after a thin rule centred in the gap that sets them
+   apart from the links that only scroll this page */
+nav ul a.page-link { color: var(--orange); white-space: nowrap; }
+nav ul li:not(.page-item) + li.page-item::before { content: ""; flex-shrink: 0; width: 1.5px; height: 15px; margin-right: var(--gap); background: color-mix(in srgb, var(--ink) 28%, transparent); }
 nav ul a {
   font-family: var(--bar); font-weight: 500; font-size: 14.5px; letter-spacing: .14em;
   text-transform: uppercase; color: var(--ink); text-decoration: none; position: relative;
@@ -278,18 +282,18 @@ nav ul a.nav-icon.kofi:hover svg { fill: none; }
   border-bottom: 2px solid var(--orange);
 }
 .lang-switch .sep { color: #ccc; }
-/* the bar stays one row at every width: the Italian labels are longer, so in Jost the full row needs ~1318px (accent
-   dot folded); below that the gaps and letter-spacing tighten (down to ~1150px), then the section links leave the bar
-   as on phones */
+/* the bar stays one row at every width: the Italian labels are longer, so in Jost the full row needs ~1387px (accent
+   dot folded); below that the gaps and letter-spacing tighten (down to ~1203px), then the section and page links leave
+   the bar as on phones */
 nav ul { margin-left: 20px; }  /* the links keep clear of the logo; the accent dots fold rather than close this up */
 nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the social icons sit as a cluster, 12px apart, not at the bar's gap */
-@media (max-width: 1335px) {
-  nav ul { gap: 14px; }
+@media (max-width: 1390px) {
+  nav ul { --gap: 14px; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -6px; }
   nav ul li:not(.nav-icon-item):not(.lang-item) a { letter-spacing: .08em; }
 }
-@media (max-width: 1165px) {
-  nav ul { gap: 18px; margin-left: 0; }
+@media (max-width: 1205px) {
+  nav ul { --gap: 18px; margin-left: 0; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -8px; }
   nav ul li:not(.nav-icon-item):not(.lang-item) { display: none; }
 }
@@ -298,16 +302,16 @@ nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the socia
 }
 @media (max-width: 480px) {  /* logo, language switch, accent dot and Ko-fi share one row on phones */
   nav { padding: 14px 16px; }
-  nav ul { gap: 12px; }
+  nav ul { --gap: 12px; }
   nav .logo { font-size: 16.5px; gap: 8px; }
 }
 @media (max-width: 380px) {
-  nav ul { gap: 9px; }
+  nav ul { --gap: 9px; }
   nav .logo { font-size: 15.2px; gap: 7px; }
   .lang-switch a { padding: 2px 3px; }
 }
 @media (max-width: 340px) {  /* the narrowest phones: the wordmark steps down so Ko-fi stays on screen */
-  nav ul { gap: 7px; }
+  nav ul { --gap: 7px; }
   nav .logo { font-size: 13.2px; gap: 6px; }
 }
 
@@ -712,7 +716,8 @@ footer a:hover { color: var(--orange); }
     <li><a href="#work">Lavori</a></li>
     <li><a href="#publications">Pubblicazioni</a></li>
     <li><a href="#contact">Contatti</a></li>
-    <li><a href="/it/teaching" style="color: var(--orange);">Formazione ↗</a></li>
+    <li class="page-item"><a class="page-link" href="/it/teaching">Formazione</a></li>
+    <li class="page-item"><a class="page-link" href="/it/coaching">Coaching</a></li>
     <li class="lang-item">
       <div class="lang-switch">
         <a href="/">EN</a>
@@ -1120,7 +1125,7 @@ footer a:hover { color: var(--orange); }
 </section>
 
 <footer>
-  <svg class="mark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF7A29" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>© <span id="year"></span> Jacopo Ottaviani · Fatto con dati, codice &amp; espresso · <a href="/it/mentorship">Mentorship</a> · <a href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/jacopoottaviani/" target="_blank" rel="noopener">Instagram</a>
+  <svg class="mark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF7A29" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>© <span id="year"></span> Jacopo Ottaviani · Fatto con dati, codice &amp; espresso · <a href="/it/coaching">Coaching</a> · <a href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/jacopoottaviani/" target="_blank" rel="noopener">Instagram</a>
 </footer>
 
 <script src="/assets/vendor/isotope.pkgd.min.js?v=3.0.6" defer></script>
