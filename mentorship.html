@@ -174,6 +174,61 @@
    }
   },
   {
+   "@type": "FAQPage",
+   "@id": "https://jacopoottaviani.com/mentorship#faq",
+   "url": "https://jacopoottaviani.com/mentorship#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Who is the mentorship for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For new graduates. The months after your studies are a critical stretch: the sessions help you step into the world of work, with where to look, what to offer and how to get found."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What do the sessions cover?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Six topics, and your programme is built from the ones you need: where and how to look for work; your hard and soft skills mapped against the ones the industry asks for; what problems you solve and why someone should pay you or hire you; your CV, LinkedIn profile and personal website; going freelance; mobility, working abroad included, and the conferences and fairs worth your time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does it work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You write to me with what you studied, where you are now and where you’d like to go. From that, I tailor a programme around you: you pick the parts you need, and we get to work on those."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Starting from €99, tax included: I tailor a programme for you to pick from."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I book a session?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Write to me by email: the button in the <a href=\"#book\">booking section</a> opens a message to me. Tell me what you studied, where you are now and where you’d like to go."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you train a team instead?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes: workshops and masterclasses for teams, newsrooms and classes are on the <a href=\"/teaching\">Teaching page</a>."
+     }
+    }
+   ]
+  },
+  {
    "@type": "Person",
    "@id": "https://jacopoottaviani.com/#person",
    "name": "Jacopo Ottaviani",
@@ -594,6 +649,20 @@ h2 .accent { color: var(--orange); }
 .book .section-tag { justify-content: center; }
 .book h2 { margin-bottom: 40px; }
 .book .also { margin: 44px auto 0; font-family: var(--mono); font-size: 14px; line-height: 2; color: var(--chalk-dim); }  /* the way to Teaching: a text link, not a second button */
+/* the questions: what people ask before booking, as native disclosure widgets; the same words go into the FAQPage structured data */
+.faq-list { max-width: 860px; border-top: 2px solid color-mix(in srgb, var(--chalk) 22%, transparent); }
+.qa { border-bottom: 2px solid color-mix(in srgb, var(--chalk) 22%, transparent); }
+.qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 20px 2px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; color: var(--chalk); }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "+"; flex-shrink: 0; font-family: var(--mono); font-size: 26px; font-weight: 400; line-height: 1; color: var(--orange); transition: transform .25s ease; }
+.qa[open] summary::after { transform: rotate(45deg); }
+.qa summary:hover, .qa summary:focus-visible { color: var(--peach); }
+.qa summary:focus-visible { outline: 2px dashed var(--orange); outline-offset: 4px; }
+.qa p { max-width: 66ch; padding: 0 2px 24px; color: var(--chalk-dim); font-size: 17px; }
+.qa p a { color: var(--peach); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--orange); }
+.qa p a:hover, .qa p a:focus-visible { color: var(--orange); }
+@media (max-width: 760px) { .qa summary { font-size: 18px; padding: 18px 2px; } .qa p { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .qa summary::after { transition: none; } }
 .pass { display: flex; max-width: 880px; margin: 0 auto; text-align: left; filter: drop-shadow(8px 8px 0 var(--orange)); }
 .pass-main, .pass-stub { background: var(--chalk); color: var(--ink); }
 .pass-main {
@@ -838,8 +907,40 @@ footer a:hover { color: var(--orange); }
   </div>
 </section>
 
+<section id="faq" class="reveal">
+  <div class="section-tag">05 / Questions</div>
+  <h2>Questions, answered<span class="accent">.</span></h2>
+  <p class="section-lede">Before you write to me.</p>
+  <div class="faq-list">
+    <details class="qa">
+      <summary>Who is the mentorship for?</summary>
+      <p>For new graduates. The months after your studies are a critical stretch: the sessions help you step into the world of work, with where to look, what to offer and how to get found.</p>
+    </details>
+    <details class="qa">
+      <summary>What do the sessions cover?</summary>
+      <p>Six topics, and your programme is built from the ones you need: where and how to look for work; your hard and soft skills mapped against the ones the industry asks for; what problems you solve and why someone should pay you or hire you; your CV, LinkedIn profile and personal website; going freelance; mobility, working abroad included, and the conferences and fairs worth your time.</p>
+    </details>
+    <details class="qa">
+      <summary>How does it work?</summary>
+      <p>You write to me with what you studied, where you are now and where you’d like to go. From that, I tailor a programme around you: you pick the parts you need, and we get to work on those.</p>
+    </details>
+    <details class="qa">
+      <summary>How much does it cost?</summary>
+      <p>Starting from €99, tax included: I tailor a programme for you to pick from.</p>
+    </details>
+    <details class="qa">
+      <summary>How do I book a session?</summary>
+      <p>Write to me by email: the button in the <a href="#book">booking section</a> opens a message to me. Tell me what you studied, where you are now and where you’d like to go.</p>
+    </details>
+    <details class="qa">
+      <summary>Can you train a team instead?</summary>
+      <p>Yes: workshops and masterclasses for teams, newsrooms and classes are on the <a href="/teaching">Teaching page</a>.</p>
+    </details>
+  </div>
+</section>
+
 <section id="book" class="reveal book">
-  <div class="section-tag">05 / Book a session</div>
+  <div class="section-tag">06 / Book a session</div>
   <h2>Shall we set off<span class="accent">?</span></h2>
   <div class="pass">
     <div class="pass-main">
