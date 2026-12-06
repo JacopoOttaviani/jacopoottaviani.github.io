@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="app.css?v=2026-12-06h">
+<link rel="stylesheet" href="app.css?v=2026-12-06q">
 </head>
 <body>
 
@@ -71,6 +71,10 @@
       </div>
       <div class="layer" id="layer" role="tabpanel" aria-labelledby="tab-comuni">
         <p class="what" id="what"></p>
+        <div class="eco-find" id="eco-find" hidden>
+          <label class="eco-search"><span class="sr">Cerca un ecomostro</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="eco-q" placeholder="Cerca per nome, Comune o provincia" autocomplete="off" spellcheck="false" aria-controls="eco-list"></label>
+          <p class="eco-n" id="eco-n" aria-live="polite" hidden></p>
+        </div>
         <div class="years" id="years" hidden>
           <button type="button" class="play" id="play" aria-pressed="false" aria-label="Fai scorrere gli anni" title="Fai scorrere gli anni"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
           <input type="range" id="year" aria-label="Anno" step="1">
@@ -88,8 +92,6 @@
       </div>
       <div class="eco" id="eco-box" hidden>
         <h2 id="eco-ttl">I casi</h2>
-        <label class="eco-search"><span class="sr">Cerca un ecomostro</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="eco-q" placeholder="Cerca per nome, Comune o provincia" autocomplete="off" spellcheck="false" aria-controls="eco-list"></label>
-        <p class="eco-n" id="eco-n" aria-live="polite" hidden></p>
         <ol class="eco-list" id="eco-list" aria-labelledby="eco-ttl"></ol>
       </div>
     </div>
@@ -163,6 +165,6 @@
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="app.js?v=2026-12-06h"></script>
+<script src="app.js?v=2026-12-06q"></script>
 </body>
 </html>

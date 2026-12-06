@@ -33,7 +33,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-06h";
+  const V = "2026-12-06q";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420": it-IT drops the dot below 10.000
@@ -74,7 +74,7 @@
   const styleURL = (dark) => `https://tiles.openfreemap.org/styles/${dark ? "dark" : "positron"}`;
   const BIG_CITY = 5;   // OpenMapTiles rank of the cities named from the national view (inside Italy: see ITALIA)
   // the land is the page's --paper and the sea its --paper-2, the surface the map ramps were checked against (app.css);
-  // roads and borders in quiet tones of the same paper
+  // roads and borders in quiet tones of the same paper (beyond Italy, a veil makes them lighter still: see "veil")
   const LIGHT = {        // positron
     background: { "background-color": "#F7F3EA" }, road_area_pier: { "fill-color": "#F7F3EA" }, road_pier: { "line-color": "#F7F3EA" },
     water: { "fill-color": "#EEE7D9" }, waterway: { "line-color": "#E2D9C8" }, building: { "fill-color": "#EFE9DD" },
@@ -202,12 +202,13 @@
   new ResizeObserver(() => map.resize()).observe($("map"));
 
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+  const toItaly = () => map.fitBounds(ITALY, { padding: pad(), duration: reduce.matches ? 0 : 800 });
   const ctl = (cls, html, onClick) => ({
     onAdd() { const c = document.createElement("div"); c.className = "maplibregl-ctrl maplibregl-ctrl-group " + cls; c.innerHTML = html; c.querySelector("button").addEventListener("click", onClick); return c; },
     onRemove() {}
   });
   map.addControl(ctl("ctl-reset", `<button type="button" title="Tutta l'Italia" aria-label="Torna a tutta l'Italia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg></button>`,
-    () => map.fitBounds(ITALY, { padding: pad(), duration: reduce.matches ? 0 : 800 })), "top-right");
+    () => toItaly()), "top-right");
   let satBtn;
   map.addControl(ctl("ctl-text", `<button type="button" aria-pressed="false" title="Immagini satellitari (Esri)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg>Satellite</button>`,
     () => setSat(!state.sat)), "top-right");
@@ -252,6 +253,38 @@
 
   // Italy as one shape, from the Istat region boundaries: the cities named from the national view are the Italian ones
   const ITALIA = { type: "MultiPolygon", coordinates: GR.features.flatMap((f) => (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates)) };
+  // the world beyond Italy: a box with Italy's outline cut out. Regions as separate holes touch along their borders, which
+  // MapLibre's triangulation can get wrong (it veiled the mainland at some zooms); the regions share those borders vertex for
+  // vertex, so dropping every edge two regions share leaves the outline. What else is left (San Marino, the hairline gaps
+  // where two borders do not quite meet, the slivers where they overlap) would be a hole inside a hole, which confuses the
+  // triangulation just the same, so only the outer rings that lie outside every bigger one are kept: the mainland and the islands
+  const area = (r) => r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0);
+  const OUTLINE = (() => {
+    const ccw = ITALIA.coordinates.map((p) => (area(p[0]) > 0 ? p[0] : [...p[0]].reverse()));
+    const key = (p) => p[0] + "," + p[1], at = new Map(), next = new Map(), all = new Set();
+    for (const r of ccw) for (let i = 0; i < r.length - 1; i++) all.add(key(r[i]) + ">" + key(r[i + 1]));
+    for (const r of ccw) for (let i = 0; i < r.length - 1; i++) {
+      const a = key(r[i]), b = key(r[i + 1]);
+      if (a === b || all.has(b + ">" + a)) continue;
+      at.set(a, r[i]); at.set(b, r[i + 1]);
+      (next.get(a) || next.set(a, []).get(a)).push(b);
+    }
+    const rings = [];
+    for (const [a0, ends] of next) while (ends.length) {
+      const ring = [at.get(a0)]; let cur = a0;
+      while (next.get(cur)?.length) { cur = next.get(cur).pop(); ring.push(at.get(cur)); if (cur === a0) break; }
+      if (cur === a0 && ring.length > 3) rings.push(ring);
+    }
+    const inside = ([x, y], r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
+    const keep = [];
+    for (const { r } of rings.map((r) => ({ r, a: area(r) })).filter((o) => o.a > 0).sort((p, q) => q.a - p.a)) {
+      const c = [r.reduce((a, p) => a + p[0], 0) / r.length, r.reduce((a, p) => a + p[1], 0) / r.length];
+      if (!keep.some((o) => inside(c, o))) keep.push(r);
+    }
+    return keep;
+  })();
+  const BOX = [[-30, 20], [50, 20], [50, 65], [-30, 65], [-30, 20]];   // counter-clockwise; the holes go clockwise
+  const VEIL = { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [BOX, ...OUTLINE.map((r) => [...r].reverse())] } };
 
   function addLayers() {
     const before = map.getStyle().layers.find((l) => l.type === "symbol")?.id;
@@ -259,6 +292,20 @@
       if (l.id.endsWith("-big") && !JSON.stringify(l.filter).includes("within")) map.setFilter(l.id, ["all", l.filter, ["within", ITALIA]]);
     }
     const vis = (layer) => (state.layer === layer ? "visible" : "none");
+    // beyond Italy a pale veil over the base map's land, roads and borders, so Italy stands out; the sea is drawn again over it,
+    // so only the land gets lighter. From zoom 8 to 10 it fades out, before the simplified Istat coast could show. The tiler
+    // must not simplify it (tolerance 0): at some zooms the simplified outline crossed itself and the veil spilled onto Italy.
+    // Only the sea ("ocean") is drawn again: lakes, lagoons and rivers inside Italy keep the bridges and borders drawn over
+    // them, and those beyond Italy fade with the land. The copy fades only from zoom 9.6: fading it along with the veil left
+    // the open sea a shade paler than the water inside the outline
+    if (!state.sat) {
+      map.addSource("veil", { type: "geojson", data: VEIL, tolerance: 0 });
+      map.addLayer({ id: "veil", type: "fill", source: "veil", maxzoom: 10, paint: { "fill-color": isDark() ? "#2E2924" : "#FFFFFF", "fill-antialias": false,
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 8, isDark() ? 0.3 : 0.62, 10, 0] } }, before);
+      const w = map.getStyle().layers.find((l) => l["source-layer"] === "water" && l.type === "fill");
+      if (w) map.addLayer({ ...w, id: "veil-water", maxzoom: 10, filter: ["all", w.filter ?? true, ["==", ["get", "class"], "ocean"]],
+        paint: { ...w.paint, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 9.6, 1, 10, 0] } }, before);
+    }
     map.addSource("sat", { type: "raster", tiles: [ESRI], tileSize: 256, maxzoom: 18, attribution: "Immagini © Esri, Maxar, Earthstar Geographics e la comunità degli utenti GIS" });
     map.addLayer({ id: "sat", type: "raster", source: "sat", layout: { visibility: state.sat ? "visible" : "none" } }, before);
     map.addSource("reg", { type: "geojson", data: GR, attribution: "Confini Istat via openpolis (CC BY 4.0)" });
@@ -325,8 +372,8 @@
     $("map").classList.toggle("sat", on);
     // the colours under the imagery change with it, so the layers are rebuilt from the same state
     if (map.getLayer("sat")) {
-      for (const id of [...new Set(Object.values(LAYERS).flat()), "sat"]) if (map.getLayer(id)) map.removeLayer(id);
-      for (const s of ["sat", "reg", "com", "com-pt", "eco-area", "dem"]) if (map.getSource(s)) map.removeSource(s);
+      for (const id of [...new Set(Object.values(LAYERS).flat()), "sat", "veil", "veil-water"]) if (map.getLayer(id)) map.removeLayer(id);
+      for (const s of ["sat", "reg", "com", "com-pt", "eco-area", "dem", "veil"]) if (map.getSource(s)) map.removeSource(s);
       addLayers();
     }
     if (state.sel && state.sel.type === "eco") showEco(state.sel.id, false, state.sel.zi);
@@ -536,7 +583,8 @@
     $("eco-n").hidden = !ws.length;
     $("eco-n").textContent = !ws.length ? "" : n ? `${n} su ${CASI.length}` : "Nessun ecomostro corrisponde alla ricerca";
   }
-  q.addEventListener("input", filterEco);
+  // on a phone the list is in the folded part of the panel: typing opens it, so the matches show under the box
+  q.addEventListener("input", () => { filterEco(); if (q.value && phone.matches && !$("panel").classList.contains("open")) foldPanel(false); });
   q.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       const b = $("eco-list").querySelector("li:not([hidden]) [data-eco]");
@@ -651,15 +699,16 @@
     const steps = (vars, breaks, unit) => `<div class="lg-steps">${vars.map((v) => `<i style="background:var(${v})"></i>`).join("")}</div>
       <div class="lg-ticks">${breaks.map((b, i) => `<span style="left:${(100 * (i + 1)) / 5}%">${f1(b).replace(",0", "")}${unit}</span>`).join("")}</div>`;
     $("years").hidden = L !== "regioni";
-    $("eco-box").hidden = L !== "ecomostri";
+    $("eco-box").hidden = $("eco-find").hidden = L !== "ecomostri";
     $("dem-box").hidden = L !== "ecomostri" || !DOCF.length;
     if (L === "regioni") {
       $("what").innerHTML = `Abitazioni abusive costruite ogni 100 autorizzate, ${state.year}<small>Stima dell'Istat per regione. Le regioni accoppiate hanno un solo valore.</small>`;
       $("legend").innerHTML = steps(R_VARS, REG_BREAKS, "");
       $("src").innerHTML = `Fonte: Istat, Bes 2024 (stima Cresme). Serie interrotta dopo il ${LASTY}. <button type="button" data-open-fonti>Fonti</button>`;
     } else if (L === "ecomostri") {
-      $("what").innerHTML = `${CASI.length} ecomostri<small>Edifici e complessi che un atto pubblico dice abusivi: leggi, sentenze, resoconti parlamentari, comunicati di ministeri, prefetture, Regioni e Comuni. Il segno dice a che punto è la demolizione; un clic apre la scheda.</small>`;
-      $("legend").innerHTML = `<ul class="eco-key">${KEY}</ul>`;
+      // the search box sits right under the count (#eco-find), the description under the box
+      $("what").innerHTML = `${CASI.length} ecomostri`;
+      $("legend").innerHTML = `<p class="lg-note">Edifici e complessi che un atto pubblico dice abusivi: leggi, sentenze, resoconti parlamentari, comunicati di ministeri, prefetture, Regioni e Comuni. Il segno dice a che punto è la demolizione; un clic apre la scheda.</p><ul class="eco-key">${KEY}</ul>`;
       $("src").innerHTML = `Fonti: gli atti citati in ogni scheda. <button type="button" data-open-fonti>Fonti</button>`;
     } else {
       const tot = GC.features.reduce((s, f) => s + f.properties.euro, 0), nI = FI.length;
@@ -670,13 +719,15 @@
       $("src").innerHTML = `Fonte: decreti del ministero delle Infrastrutture. <button type="button" data-open-fonti>Fonti</button>`;
     }
   }
-  document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-layer]"); if (b) setLayer(b.dataset.layer); });
+  // another tab starts from the whole of Italy, wherever the map was (the open card belongs to the old tab and closes)
+  const pickLayer = (layer) => { if (layer === state.layer) return; setLayer(layer); toItaly(); };
+  document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-layer]"); if (b) pickLayer(b.dataset.layer); });
   document.querySelector(".tabs").addEventListener("keydown", (e) => {
     const bs = [...document.querySelectorAll(".tabs button")], i = bs.indexOf(document.activeElement);
     if (i < 0 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
     e.preventDefault();
     const j = e.key === "Home" ? 0 : e.key === "End" ? bs.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + bs.length) % bs.length;
-    bs[j].focus(); setLayer(bs[j].dataset.layer);
+    bs[j].focus(); pickLayer(bs[j].dataset.layer);
   });
   const yr = $("year");
   yr.min = FIRSTY; yr.max = LASTY; yr.value = LASTY;
