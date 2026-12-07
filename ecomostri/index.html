@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="app.css?v=2026-12-07b">
+<link rel="stylesheet" href="app.css?v=2026-12-07f">
 </head>
 <body>
 
@@ -58,10 +58,10 @@
   <section class="panel" id="panel" aria-labelledby="ttl">
     <header class="panel-head">
       <div>
-        <p class="kicker">Abusivismo edilizio in Italia</p>
-        <h1 id="ttl">Ecomostri</h1>
+        <p class="kicker">L'Italia comune per comune</p>
+        <h1 id="ttl">Abusi e demolizioni</h1>
       </div>
-      <button type="button" class="panel-fold" id="panel-fold" aria-expanded="true" aria-controls="panel-body" aria-label="Riduci il pannello"><span class="fold-txt" aria-hidden="true">Ecomostri</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+      <button type="button" class="panel-fold" id="panel-fold" aria-expanded="true" aria-controls="panel-body" aria-label="Riduci il pannello"><span class="fold-txt" aria-hidden="true">Dettagli</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
     </header>
     <div class="panel-body" id="panel-body">
       <div class="tabs" role="tablist" aria-label="Strato della carta">
@@ -70,6 +70,10 @@
         <button type="button" role="tab" id="tab-ecomostri" data-layer="ecomostri" aria-selected="false" aria-controls="layer" tabindex="-1">Ecomostri</button>
       </div>
       <div class="layer" id="layer" role="tabpanel" aria-labelledby="tab-comuni">
+        <div class="pm" id="pm" role="group" aria-label="Dato dei Comuni">
+          <button type="button" data-com="fondo" aria-pressed="true" title="Contributi del ministero delle Infrastrutture per demolire">Fondi per demolire</button>
+          <button type="button" data-com="ordinanze" aria-pressed="false" title="Ordinanze di demolizione emesse ed eseguite nei capoluoghi (Legambiente)">Ordinanze eseguite</button>
+        </div>
         <p class="what" id="what"></p>
         <div class="eco-find" id="eco-find" hidden>
           <label class="eco-search"><span class="sr">Cerca un ecomostro</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="eco-q" placeholder="Cerca per nome, Comune o provincia" autocomplete="off" spellcheck="false" aria-controls="eco-list"></label>
@@ -126,6 +130,13 @@
     </section>
 
     <section>
+      <h3>Comuni: ordinanze eseguite</h3>
+      <p>Legambiente, <a href="https://www.legambiente.it/wp-content/uploads/2023/10/Abbatti-Abuso_report2023.pdf">Abbatti l'abuso, rapporto 2023</a>, tabelle dei Comuni capoluogo alle pagine 15, 19 e 21, su dati forniti dai Comuni di Campania, Calabria, Lazio, Puglia e Sicilia. È un monitoraggio civico, non una statistica ufficiale: conta solo i Comuni che hanno risposto, e i capoluoghi che hanno risposto sono 14. Il rapporto dà queste cifre in tabella solo per i capoluoghi; di pochi altri Comuni parla nel testo.</p>
+      <p>Le ordinanze sono quelle emesse dal 2004 al 2022 e quelle eseguite; la scheda di ogni capoluogo dà anche gli immobili trascritti al patrimonio del Comune (un'ordinanza non eseguita entro 90 giorni porta l'immobile al Comune, DPR 380/2001, articolo 31) e le pratiche trasmesse al prefetto da settembre 2020 al 2022 (legge 120/2020, articolo 10-bis), in percentuale delle ordinanze emesse come le calcola il rapporto. Quante delle ordinanze non eseguite siano ancora aperte il rapporto non lo dice, e la carta non fa la sottrazione. Lo script <a href="pipeline/check_abbatti.py">check_abbatti.py</a> rilegge nel PDF i numeri delle tabelle e le frasi citate nelle schede. Il cerchio sta nel Comune, non in un luogo preciso.</p>
+      <ul class="notes" id="notes-capo"></ul>
+    </section>
+
+    <section>
       <h3>Demolizioni documentate</h3>
       <p>Demolizioni di edifici abusivi, eseguite o avviate, raccontate dai comunicati del <a href="https://www.interno.gov.it/it/notizie">ministero dell'Interno</a> (con l'archivio precedente al 2014, che comprende le notizie dei Vigili del fuoco) e delle <a href="https://prefettura.interno.gov.it/">prefetture</a>; una riga cita anche una notizia del sito dei <a href="https://www.vigilfuoco.it/">Vigili del fuoco</a>. I comunicati sono stati cercati con le parole della demolizione (demolizione, abbattimento, ruspe, brillamento, ecomostro) e letti uno per uno. Ogni riga ha la citazione testuale del comunicato e il link, e lo script <a href="pipeline/build_demolizioni.py">build_demolizioni.py</a> controlla che la citazione sia nella pagina.</p>
       <p>Restano fuori gli ordini di demolizione non eseguiti, i finanziamenti, i sequestri, gli sgomberi di insediamenti informali e le piccole strutture (muri, cancelli, tettoie, cappelle votive). Non c'è un archivio pubblico delle demolizioni eseguite con i luoghi: i portali di dati aperti nazionale e regionali non ne hanno, la banca dati nazionale sull'abusivismo edilizio del ministero delle Infrastrutture non è aperta al pubblico e i siti delle prefetture conservano le notizie solo degli ultimi anni. La carta mostra quindi i casi documentati, non tutte le demolizioni: dove le prefetture comunicano di più, sembrano esserci più demolizioni.</p>
@@ -150,11 +161,13 @@
         <a href="data/permessi.csv" download>Permessi di costruire, Italia, CSV</a>
         <a href="data/fondo_interventi.csv" download>Fondo, interventi, CSV</a>
         <a href="data/fondo_comuni.csv" download>Fondo, Comuni, CSV</a>
+        <a href="data/capoluoghi_demolizioni.csv" download>Ordinanze nei capoluoghi, CSV</a>
+        <a href="data/capoluoghi_citazioni.csv" download>Ordinanze nei capoluoghi, citazioni, CSV</a>
         <a href="data/demolizioni_documentate.csv" download>Demolizioni documentate, CSV</a>
         <a href="data/ecomostri.json" download>Ecomostri, JSON</a>
         <a href="data/ecomostri_citazioni.csv" download>Ecomostri, citazioni dalle fonti, CSV</a>
       </div>
-      <p>Gli script che scaricano e controllano i dati sono nella cartella <a href="pipeline/README.md">pipeline</a>: <a href="pipeline/build_data.py">build_data.py</a> per l'Istat, <a href="pipeline/build_fondo.py">build_fondo.py</a> per i decreti del ministero, <a href="pipeline/build_map.py">build_map.py</a> per i confini, <a href="pipeline/check_ecomostri.py">check_ecomostri.py</a> per le schede degli ecomostri contro le citazioni delle fonti. Per segnalare un errore o un caso da aggiungere, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
+      <p>Gli script che scaricano e controllano i dati sono nella cartella <a href="pipeline/README.md">pipeline</a>: <a href="pipeline/build_data.py">build_data.py</a> per l'Istat, <a href="pipeline/build_fondo.py">build_fondo.py</a> per i decreti del ministero, <a href="pipeline/check_abbatti.py">check_abbatti.py</a> per le tabelle e le citazioni di Legambiente contro il PDF, <a href="pipeline/build_map.py">build_map.py</a> per i confini e i punti dei capoluoghi, <a href="pipeline/check_ecomostri.py">check_ecomostri.py</a> per le schede degli ecomostri contro le citazioni delle fonti. Per segnalare un errore o un caso da aggiungere, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
     </section>
 
     <section class="author">
@@ -165,6 +178,6 @@
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="app.js?v=2026-12-07b"></script>
+<script src="app.js?v=2026-12-07f"></script>
 </body>
 </html>

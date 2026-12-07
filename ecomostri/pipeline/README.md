@@ -7,7 +7,8 @@ Dal 6 dicembre 2026 la pagina ha tre schede, in quest'ordine: Comuni (la prima c
 | Strato | File letti dalla pagina | Da dove vengono |
 |---|---|---|
 | Regioni | `dati.json`, `mappa_regioni.geojson` | `build_data.py` (Istat) e `build_map.py` (confini) |
-| Province (non più nella pagina) | `province_demolizioni.csv`, `demolizioni.csv`, `mappa_province.geojson`, `mappa_capoluoghi.geojson` | trascritti a mano dal rapporto Legambiente (anche `capoluoghi_demolizioni.csv` e `capoluoghi_citazioni.csv`) e riletti nel PDF da `check_abbatti.py` (pp. 14, 15 e 17-21; le pp. 12 e 13 no); confini e punti dei capoluoghi da `build_map.py` |
+| Comuni, vista «Ordinanze eseguite» (i 14 capoluoghi) | `mappa_capoluoghi.geojson`, da `capoluoghi_demolizioni.csv` e `capoluoghi_citazioni.csv` | trascritti a mano dal rapporto Legambiente e riletti nel PDF da `check_abbatti.py` (pp. 15, 19 e 21, con le citazioni); punti dei capoluoghi da `build_map.py` |
+| Province (non più nella pagina) | `province_demolizioni.csv`, `demolizioni.csv`, `mappa_province.geojson` | trascritti a mano dal rapporto Legambiente e riletti nel PDF da `check_abbatti.py` (pp. 14 e 17-20; le pp. 12 e 13 no); confini da `build_map.py` |
 | Comuni | `fondo_interventi.csv`, `mappa_comuni.geojson` | `build_fondo.py` (decreti del MIT) e `build_map.py` |
 | Demolizioni documentate | `demolizioni_punti.geojson` | `demolizioni_documentate.csv`, scritto a mano dai comunicati del ministero dell'Interno e delle prefetture; posizioni da `build_demolizioni.py` |
 | Ecomostri | `ecomostri.json` | scritto a mano, con i passi delle fonti in `ecomostri_citazioni.csv`, riletti da `check_ecomostri.py` |
