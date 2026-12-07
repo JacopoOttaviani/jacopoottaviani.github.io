@@ -614,6 +614,17 @@ h2 .accent { color: var(--orange); }
 .ktags { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #8a8d99; }
 .ktags li { padding-bottom: 1px; border-bottom: 2px solid transparent; transition: color .25s ease, border-color .25s ease; }
 .ktags li.on { color: var(--ink); border-bottom-color: var(--orange); }
+/* phones: no Visit pill on the cards, and each card's keywords sit right under its title (Jacopo, 2026-12-07). The link
+   stays, emptied and laid over the card, since its ::after is what opens the project from anywhere on the card:
+   display:none would leave every card dead */
+@media (max-width: 720px) {
+  .card .body > * { order: 2; }
+  .card .body > h3 { order: 0; }
+  .card .body > .ktags { order: 1; margin-top: -4px; }
+  .card .links { position: absolute; inset: 0; margin: 0; }
+  .card .plink, .card .plink:hover, .card .plink:focus-visible, .card .plink:active { font-size: 0; padding: 0; border: 0; background: none; box-shadow: none; text-shadow: none; }
+  .card:has(.plink:focus-visible) { box-shadow: 10px 10px 0 var(--orange); }
+}
 .pf { margin-top: -20px; }   /* sits up in the heading's gap; hidden until the script runs */
 .pf-tabs { display: flex; align-items: flex-end; gap: 6px; overflow-x: auto; padding: 8px 4px 0 0; scrollbar-width: none; }
 .pf-tabs::-webkit-scrollbar { display: none; }
