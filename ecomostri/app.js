@@ -33,7 +33,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-07b";
+  const V = "2026-12-07f";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420": it-IT drops the dot below 10.000
@@ -127,12 +127,13 @@
 
   const clone = (s) => (typeof s === "string" ? s : structuredClone(s));
   const get = (u, as) => fetch(u + "?v=" + V).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return as === "text" ? r.text() : r.json(); });
-  let D, GR, GC, E, FI, DOC;
+  let D, GR, GC, E, FI, DOC, GK;
   try {
-    [D, GR, GC, E, FI, DOC] = await Promise.all([
+    [D, GR, GC, E, FI, DOC, GK] = await Promise.all([
       get("data/dati.json"), get("data/mappa_regioni.geojson"), get("data/mappa_comuni.geojson"),
       get("data/ecomostri.json"), get("data/fondo_interventi.csv", "text").then(parseCSV),
-      get("data/demolizioni_punti.geojson").catch((e) => { console.error(e); return { type: "FeatureCollection", features: [] }; })
+      get("data/demolizioni_punti.geojson").catch((e) => { console.error(e); return { type: "FeatureCollection", features: [] }; }),
+      get("data/mappa_capoluoghi.geojson").catch((e) => { console.error(e); return { type: "FeatureCollection", features: [] }; })
     ]);
   } catch (e) { console.error(e); $("map-error").hidden = false; return; }
 
@@ -151,6 +152,12 @@
   const PTS = { type: "FeatureCollection", features: GC.features.map((f) => ({ type: "Feature", properties: f.properties, geometry: { type: "Point", coordinates: [f.properties.lon, f.properties.lat] } })) };
   const MAXEUR = Math.max(...GC.features.map((f) => f.properties.euro));
   const FONDO_ANNI = [...new Set(FI.map((r) => r.data.slice(0, 4)))].sort();
+  const FUNDBY = Object.fromEntries(GC.features.map((f) => [f.properties.codice, f.properties]));
+  // the other view of the Comuni tab: the demolition orders issued and carried out in the 14 provincial capitals that answered
+  // Legambiente's survey ("Abbatti l'abuso" 2023, pp. 15, 19, 21), read back from the PDF by pipeline/check_abbatti.py
+  const CAPO = GK.features.map((f) => f.properties);
+  const CAPOBY = Object.fromEntries(CAPO.map((c) => [c.codice, c]));
+  const MAXORD = Math.max(1, ...CAPO.map((c) => c.emesse));
   const CASI = E.casi;
   // documented demolitions: the ones inside an ecomostro are listed in its card, the others are marks; several at one place are one mark
   const DOCF = DOC.features.map((f) => f.properties);
@@ -180,7 +187,7 @@
     return { type: "Polygon", coordinates: [pts] };
   }
 
-  const state = { layer: "comuni", year: LASTY, sat: false, dem: DOCSITES.features.length > 0, hover: null, sel: null };
+  const state = { layer: "comuni", year: LASTY, sat: false, dem: DOCSITES.features.length > 0, hover: null, sel: null, cluster: false, com: "fondo" };
 
   /* ── map: MapLibre with the base map above; Esri imagery as a raster layer ── */
   const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
@@ -209,10 +216,14 @@
   });
   map.addControl(ctl("ctl-reset", `<button type="button" title="Tutta l'Italia" aria-label="Torna a tutta l'Italia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg></button>`,
     () => toItaly()), "top-right");
-  let satBtn;
-  map.addControl(ctl("ctl-text", `<button type="button" aria-pressed="false" title="Immagini satellitari (Esri)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg>Satellite</button>`,
+  let satBtn, clBtn;
+  map.addControl(ctl("ctl-text ctl-sat", `<button type="button" aria-pressed="false" title="Immagini satellitari (Esri)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg>Satellite</button>`,
     () => setSat(!state.sat)), "top-right");
-  satBtn = document.querySelector(".ctl-text button");
+  satBtn = document.querySelector(".ctl-sat button");
+  // on the Comuni tab only: the circles of nearby Comuni merge into one, as large as their sum, with how many they are inside
+  map.addControl(ctl("ctl-text ctl-cluster", `<button type="button" aria-pressed="false" title="Raggruppa i Comuni vicini"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.4"/><circle cx="16" cy="9" r="3.4"/><circle cx="12" cy="16.2" r="3.4"/></svg>Raggruppa</button>`,
+    () => setCluster(!state.cluster)), "top-right");
+  clBtn = document.querySelector(".ctl-cluster button");
 
   // the system theme or the menu-bar button switches the base map; diff:false reloads the style, so "style.load" adds everything back
   let darkNow = isDark();
@@ -230,15 +241,43 @@
   /* ── layers ── */
   // the ecomostri and the documented demolitions are drawn on their own tab only, over the outline of the regions
   const LAYERS = {
-    comuni: ["com-fill", "com-line", "reg-outline", "com-pt", "com-hi"],
+    comuni: ["com-fill", "com-line", "reg-outline", "com-pt", "com-cl", "com-cl-pt", "com-cl-n", "com-hi", "capo-out", "capo-in", "capo-hi"],
     regioni: ["reg-fill", "reg-line", "reg-hi"],
     ecomostri: ["reg-outline", "eco-hit", "eco-area", "dem-pt"]
   };
-  const PICK = { comuni: ["com-pt", "com-fill"], regioni: ["reg-fill"], ecomostri: [] };
+  const PICK = { comuni: ["capo-out", "com-cl", "com-cl-pt", "com-pt", "com-fill"], regioni: ["reg-fill"], ecomostri: [] };
   const onEco = () => state.layer === "ecomostri";
-  const shown = (id) => LAYERS[state.layer].includes(id) && (id !== "dem-pt" || state.dem);
+  // grouped, the Comuni come from the clustered copy of the same points: the plain circles step aside
+  const CL = ["com-cl", "com-cl-pt", "com-cl-n"];
+  // the Comuni tab has two views, never drawn together: the ministry's fund (euros) and the orders in the capitals (counts)
+  const FONDO = ["com-fill", "com-line", "com-pt", "com-hi", ...CL], ORD = ["capo-out", "capo-in", "capo-hi"];
+  const shown = (id) => LAYERS[state.layer].includes(id) && (id !== "dem-pt" || state.dem)
+    && (!FONDO.includes(id) || state.com === "fondo") && (!ORD.includes(id) || state.com === "ordinanze")
+    && (id === "com-pt" ? !state.cluster : !CL.includes(id) || state.cluster);
   function applyVis() {
     for (const id of new Set(Object.values(LAYERS).flat())) if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", shown(id) ? "visible" : "none");
+    if (clBtn) clBtn.parentElement.style.display = state.layer === "comuni" && state.com === "fondo" ? "" : "none";
+  }
+  // the switch over the Comuni tab; an open card follows to the other view when its Comune is in both, otherwise it closes
+  function setCom(m) {
+    if (m === state.com) return;
+    state.com = m;
+    for (const b of document.querySelectorAll("#pm [data-com]")) b.setAttribute("aria-pressed", b.dataset.com === m);
+    tt.remove(); state.hover = null;
+    applyVis(); renderLegend();
+    const s = state.sel;
+    if (s && (s.type === "comuni" || s.type === "capo")) {
+      if (m === "ordinanze" && CAPOBY[s.id]) showCapo(s.id);
+      else if (m === "fondo" && FUNDBY[s.id]) showComune(s.id);
+      else closeDetail();
+    } else setHi();
+  }
+  function setCluster(on) {
+    state.cluster = on;
+    clBtn.setAttribute("aria-pressed", on);
+    tt.remove();
+    applyVis();
+    renderLegend();
   }
   const step = (prop, breaks, vars) => ["step", prop, css(vars[0]), ...breaks.flatMap((b, i) => [b, css(vars[i + 1])])];
   const R_VARS = ["--r1", "--r2", "--r3", "--r4", "--r5"];
@@ -326,10 +365,50 @@
       "circle-stroke-color": ["case", ["get", "solo_riserva"], css("--fondo"), state.sat ? "#FFFFFF" : css("--paper")],
       "circle-stroke-width": ["case", ["get", "solo_riserva"], 2, 1]
     } });
+    // clusters: area for money as in the legend (the sums), how many Comuni inside; from zoom 9 every Comune on its own
+    map.addSource("com-cl", { type: "geojson", data: PTS, cluster: true, clusterRadius: 34, clusterMaxZoom: 8,
+      clusterProperties: { euro: ["+", ["get", "euro"]], riserva: ["+", ["coalesce", ["get", "euro_riserva"], 0]] } });
+    const isCl = ["has", "point_count"];
+    map.addLayer({ id: "com-cl-pt", type: "circle", source: "com-cl", filter: ["!", isCl], layout: { visibility: shown("com-cl-pt") ? "visible" : "none", "circle-sort-key": ["-", 0, ["get", "euro"]] },
+      paint: map.getLayer("com-pt") ? { ...Object.fromEntries(["circle-radius", "circle-color", "circle-opacity", "circle-stroke-color", "circle-stroke-width"].map((k) => [k, map.getPaintProperty("com-pt", k)])) } : {} });
+    map.addLayer({ id: "com-cl", type: "circle", source: "com-cl", filter: isCl, layout: { visibility: shown("com-cl") ? "visible" : "none" }, paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["max", 10, ["*", K, ["sqrt", ["get", "euro"]]]], 10, ["max", 13, ["*", K * 1.7, ["sqrt", ["get", "euro"]]]]],
+      "circle-color": css("--fondo"), "circle-opacity": 0.9,
+      "circle-stroke-color": state.sat ? "#FFFFFF" : css("--ink"), "circle-stroke-width": 1.5
+    } });
+    // the base map's own upright font (its first labels are in italic), bold if it has one
+    const fonts = map.getStyle().layers.flatMap((l) => (l.type === "symbol" && Array.isArray(l.layout?.["text-font"]) ? [l.layout["text-font"]] : []));
+    const font = fonts.find((f) => /bold/i.test(f[0])) || fonts.find((f) => /regular/i.test(f[0])) || ["Noto Sans Regular"];
+    map.addLayer({ id: "com-cl-n", type: "symbol", source: "com-cl", filter: isCl, layout: { visibility: shown("com-cl-n") ? "visible" : "none",
+      "text-field": ["to-string", ["get", "point_count"]], "text-font": font, "text-size": 12.5, "text-allow-overlap": true, "text-ignore-placement": true },
+      // a dark figure in both themes: 4.5:1 on the light ochre, 6.6:1 on the dark one
+      paint: { "text-color": isDark() ? css("--paper") : css("--ink") } });
     map.addLayer({ id: "reg-hi", type: "line", source: "reg", layout: { visibility: vis("regioni") }, filter: ["==", ["get", "unita"], ""], paint: { "line-color": hiColor(), "line-opacity": lineFade(1), "line-width": 2.2 } });
     map.addLayer({ id: "com-hi", type: "circle", source: "com-pt", layout: { visibility: vis("comuni") }, filter: ["==", ["get", "codice"], ""], paint: {
       "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["max", 2.5, ["*", K, ["sqrt", ["get", "euro"]]]], 10, ["max", 5, ["*", K * 1.7, ["sqrt", ["get", "euro"]]]]],
       "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": hiColor(), "circle-stroke-width": 2.5 } });
+    // the capitals: a ring as large (in area) as the orders issued, a blue disc inside as large as those carried out, the blue
+    // of the documented demolitions; the smaller drawn over the larger. A Comune with a single order carried out still shows a dot
+    map.addSource("capo", { type: "geojson", data: GK });
+    const KO = 20 / Math.sqrt(MAXORD);
+    // zoom may only drive the top-level interpolate: a Comune with no order carried out gets radius 0 at each stop
+    const r = (prop, lo, k) => ["max", lo, ["*", k, ["sqrt", ["get", prop]]]];
+    const ordR = (prop, lo, hi) => (prop === "eseguite"
+      ? ["interpolate", ["linear"], ["zoom"], 5, ["case", [">", ["get", prop], 0], r(prop, lo, KO), 0], 10, ["case", [">", ["get", prop], 0], r(prop, hi, KO * 1.8), 0]]
+      : ["interpolate", ["linear"], ["zoom"], 5, r(prop, lo, KO), 10, r(prop, hi, KO * 1.8)]);
+    const below = ["-", 0, ["get", "emesse"]];
+    map.addLayer({ id: "capo-out", type: "circle", source: "capo", layout: { visibility: shown("capo-out") ? "visible" : "none", "circle-sort-key": below }, paint: {
+      "circle-radius": ordR("emesse", 3, 5),
+      "circle-color": state.sat ? "#FFFFFF" : css("--ink"), "circle-opacity": state.sat ? 0.3 : 0.1,
+      "circle-stroke-color": state.sat ? "#FFFFFF" : css("--ink"), "circle-stroke-width": 1.3
+    } });
+    map.addLayer({ id: "capo-in", type: "circle", source: "capo", layout: { visibility: shown("capo-in") ? "visible" : "none", "circle-sort-key": below }, paint: {
+      "circle-radius": ordR("eseguite", 1.6, 2.2),
+      "circle-color": css("--dem"),
+      "circle-stroke-color": state.sat ? "#FFFFFF" : css("--paper"), "circle-stroke-width": ["case", [">", ["get", "eseguite"], 0], 1.5, 0]
+    } });
+    map.addLayer({ id: "capo-hi", type: "circle", source: "capo", layout: { visibility: shown("capo-hi") ? "visible" : "none" }, filter: ["==", ["get", "codice"], ""], paint: {
+      "circle-radius": ordR("emesse", 3, 5), "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": hiColor(), "circle-stroke-width": 2.5 } });
     map.addLayer({ id: "eco-hit", type: "fill", source: "eco-area", minzoom: 7.5, layout: { visibility: "none" }, paint: { "fill-color": "#000000", "fill-opacity": 0.001 } });
     map.addLayer({ id: "eco-area", type: "line", source: "eco-area", minzoom: 7.5, layout: { visibility: "none" }, paint: { "line-color": state.sat ? "#FFFFFF" : css("--ink"), "line-width": 1.8, "line-dasharray": [2, 1.6] } });
     // a disc in electric blue (he asked for it on 2026-12-07: the hollow rings got lost on the paper-coloured land), a colour no
@@ -360,7 +439,7 @@
     stopPlay();
     renderLegend();
   }
-  const selLayer = (t) => (t === "eco" || t === "dem" ? "ecomostri" : t);
+  const selLayer = (t) => (t === "eco" || t === "dem" ? "ecomostri" : t === "capo" ? "comuni" : t);
   function setYear(y) {
     state.year = y;
     $("year").value = y; $("year-out").value = y; $("year-out").textContent = y;
@@ -375,7 +454,7 @@
     // the colours under the imagery change with it, so the layers are rebuilt from the same state
     if (map.getLayer("sat")) {
       for (const id of [...new Set(Object.values(LAYERS).flat()), "sat", "veil", "veil-water"]) if (map.getLayer(id)) map.removeLayer(id);
-      for (const s of ["sat", "reg", "com", "com-pt", "eco-area", "dem", "veil"]) if (map.getSource(s)) map.removeSource(s);
+      for (const s of ["sat", "reg", "com", "com-pt", "com-cl", "capo", "eco-area", "dem", "veil"]) if (map.getSource(s)) map.removeSource(s);
       addLayers();
     }
     if (state.sel && state.sel.type === "eco") showEco(state.sel.id, false, state.sel.zi);
@@ -389,7 +468,18 @@
     const fs = map.queryRenderedFeatures(point, { layers: ids });
     return fs.length ? fs[0] : null;
   }
+  // the report counts the orders issued and those carried out; how many are still open it does not say, so no subtraction here
+  function capoTip(c) {
+    const n = c.eseguite === 0 ? `<b>Nessuna</b> delle ${fInt(c.emesse)} ordinanze di demolizione emesse è stata eseguita`
+      : `<b>${fInt(c.eseguite)}</b> ${c.eseguite === 1 ? "ordinanza di demolizione eseguita" : "ordinanze di demolizione eseguite"} su <b>${fInt(c.emesse)}</b> emesse, il ${f1(c.pct)}%`;
+    return `<b>${esc(c.comune)}</b> (${esc(c.sigla)}) · capoluogo<br>${n}<br><span>Dal 2004 al 2022${c.nota ? `. ${esc(c.nota.split(". ")[0])}` : ""}</span>`;
+  }
   function tipHTML(p, layer) {
+    if (layer === "capo-out") return capoTip(CAPOBY[p.codice]);
+    if (layer === "com-cl") {
+      const ris = p.riserva > 0 ? `<br>Di cui ${fEur(p.riserva)} con riserva` : "";
+      return `<b>${p.point_count} Comuni</b> vicini<br><b>${fEur(p.euro)}</b> assegnati per demolire${ris}<br><span>Clic per avvicinarti</span>`;
+    }
     if (state.layer === "regioni") {
       const u = UNIT[p.unita], v = p["y" + state.year];
       const pair = u.regioni.length > 1 ? `<br><span>Un solo valore per ${esc(u.nome)}</span>` : "";
@@ -400,10 +490,12 @@
   }
   const keyOf = (p) => (state.layer === "regioni" ? p.unita : p.codice);
   function setHi() {
-    const sel = state.sel && state.sel.type === state.layer ? state.sel.id : null;
+    const s = state.sel, L = state.layer;
+    const sel = s && (s.type === L || (s.type === "capo" && L === "comuni")) ? s.id : null;
     const id = state.hover || sel || "";
-    if (map.getLayer("reg-hi")) map.setFilter("reg-hi", ["==", ["get", "unita"], state.layer === "regioni" ? id : ""]);
-    if (map.getLayer("com-hi")) map.setFilter("com-hi", ["==", ["get", "codice"], state.layer === "comuni" ? id : ""]);
+    if (map.getLayer("reg-hi")) map.setFilter("reg-hi", ["==", ["get", "unita"], L === "regioni" ? id : ""]);
+    if (map.getLayer("com-hi")) map.setFilter("com-hi", ["==", ["get", "codice"], L === "comuni" && state.com === "fondo" ? id : ""]);
+    if (map.getLayer("capo-hi")) map.setFilter("capo-hi", ["==", ["get", "codice"], L === "comuni" && state.com === "ordinanze" ? id : ""]);
   }
   const pickEco = (point) => {
     if (!onEco() || !map.getLayer("eco-hit")) return null;
@@ -446,7 +538,7 @@
     const p = f.properties;
     map.getCanvas().style.cursor = "pointer";
     tt.setLngLat(e.lngLat).setHTML(tipHTML(p, f.layer.id)).addTo(map);
-    const k = keyOf(p);
+    const k = f.layer.id === "com-cl" ? null : keyOf(p);
     if (k !== state.hover) { state.hover = k; setHi(); }
   });
   map.getCanvas().addEventListener("mouseleave", () => { tt.remove(); state.hover = null; setHi(); });
@@ -462,7 +554,15 @@
     const f = pick(e.point);
     if (!f) return;
     const p = f.properties;
+    if (f.layer.id === "com-cl") {
+      tt.remove();
+      map.getSource("com-cl").getClusterExpansionZoom(p.cluster_id)
+        .then((z) => map.easeTo({ center: f.geometry.coordinates, zoom: z + 0.2, duration: reduce.matches ? 0 : 700 }))
+        .catch(() => {});
+      return;
+    }
     if (state.layer === "regioni") showRegion(p.unita);
+    else if (f.layer.id === "capo-out") showCapo(p.codice);
     else if (state.layer === "comuni") showComune(p.codice);
   });
 
@@ -534,7 +634,7 @@
   function showComune(code) {
     const f = GC.features.find((g) => g.properties.codice === code);
     if (!f) return;
-    const p = f.properties, rows = BYCOM[code] || [];
+    const p = f.properties, rows = BYCOM[code] || [], cp = CAPOBY[code];
     openDetail({ type: "comuni", id: code }, `
       <p class="d-kicker">Comune · fondo per le demolizioni</p>
       <h2 id="detail-ttl" tabindex="-1">${esc(p.comune)}</h2>
@@ -544,6 +644,7 @@
         <dt>Interventi finanziati</dt><dd>${p.interventi}</dd>
         <dt>Volume da demolire</dt><dd>${fInt(p.mc)} m³</dd>
         ${p.euro_riserva > 0 ? `<dt>Assegnati con riserva</dt><dd>${fEur(p.euro_riserva)}</dd>` : ""}
+        ${cp ? `<dt>Ordinanze di demolizione eseguite, 2004–2022 (Legambiente)</dt><dd><button type="button" class="linklike" data-com-go="ordinanze">${fInt(cp.eseguite)} su ${fInt(cp.emesse)}</button></dd>` : ""}
       </dl>
       <h3 class="d-h">Gli interventi, decreto per decreto</h3>
       <table class="d-table"><thead><tr><th scope="col">Decreto</th><th scope="col">m³</th><th scope="col">Euro</th></tr></thead><tbody>
@@ -552,6 +653,40 @@
       ${p.euro_riserva > 0 ? `<p class="d-note">«Con riserva»: l'elenco B del decreto 537/2021 assegna i contributi in attesa di verifiche.</p>` : ""}
       <p class="d-note">Fonte: decreti del ministero delle Infrastrutture e dei trasporti, allegati con gli elenchi dei Comuni. <button type="button" class="linklike" data-open-fonti>Fonti</button></p>`);
   }
+
+  // a capital's card: the orders issued and carried out, what became of the others where the report counts it, its own words
+  const ordRow = (n, v) => (n == null ? "casella vuota" : `${fInt(n)} · ${f1(v)}%`);
+  const TEMA = { eseguite: "sulle ordinanze eseguite", provincia: "sulle ordinanze eseguite nella provincia", trascritti: "sugli immobili trascritti", prefetto: "sulle pratiche al prefetto" };
+  function showCapo(code) {
+    const c = CAPOBY[code];
+    if (!c) return;
+    const fp = FUNDBY[code];
+    const big = c.eseguite === 0 ? `<p class="d-big">0<small>ordinanze di demolizione eseguite delle ${fInt(c.emesse)} emesse dal Comune dal 2004 al 2022.</small></p>`
+      : `<p class="d-big">${f1(c.pct)}%<small>delle ordinanze di demolizione emesse dal Comune dal 2004 al 2022 è stato eseguito: ${fInt(c.eseguite)} su ${fInt(c.emesse)}.</small></p>`;
+    openDetail({ type: "capo", id: code }, `
+      <p class="d-kicker">Comune capoluogo · indagine Legambiente</p>
+      <h2 id="detail-ttl" tabindex="-1">${esc(c.comune)}</h2>
+      <p class="d-place">${esc(c.sigla)}, ${esc(c.regione)}</p>
+      ${big}
+      <div class="dem-bar" role="img" aria-label="${fInt(c.eseguite)} ordinanze eseguite su ${fInt(c.emesse)} emesse"><i class="ese" style="width:${Math.min(100, (100 * c.eseguite) / c.emesse).toFixed(1)}%"></i><i class="rest"></i></div>
+      <dl class="d-rows">
+        <dt>Ordinanze di demolizione emesse</dt><dd>${fInt(c.emesse)}</dd>
+        <dt>Ordinanze eseguite</dt><dd>${ordRow(c.eseguite, c.pct)}</dd>
+        <dt>Immobili trascritti al patrimonio del Comune</dt><dd>${ordRow(c.trascritti, c.pct_tr)}</dd>
+        <dt>Pratiche trasmesse al prefetto, 2020–2022</dt><dd>${ordRow(c.pratiche, c.pct_pr)}</dd>
+        <dt>Abitanti, come nel rapporto</dt><dd>${fInt(c.popolazione)}${c.nota ? "*" : ""}</dd>
+        ${fp ? `<dt>Fondo del ministero per demolire</dt><dd><button type="button" class="linklike" data-com-go="fondo">${fEur(fp.euro)}</button></dd>` : ""}
+      </dl>
+      <p class="d-note">Trascritti e pratiche sono in percentuale delle ordinanze emesse, come li calcola il rapporto. Quante delle ordinanze non eseguite siano ancora aperte il rapporto non lo dice.</p>
+      ${c.nota ? `<p class="d-note">* ${esc(c.nota)}.</p>` : ""}
+      <h3 class="d-h">Cosa scrive il rapporto</h3>
+      ${c.citazioni.length ? c.citazioni.map((q) => `
+        <blockquote class="d-quote">«${esc(q.testo)}»</blockquote>
+        <p class="d-from">Abbatti l'abuso 2023, p. ${q.pagina} · ${TEMA[q.tema]}</p>`).join("")
+        : `<p class="d-note">Il testo del rapporto non nomina ${esc(c.comune)}: le sue cifre sono solo nelle tabelle.</p>`}
+      <p class="d-note">Fonte: Legambiente, Abbatti l'abuso 2023 (pagine ${esc(c.pagine.replace(/, (\d+)$/, " e $1"))}), su dati forniti dal Comune. Monitoraggio civico, non un censimento: sono i numeri che il Comune ha dato a Legambiente. Il cerchio sta nel Comune, non in un luogo preciso. <button type="button" class="linklike" data-open-fonti>Fonti</button></p>`);
+  }
+  body.addEventListener("click", (e) => { const b = e.target.closest("[data-com-go]"); if (b) setCom(b.dataset.comGo); });
 
   /* ── the ecomostri: markers, key, list, card ── */
   // the warning triangle of a road sign (chosen 2026-12-06): outline = demolished; filled from the base to half its area =
@@ -701,6 +836,7 @@
     const steps = (vars, breaks, unit) => `<div class="lg-steps">${vars.map((v) => `<i style="background:var(${v})"></i>`).join("")}</div>
       <div class="lg-ticks">${breaks.map((b, i) => `<span style="left:${(100 * (i + 1)) / 5}%">${f1(b).replace(",0", "")}${unit}</span>`).join("")}</div>`;
     $("years").hidden = L !== "regioni";
+    $("pm").hidden = L !== "comuni";
     $("eco-box").hidden = $("eco-find").hidden = L !== "ecomostri";
     $("dem-box").hidden = L !== "ecomostri" || !DOCF.length;
     if (L === "regioni") {
@@ -712,12 +848,17 @@
       $("what").innerHTML = `${CASI.length} ecomostri`;
       $("legend").innerHTML = `<p class="lg-note">Edifici e complessi che un atto pubblico dice abusivi: leggi, sentenze, resoconti parlamentari, comunicati di ministeri, prefetture, Regioni e Comuni. Il segno dice a che punto è la demolizione; un clic apre la scheda.</p><ul class="eco-key">${KEY}</ul>`;
       $("src").innerHTML = `Fonti: gli atti citati in ogni scheda. <button type="button" data-open-fonti>Fonti</button>`;
+    } else if (state.com === "ordinanze") {
+      const KO = 20 / Math.sqrt(MAXORD), d = (v) => (2 * Math.max(3, KO * Math.sqrt(v))).toFixed(1);
+      $("what").innerHTML = `Ordinanze di demolizione emesse ed eseguite<small>Dal 2004 al 2022, nei ${CAPO.length} Comuni capoluogo di Campania, Calabria, Lazio, Puglia e Sicilia che hanno risposto all'indagine di Legambiente. Il cerchio è grande quanto le ordinanze emesse, il disco blu quanto quelle eseguite.</small>`;
+      $("legend").innerHTML = `<div class="lg-circles">${[2000, 1000, 200].map((v) => `<span><i class="ord" style="width:${d(v)}px;height:${d(v)}px"></i>${fInt(v)}</span>`).join("")}<span><i class="ord" style="width:${d(1000)}px;height:${d(1000)}px"><b style="width:${d(400)}px;height:${d(400)}px"></b></i>400 eseguite su 1.000</span></div>`;
+      $("src").innerHTML = `Fonte: Legambiente, Abbatti l'abuso 2023, su dati forniti dai Comuni: un'indagine civica, non una statistica ufficiale. <button type="button" data-open-fonti>Fonti</button>`;
     } else {
       const tot = GC.features.reduce((s, f) => s + f.properties.euro, 0), nI = FI.length;
       const ex = [MAXEUR, 500000, 100000];
       const K = 21 / Math.sqrt(MAXEUR);
       $("what").innerHTML = `Contributi assegnati ai Comuni per demolire<small>${fInt(nI)} interventi in ${GC.features.length} Comuni, ${f1(tot / 1e6)} milioni di euro dal ${FONDO_ANNI[0]} al ${FONDO_ANNI[FONDO_ANNI.length - 1]}. Somme assegnate, non demolizioni eseguite.</small>`;
-      $("legend").innerHTML = `<div class="lg-circles">${ex.map((v) => { const d = 2 * Math.max(2.5, K * Math.sqrt(v)); return `<span><i style="width:${d}px;height:${d}px"></i>${v >= 1e6 ? f1(v / 1e6) + " mln" : fInt(v / 1000) + " mila"}</span>`; }).join("")}<span><i class="ris" style="width:14px;height:14px"></i>con riserva</span></div>`;
+      $("legend").innerHTML = `<div class="lg-circles">${ex.map((v) => { const d = 2 * Math.max(2.5, K * Math.sqrt(v)); return `<span><i style="width:${d}px;height:${d}px"></i>${v >= 1e6 ? f1(v / 1e6) + " mln" : fInt(v / 1000) + " mila"}</span>`; }).join("")}<span><i class="ris" style="width:14px;height:14px"></i>con riserva</span></div>${state.cluster ? `<p class="lg-note">Raggruppati: il numero dice quanti Comuni ci sono nel cerchio, grande quanto la loro somma. Un clic avvicina la carta.</p>` : ""}`;
       $("src").innerHTML = `Fonte: decreti del ministero delle Infrastrutture. <button type="button" data-open-fonti>Fonti</button>`;
     }
   }
@@ -746,7 +887,7 @@
   function foldPanel(fold) {
     $("panel").classList.toggle("open", !fold);
     $("panel-fold").setAttribute("aria-expanded", !fold);
-    $("panel-fold").setAttribute("aria-label", fold ? "Mostra note ed ecomostri" : "Riduci il pannello");
+    $("panel-fold").setAttribute("aria-label", fold ? "Mostra dettagli, note e fonti" : "Riduci il pannello");
   }
   $("panel-fold").addEventListener("click", () => foldPanel($("panel").classList.contains("open")));
 
@@ -760,6 +901,8 @@
   $("notes-fondo").innerHTML = decs.map((d) => `<li><a href="${esc(d.fonte)}">Decreto ${esc(d.decreto)}</a>${/-/.test(d.data) ? ", " + esc(fDate(d.data)) : ""}: ${d.n} interventi, ${fCent(d.eur)}${d.ris ? `, di cui ${fCent(d.ris)} con riserva (elenco B)` : ""}${[...d.elenchi].some((e) => e.startsWith("B del")) ? `; è l'elenco B del decreto 285/2022 dopo l'integrazione, che lo sostituisce` : ""}.</li>`).join("") +
     `<li>In tutto: ${fInt(FI.length)} interventi in ${GC.features.length} Comuni, ${fCent(FI.reduce((s, r) => s + +r.contributo_euro, 0))}.</li>`;
   $("notes-eco").textContent = E.nota;
+  $("notes-capo").innerHTML = CAPO.filter((c) => c.nota).map((c) => `<li>${esc(c.comune)}: ${esc(c.nota)}.</li>`).join("");
+  document.querySelector("#pm").addEventListener("click", (e) => { const b = e.target.closest("[data-com]"); if (b) setCom(b.dataset.com); });
 
   setLayer("comuni");
   setYear(LASTY);
