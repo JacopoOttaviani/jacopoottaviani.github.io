@@ -1,7 +1,11 @@
 /* Ecomostri — a full-screen map of illegal building in Italy.
    Three tabs, one at a time: comuni (the ministry's demolition fund, the first view), regions (Istat's estimate, by year)
    and the ecomostri, with the documented demolitions; satellite imagery on request.
-   Every figure on screen is read from the files in data/; none is typed here. */
+   Every figure on screen is read from the files in data/; none is typed here.
+   The same script runs the Italian page (/ecomostri/) and the English one (/ecomostri/en/, written from the Italian by
+   pipeline/make_en_page.py): the page's lang picks the words, the number format and the data folder, and the English
+   texts of the data come from data/*_en.json (see english() below). */
+const EN = document.documentElement.lang === "en";
 
 /* light/dark button in the menu bar: the choice is remembered (localStorage "theme", shared with the site's other projects)
    and applied before paint by the script in <head>; without a choice the page follows the system */
@@ -10,7 +14,7 @@
   if (!btn) return;
   const root = document.documentElement, sys = matchMedia("(prefers-color-scheme: dark)");
   const isDark = () => root.dataset.theme === "dark" || (root.dataset.theme !== "light" && sys.matches);
-  const sync = () => { btn.setAttribute("aria-pressed", isDark()); btn.setAttribute("aria-label", isDark() ? "Tema chiaro" : "Tema scuro"); btn.title = btn.getAttribute("aria-label"); };
+  const sync = () => { btn.setAttribute("aria-pressed", isDark()); btn.setAttribute("aria-label", isDark() ? (EN ? "Light theme" : "Tema chiaro") : (EN ? "Dark theme" : "Tema scuro")); btn.title = btn.getAttribute("aria-label"); };
   btn.addEventListener("click", () => {
     const t = isDark() ? "light" : "dark";
     root.dataset.theme = t;
@@ -33,14 +37,22 @@
 })();
 
 (async function () {
-  const V = "2026-12-07f";
+  const V = "2026-12-07g";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420": it-IT drops the dot below 10.000
-  const f1 = (v) => (v == null ? "–" : (Math.round(v * 10) / 10).toFixed(1).replace(".", ","));
-  const fEur = (v) => fInt(v) + " euro";
-  const fCent = (v) => { const c = Math.round(v * 100); return fInt(Math.floor(c / 100)) + "," + String(c % 100).padStart(2, "0") + " euro"; };
-  const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  const tr = (it, en) => (EN ? en : it);
+  const [THOU, DEC] = EN ? [",", "."] : [".", ","];
+  const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, THOU);  // "4.420": it-IT drops the dot below 10.000
+  const f1 = (v) => (v == null ? "–" : (Math.round(v * 10) / 10).toFixed(1).replace(".", DEC));
+  const fT = (v) => (Math.round(v * 10) % 10 ? f1(v) : fInt(v));   // an axis tick: 10, not 10,0
+  const fEur = (v) => (EN ? "€" + fInt(v) : fInt(v) + " euro");
+  const fCent = (v) => { const c = Math.round(v * 100), n = fInt(Math.floor(c / 100)) + DEC + String(c % 100).padStart(2, "0"); return EN ? "€" + n : n + " euro"; };
+  const MESI = EN ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    : ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  // the regions' names in English; a pair Istat gives one value for is "X e Y"
+  const REG_EN = { Piemonte: "Piedmont", "Valle d'Aosta": "Aosta Valley", "Valle d'Aosta/Vallée d'Aoste": "Aosta Valley", Lombardia: "Lombardy",
+    "Trentino-Alto Adige/Südtirol": "Trentino-Alto Adige", Toscana: "Tuscany", Sicilia: "Sicily", Sardegna: "Sardinia", Italia: "Italy" };
+  const regN = (s) => (!EN ? s : s.split(" e ").map((r) => REG_EN[r] || r).join(" and "));
   const fDate = (s) => {
     const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(s);
     return !m ? s : m[3] ? `${+m[3]} ${MESI[+m[2] - 1]} ${m[1]}` : `${MESI[+m[2] - 1]} ${m[1]}`;
@@ -91,7 +103,7 @@
     "boundary_country_z0-4": { "line-color": "#3A342C" }, "boundary_country_z5-": { "line-color": "#3A342C" }
   };
   function tidy(style, dark) {
-    const name = ["coalesce", ["get", "name:it"], ["get", "name"]];
+    const name = ["coalesce", ["get", EN ? "name:en" : "name:it"], ["get", "name"]];
     const out = [];
     for (const l of style.layers) {
       if (l.type === "symbol") {
@@ -126,18 +138,47 @@
   const firstStyle = baseStyle(isDark());
 
   const clone = (s) => (typeof s === "string" ? s : structuredClone(s));
-  const get = (u, as) => fetch(u + "?v=" + V).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return as === "text" ? r.text() : r.json(); });
-  let D, GR, GC, E, FI, DOC, GK;
+  const get = (u, as) => fetch((EN ? "../" : "") + u + "?v=" + V).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return as === "text" ? r.text() : r.json(); });
+  let D, GR, GC, E, FI, DOC, GK, TR;
   try {
-    [D, GR, GC, E, FI, DOC, GK] = await Promise.all([
+    [D, GR, GC, E, FI, DOC, GK, TR] = await Promise.all([
       get("data/dati.json"), get("data/mappa_regioni.geojson"), get("data/mappa_comuni.geojson"),
       get("data/ecomostri.json"), get("data/fondo_interventi.csv", "text").then(parseCSV),
       get("data/demolizioni_punti.geojson").catch((e) => { console.error(e); return { type: "FeatureCollection", features: [] }; }),
-      get("data/mappa_capoluoghi.geojson").catch((e) => { console.error(e); return { type: "FeatureCollection", features: [] }; })
+      get("data/mappa_capoluoghi.geojson").catch((e) => { console.error(e); return { type: "FeatureCollection", features: [] }; }),
+      EN ? Promise.all(["ecomostri_en", "demolizioni_en", "capoluoghi_en"].map((f) => get(`data/${f}.json`))).catch((e) => { console.error(e); return null; }) : null
     ]);
   } catch (e) { console.error(e); $("map-error").hidden = false; return; }
 
   /* ── data ── */
+  // the English page: each translation goes over the Italian text it was made from, which it stores; where that Italian has
+  // changed since, the Italian stays (the console says so) until the translation is redone: make_en_page.py stops on it
+  if (TR) {
+    const [TE, TD, TC] = TR;
+    const same = (it, now, what) => it === now || (console.warn("ecomostri: the English text is out of date:", what), false);
+    if (same(TE.nota_it, E.nota, "nota")) E.nota = TE.nota;
+    E.stati = { ...E.stati, ...TE.stati };
+    for (const c of E.casi) {
+      const t = TE.casi[c.id];
+      c.it = { nome: c.nome, testo: c.testo, dove: c.dove, zone: c.zone.map((z) => z.nome) };
+      if (!same(!!t, true, c.id)) continue;
+      for (const k of ["nome", "etichetta", "dove", "testo"]) if (same(t.it[k], c[k], c.id + " " + k)) c[k] = t[k];
+      if (same(t.zone.length, c.zone.length, c.id + " zone")) c.zone.forEach((z, i) => { z.nome = t.zone[i]; });
+    }
+    for (const { properties: p } of DOC.features) {
+      const t = TD[p.id];
+      if (!same(!!t, true, p.id)) continue;
+      for (const k of ["tipo", "fonte", "localita"]) if (same(t.it[k] || "", p[k] || "", p.id + " " + k)) p[k] = t[k];
+      if (same(t.it.citazione, p.citazione, p.id + " citazione")) p.citazione_en = t.citazione;
+    }
+    for (const { properties: c } of GK.features) {
+      for (const q of c.citazioni) { const t = TC.citazioni.find((x) => x.sigla === c.sigla && x.it === q.testo); if (same(!!t, true, c.sigla + " p. " + q.pagina)) q.en = t.en; }
+      const t = c.nota && TC.note[c.sigla];
+      if (c.nota && same(t && t.it, c.nota, c.sigla + " nota")) c.nota = t.en;
+    }
+  }
+  // an Italian quotation stays as it was written, with our translation under it on the English page
+  const quote = (it, en) => `<blockquote class="d-quote"${EN ? ' lang="it"' : ""}>«${esc(it)}»</blockquote>${EN && en ? `<p class="d-tr"><span>Our translation</span>“${esc(en)}”</p>` : ""}`;
   const YEARS = D.anni, FIRSTY = YEARS[0], LASTY = YEARS[YEARS.length - 1];
   const IT = D.abusivismo.aree.Italia;
   const UNIT = Object.fromEntries(D.abusivismo.unita.map((u) => [u.id, u]));
@@ -214,14 +255,14 @@
     onAdd() { const c = document.createElement("div"); c.className = "maplibregl-ctrl maplibregl-ctrl-group " + cls; c.innerHTML = html; c.querySelector("button").addEventListener("click", onClick); return c; },
     onRemove() {}
   });
-  map.addControl(ctl("ctl-reset", `<button type="button" title="Tutta l'Italia" aria-label="Torna a tutta l'Italia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg></button>`,
+  map.addControl(ctl("ctl-reset", `<button type="button" title="${tr("Tutta l'Italia", "All of Italy")}" aria-label="${tr("Torna a tutta l'Italia", "Back to all of Italy")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg></button>`,
     () => toItaly()), "top-right");
   let satBtn, clBtn;
-  map.addControl(ctl("ctl-text ctl-sat", `<button type="button" aria-pressed="false" title="Immagini satellitari (Esri)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg>Satellite</button>`,
+  map.addControl(ctl("ctl-text ctl-sat", `<button type="button" aria-pressed="false" title="${tr("Immagini satellitari (Esri)", "Satellite imagery (Esri)")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg>Satellite</button>`,
     () => setSat(!state.sat)), "top-right");
   satBtn = document.querySelector(".ctl-sat button");
   // on the Comuni tab only: the circles of nearby Comuni merge into one, as large as their sum, with how many they are inside
-  map.addControl(ctl("ctl-text ctl-cluster", `<button type="button" aria-pressed="false" title="Raggruppa i Comuni vicini"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.4"/><circle cx="16" cy="9" r="3.4"/><circle cx="12" cy="16.2" r="3.4"/></svg>Raggruppa</button>`,
+  map.addControl(ctl("ctl-text ctl-cluster", `<button type="button" aria-pressed="false" title="${tr("Raggruppa i Comuni vicini", "Group nearby comuni")}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.4"/><circle cx="16" cy="9" r="3.4"/><circle cx="12" cy="16.2" r="3.4"/></svg>${tr("Raggruppa", "Group")}</button>`,
     () => setCluster(!state.cluster)), "top-right");
   clBtn = document.querySelector(".ctl-cluster button");
 
@@ -345,9 +386,9 @@
       if (w) map.addLayer({ ...w, id: "veil-water", maxzoom: 10, filter: ["all", w.filter ?? true, ["==", ["get", "class"], "ocean"]],
         paint: { ...w.paint, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 9.6, 1, 10, 0] } }, before);
     }
-    map.addSource("sat", { type: "raster", tiles: [ESRI], tileSize: 256, maxzoom: 18, attribution: "Immagini © Esri, Maxar, Earthstar Geographics e la comunità degli utenti GIS" });
+    map.addSource("sat", { type: "raster", tiles: [ESRI], tileSize: 256, maxzoom: 18, attribution: tr("Immagini © Esri, Maxar, Earthstar Geographics e la comunità degli utenti GIS", "Imagery © Esri, Maxar, Earthstar Geographics and the GIS User Community") });
     map.addLayer({ id: "sat", type: "raster", source: "sat", layout: { visibility: state.sat ? "visible" : "none" } }, before);
-    map.addSource("reg", { type: "geojson", data: GR, attribution: "Confini Istat via openpolis (CC BY 4.0)" });
+    map.addSource("reg", { type: "geojson", data: GR, attribution: tr("Confini Istat via openpolis (CC BY 4.0)", "Istat boundaries via openpolis (CC BY 4.0)") });
     map.addSource("com", { type: "geojson", data: GC });
     map.addSource("com-pt", { type: "geojson", data: PTS });
     map.addSource("eco-area", { type: "geojson", data: AREAS });
@@ -470,23 +511,27 @@
   }
   // the report counts the orders issued and those carried out; how many are still open it does not say, so no subtraction here
   function capoTip(c) {
-    const n = c.eseguite === 0 ? `<b>Nessuna</b> delle ${fInt(c.emesse)} ordinanze di demolizione emesse è stata eseguita`
+    const n = EN ? (c.eseguite === 0 ? `<b>None</b> of the ${fInt(c.emesse)} demolition orders issued was carried out`
+      : `<b>${fInt(c.eseguite)}</b> ${c.eseguite === 1 ? "demolition order" : "demolition orders"} carried out of <b>${fInt(c.emesse)}</b> issued, ${f1(c.pct)}%`)
+      : c.eseguite === 0 ? `<b>Nessuna</b> delle ${fInt(c.emesse)} ordinanze di demolizione emesse è stata eseguita`
       : `<b>${fInt(c.eseguite)}</b> ${c.eseguite === 1 ? "ordinanza di demolizione eseguita" : "ordinanze di demolizione eseguite"} su <b>${fInt(c.emesse)}</b> emesse, il ${f1(c.pct)}%`;
-    return `<b>${esc(c.comune)}</b> (${esc(c.sigla)}) · capoluogo<br>${n}<br><span>Dal 2004 al 2022${c.nota ? `. ${esc(c.nota.split(". ")[0])}` : ""}</span>`;
+    return `<b>${esc(c.comune)}</b> (${esc(c.sigla)}) · ${tr("capoluogo", "provincial capital")}<br>${n}<br><span>${tr("Dal 2004 al 2022", "2004 to 2022")}${c.nota ? `. ${esc(c.nota.split(". ")[0])}` : ""}</span>`;
   }
   function tipHTML(p, layer) {
     if (layer === "capo-out") return capoTip(CAPOBY[p.codice]);
     if (layer === "com-cl") {
-      const ris = p.riserva > 0 ? `<br>Di cui ${fEur(p.riserva)} con riserva` : "";
-      return `<b>${p.point_count} Comuni</b> vicini<br><b>${fEur(p.euro)}</b> assegnati per demolire${ris}<br><span>Clic per avvicinarti</span>`;
+      const ris = p.riserva > 0 ? tr(`<br>Di cui ${fEur(p.riserva)} con riserva`, `<br>Of which ${fEur(p.riserva)} conditionally`) : "";
+      return tr(`<b>${p.point_count} Comuni</b> vicini<br><b>${fEur(p.euro)}</b> assegnati per demolire${ris}<br><span>Clic per avvicinarti</span>`,
+        `<b>${p.point_count} comuni</b> close together<br><b>${fEur(p.euro)}</b> assigned for demolitions${ris}<br><span>Click to zoom in</span>`);
     }
     if (state.layer === "regioni") {
       const u = UNIT[p.unita], v = p["y" + state.year];
-      const pair = u.regioni.length > 1 ? `<br><span>Un solo valore per ${esc(u.nome)}</span>` : "";
-      return `<b>${esc(p.regione)}</b> · ${state.year}<br>${v == null ? "Nessuna stima" : `<b>${f1(v)}</b> abitazioni abusive ogni 100 autorizzate`}${pair}`;
+      const pair = u.regioni.length > 1 ? `<br><span>${tr("Un solo valore per", "One value for")} ${esc(regN(u.nome))}</span>` : "";
+      return `<b>${esc(regN(p.regione))}</b> · ${state.year}<br>${v == null ? tr("Nessuna stima", "No estimate") : tr(`<b>${f1(v)}</b> abitazioni abusive ogni 100 autorizzate`, `<b>${f1(v)}</b> illegal homes for every 100 authorised`)}${pair}`;
     }
-    const ris = p.solo_riserva ? "<br>Assegnati con riserva" : p.euro_riserva > 0 ? `<br>Di cui ${fEur(p.euro_riserva)} con riserva` : "";
-    return `<b>${esc(p.comune)}</b> (${esc(p.sigla)})<br><b>${fEur(p.euro)}</b> assegnati per demolire<br>${p.interventi} ${p.interventi === 1 ? "intervento" : "interventi"}${ris}`;
+    const ris = p.solo_riserva ? tr("<br>Assegnati con riserva", "<br>Assigned conditionally") : p.euro_riserva > 0 ? tr(`<br>Di cui ${fEur(p.euro_riserva)} con riserva`, `<br>Of which ${fEur(p.euro_riserva)} conditionally`) : "";
+    return tr(`<b>${esc(p.comune)}</b> (${esc(p.sigla)})<br><b>${fEur(p.euro)}</b> assegnati per demolire<br>${p.interventi} ${p.interventi === 1 ? "intervento" : "interventi"}${ris}`,
+      `<b>${esc(p.comune)}</b> (${esc(p.sigla)})<br><b>${fEur(p.euro)}</b> assigned for demolitions<br>${p.interventi} ${p.interventi === 1 ? "project" : "projects"}${ris}`);
   }
   const keyOf = (p) => (state.layer === "regioni" ? p.unita : p.codice);
   function setHi() {
@@ -511,7 +556,7 @@
     const fs = map.queryRenderedFeatures(point, { layers: ["dem-pt"] });
     return fs.length ? fs[0] : null;
   };
-  const demWhen = (p) => (p.data_evento ? fDate(p.data) : `comunicato del ${fDate(p.data)}`);
+  const demWhen = (p) => (p.data_evento ? fDate(p.data) : tr(`comunicato del ${fDate(p.data)}`, `press release, ${fDate(p.data)}`));
   map.on("mousemove", (e) => {
     if (e.originalEvent.target.closest && e.originalEvent.target.closest(".eco-mk")) return;
     const dm = pickDem(e.point);
@@ -521,7 +566,7 @@
       map.getCanvas().style.cursor = "pointer";
       tt.setLngLat(e.lngLat).setHTML(ps.length === 1
         ? `<b>${esc(p.comune)}</b> (${esc(p.provincia)})${p.localita ? ` · ${esc(p.localita)}` : ""}<br>${esc(p.tipo)}<br><span>${esc(demWhen(p))}</span>`
-        : `<b>${esc(p.comune)}</b> (${esc(p.provincia)})<br>${ps.length} demolizioni documentate<br><span>${esc(ps[0].data.slice(0, 4))}–${esc(ps[ps.length - 1].data.slice(0, 4))}</span>`).addTo(map);
+        : `<b>${esc(p.comune)}</b> (${esc(p.provincia)})<br>${ps.length} ${tr("demolizioni documentate", "documented demolitions")}<br><span>${esc(ps[0].data.slice(0, 4))}–${esc(ps[ps.length - 1].data.slice(0, 4))}</span>`).addTo(map);
       return;
     }
     const ec = pickEco(e.point);
@@ -530,7 +575,7 @@
       if (state.hover) { state.hover = null; setHi(); }
       if (ec.close) { tt.remove(); map.getCanvas().style.cursor = ""; return; }
       map.getCanvas().style.cursor = "pointer";
-      tt.setLngLat(e.lngLat).setHTML(`<b>${esc(c.nome)}</b>${c.zone.length > 1 ? ` · ${esc(ec.nome)}` : ""}<br><span>Clic per avvicinarti</span>`).addTo(map);
+      tt.setLngLat(e.lngLat).setHTML(`<b>${esc(c.nome)}</b>${c.zone.length > 1 ? ` · ${esc(ec.nome)}` : ""}<br><span>${tr("Clic per avvicinarti", "Click to zoom in")}</span>`).addTo(map);
       return;
     }
     const f = pick(e.point);
@@ -589,14 +634,14 @@
     const u = UNIT[unit], i = YEARS.indexOf(state.year), v = u.valori[i];
     const pair = u.regioni.length > 1;
     openDetail({ type: "regioni", id: unit }, `
-      <p class="d-kicker">Regione · stima Istat</p>
-      <h2 id="detail-ttl" tabindex="-1">${esc(u.nome)}</h2>
-      ${pair ? `<p class="d-place">L'Istat dà un solo valore per ${esc(u.regioni.map((r) => r.split("/")[0]).join(" e "))}</p>` : ""}
-      <p class="d-big">${f1(v)}<small>abitazioni abusive costruite nel ${state.year} ogni 100 autorizzate dai Comuni. In Italia: ${f1(IT[i])}</small></p>
-      <div class="spark-key"><span><i></i>${esc(u.nome)}</span><span><i class="it"></i>Italia</span></div>
+      <p class="d-kicker">${tr("Regione · stima Istat", "Region · Istat estimate")}</p>
+      <h2 id="detail-ttl" tabindex="-1">${esc(regN(u.nome))}</h2>
+      ${pair ? `<p class="d-place">${tr("L'Istat dà un solo valore per", "Istat gives a single value for")} ${esc(regN(u.regioni.map((r) => r.split("/")[0]).join(" e ")))}</p>` : ""}
+      <p class="d-big">${f1(v)}<small>${tr(`abitazioni abusive costruite nel ${state.year} ogni 100 autorizzate dai Comuni. In Italia: ${f1(IT[i])}`, `illegal homes built in ${state.year} for every 100 authorised by the comuni. In Italy: ${f1(IT[i])}`)}</small></p>
+      <div class="spark-key"><span><i></i>${esc(regN(u.nome))}</span><span><i class="it"></i>${tr("Italia", "Italy")}</span></div>
       <div class="spark" id="spark"></div>
-      <p class="d-note" id="spark-read">Passa sulla linea per leggere un anno; un clic lo porta sulla carta.</p>
-      <p class="d-note">Fonte: Istat, Rapporto Bes 2024 (stima Cresme), indicatore 09PAE003. Il ${LASTY} è provvisorio. <button type="button" class="linklike" data-open-fonti>Come leggere l'indice</button></p>`);
+      <p class="d-note" id="spark-read">${tr("Passa sulla linea per leggere un anno; un clic lo porta sulla carta.", "Move along the line to read a year; a click puts it on the map.")}</p>
+      <p class="d-note">${tr(`Fonte: Istat, Rapporto Bes 2024 (stima Cresme), indicatore 09PAE003. Il ${LASTY} è provvisorio.`, `Source: Istat, Bes Report 2024 (Cresme estimate), indicator 09PAE003. The ${LASTY} figure is provisional.`)} <button type="button" class="linklike" data-open-fonti>${tr("Come leggere l'indice", "How to read the index")}</button></p>`);
     drawSpark(u);
   }
   function drawSpark(u) {
@@ -610,8 +655,8 @@
     const last = YEARS.length - 1;
     const ly = [y(u.valori[last]), y(IT[last])];
     if (Math.abs(ly[0] - ly[1]) < 13) { const mid = (ly[0] + ly[1]) / 2, s = ly[0] < ly[1] ? -1 : 1; ly[0] = mid + s * 6.5; ly[1] = mid - s * 6.5; }
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(u.nome)}: da ${f1(u.valori[0])} nel ${FIRSTY} a ${f1(u.valori[last])} nel ${LASTY}; Italia da ${f1(IT[0])} a ${f1(IT[last])}">
-      ${ticks.map((t) => `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end">${f1(t).replace(",0", "")}</text>`).join("")}
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(regN(u.nome))}: ${tr(`da ${f1(u.valori[0])} nel ${FIRSTY} a ${f1(u.valori[last])} nel ${LASTY}; Italia da ${f1(IT[0])} a ${f1(IT[last])}`, `from ${f1(u.valori[0])} in ${FIRSTY} to ${f1(u.valori[last])} in ${LASTY}; Italy from ${f1(IT[0])} to ${f1(IT[last])}`)}">
+      ${ticks.map((t) => `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end">${fT(t)}</text>`).join("")}
       <text class="ax" x="${x(0)}" y="${H - 5}">${FIRSTY}</text><text class="ax" x="${x(last)}" y="${H - 5}" text-anchor="end">${LASTY}</text>
       <line class="yr" id="sp-yr" x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${H - m.b}"/>
       <path class="l-it" d="${line(IT)}"/><path class="l-u" d="${line(u.valori)}"/>
@@ -624,7 +669,7 @@
       el.querySelector("#sp-yr").setAttribute("x1", x(k)); el.querySelector("#sp-yr").setAttribute("x2", x(k));
       el.querySelector("#sp-du").setAttribute("cx", x(k)); el.querySelector("#sp-du").setAttribute("cy", u.valori[k] == null ? -99 : y(u.valori[k]));
       el.querySelector("#sp-dit").setAttribute("cx", x(k)); el.querySelector("#sp-dit").setAttribute("cy", y(IT[k]));
-      $("spark-read").innerHTML = `<b>${YEARS[k]}</b>: ${esc(u.nome)} ${f1(u.valori[k])}, Italia ${f1(IT[k])}`;
+      $("spark-read").innerHTML = `<b>${YEARS[k]}</b>: ${esc(regN(u.nome))} ${f1(u.valori[k])}, ${tr("Italia", "Italy")} ${f1(IT[k])}`;
     };
     hit.addEventListener("pointermove", (ev) => show(at(ev)));
     hit.addEventListener("pointerleave", () => show(YEARS.indexOf(state.year)));
@@ -636,55 +681,59 @@
     if (!f) return;
     const p = f.properties, rows = BYCOM[code] || [], cp = CAPOBY[code];
     openDetail({ type: "comuni", id: code }, `
-      <p class="d-kicker">Comune · fondo per le demolizioni</p>
+      <p class="d-kicker">${tr("Comune · fondo per le demolizioni", "Comune · demolition fund")}</p>
       <h2 id="detail-ttl" tabindex="-1">${esc(p.comune)}</h2>
-      <p class="d-place">${esc(p.sigla)}, ${esc(p.regione)}</p>
-      <p class="d-big">${fEur(p.euro)}<small>assegnati dal ministero delle Infrastrutture per demolire opere abusive, con i decreti dal ${FONDO_ANNI[0]} al ${FONDO_ANNI[FONDO_ANNI.length - 1]}. Sono contributi, non demolizioni eseguite.</small></p>
+      <p class="d-place">${esc(p.sigla)}, ${esc(regN(p.regione))}</p>
+      <p class="d-big">${fEur(p.euro)}<small>${tr(`assegnati dal ministero delle Infrastrutture per demolire opere abusive, con i decreti dal ${FONDO_ANNI[0]} al ${FONDO_ANNI[FONDO_ANNI.length - 1]}. Sono contributi, non demolizioni eseguite.`,
+        `assigned by the Ministry of Infrastructure to demolish illegal buildings, in its decrees from ${FONDO_ANNI[0]} to ${FONDO_ANNI[FONDO_ANNI.length - 1]}. These are contributions, not demolitions carried out.`)}</small></p>
       <dl class="d-rows">
-        <dt>Interventi finanziati</dt><dd>${p.interventi}</dd>
-        <dt>Volume da demolire</dt><dd>${fInt(p.mc)} m³</dd>
-        ${p.euro_riserva > 0 ? `<dt>Assegnati con riserva</dt><dd>${fEur(p.euro_riserva)}</dd>` : ""}
-        ${cp ? `<dt>Ordinanze di demolizione eseguite, 2004–2022 (Legambiente)</dt><dd><button type="button" class="linklike" data-com-go="ordinanze">${fInt(cp.eseguite)} su ${fInt(cp.emesse)}</button></dd>` : ""}
+        <dt>${tr("Interventi finanziati", "Projects funded")}</dt><dd>${p.interventi}</dd>
+        <dt>${tr("Volume da demolire", "Volume to demolish")}</dt><dd>${fInt(p.mc)} m³</dd>
+        ${p.euro_riserva > 0 ? `<dt>${tr("Assegnati con riserva", "Assigned conditionally")}</dt><dd>${fEur(p.euro_riserva)}</dd>` : ""}
+        ${cp ? `<dt>${tr("Ordinanze di demolizione eseguite, 2004–2022 (Legambiente)", "Demolition orders carried out, 2004–2022 (Legambiente)")}</dt><dd><button type="button" class="linklike" data-com-go="ordinanze">${fInt(cp.eseguite)} ${tr("su", "of")} ${fInt(cp.emesse)}</button></dd>` : ""}
       </dl>
-      <h3 class="d-h">Gli interventi, decreto per decreto</h3>
-      <table class="d-table"><thead><tr><th scope="col">Decreto</th><th scope="col">m³</th><th scope="col">Euro</th></tr></thead><tbody>
-      ${rows.map((r) => `<tr${r.con_riserva ? ' class="ris"' : ""}><td><a href="${esc(r.fonte)}">${esc(r.decreto)}</a>${r.elenco !== "unico" ? `, elenco ${esc(r.elenco.split(" ")[0])}` : ""}${r.con_riserva ? " (con riserva)" : ""}</td><td>${fInt(+r.volumetria_mc)}</td><td>${fInt(+r.contributo_euro)}</td></tr>`).join("")}
+      <h3 class="d-h">${tr("Gli interventi, decreto per decreto", "The projects, decree by decree")}</h3>
+      <table class="d-table"><thead><tr><th scope="col">${tr("Decreto", "Decree")}</th><th scope="col">m³</th><th scope="col">${tr("Euro", "Euros")}</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr${r.con_riserva ? ' class="ris"' : ""}><td><a href="${esc(r.fonte)}">${esc(r.decreto)}</a>${r.elenco !== "unico" ? `, ${tr("elenco", "list")} ${esc(r.elenco.split(" ")[0])}` : ""}${r.con_riserva ? tr(" (con riserva)", " (conditional)") : ""}</td><td>${fInt(+r.volumetria_mc)}</td><td>${fInt(+r.contributo_euro)}</td></tr>`).join("")}
       </tbody></table>
-      ${p.euro_riserva > 0 ? `<p class="d-note">«Con riserva»: l'elenco B del decreto 537/2021 assegna i contributi in attesa di verifiche.</p>` : ""}
-      <p class="d-note">Fonte: decreti del ministero delle Infrastrutture e dei trasporti, allegati con gli elenchi dei Comuni. <button type="button" class="linklike" data-open-fonti>Fonti</button></p>`);
+      ${p.euro_riserva > 0 ? `<p class="d-note">${tr("«Con riserva»: l'elenco B del decreto 537/2021 assegna i contributi in attesa di verifiche.", "“Conditionally”: list B of decree 537/2021 assigns the contributions pending checks.")}</p>` : ""}
+      <p class="d-note">${tr("Fonte: decreti del ministero delle Infrastrutture e dei trasporti, allegati con gli elenchi dei Comuni.", "Source: decrees of the Ministry of Infrastructure and Transport, with the lists of comuni attached.")} <button type="button" class="linklike" data-open-fonti>${tr("Fonti", "Sources")}</button></p>`);
   }
 
   // a capital's card: the orders issued and carried out, what became of the others where the report counts it, its own words
-  const ordRow = (n, v) => (n == null ? "casella vuota" : `${fInt(n)} · ${f1(v)}%`);
-  const TEMA = { eseguite: "sulle ordinanze eseguite", provincia: "sulle ordinanze eseguite nella provincia", trascritti: "sugli immobili trascritti", prefetto: "sulle pratiche al prefetto" };
+  const ordRow = (n, v) => (n == null ? tr("casella vuota", "blank in the table") : `${fInt(n)} · ${f1(v)}%`);
+  const TEMA = EN ? { eseguite: "on the orders carried out", provincia: "on the orders carried out in the province", trascritti: "on the properties acquired", prefetto: "on the files sent to the prefect" }
+    : { eseguite: "sulle ordinanze eseguite", provincia: "sulle ordinanze eseguite nella provincia", trascritti: "sugli immobili trascritti", prefetto: "sulle pratiche al prefetto" };
   function showCapo(code) {
     const c = CAPOBY[code];
     if (!c) return;
     const fp = FUNDBY[code];
-    const big = c.eseguite === 0 ? `<p class="d-big">0<small>ordinanze di demolizione eseguite delle ${fInt(c.emesse)} emesse dal Comune dal 2004 al 2022.</small></p>`
-      : `<p class="d-big">${f1(c.pct)}%<small>delle ordinanze di demolizione emesse dal Comune dal 2004 al 2022 è stato eseguito: ${fInt(c.eseguite)} su ${fInt(c.emesse)}.</small></p>`;
+    const big = c.eseguite === 0 ? `<p class="d-big">0<small>${tr(`ordinanze di demolizione eseguite delle ${fInt(c.emesse)} emesse dal Comune dal 2004 al 2022.`, `demolition orders carried out of the ${fInt(c.emesse)} the comune issued from 2004 to 2022.`)}</small></p>`
+      : `<p class="d-big">${f1(c.pct)}%<small>${tr(`delle ordinanze di demolizione emesse dal Comune dal 2004 al 2022 è stato eseguito: ${fInt(c.eseguite)} su ${fInt(c.emesse)}.`, `of the demolition orders the comune issued from 2004 to 2022 were carried out: ${fInt(c.eseguite)} of ${fInt(c.emesse)}.`)}</small></p>`;
     openDetail({ type: "capo", id: code }, `
-      <p class="d-kicker">Comune capoluogo · indagine Legambiente</p>
+      <p class="d-kicker">${tr("Comune capoluogo · indagine Legambiente", "Provincial capital · Legambiente survey")}</p>
       <h2 id="detail-ttl" tabindex="-1">${esc(c.comune)}</h2>
-      <p class="d-place">${esc(c.sigla)}, ${esc(c.regione)}</p>
+      <p class="d-place">${esc(c.sigla)}, ${esc(regN(c.regione))}</p>
       ${big}
-      <div class="dem-bar" role="img" aria-label="${fInt(c.eseguite)} ordinanze eseguite su ${fInt(c.emesse)} emesse"><i class="ese" style="width:${Math.min(100, (100 * c.eseguite) / c.emesse).toFixed(1)}%"></i><i class="rest"></i></div>
+      <div class="dem-bar" role="img" aria-label="${tr(`${fInt(c.eseguite)} ordinanze eseguite su ${fInt(c.emesse)} emesse`, `${fInt(c.eseguite)} orders carried out of ${fInt(c.emesse)} issued`)}"><i class="ese" style="width:${Math.min(100, (100 * c.eseguite) / c.emesse).toFixed(1)}%"></i><i class="rest"></i></div>
       <dl class="d-rows">
-        <dt>Ordinanze di demolizione emesse</dt><dd>${fInt(c.emesse)}</dd>
-        <dt>Ordinanze eseguite</dt><dd>${ordRow(c.eseguite, c.pct)}</dd>
-        <dt>Immobili trascritti al patrimonio del Comune</dt><dd>${ordRow(c.trascritti, c.pct_tr)}</dd>
-        <dt>Pratiche trasmesse al prefetto, 2020–2022</dt><dd>${ordRow(c.pratiche, c.pct_pr)}</dd>
-        <dt>Abitanti, come nel rapporto</dt><dd>${fInt(c.popolazione)}${c.nota ? "*" : ""}</dd>
-        ${fp ? `<dt>Fondo del ministero per demolire</dt><dd><button type="button" class="linklike" data-com-go="fondo">${fEur(fp.euro)}</button></dd>` : ""}
+        <dt>${tr("Ordinanze di demolizione emesse", "Demolition orders issued")}</dt><dd>${fInt(c.emesse)}</dd>
+        <dt>${tr("Ordinanze eseguite", "Orders carried out")}</dt><dd>${ordRow(c.eseguite, c.pct)}</dd>
+        <dt>${tr("Immobili trascritti al patrimonio del Comune", "Properties acquired by the comune")}</dt><dd>${ordRow(c.trascritti, c.pct_tr)}</dd>
+        <dt>${tr("Pratiche trasmesse al prefetto, 2020–2022", "Files sent to the prefect, 2020–2022")}</dt><dd>${ordRow(c.pratiche, c.pct_pr)}</dd>
+        <dt>${tr("Abitanti, come nel rapporto", "Residents, as in the report")}</dt><dd>${fInt(c.popolazione)}${c.nota ? "*" : ""}</dd>
+        ${fp ? `<dt>${tr("Fondo del ministero per demolire", "Ministry fund for demolitions")}</dt><dd><button type="button" class="linklike" data-com-go="fondo">${fEur(fp.euro)}</button></dd>` : ""}
       </dl>
-      <p class="d-note">Trascritti e pratiche sono in percentuale delle ordinanze emesse, come li calcola il rapporto. Quante delle ordinanze non eseguite siano ancora aperte il rapporto non lo dice.</p>
+      <p class="d-note">${tr("Trascritti e pratiche sono in percentuale delle ordinanze emesse, come li calcola il rapporto. Quante delle ordinanze non eseguite siano ancora aperte il rapporto non lo dice.",
+        "Properties acquired and files sent are percentages of the orders issued, as the report calculates them. How many of the orders not carried out are still open, the report does not say.")}</p>
       ${c.nota ? `<p class="d-note">* ${esc(c.nota)}.</p>` : ""}
-      <h3 class="d-h">Cosa scrive il rapporto</h3>
+      <h3 class="d-h">${tr("Cosa scrive il rapporto", "What the report says")}</h3>
       ${c.citazioni.length ? c.citazioni.map((q) => `
-        <blockquote class="d-quote">«${esc(q.testo)}»</blockquote>
+        ${quote(q.testo, q.en)}
         <p class="d-from">Abbatti l'abuso 2023, p. ${q.pagina} · ${TEMA[q.tema]}</p>`).join("")
-        : `<p class="d-note">Il testo del rapporto non nomina ${esc(c.comune)}: le sue cifre sono solo nelle tabelle.</p>`}
-      <p class="d-note">Fonte: Legambiente, Abbatti l'abuso 2023 (pagine ${esc(c.pagine.replace(/, (\d+)$/, " e $1"))}), su dati forniti dal Comune. Monitoraggio civico, non un censimento: sono i numeri che il Comune ha dato a Legambiente. Il cerchio sta nel Comune, non in un luogo preciso. <button type="button" class="linklike" data-open-fonti>Fonti</button></p>`);
+        : `<p class="d-note">${tr(`Il testo del rapporto non nomina ${esc(c.comune)}: le sue cifre sono solo nelle tabelle.`, `The text of the report does not name ${esc(c.comune)}: its figures are only in the tables.`)}</p>`}
+      <p class="d-note">${tr(`Fonte: Legambiente, Abbatti l'abuso 2023 (pagine ${esc(c.pagine.replace(/, (\d+)$/, " e $1"))}), su dati forniti dal Comune. Monitoraggio civico, non un censimento: sono i numeri che il Comune ha dato a Legambiente. Il cerchio sta nel Comune, non in un luogo preciso.`,
+        `Source: Legambiente, Abbatti l'abuso 2023 (pages ${esc(c.pagine.replace(/, (\d+)$/, " and $1"))}), from data supplied by the comune. Civic monitoring, not a census: these are the figures the comune gave Legambiente. The circle marks the comune, not a precise place.`)} <button type="button" class="linklike" data-open-fonti>${tr("Fonti", "Sources")}</button></p>`);
   }
   body.addEventListener("click", (e) => { const b = e.target.closest("[data-com-go]"); if (b) setCom(b.dataset.comGo); });
 
@@ -707,8 +756,9 @@
   // Enter opens the first case left, Esc empties the box. The map is left as it is
   const fold = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   // province code → "provincia:regione", from the Istat names in data/mappa_province.geojson, so that "Roma" also finds Ardea (RM)
-  const PROV = Object.fromEntries("AG:Agrigento:Sicilia|AL:Alessandria:Piemonte|AN:Ancona:Marche|AO:Valle d'Aosta/Vallée d'Aoste:Valle d'Aosta/Vallée d'Aoste|AP:Ascoli Piceno:Marche|AQ:L'Aquila:Abruzzo|AR:Arezzo:Toscana|AT:Asti:Piemonte|AV:Avellino:Campania|BA:Bari:Puglia|BG:Bergamo:Lombardia|BI:Biella:Piemonte|BL:Belluno:Veneto|BN:Benevento:Campania|BO:Bologna:Emilia-Romagna|BR:Brindisi:Puglia|BS:Brescia:Lombardia|BT:Barletta-Andria-Trani:Puglia|BZ:Bolzano/Bozen:Trentino-Alto Adige/Südtirol|CA:Cagliari:Sardegna|CB:Campobasso:Molise|CE:Caserta:Campania|CH:Chieti:Abruzzo|CI:Sulcis Iglesiente:Sardegna|CL:Caltanissetta:Sicilia|CN:Cuneo:Piemonte|CO:Como:Lombardia|CR:Cremona:Lombardia|CS:Cosenza:Calabria|CT:Catania:Sicilia|CZ:Catanzaro:Calabria|EN:Enna:Sicilia|FC:Forlì-Cesena:Emilia-Romagna|FE:Ferrara:Emilia-Romagna|FG:Foggia:Puglia|FI:Firenze:Toscana|FM:Fermo:Marche|FR:Frosinone:Lazio|GE:Genova:Liguria|GO:Gorizia:Friuli-Venezia Giulia|GR:Grosseto:Toscana|IM:Imperia:Liguria|IS:Isernia:Molise|KR:Crotone:Calabria|LC:Lecco:Lombardia|LE:Lecce:Puglia|LI:Livorno:Toscana|LO:Lodi:Lombardia|LT:Latina:Lazio|LU:Lucca:Toscana|MB:Monza e della Brianza:Lombardia|MC:Macerata:Marche|ME:Messina:Sicilia|MI:Milano:Lombardia|MN:Mantova:Lombardia|MO:Modena:Emilia-Romagna|MS:Massa-Carrara:Toscana|MT:Matera:Basilicata|NA:Napoli:Campania|NO:Novara:Piemonte|NU:Nuoro:Sardegna|OG:Ogliastra:Sardegna|OR:Oristano:Sardegna|OT:Gallura Nord-Est Sardegna:Sardegna|PA:Palermo:Sicilia|PC:Piacenza:Emilia-Romagna|PD:Padova:Veneto|PE:Pescara:Abruzzo|PG:Perugia:Umbria|PI:Pisa:Toscana|PN:Pordenone:Friuli-Venezia Giulia|PO:Prato:Toscana|PR:Parma:Emilia-Romagna|PT:Pistoia:Toscana|PU:Pesaro e Urbino:Marche|PV:Pavia:Lombardia|PZ:Potenza:Basilicata|RA:Ravenna:Emilia-Romagna|RC:Reggio Calabria:Calabria|RE:Reggio nell'Emilia:Emilia-Romagna|RG:Ragusa:Sicilia|RI:Rieti:Lazio|RM:Roma:Lazio|RN:Rimini:Emilia-Romagna|RO:Rovigo:Veneto|SA:Salerno:Campania|SI:Siena:Toscana|SO:Sondrio:Lombardia|SP:La Spezia:Liguria|SR:Siracusa:Sicilia|SS:Sassari:Sardegna|SV:Savona:Liguria|TA:Taranto:Puglia|TE:Teramo:Abruzzo|TN:Trento:Trentino-Alto Adige/Südtirol|TO:Torino:Piemonte|TP:Trapani:Sicilia|TR:Terni:Umbria|TS:Trieste:Friuli-Venezia Giulia|TV:Treviso:Veneto|UD:Udine:Friuli-Venezia Giulia|VA:Varese:Lombardia|VB:Verbano-Cusio-Ossola:Piemonte|VC:Vercelli:Piemonte|VE:Venezia:Veneto|VI:Vicenza:Veneto|VR:Verona:Veneto|VS:Medio Campidano:Sardegna|VT:Viterbo:Lazio|VV:Vibo Valentia:Calabria".split("|").map((r) => { const [s, ...n] = r.split(":"); return [s, n.join(" ")]; }));
-  const HAY = Object.fromEntries(CASI.map((c) => [c.id, fold([c.nome, c.comune, c.provincia, PROV[c.provincia] || "", c.etichetta, E.stati[c.stato] || "", ...c.zone.map((z) => z.nome)].join(" "))]));
+  const PROV = Object.fromEntries("AG:Agrigento:Sicilia|AL:Alessandria:Piemonte|AN:Ancona:Marche|AO:Valle d'Aosta/Vallée d'Aoste:Valle d'Aosta/Vallée d'Aoste|AP:Ascoli Piceno:Marche|AQ:L'Aquila:Abruzzo|AR:Arezzo:Toscana|AT:Asti:Piemonte|AV:Avellino:Campania|BA:Bari:Puglia|BG:Bergamo:Lombardia|BI:Biella:Piemonte|BL:Belluno:Veneto|BN:Benevento:Campania|BO:Bologna:Emilia-Romagna|BR:Brindisi:Puglia|BS:Brescia:Lombardia|BT:Barletta-Andria-Trani:Puglia|BZ:Bolzano/Bozen:Trentino-Alto Adige/Südtirol|CA:Cagliari:Sardegna|CB:Campobasso:Molise|CE:Caserta:Campania|CH:Chieti:Abruzzo|CI:Sulcis Iglesiente:Sardegna|CL:Caltanissetta:Sicilia|CN:Cuneo:Piemonte|CO:Como:Lombardia|CR:Cremona:Lombardia|CS:Cosenza:Calabria|CT:Catania:Sicilia|CZ:Catanzaro:Calabria|EN:Enna:Sicilia|FC:Forlì-Cesena:Emilia-Romagna|FE:Ferrara:Emilia-Romagna|FG:Foggia:Puglia|FI:Firenze:Toscana|FM:Fermo:Marche|FR:Frosinone:Lazio|GE:Genova:Liguria|GO:Gorizia:Friuli-Venezia Giulia|GR:Grosseto:Toscana|IM:Imperia:Liguria|IS:Isernia:Molise|KR:Crotone:Calabria|LC:Lecco:Lombardia|LE:Lecce:Puglia|LI:Livorno:Toscana|LO:Lodi:Lombardia|LT:Latina:Lazio|LU:Lucca:Toscana|MB:Monza e della Brianza:Lombardia|MC:Macerata:Marche|ME:Messina:Sicilia|MI:Milano:Lombardia|MN:Mantova:Lombardia|MO:Modena:Emilia-Romagna|MS:Massa-Carrara:Toscana|MT:Matera:Basilicata|NA:Napoli:Campania|NO:Novara:Piemonte|NU:Nuoro:Sardegna|OG:Ogliastra:Sardegna|OR:Oristano:Sardegna|OT:Gallura Nord-Est Sardegna:Sardegna|PA:Palermo:Sicilia|PC:Piacenza:Emilia-Romagna|PD:Padova:Veneto|PE:Pescara:Abruzzo|PG:Perugia:Umbria|PI:Pisa:Toscana|PN:Pordenone:Friuli-Venezia Giulia|PO:Prato:Toscana|PR:Parma:Emilia-Romagna|PT:Pistoia:Toscana|PU:Pesaro e Urbino:Marche|PV:Pavia:Lombardia|PZ:Potenza:Basilicata|RA:Ravenna:Emilia-Romagna|RC:Reggio Calabria:Calabria|RE:Reggio nell'Emilia:Emilia-Romagna|RG:Ragusa:Sicilia|RI:Rieti:Lazio|RM:Roma:Lazio|RN:Rimini:Emilia-Romagna|RO:Rovigo:Veneto|SA:Salerno:Campania|SI:Siena:Toscana|SO:Sondrio:Lombardia|SP:La Spezia:Liguria|SR:Siracusa:Sicilia|SS:Sassari:Sardegna|SV:Savona:Liguria|TA:Taranto:Puglia|TE:Teramo:Abruzzo|TN:Trento:Trentino-Alto Adige/Südtirol|TO:Torino:Piemonte|TP:Trapani:Sicilia|TR:Terni:Umbria|TS:Trieste:Friuli-Venezia Giulia|TV:Treviso:Veneto|UD:Udine:Friuli-Venezia Giulia|VA:Varese:Lombardia|VB:Verbano-Cusio-Ossola:Piemonte|VC:Vercelli:Piemonte|VE:Venezia:Veneto|VI:Vicenza:Veneto|VR:Verona:Veneto|VS:Medio Campidano:Sardegna|VT:Viterbo:Lazio|VV:Vibo Valentia:Calabria".split("|").map((r) => { const [s, ...n] = r.split(":"); return [s, n]; }));
+  // on the English page the Italian names are found too, and the regions by their English names
+  const HAY = Object.fromEntries(CASI.map((c) => { const pr = PROV[c.provincia] || []; return [c.id, fold([c.nome, c.comune, c.provincia, ...pr, ...(EN ? [regN(pr[1] || ""), c.it.nome, ...c.it.zone] : []), c.etichetta, E.stati[c.stato] || "", ...c.zone.map((z) => z.nome)].join(" "))]; }));
   const q = $("eco-q");
   function filterEco() {
     const ws = fold(q.value).split(/\s+/).filter(Boolean);
@@ -718,7 +768,7 @@
       li.hidden = !ok; n += ok;
     }
     $("eco-n").hidden = !ws.length;
-    $("eco-n").textContent = !ws.length ? "" : n ? `${n} su ${CASI.length}` : "Nessun ecomostro corrisponde alla ricerca";
+    $("eco-n").textContent = !ws.length ? "" : n ? `${n} ${tr("su", "of")} ${CASI.length}` : tr("Nessun ecomostro corrisponde alla ricerca", "No eyesore matches the search");
   }
   // on a phone the list is in the folded part of the panel: typing opens it, so the matches show under the box
   q.addEventListener("input", () => { filterEco(); if (q.value && phone.matches && !$("panel").classList.contains("open")) foldPanel(false); });
@@ -737,6 +787,7 @@
     el.addEventListener("click", (e) => { e.stopPropagation(); showEco(c.id, true); });
     el.addEventListener("mouseenter", () => { tt.remove(); });
     MK[c.id] = { el, c, m: new maplibregl.Marker({ element: el }).setLngLat([c.lon, c.lat]).addTo(map), tags: [] };
+    el.setAttribute("aria-label", `${c.nome}, ${c.comune}: ${c.etichetta}`);   // MapLibre's Marker writes "Map marker" over it
     // close in, the sign leaves the centre: a tag on the top of each circle names it
     c.zone.forEach((z, zi) => {
       if (z.comune) return;   // no circle, no tag: the sign itself stays in view
@@ -746,6 +797,7 @@
       t.setAttribute("aria-label", `${c.nome}, ${z.nome}`);
       t.addEventListener("click", (e) => { e.stopPropagation(); showEco(c.id, true, zi); });
       MK[c.id].tags.push(new maplibregl.Marker({ element: t, anchor: "bottom", offset: [0, -2] }).setLngLat(northOf(z)).addTo(map));
+      t.setAttribute("aria-label", `${c.nome}, ${z.nome}`);
     });
   }
   const zoomMarks = () => {
@@ -763,7 +815,8 @@
   }
   if (DOCF.length) {
     const ys = DOCF.map((q) => +q.data.slice(0, 4)), inEco = DOCF.filter((q) => q.ecomostro).length;
-    $("dem-what").innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dem-ring" cx="8" cy="8" r="6"/></svg>${DOCF.length} demolizioni di edifici abusivi, eseguite o avviate, dal ${Math.min(...ys)} al ${Math.max(...ys)}, raccontate dal ministero dell'Interno e dalle prefetture${inEco ? `; ${inEco} sono negli ecomostri e stanno nelle loro schede` : ""}. Sono i casi documentati, non tutte le demolizioni. <button type="button" data-open-fonti>Fonti</button>`;
+    $("dem-what").innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dem-ring" cx="8" cy="8" r="6"/></svg>${tr(`${DOCF.length} demolizioni di edifici abusivi, eseguite o avviate, dal ${Math.min(...ys)} al ${Math.max(...ys)}, raccontate dal ministero dell'Interno e dalle prefetture${inEco ? `; ${inEco} sono negli ecomostri e stanno nelle loro schede` : ""}. Sono i casi documentati, non tutte le demolizioni.`,
+      `${DOCF.length} demolitions of illegal buildings, carried out or begun, from ${Math.min(...ys)} to ${Math.max(...ys)}, reported by the Ministry of the Interior and the prefectures${inEco ? `; ${inEco} are in the eyesores and listed in their cards` : ""}. These are the documented cases, not all demolitions.`)} <button type="button" data-open-fonti>${tr("Fonti", "Sources")}</button>`;
   }
   $("dem-on").addEventListener("change", (e) => {
     state.dem = e.target.checked;
@@ -775,31 +828,32 @@
     const ps = ids.map((id) => DOCBY[id]), p = ps[0];
     const many = ps.length > 1;
     const where = ps.every((q) => q.precisione === "localita")
-      ? `Il punto è «${esc(p.luogo)}» in OpenStreetMap, trovato cercando la località nominata dalla fonte: segna il luogo, non l'edificio.`
-      : "La fonte non nomina una località che OpenStreetMap ritrovi nel Comune: il punto è il Comune, non il luogo della demolizione.";
+      ? tr(`Il punto è «${esc(p.luogo)}» in OpenStreetMap, trovato cercando la località nominata dalla fonte: segna il luogo, non l'edificio.`, `The point is “${esc(p.luogo)}” in OpenStreetMap, found by searching for the place the source names: it marks the place, not the building.`)
+      : tr("La fonte non nomina una località che OpenStreetMap ritrovi nel Comune: il punto è il Comune, non il luogo della demolizione.", "The source names no place that OpenStreetMap can find in the comune: the point is the comune, not where the demolition happened.");
     openDetail({ type: "dem", id: ids.join(" ") }, `
-      <p class="d-kicker">${many ? `${ps.length} demolizioni documentate` : "Demolizione documentata"}</p>
+      <p class="d-kicker">${many ? `${ps.length} ${tr("demolizioni documentate", "documented demolitions")}` : tr("Demolizione documentata", "Documented demolition")}</p>
       <h2 id="detail-ttl" tabindex="-1">${esc(p.comune)}</h2>
-      <p class="d-place">${esc(p.provincia)}, ${esc(p.regione)}</p>
+      <p class="d-place">${esc(p.provincia)}, ${esc(regN(p.regione))}</p>
       ${ps.map((q) => `<div class="dem-ep">
-        <p class="d-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dem-ring" cx="8" cy="8" r="6"/></svg>${esc(demWhen(q))}${q.stato === "avviata" ? " · lavori avviati" : ""}</p>
-        <p class="d-text">${esc(q.tipo)}${q.edifici ? ` · ${q.edifici} ${q.edifici === 1 ? "edificio" : "edifici"}` : ""}${q.localita ? ` · ${esc(q.localita)}` : ""}</p>
-        <blockquote class="d-quote">«${esc(q.citazione)}»</blockquote>
-        <p class="d-from"><a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.fonte)}</a>${q.altre.map((u, i) => ` · <a href="${esc(u)}" target="_blank" rel="noopener">altra fonte${q.altre.length > 1 ? ` ${i + 1}` : ""}</a>`).join("")}</p>
+        <p class="d-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dem-ring" cx="8" cy="8" r="6"/></svg>${esc(demWhen(q))}${q.stato === "avviata" ? tr(" · lavori avviati", " · work begun") : ""}</p>
+        <p class="d-text">${esc(q.tipo)}${q.edifici ? ` · ${bld(q.edifici)}` : ""}${q.localita ? ` · ${esc(q.localita)}` : ""}</p>
+        ${quote(q.citazione, q.citazione_en)}
+        <p class="d-from"><a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.fonte)}</a>${q.altre.map((u, i) => ` · <a href="${esc(u)}" target="_blank" rel="noopener">${tr("altra fonte", "other source")}${q.altre.length > 1 ? ` ${i + 1}` : ""}</a>`).join("")}</p>
       </div>`).join("")}
       <p class="d-note">${where}</p>
-      <p class="d-note">Dai comunicati del ministero dell'Interno e delle prefetture: sono le demolizioni documentate, non tutte quelle eseguite. <button type="button" class="linklike" data-open-fonti>Fonti</button></p>`);
+      <p class="d-note">${tr("Dai comunicati del ministero dell'Interno e delle prefetture: sono le demolizioni documentate, non tutte quelle eseguite.", "From the press releases of the Ministry of the Interior and the prefectures: these are the documented demolitions, not all those carried out.")} <button type="button" class="linklike" data-open-fonti>${tr("Fonti", "Sources")}</button></p>`);
     if (at) {
       const z = ps.every((q) => q.precisione === "localita") ? 15 : 12;
       if (map.getZoom() < z - 0.5) map.flyTo({ center: at, zoom: z, padding: pad(), duration: reduce.matches ? 0 : 1800, essential: true });
     }
     $("detail-ttl").focus({ preventScroll: true });
   }
+  const bld = (n) => `${n} ${n === 1 ? tr("edificio", "building") : tr("edifici", "buildings")}`;
   function demList(c) {
     const ps = DOCF.filter((q) => q.ecomostro === c.id);
     if (!ps.length) return "";
-    return `<h3 class="d-h">Demolizioni documentate</h3>
-      <ul class="d-dem">${ps.map((q) => `<li><b>${esc(demWhen(q))}</b>${q.stato === "avviata" ? " · lavori avviati" : ""} · ${esc(q.tipo)}${q.edifici ? `, ${q.edifici} ${q.edifici === 1 ? "edificio" : "edifici"}` : ""}. <a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.fonte)}</a></li>`).join("")}</ul>`;
+    return `<h3 class="d-h">${tr("Demolizioni documentate", "Documented demolitions")}</h3>
+      <ul class="d-dem">${ps.map((q) => `<li><b>${esc(demWhen(q))}</b>${q.stato === "avviata" ? tr(" · lavori avviati", " · work begun") : ""} · ${esc(q.tipo)}${q.edifici ? `, ${bld(q.edifici)}` : ""}. <a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.fonte)}</a></li>`).join("")}</ul>`;
   }
   function flyToCase(c, zi) {
     const p = pad();
@@ -816,16 +870,17 @@
     if (!c) return;
     if (!onEco()) setLayer("ecomostri");
     openDetail({ type: "eco", id, zi }, `
-      <p class="d-kicker">Ecomostro</p>
+      <p class="d-kicker">${tr("Ecomostro", "Eyesore")}</p>
       <h2 id="detail-ttl" tabindex="-1">${esc(c.nome)}</h2>
       <p class="d-place">${esc(c.comune)} (${esc(c.provincia)})</p>
       <p class="d-badge">${shape(c.stato)}${esc(c.etichetta)}</p>
       <p class="d-text">${esc(c.testo)}</p>
-      ${c.satellite ? `<button type="button" class="d-btn" id="eco-sat">${state.sat ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Torna alla mappa` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg>Guarda dal satellite`}</button>` : ""}
-      <p class="d-note">${esc(c.dove)}${c.satellite ? " Le immagini satellitari non sono datate: dove si è demolito, la foto può mostrare il lotto vuoto oppure com'era prima." : ""}</p>
+      ${c.satellite ? `<button type="button" class="d-btn" id="eco-sat">${state.sat ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>${tr("Torna alla mappa", "Back to the map")}` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg>${tr("Guarda dal satellite", "View from satellite")}`}</button>` : ""}
+      <p class="d-note">${esc(c.dove)}${c.satellite ? tr(" Le immagini satellitari non sono datate: dove si è demolito, la foto può mostrare il lotto vuoto oppure com'era prima.", " The satellite images are undated: where a building was demolished, the photo may show the empty plot or what stood there before.") : ""}</p>
+      ${EN && c.it && (c.it.testo + c.it.dove).includes("«") ? `<p class="d-note">The passages in quotation marks are our translations; the original Italian is on the <a href="../" hreflang="it">Italian page</a>.</p>` : ""}
       ${demList(c)}
-      <h3 class="d-h">Fonti</h3>
-      <ol class="d-src">${c.fonti.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titolo)}</a></li>`).join("")}</ol>`);
+      <h3 class="d-h">${tr("Fonti", "Sources")}</h3>
+      <ol class="d-src"${EN ? ' lang="it"' : ""}>${c.fonti.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titolo)}</a></li>`).join("")}</ol>`);
     if (c.satellite) $("eco-sat").addEventListener("click", () => { const on = !state.sat; setSat(on); if (on) flySat(c); });
     if (fly) { flyToCase(c, zi); $("detail-ttl").focus({ preventScroll: true }); }
   }
@@ -834,32 +889,37 @@
   function renderLegend() {
     const L = state.layer;
     const steps = (vars, breaks, unit) => `<div class="lg-steps">${vars.map((v) => `<i style="background:var(${v})"></i>`).join("")}</div>
-      <div class="lg-ticks">${breaks.map((b, i) => `<span style="left:${(100 * (i + 1)) / 5}%">${f1(b).replace(",0", "")}${unit}</span>`).join("")}</div>`;
+      <div class="lg-ticks">${breaks.map((b, i) => `<span style="left:${(100 * (i + 1)) / 5}%">${fT(b)}${unit}</span>`).join("")}</div>`;
     $("years").hidden = L !== "regioni";
     $("pm").hidden = L !== "comuni";
     $("eco-box").hidden = $("eco-find").hidden = L !== "ecomostri";
     $("dem-box").hidden = L !== "ecomostri" || !DOCF.length;
     if (L === "regioni") {
-      $("what").innerHTML = `Abitazioni abusive costruite ogni 100 autorizzate, ${state.year}<small>Stima dell'Istat per regione. Le regioni accoppiate hanno un solo valore.</small>`;
+      $("what").innerHTML = tr(`Abitazioni abusive costruite ogni 100 autorizzate, ${state.year}<small>Stima dell'Istat per regione. Le regioni accoppiate hanno un solo valore.</small>`,
+        `Illegal homes built for every 100 authorised, ${state.year}<small>Istat's estimate by region. Paired regions share a single value.</small>`);
       $("legend").innerHTML = steps(R_VARS, REG_BREAKS, "");
-      $("src").innerHTML = `Fonte: Istat, Bes 2024 (stima Cresme). Serie interrotta dopo il ${LASTY}. <button type="button" data-open-fonti>Fonti</button>`;
+      $("src").innerHTML = `${tr(`Fonte: Istat, Bes 2024 (stima Cresme). Serie interrotta dopo il ${LASTY}.`, `Source: Istat, Bes 2024 (Cresme estimate). The series stops after ${LASTY}.`)} <button type="button" data-open-fonti>${tr("Fonti", "Sources")}</button>`;
     } else if (L === "ecomostri") {
       // the search box sits right under the count (#eco-find), the description under the box
-      $("what").innerHTML = `${CASI.length} ecomostri`;
-      $("legend").innerHTML = `<p class="lg-note">Edifici e complessi che un atto pubblico dice abusivi: leggi, sentenze, resoconti parlamentari, comunicati di ministeri, prefetture, Regioni e Comuni. Il segno dice a che punto è la demolizione; un clic apre la scheda.</p><ul class="eco-key">${KEY}</ul>`;
-      $("src").innerHTML = `Fonti: gli atti citati in ogni scheda. <button type="button" data-open-fonti>Fonti</button>`;
+      $("what").innerHTML = `${CASI.length} ${tr("ecomostri", "eyesores")}`;
+      $("legend").innerHTML = `<p class="lg-note">${tr("Edifici e complessi che un atto pubblico dice abusivi: leggi, sentenze, resoconti parlamentari, comunicati di ministeri, prefetture, Regioni e Comuni. Il segno dice a che punto è la demolizione; un clic apre la scheda.",
+        "Buildings and complexes that a public act calls illegal: laws, court rulings, parliamentary records, statements by ministries, prefectures, regions and comuni. The sign shows how far the demolition has got; a click opens the card.")}</p><ul class="eco-key">${KEY}</ul>`;
+      $("src").innerHTML = `${tr("Fonti: gli atti citati in ogni scheda.", "Sources: the acts cited in each card.")} <button type="button" data-open-fonti>${tr("Fonti", "Sources")}</button>`;
     } else if (state.com === "ordinanze") {
       const KO = 20 / Math.sqrt(MAXORD), d = (v) => (2 * Math.max(3, KO * Math.sqrt(v))).toFixed(1);
-      $("what").innerHTML = `Ordinanze di demolizione emesse ed eseguite<small>Dal 2004 al 2022, nei ${CAPO.length} Comuni capoluogo di Campania, Calabria, Lazio, Puglia e Sicilia che hanno risposto all'indagine di Legambiente. Il cerchio è grande quanto le ordinanze emesse, il disco blu quanto quelle eseguite.</small>`;
-      $("legend").innerHTML = `<div class="lg-circles">${[2000, 1000, 200].map((v) => `<span><i class="ord" style="width:${d(v)}px;height:${d(v)}px"></i>${fInt(v)}</span>`).join("")}<span><i class="ord" style="width:${d(1000)}px;height:${d(1000)}px"><b style="width:${d(400)}px;height:${d(400)}px"></b></i>400 eseguite su 1.000</span></div>`;
-      $("src").innerHTML = `Fonte: Legambiente, Abbatti l'abuso 2023, su dati forniti dai Comuni: un'indagine civica, non una statistica ufficiale. <button type="button" data-open-fonti>Fonti</button>`;
+      $("what").innerHTML = tr(`Ordinanze di demolizione emesse ed eseguite<small>Dal 2004 al 2022, nei ${CAPO.length} Comuni capoluogo di Campania, Calabria, Lazio, Puglia e Sicilia che hanno risposto all'indagine di Legambiente. Il cerchio è grande quanto le ordinanze emesse, il disco blu quanto quelle eseguite.</small>`,
+        `Demolition orders issued and carried out<small>From 2004 to 2022, in the ${CAPO.length} provincial capitals of Campania, Calabria, Lazio, Puglia and Sicily that answered Legambiente's survey. The circle is as large as the orders issued, the blue disc as large as those carried out.</small>`);
+      $("legend").innerHTML = `<div class="lg-circles">${[2000, 1000, 200].map((v) => `<span><i class="ord" style="width:${d(v)}px;height:${d(v)}px"></i>${fInt(v)}</span>`).join("")}<span><i class="ord" style="width:${d(1000)}px;height:${d(1000)}px"><b style="width:${d(400)}px;height:${d(400)}px"></b></i>${tr(`400 eseguite su ${fInt(1000)}`, `400 carried out of ${fInt(1000)}`)}</span></div>`;
+      $("src").innerHTML = `${tr("Fonte: Legambiente, Abbatti l'abuso 2023, su dati forniti dai Comuni: un'indagine civica, non una statistica ufficiale.", "Source: Legambiente, Abbatti l'abuso 2023, from data supplied by the comuni: a civic survey, not official statistics.")} <button type="button" data-open-fonti>${tr("Fonti", "Sources")}</button>`;
     } else {
       const tot = GC.features.reduce((s, f) => s + f.properties.euro, 0), nI = FI.length;
       const ex = [MAXEUR, 500000, 100000];
       const K = 21 / Math.sqrt(MAXEUR);
-      $("what").innerHTML = `Contributi assegnati ai Comuni per demolire<small>${fInt(nI)} interventi in ${GC.features.length} Comuni, ${f1(tot / 1e6)} milioni di euro dal ${FONDO_ANNI[0]} al ${FONDO_ANNI[FONDO_ANNI.length - 1]}. Somme assegnate, non demolizioni eseguite.</small>`;
-      $("legend").innerHTML = `<div class="lg-circles">${ex.map((v) => { const d = 2 * Math.max(2.5, K * Math.sqrt(v)); return `<span><i style="width:${d}px;height:${d}px"></i>${v >= 1e6 ? f1(v / 1e6) + " mln" : fInt(v / 1000) + " mila"}</span>`; }).join("")}<span><i class="ris" style="width:14px;height:14px"></i>con riserva</span></div>${state.cluster ? `<p class="lg-note">Raggruppati: il numero dice quanti Comuni ci sono nel cerchio, grande quanto la loro somma. Un clic avvicina la carta.</p>` : ""}`;
-      $("src").innerHTML = `Fonte: decreti del ministero delle Infrastrutture. <button type="button" data-open-fonti>Fonti</button>`;
+      $("what").innerHTML = tr(`Contributi assegnati ai Comuni per demolire<small>${fInt(nI)} interventi in ${GC.features.length} Comuni, ${f1(tot / 1e6)} milioni di euro dal ${FONDO_ANNI[0]} al ${FONDO_ANNI[FONDO_ANNI.length - 1]}. Somme assegnate, non demolizioni eseguite.</small>`,
+        `Contributions to comuni for demolitions<small>${fInt(nI)} projects in ${GC.features.length} comuni (municipalities), €${f1(tot / 1e6)} million from ${FONDO_ANNI[0]} to ${FONDO_ANNI[FONDO_ANNI.length - 1]}. Sums assigned, not demolitions carried out.</small>`);
+      const lab = (v) => (EN ? (v >= 1e6 ? `€${f1(v / 1e6)}m` : "€" + fInt(v)) : v >= 1e6 ? f1(v / 1e6) + " mln" : fInt(v / 1000) + " mila");
+      $("legend").innerHTML = `<div class="lg-circles">${ex.map((v) => { const d = 2 * Math.max(2.5, K * Math.sqrt(v)); return `<span><i style="width:${d}px;height:${d}px"></i>${lab(v)}</span>`; }).join("")}<span><i class="ris" style="width:14px;height:14px"></i>${tr("con riserva", "conditional")}</span></div>${state.cluster ? `<p class="lg-note">${tr("Raggruppati: il numero dice quanti Comuni ci sono nel cerchio, grande quanto la loro somma. Un clic avvicina la carta.", "Grouped: the number says how many comuni the circle holds; it is as large as their sum. A click zooms in.")}</p>` : ""}`;
+      $("src").innerHTML = `${tr("Fonte: decreti del ministero delle Infrastrutture.", "Source: decrees of the Ministry of Infrastructure.")} <button type="button" data-open-fonti>${tr("Fonti", "Sources")}</button>`;
     }
   }
   // another tab starts from the whole of Italy, wherever the map was (the open card belongs to the old tab and closes)
@@ -887,7 +947,7 @@
   function foldPanel(fold) {
     $("panel").classList.toggle("open", !fold);
     $("panel-fold").setAttribute("aria-expanded", !fold);
-    $("panel-fold").setAttribute("aria-label", fold ? "Mostra dettagli, note e fonti" : "Riduci il pannello");
+    $("panel-fold").setAttribute("aria-label", fold ? tr("Mostra dettagli, note e fonti", "Show details, notes and sources") : tr("Riduci il pannello", "Collapse the panel"));
   }
   $("panel-fold").addEventListener("click", () => foldPanel($("panel").classList.contains("open")));
 
@@ -898,8 +958,8 @@
     if (!d) decs.push((d = { decreto: r.decreto, data: r.data, fonte: r.fonte, n: 0, eur: 0, ris: 0, elenchi: new Set() }));
     d.n++; d.eur += +r.contributo_euro; if (r.con_riserva) d.ris += +r.contributo_euro; d.elenchi.add(r.elenco);
   }
-  $("notes-fondo").innerHTML = decs.map((d) => `<li><a href="${esc(d.fonte)}">Decreto ${esc(d.decreto)}</a>${/-/.test(d.data) ? ", " + esc(fDate(d.data)) : ""}: ${d.n} interventi, ${fCent(d.eur)}${d.ris ? `, di cui ${fCent(d.ris)} con riserva (elenco B)` : ""}${[...d.elenchi].some((e) => e.startsWith("B del")) ? `; è l'elenco B del decreto 285/2022 dopo l'integrazione, che lo sostituisce` : ""}.</li>`).join("") +
-    `<li>In tutto: ${fInt(FI.length)} interventi in ${GC.features.length} Comuni, ${fCent(FI.reduce((s, r) => s + +r.contributo_euro, 0))}.</li>`;
+  $("notes-fondo").innerHTML = decs.map((d) => `<li><a href="${esc(d.fonte)}">${tr("Decreto", "Decree")} ${esc(d.decreto)}</a>${/-/.test(d.data) ? ", " + esc(fDate(d.data)) : ""}: ${d.n} ${tr("interventi", "projects")}, ${fCent(d.eur)}${d.ris ? tr(`, di cui ${fCent(d.ris)} con riserva (elenco B)`, `, of which ${fCent(d.ris)} conditionally (list B)`) : ""}${[...d.elenchi].some((e) => e.startsWith("B del")) ? tr(`; è l'elenco B del decreto 285/2022 dopo l'integrazione, che lo sostituisce`, `; this is list B of decree 285/2022 as supplemented, which replaces it`) : ""}.</li>`).join("") +
+    `<li>${tr(`In tutto: ${fInt(FI.length)} interventi in ${GC.features.length} Comuni`, `In all: ${fInt(FI.length)} projects in ${GC.features.length} comuni`)}, ${fCent(FI.reduce((s, r) => s + +r.contributo_euro, 0))}.</li>`;
   $("notes-eco").textContent = E.nota;
   $("notes-capo").innerHTML = CAPO.filter((c) => c.nota).map((c) => `<li>${esc(c.comune)}: ${esc(c.nota)}.</li>`).join("");
   document.querySelector("#pm").addEventListener("click", (e) => { const b = e.target.closest("[data-com]"); if (b) setCom(b.dataset.com); });

@@ -107,6 +107,29 @@ Il sito del Senato risponde agli script con una verifica anti-bot: il PDF del re
 - `ecomostri.json`: i casi. Ognuno ha almeno un atto pubblico tra le fonti (legge, sentenza, resoconto parlamentare, comunicato di un ministero, di una prefettura, di una Regione o di un Comune), e lo stato è quello della fonte più recente, con l'anno nell'etichetta quando le fonti lo danno (per Fuenti no): abbattuto, demolizioni avviate, demolizione ordinata (un giudice ha confermato l'ordine di demolire, o il Comune ha acquisito l'area; lo stato non dice se l'ordine è stato eseguito, la scheda sì quando le fonti lo dicono) o ricorsi pendenti. Un caso entra solo se gli atti dicono quale complesso è, che è abusivo (l'atto stesso, non una parte in causa) e a che punto è, e se il luogo che nominano è in OpenStreetMap dentro il Comune, oppure, quando OpenStreetMap non lo ha, il caso sta sul punto con cui OpenStreetMap indica il Comune (Ardea, Randazzo; e Alimuri, dal 2026-12-06, perché i luoghi che OpenStreetMap chiama così stanno, nei confini Istat, nel Comune di Meta e non a Vico Equense, dove il Senato colloca l'edificio: la zona ha `"comune": true` e per `inquadra` il riquadro del Comune, la carta non disegna un cerchio e il campo `dove` lo dice); `check_ecomostri.py` controlla che per i primi tre ci sia un passo citato. Le `zone` sono località di OpenStreetMap (cercate con Nominatim) con un raggio indicativo (per Le Vigne il podere omonimo, il solo luogo con quel nome nel Comune), o per La Sonrisa il punto con cui OpenStreetMap segna l'albergo, e la carta disegna un cerchio intorno; non per le zone di tutto un Comune. Le due pagine del Comune di Ardea non sono più in rete e le fonti sono le loro copie nell'Internet Archive, che `check_ecomostri.py` scarica come le altre. Un clic sul cerchio porta la carta all'inquadratura della zona: `inquadra` ([ovest, sud, est, nord]) quando un oggetto di OpenStreetMap porta il nome del luogo (Parco Perotti, la località e la spiaggia di Fuenti; nessuna fonte consultata dice che gli edifici stavano proprio lì), altrimenti il cerchio stesso. Il campo `dove` dice, per ogni caso, da dove viene l'inquadratura e la pagina lo mostra nella scheda. Il pulsante «Guarda dal satellite» compare solo nei casi con il campo `satellite`: `osm`, gli oggetti di OpenStreetMap che portano il nome del complesso (non quello della località), e `inquadra`, il riquadro in cui la carta li mostra. Un punto non ha estensione: il riquadro è un quadrato di 300 metri di lato centrato sul punto. Dal 2026-12-06 lo ha solo La Sonrisa (il punto che OpenStreetMap chiama Grand Hotel La Sonrisa); per Parco Perotti e i Giardini del Fuenti nessuna fonte ufficiale consultata dice che stanno dove sorgevano gli edifici (il programma di mandato 2014 del Comune di Bari non è più in rete né nell'Internet Archive), e gli altri casi non hanno un oggetto con il nome del complesso. Le case dei privati non sono indicate una per una.
 - `ecomostri_citazioni.csv`: i passi delle fonti su cui poggia ogni scheda, alla lettera, una riga per passo, con il caso, il ruolo (`luogo`, `abuso`, `stato`, `dimensioni`), l'indirizzo della fonte e una `nota` quando un numero della scheda è ricavato (una somma, «circa ottanta», «ieri» in una pagina datata, un refuso della fonte). Ogni anno e ogni cifra delle schede viene da qui; `check_ecomostri.py` lo controlla.
 
+## La pagina inglese
+
+`../en/index.html` non si modifica a mano: la scrive `make_en_page.py` da `../index.html`, sostituendo il testo italiano con l'inglese della sua lista, e punta agli stessi `../app.css` e `../app.js`. `app.js` legge la lingua da `<html lang>` e sceglie parole, formato dei numeri e date. Dopo ogni modifica a `../index.html`, o ai testi italiani in `../data/`, va rilanciato:
+
+```
+python3 make_en_page.py
+```
+
+I testi inglesi dei dati sono in tre file:
+- `ecomostri_en.json`: nota, stati e schede;
+- `demolizioni_en.json`: tipo, fonte, località e citazione;
+- `capoluoghi_en.json`: citazioni e nota di Roma.
+
+Ogni testo inglese tiene accanto l'italiano da cui è tradotto. Le citazioni restano in italiano, alla lettera, con la nostra traduzione sotto.
+
+Lo script si ferma senza scrivere nulla se:
+- una frase della sua lista non è più nella pagina italiana;
+- un testo italiano dei dati è cambiato dopo la traduzione, o manca la sua traduzione;
+- un numero dell'italiano non è nell'inglese;
+- le citazioni di `capoluoghi_citazioni.csv` non sono più quelle di `mappa_capoluoghi.geojson`.
+
+In quei casi va aggiornata la traduzione, nel file inglese, insieme al suo `it`. Se la pagina inglese trova comunque un testo non aggiornato, mostra l'italiano e lo segnala nella console.
+
 ## Immagine di condivisione
 
 `../og-image.jpg` è la pagina stessa, come si apre (sulla vista Comuni), fotografata a 1200x630. Con il server locale avviato sulla radice del sito (porta 8765) e Node 22 o più recente:
@@ -117,3 +140,5 @@ sips -s format jpeg -s formatOptions 82 /tmp/og.png --out ../og-image.jpg
 ```
 
 `og_image.mjs` apre la pagina in Chrome senza finestra, guidandolo con il protocollo DevTools, e scatta dopo un'attesa vera di 15 secondi. Il vecchio comando con `--screenshot` e `--virtual-time-budget` scatta su un orologio virtuale e il 2026-12-06 ha fotografato la carta vuota sei volte su sei. Se l'immagine esce comunque senza carta, basta rilanciare lo script. Dopo ogni nuova immagine vanno aggiornati il `?v=` di `og:image` e `twitter:image` e, se la vista è cambiata, `og:image:alt` in `../index.html`.
+
+L'immagine inglese `../og-image-en.jpg` si fa allo stesso modo dalla pagina inglese, con `node og_image.mjs /tmp/og-en.png http://localhost:8765/ecomostri/en/`; il suo `?v=` è `OG_EN` in `make_en_page.py`.

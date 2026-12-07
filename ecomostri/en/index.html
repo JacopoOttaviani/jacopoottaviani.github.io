@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Analytics counts only the live site, as on the other pages -->
+<script>if (location.hostname !== "jacopoottaviani.com") window["ga-disable-G-8NHK2YNN9T"] = true;</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8NHK2YNN9T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8NHK2YNN9T');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eyesores: a map of illegal building in Italy</title>
+<meta name="description" content="A map of illegal building in Italy: the ministry's demolition funds comune by comune, Istat's estimate region by region and the eyesores, every figure sourced.">
+<meta name="author" content="Jacopo Ottaviani">
+<link rel="canonical" href="https://jacopoottaviani.com/ecomostri/en/">
+<link rel="alternate" hreflang="it" href="https://jacopoottaviani.com/ecomostri/">
+<link rel="alternate" hreflang="en" href="https://jacopoottaviani.com/ecomostri/en/">
+<link rel="alternate" hreflang="x-default" href="https://jacopoottaviani.com/ecomostri/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eyesores">
+<meta property="og:description" content="A map of illegal building in Italy: comuni, regions and eyesores, with the source of every figure.">
+<meta property="og:url" content="https://jacopoottaviani.com/ecomostri/en/">
+<meta property="og:site_name" content="Jacopo Ottaviani">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:image" content="https://jacopoottaviani.com/ecomostri/og-image-en.jpg?v=2026-12-07a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="The map of Italy with a circle for every comune that received contributions for demolitions, larger where the sum is greater, beside the panel with the legend.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jacopoottaviani.com/ecomostri/og-image-en.jpg?v=2026-12-07a">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../icon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
+<link rel="stylesheet" href="../app.css?v=2026-12-07g">
+</head>
+<body>
+
+<nav class="bar" aria-label="Jacopo Ottaviani">
+  <div class="bar-crumbs">
+    <a class="bar-home" href="https://jacopoottaviani.com/" aria-label="JacopoOttaviani.com"><svg class="bar-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg><span>JacopoOttaviani.com</span></a>
+    <span class="bar-sep" aria-hidden="true">›</span>
+    <span class="bar-here" aria-current="page">Eyesores</span>
+  </div>
+  <div class="bar-right">
+    <button type="button" class="bar-link" id="fonti-btn" aria-haspopup="dialog" aria-label="Sources and data"><span>Sources and data</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg></button>
+    <a class="bar-link" href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a>
+    <a class="bar-link" href="https://ko-fi.com/jacopoottaviani" target="_blank" rel="noopener" aria-label="Buy me a coffee on Ko-fi"><svg class="ico cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8q-1.3-1.5 0-3t0-3M10.5 8q-1.3-1.5 0-3t0-3M13.5 8q-1.3-1.5 0-3t0-3"/><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9M2 21.8h17"/></svg><span>Buy me a coffee</span></a>
+    <div class="bar-lang" role="group" aria-label="Language">
+      <a href="../" hreflang="it" lang="it" aria-label="Italiano"><span class="full">Italiano</span><span class="short">IT</span></a><span class="sep" aria-hidden="true">/</span><a href="./" hreflang="en" lang="en" aria-current="page" aria-label="English"><span class="full">English</span><span class="short">EN</span></a>
+    </div>
+    <button type="button" class="bar-theme" id="theme-btn" aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  </div>
+</nav>
+
+<main class="app">
+  <div id="map" role="region" aria-label="Map of illegal building in Italy"></div>
+
+  <section class="panel" id="panel" aria-labelledby="ttl">
+    <header class="panel-head">
+      <div>
+        <p class="kicker">Italy, comune by comune</p>
+        <h1 id="ttl">Illegal building and demolitions</h1>
+      </div>
+      <button type="button" class="panel-fold" id="panel-fold" aria-expanded="true" aria-controls="panel-body" aria-label="Collapse the panel"><span class="fold-txt" aria-hidden="true">Details</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+    </header>
+    <div class="panel-body" id="panel-body">
+      <div class="tabs" role="tablist" aria-label="Map layer">
+        <button type="button" role="tab" id="tab-comuni" data-layer="comuni" aria-selected="true" aria-controls="layer">Comuni</button>
+        <button type="button" role="tab" id="tab-regioni" data-layer="regioni" aria-selected="false" aria-controls="layer" tabindex="-1">Regions</button>
+        <button type="button" role="tab" id="tab-ecomostri" data-layer="ecomostri" aria-selected="false" aria-controls="layer" tabindex="-1">Eyesores</button>
+      </div>
+      <div class="layer" id="layer" role="tabpanel" aria-labelledby="tab-comuni">
+        <div class="pm" id="pm" role="group" aria-label="Comuni data">
+          <button type="button" data-com="fondo" aria-pressed="true" title="The Ministry of Infrastructure's contributions for demolitions">Demolition funds</button>
+          <button type="button" data-com="ordinanze" aria-pressed="false" title="Demolition orders issued and carried out in the provincial capitals (Legambiente)">Orders carried out</button>
+        </div>
+        <p class="what" id="what"></p>
+        <div class="eco-find" id="eco-find" hidden>
+          <label class="eco-search"><span class="sr">Search the eyesores</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="eco-q" placeholder="Search by name, comune or province" autocomplete="off" spellcheck="false" aria-controls="eco-list"></label>
+          <p class="eco-n" id="eco-n" aria-live="polite" hidden></p>
+        </div>
+        <div class="years" id="years" hidden>
+          <button type="button" class="play" id="play" aria-pressed="false" aria-label="Play through the years" title="Play through the years"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+          <input type="range" id="year" aria-label="Year" step="1">
+          <output id="year-out" for="year"></output>
+        </div>
+        <div class="legend" id="legend"></div>
+        <p class="src" id="src"></p>
+      </div>
+      <div class="dem" id="dem-box" hidden>
+        <div class="eco-head">
+          <h2>Documented demolitions</h2>
+          <label class="switch"><input type="checkbox" id="dem-on" checked><span class="knob" aria-hidden="true"></span><span class="sr">Show the demolitions on the map</span></label>
+        </div>
+        <p class="dem-what" id="dem-what"></p>
+      </div>
+      <div class="eco" id="eco-box" hidden>
+        <h2 id="eco-ttl">The cases</h2>
+        <ol class="eco-list" id="eco-list" aria-labelledby="eco-ttl"></ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="detail" id="detail" aria-labelledby="detail-ttl" hidden>
+    <button type="button" class="detail-close" id="detail-close" aria-label="Close the card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="detail-body" id="detail-body"></div>
+  </aside>
+
+  <p class="map-error" id="map-error" hidden>The map did not load. The data can still be downloaded from “Sources and data”, at the top.</p>
+</main>
+
+<dialog class="fonti" id="fonti" aria-labelledby="fonti-ttl">
+  <div class="fonti-in">
+    <header>
+      <h2 id="fonti-ttl">Sources and data</h2>
+      <button type="button" class="detail-close" id="fonti-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+
+    <section>
+      <h3>Regions</h3>
+      <p>Istat, <a href="https://www.istat.it/wp-content/uploads/2025/11/appendice-statistica-bes-2024-1.zip">Bes Report 2024, statistical appendix</a> (file <i>Indicatori_per_regione_sesso_REV.xlsx</i>), indicator 09PAE003 <i lang="it">Abusivismo edilizio</i> (illegal building): illegal homes built in the year for every 100 authorised by the comuni, as estimated by Cresme. It is a ratio between two flows in the same year, not the share of illegal homes in the housing stock: it can rise even when illegal homes fall, if permits fall faster. Istat gives a single value for five pairs of regions (Piedmont and Aosta Valley, Trentino-Alto Adige and Friuli-Venezia Giulia, Umbria and Marche, Abruzzo and Molise, Basilicata and Calabria), and the map colours them together. The last year is provisional.</p>
+      <p>The series stops there: in <a href="https://www.istat.it/wp-content/uploads/2025/11/09-Paesaggio-e-patrimonio-culturale.pdf">chapter 9 of the Bes Report 2024</a> Istat writes that it has stopped updating the indicator, and the <a href="https://www.istat.it/wp-content/uploads/2026/10/Appendice-statistica-bes-edizione-2026.zip">appendix to the 2026 edition</a> no longer includes it.</p>
+    </section>
+
+
+    <section>
+      <h3>Comuni</h3>
+      <p>Ministry of Infrastructure and Transport, decrees assigning to the comuni the contributions of the <a href="https://www.mit.gov.it/node/21331">fund for the demolition of illegal buildings</a> (law 205/2017, article 1, paragraph 26). They are sums assigned for demolition, not demolitions carried out. The lists are read from the decrees' annexes, and the sum of each matches the total written in the decree. The map adds up the projects by comune and shows no addresses.</p>
+      <ul class="notes" id="notes-fondo"></ul>
+    </section>
+
+    <section>
+      <h3>Comuni: orders carried out</h3>
+      <p>Legambiente, <a href="https://www.legambiente.it/wp-content/uploads/2023/10/Abbatti-Abuso_report2023.pdf"><i lang="it">Abbatti l'abuso</i>, 2023 report</a>, tables of the provincial capitals on pages 15, 19 and 21, from data supplied by the comuni of Campania, Calabria, Lazio, Puglia and Sicily. It is civic monitoring, not official statistics: it counts only the comuni that answered, and 14 provincial capitals answered. The report gives these figures in tables only for the capitals; it mentions a few other comuni in its text.</p>
+      <p>The orders are those issued from 2004 to 2022 and those carried out; each capital's card also gives the properties acquired by the comune (an order not carried out within 90 days passes the property to the comune: Presidential Decree 380/2001, article 31) and the files sent to the prefect from September 2020 to 2022 (law 120/2020, article 10-bis), as percentages of the orders issued, as the report calculates them. How many of the orders not carried out are still open, the report does not say, and the map does not subtract one figure from the other. The script <a href="../pipeline/check_abbatti.py">check_abbatti.py</a> reads the table figures and the sentences quoted in the cards back from the PDF; the cards give those sentences in the original Italian, with our translation. The circle marks the comune, not a precise place.</p>
+      <ul class="notes" id="notes-capo"></ul>
+    </section>
+
+    <section>
+      <h3>Documented demolitions</h3>
+      <p>Demolitions of illegal buildings, carried out or begun, reported in the press releases of the <a href="https://www.interno.gov.it/it/notizie">Ministry of the Interior</a> (with the archive from before 2014, which includes the news of the fire service, the Vigili del fuoco) and of the <a href="https://prefettura.interno.gov.it/">prefectures</a>; one row also cites a news item from the <a href="https://www.vigilfuoco.it/">Vigili del fuoco</a> website. The press releases were searched with the Italian words for demolition (<i lang="it">demolizione, abbattimento, ruspe, brillamento, ecomostro</i>) and read one by one. Each row has the press release's own words and the link, and the script <a href="../pipeline/build_demolizioni.py">build_demolizioni.py</a> checks that the quotation is on the page; the cards give it in the original Italian, with our translation.</p>
+      <p>Left out are demolition orders not carried out, funding, seizures, evictions from informal settlements and small structures (walls, gates, canopies, roadside shrines). There is no public archive of the demolitions carried out, with their locations: the national and regional open-data portals have none, the Ministry of Infrastructure's national database on illegal building is not open to the public and the prefectures' websites keep news only for the last few years. So the map shows the documented cases, not all demolitions: where the prefectures publish more, there seem to be more demolitions.</p>
+      <p>The point is the place the press release names, if OpenStreetMap finds it inside the comune; otherwise it is the comune. Demolitions involving an eyesore on the map are listed in its card.</p>
+    </section>
+
+    <section>
+      <h3>Eyesores</h3>
+      <p id="notes-eco"></p>
+      <p>The texts of the cases are translated from the Italian page, quotations included: the original wording is on the <a href="../" hreflang="it">Italian page</a>.</p>
+      <p>The satellite images are Esri's (World Imagery) and are undated: where a building was demolished, the photo may show the empty plot or an image from before the demolition.</p>
+    </section>
+
+    <section>
+      <h3>Boundaries and base map</h3>
+      <p>Istat boundaries of the regions and comuni, reworked from <a href="https://github.com/openpolis/geojson-italy">openpolis/geojson-italy</a> (CC BY 4.0) and simplified. Base map © <a href="https://openfreemap.org/">OpenFreeMap</a>, data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>; satellite imagery © Esri, Maxar, Earthstar Geographics and the GIS User Community.</p>
+    </section>
+
+    <section>
+      <h3>Data and code</h3>
+      <div class="downloads">
+        <a href="../data/abusivismo.csv" download>Illegal building by region, CSV</a>
+        <a href="../data/permessi.csv" download>Building permits, Italy, CSV</a>
+        <a href="../data/fondo_interventi.csv" download>Fund, projects, CSV</a>
+        <a href="../data/fondo_comuni.csv" download>Fund, comuni, CSV</a>
+        <a href="../data/capoluoghi_demolizioni.csv" download>Orders in the provincial capitals, CSV</a>
+        <a href="../data/capoluoghi_citazioni.csv" download>Orders in the provincial capitals, quotations, CSV</a>
+        <a href="../data/demolizioni_documentate.csv" download>Documented demolitions, CSV</a>
+        <a href="../data/ecomostri.json" download>Eyesores, JSON</a>
+        <a href="../data/ecomostri_citazioni.csv" download>Eyesores, quotations from the sources, CSV</a>
+        <a href="../data/ecomostri_en.json" download>English texts: eyesores, JSON</a>
+        <a href="../data/demolizioni_en.json" download>English texts: documented demolitions, JSON</a>
+        <a href="../data/capoluoghi_en.json" download>English texts: provincial capitals, JSON</a>
+      </div>
+      <p>The scripts that download and check the data are in the <a href="../pipeline/README.md">pipeline</a> folder: <a href="../pipeline/build_data.py">build_data.py</a> for Istat, <a href="../pipeline/build_fondo.py">build_fondo.py</a> for the ministry's decrees, <a href="../pipeline/check_abbatti.py">check_abbatti.py</a> for Legambiente's tables and quotations against the PDF, <a href="../pipeline/build_map.py">build_map.py</a> for the boundaries and the capitals' points, <a href="../pipeline/check_ecomostri.py">check_ecomostri.py</a> for the eyesores' cards against the quotations from the sources, and <a href="../pipeline/make_en_page.py">make_en_page.py</a>, which writes this English page from the Italian one and checks the English texts against the Italian they were translated from. The sources, the data files and the scripts' notes are in Italian. To report an error or a case to add, get in touch at <a href="https://jacopoottaviani.com/#contact">jacopoottaviani.com</a>.</p>
+    </section>
+
+    <section class="author">
+      <h3><svg class="author-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>The author</h3>
+      <p>Jacopo Ottaviani is an Italian data journalist and computer scientist. His work has appeared in The Guardian, Der Spiegel and El País, among others. He writes about AI and journalism for the Reuters Institute. <a href="https://jacopoottaviani.com/">jacopoottaviani.com</a></p>
+    </section>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
+<script src="../app.js?v=2026-12-07g"></script>
+</body>
+</html>
