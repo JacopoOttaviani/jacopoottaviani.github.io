@@ -43,5 +43,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jacopoottaviani.com/coaching"/>
   </url>
   <url><loc>https://jacopoottaviani.com/rome/</loc></url>
-  <url><loc>https://jacopoottaviani.com/ecomostri/</loc></url>
+  <url>
+    <loc>https://jacopoottaviani.com/ecomostri/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://jacopoottaviani.com/ecomostri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jacopoottaviani.com/ecomostri/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jacopoottaviani.com/ecomostri/"/>
+  </url>
+  <url>
+    <loc>https://jacopoottaviani.com/ecomostri/en/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://jacopoottaviani.com/ecomostri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jacopoottaviani.com/ecomostri/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jacopoottaviani.com/ecomostri/"/>
+  </url>
 </urlset>

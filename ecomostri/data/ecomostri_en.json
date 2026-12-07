@@ -1,0 +1,313 @@
+{
+ "nota": "Cases chosen from among those for which a public document that can be consulted (a law, a court ruling, a parliamentary record, a press release from a ministry, a prefecture, a Region or a municipality) states that the building is illegal and gives its status and location. The status is the one documented by the most recent source, with the year: “demolition ordered” means that a judge has confirmed the order to demolish, not that the sources say whether it has been carried out. Every year and every figure on the cards comes from a passage quoted verbatim in ecomostri_citazioni.csv, which the script check_ecomostri.py compares with the source page. Each case is a circle around its locality in OpenStreetMap; where OpenStreetMap does not have the place the sources name (Ardea, Randazzo), or has it outside the municipality the sources give (Alimuri, according to Istat boundaries), the sign sits on the point OpenStreetMap uses for the municipality, without a circle, and does not say where the building is; a click on the circle brings the map closer to the locality: to the area OpenStreetMap calls by the name of the place, where there is one (no source consulted says that the buildings stood exactly there), otherwise to the circle itself. Each card says how the framing was chosen. The “View from satellite” button appears only on the cards in which an OpenStreetMap object bears the name of the complex, and frames the surroundings of that object; elsewhere the satellite imagery is switched on from the button on the map. The two pages of the municipality of Ardea are no longer online: the sources are their copies in the Internet Archive. Houses belonging to private individuals are not marked one by one.",
+ "nota_it": "Casi scelti tra quelli per cui un atto pubblico consultabile (legge, sentenza, resoconto parlamentare, comunicato di un ministero, di una prefettura, di una Regione o di un Comune) dice l'edificio abusivo, ne dà lo stato e il luogo. Lo stato è quello documentato dalla fonte più recente, con l'anno: «demolizione ordinata» vuol dire che un giudice ha confermato l'ordine di demolire, non che le fonti dicano se è stato eseguito. Ogni anno e ogni cifra delle schede viene da un passo citato alla lettera in ecomostri_citazioni.csv, che lo script check_ecomostri.py confronta con la pagina della fonte. Ogni caso è un cerchio intorno alla sua località in OpenStreetMap; dove OpenStreetMap non ha il luogo che le fonti nominano (Ardea, Randazzo), o lo ha fuori dal Comune che le fonti dicono (Alimuri, nei confini Istat), il segno sta sul punto con cui OpenStreetMap indica il Comune, senza cerchio, e non dice dove sia l'edificio; un clic sul cerchio avvicina la carta alla località: all'area che OpenStreetMap chiama con il nome del luogo, dove c'è (nessuna fonte consultata dice che gli edifici stavano proprio lì), altrimenti al cerchio stesso. Ogni scheda dice come è stata scelta l'inquadratura. Il pulsante «Guarda dal satellite» compare solo nelle schede in cui un oggetto di OpenStreetMap porta il nome del complesso, e inquadra i dintorni di quell'oggetto; altrove le immagini satellitari si accendono dal pulsante sulla carta. Le due pagine del Comune di Ardea non sono più in rete: le fonti sono le loro copie nell'Internet Archive. Le case dei privati non sono indicate una per una.",
+ "stati": {
+  "abbattuto": "Demolished",
+  "in corso": "Demolition under way",
+  "ordinata": "Demolition ordered",
+  "in giudizio": "Appeals pending"
+ },
+ "casi": {
+  "palmaria": {
+   "nome": "The “Scheletrone” of Palmaria",
+   "etichetta": "Demolished between 2009 and 2015",
+   "dove": "The regional administrative court (Tar) writes only that the complex “is located on the island of Palmaria”: the map frames the island, not a building.",
+   "testo": "On the island of Palmaria, in an area that Unesco considers World Heritage, work began in 1968 on two stepped tourist and hotel buildings, which got no further than their load-bearing frames: the complex was called “Scheletrone”. The magistrate (pretore) of La Spezia ordered its seizure in 1971 and from then on nothing more was built there. The municipality rejected the application for regularisation in 2001 and ordered demolition in 2002; in 2009 the regional administrative court (Tar) of Liguria described the structure as “about to be demolished”. In a 2015 ruling the same Tar recalls that its destruction with explosives “resonated widely in Italy”. The sources consulted do not give the date of the demolition.",
+   "zone": [
+    "Palmaria Island"
+   ],
+   "it": {
+    "nome": "Lo «Scheletrone» della Palmaria",
+    "etichetta": "Abbattuto tra il 2009 e il 2015",
+    "dove": "Il Tar scrive soltanto che il complesso «è ubicato sull'isola di Palmaria»: la carta inquadra l'isola, non un edificio.",
+    "testo": "Sull'isola Palmaria, in un territorio che l'Unesco considera patrimonio dell'umanità, nel 1968 cominciarono i lavori di due fabbricati turistico-alberghieri a gradoni, rimasti alle sole ossature portanti: il complesso era chiamato «Scheletrone». Il pretore della Spezia ne ordinò il sequestro nel 1971 e da allora non vi si costruì più nulla. Il Comune ha respinto la domanda di sanatoria nel 2001 e ordinato la demolizione nel 2002; nel 2009 il Tar della Liguria descriveva la struttura come «in procinto di essere demolita». In una sentenza del 2015 lo stesso Tar ricorda che la sua distruzione con l'esplosivo «ebbe vasta risonanza in Italia». Le fonti consultate non danno la data dell'abbattimento."
+   }
+  },
+  "rocca-priora": {
+   "nome": "The settlement at Rocca Priora",
+   "etichetta": "Some demolitions carried out (Tar, 2026)",
+   "dove": "The regional administrative court (Tar) of the Marche places the settlement in the locality of Rocca Priora, “between the Ancona-Bologna railway line and the coastline”, at the mouth of the Esino, without identifying the individual buildings: the map frames the locality as OpenStreetMap marks it.",
+   "testo": "At the mouth of the Esino, between the Ancona-Bologna railway and the sea, an illegal settlement has stood for many years: buildings partly for tourism and recreation and partly storage for fishing, in an area that the hydrogeological management plan classifies as at high flood hazard. Amnesty applications were refused in 1989 and again in 2022, and the municipality ordered the demolitions: the regional administrative court (Tar) of the Marche and the Council of State ruled its measures lawful. In 2026 the Tar describes the settlement as “still completely illegal today”: some orders have been carried out; for the others the municipality has ordered the acquisition of the land.",
+   "zone": [
+    "Rocca Priora"
+   ],
+   "it": {
+    "nome": "L'insediamento di Rocca Priora",
+    "etichetta": "Alcune demolizioni eseguite (Tar, 2026)",
+    "dove": "Il Tar delle Marche colloca l'insediamento in località Rocca Priora, «tra il tracciato ferroviario Ancona-Bologna e la linea di costa», alla foce dell'Esino, senza indicare i singoli edifici: la carta inquadra la località come la segna OpenStreetMap.",
+    "testo": "Alla foce dell'Esino, tra la ferrovia Ancona-Bologna e il mare, sorge da molti anni un insediamento abusivo: costruzioni in parte turistico-ricreative e in parte depositi per la pesca, in un'area che il piano di assetto idrogeologico classifica a pericolosità di esondazione elevata. I condoni sono stati negati nel 1989 e di nuovo nel 2022, e il Comune ha ordinato le demolizioni: il Tar delle Marche e il Consiglio di Stato hanno giudicato legittimi i suoi provvedimenti. Nel 2026 il Tar descrive l'insediamento come «ancora oggi completamente abusivo»: alcune ordinanze sono state eseguite, per le altre il Comune ha disposto l'acquisizione delle aree."
+   }
+  },
+  "le-vigne": {
+   "nome": "The tourist complex at Le Vigne",
+   "etichetta": "Partly demolished by 2021",
+   "dove": "The Council of State places the complex “in the locality of ‘Le Vigne’”, in a wooded area, without a precise point: in OpenStreetMap the only place with that name in the municipality is the Podere Le Vigne, and the map draws the circle around that point.",
+   "testo": "In the locality of Le Vigne, in the municipality of Casole d'Elsa, in a wooded area under landscape protection, a 2006 building permit was used to build, the Council of State writes, “an entire real-estate complex”, to be used as tourist accommodation “with an attached bathing bio-lake”. In 2007 the area was seized. In 2011 the municipality annulled the permit, and a criminal judgment the same year identified those responsible: the legal representative of the owning company agreed a plea bargain. The municipality ordered demolition in 2013 and acquired the complex in 2016. The municipal council decided to keep two buildings, in the public interest; the others the municipality had demolished with an advance from the Cassa depositi e prestiti. In 2021 it was asking those responsible for 345,000 euros in costs: the regional administrative court (Tar) of Tuscany annulled the demand in 2022; in 2025 the Council of State found in favour of the municipality.",
+   "zone": [
+    "Le Vigne"
+   ],
+   "it": {
+    "nome": "Il complesso turistico di Le Vigne",
+    "etichetta": "Demolito in parte entro il 2021",
+    "dove": "Il Consiglio di Stato colloca il complesso «in località “Le Vigne”», in zona boschiva, senza un punto preciso: in OpenStreetMap il solo luogo con quel nome nel Comune è il Podere Le Vigne, e la carta disegna il cerchio intorno a quel punto.",
+    "testo": "In località Le Vigne, nel Comune di Casole d'Elsa, in una zona boschiva sotto vincolo paesaggistico, con un permesso di costruire del 2006 è stato realizzato, scrive il Consiglio di Stato, «un intero complesso immobiliare», da destinare a struttura turistico-ricettiva «con annesso bio-lago balneabile». Nel 2007 l'area è stata sequestrata. Nel 2011 il Comune ha annullato il permesso, e una sentenza penale dello stesso anno ha indicato i responsabili: il legale rappresentante della società proprietaria ha patteggiato la pena. Il Comune ha ordinato la demolizione nel 2013 e acquisito il complesso nel 2016. Il Consiglio comunale ha deciso di conservare due edifici, per pubblico interesse; gli altri il Comune li ha fatti abbattere con un anticipo della Cassa depositi e prestiti. Nel 2021 chiedeva ai responsabili 345.000 euro di spese: il Tar della Toscana ha annullato la richiesta nel 2022, il Consiglio di Stato nel 2025 ha dato ragione al Comune."
+   }
+  },
+  "feniglia": {
+   "nome": "The illegal houses of Feniglia",
+   "etichetta": "Demolished, clearance concluded in 2016",
+   "dove": "The Ministry of the Interior speaks of 58 illegal property units “in the seaside resort of Feniglia”, without identifying them one by one: the map frames the tombolo.",
+   "testo": "In the seaside resort of Feniglia, a legal process that began in 2010 led to the demolition of 58 illegal property units, after a dispute between the municipality of Monte Argentario and the occupants of the houses, who lodged numerous administrative appeals. The demolitions went on over time, up to the last ones; in December 2016 a formal act of handover between the municipalities of Monte Argentario and Orbetello concluded the clearance of illegal settlements from Feniglia.",
+   "zone": [
+    "Feniglia Beach"
+   ],
+   "it": {
+    "nome": "Le case abusive della Feniglia",
+    "etichetta": "Abbattute, bonifica chiusa nel 2016",
+    "dove": "Il ministero dell'Interno parla di 58 unità immobiliari abusive «nella località balneare della Feniglia», senza indicarle una per una: la carta inquadra il tombolo.",
+    "testo": "Nella località balneare della Feniglia un percorso giudiziario cominciato nel 2010 ha portato all'abbattimento di 58 unità immobiliari abusive, dopo un contenzioso tra il Comune di Monte Argentario e gli occupanti delle case, che hanno presentato numerosi ricorsi amministrativi. Le demolizioni sono andate avanti nel tempo, fino agli ultimi abbattimenti; nel dicembre 2016 un atto formale di consegna tra i Comuni di Monte Argentario e Orbetello ha chiuso la bonifica della Feniglia dagli insediamenti abusivi."
+   }
+  },
+  "quadraro": {
+   "nome": "The small villas of Quadraro",
+   "etichetta": "Demolished in 2018",
+   "dove": "The municipality of Rome places the eight small villas in Quadraro, in Municipio VII: the map frames the neighbourhood as OpenStreetMap marks it, not the individual houses.",
+   "testo": "In Quadraro, on the eastern outskirts of Rome, eight small villas had been built illegally on about 2,000 square metres, in an area subject to archaeological, landscape and railway constraints. The municipality had formally notified the violation as early as 1997, but for more than twenty years no action had been taken. On 20 November 2018, after ten months of planning, the local police of Roma Capitale cleared the houses with about 600 officers and began demolishing them; in 2020 Rome's city hall wrote that all eight had been demolished.",
+   "zone": [
+    "Quadraro"
+   ],
+   "it": {
+    "nome": "Le villette del Quadraro",
+    "etichetta": "Abbattute nel 2018",
+    "dove": "Il Comune di Roma colloca le otto villette al Quadraro, nel Municipio VII: la carta inquadra il quartiere come lo segna OpenStreetMap, non le singole case.",
+    "testo": "Al Quadraro, nella periferia est di Roma, otto villette erano state costruite abusivamente su circa 2.000 metri quadri, in un'area soggetta a vincolo archeologico, paesaggistico e ferroviario. Il Comune aveva contestato l'abusivismo già nel 1997, ma per oltre vent'anni non si era proceduto. Il 20 novembre 2018, dopo dieci mesi di pianificazione, la Polizia Locale di Roma Capitale ha sgomberato le case con circa 600 agenti e ha cominciato ad abbatterle; nel 2020 il Campidoglio scriveva che tutte e otto erano state abbattute."
+   }
+  },
+  "lido-salzare": {
+   "nome": "The Lido delle Salzare complex",
+   "etichetta": "Three of four blocks demolished by 2018",
+   "dove": "The municipality's pages name the complex “Lido le Salzare”, but OpenStreetMap does not have the locality: under that name it marks only a street and a block of flats. The sign sits on the point OpenStreetMap uses for the municipality of Ardea and does not say where the complex is; there is no circle, and a click shows the whole municipality.",
+   "testo": "At Ardea the residential complex “Lido le Salzare” had been built with a valid building licence; “only later”, the municipality writes, was it noticed that the area was under an archaeological constraint that made it entirely unbuildable. In 1997 the licence was annulled and demolition was ordered. In February 2015 part of the central section of the complex, about ten flats, was being demolished. The municipality acquired the first four blocks, those on the protected area, and in 2018 reported three of them demolished, with the fourth “awaiting total demolition”. For the other three blocks, outside the area under constraint, the municipality offered the owners the option of regularising them by paying a penalty.",
+   "zone": [
+    "Municipality of Ardea"
+   ],
+   "it": {
+    "nome": "Il complesso Lido delle Salzare",
+    "etichetta": "Tre palazzine su quattro abbattute entro il 2018",
+    "dove": "Le pagine del Comune nominano il complesso «Lido le Salzare», ma OpenStreetMap non ha la località: con quel nome segna solo una strada e un condominio. Il segno sta sul punto con cui OpenStreetMap indica il Comune di Ardea e non dice dove sia il complesso; non c'è un cerchio, e un clic mostra tutto il Comune.",
+    "testo": "Ad Ardea il complesso residenziale «Lido le Salzare» era stato costruito con una concessione edilizia regolare; «solo più tardi», scrive il Comune, ci si accorse che l'area era sotto un vincolo archeologico che la rendeva del tutto inedificabile. Nel 1997 la licenza fu annullata e fu ordinata la demolizione. Nel febbraio 2015 era in corso la demolizione di una parte del corpo centrale del complesso, una decina di appartamenti. Il Comune ha acquisito le prime quattro palazzine, quelle sull'area protetta, e nel 2018 ne dava tre abbattute, con la quarta «in attesa di demolizione totale». Alle altre tre palazzine, fuori dall'area vincolata, il Comune offriva ai proprietari di regolarizzarle pagando una sanzione."
+   }
+  },
+  "punta-perotti": {
+   "nome": "Punta Perotti",
+   "etichetta": "Demolished in 2006",
+   "dove": "The map frames the area OpenStreetMap calls Parco Perotti, on the Bari seafront. The sources consulted do not give the exact position of the buildings.",
+   "testo": "Buildings on the Bari seafront, built between February 1996 and 1997 with permits from the municipality. In 2001 the Court of Cassation found the land development unlawful, on land where the law prohibited building, but acquitted the defendants on the grounds of an unavoidable and excusable error, and confiscated the land and the buildings, which passed to the municipality. The complex, 300,000 cubic metres of concrete according to the fire service (Vigili del fuoco), was demolished in April 2006, starting with the first block, on Sunday 2 April. In 2009 the European Court of Human Rights ruled against Italy over the confiscation, not over the demolition, which in its judgment would have been enough; in 2012 it awarded the three applicant companies 49 million euros. In July 2025 the Court of Cassation ruled out further compensation.",
+   "zone": [
+    "Parco Perotti"
+   ],
+   "it": {
+    "nome": "Punta Perotti",
+    "etichetta": "Abbattuto nel 2006",
+    "dove": "La carta inquadra l'area che OpenStreetMap chiama Parco Perotti, sul lungomare di Bari. Le fonti consultate non danno la posizione esatta degli edifici.",
+    "testo": "Edifici sul lungomare di Bari, costruiti tra il febbraio 1996 e il 1997 con permessi del Comune. Nel 2001 la Cassazione ha riconosciuto illegittima la lottizzazione, su terreni dove la legge vietava di costruire, ma ha assolto gli imputati per un errore inevitabile e scusabile e ha confiscato terreni ed edifici, passati al Comune. Il complesso, 300.000 metri cubi di cemento secondo i Vigili del fuoco, è stato abbattuto nell'aprile 2006, a cominciare dal primo blocco, domenica 2 aprile. Nel 2009 la Corte europea dei diritti dell'uomo ha condannato l'Italia per la confisca, non per la demolizione, che a suo giudizio sarebbe bastata; nel 2012 ha liquidato alle tre società ricorrenti 49 milioni di euro. Nel luglio 2025 la Cassazione ha escluso altri risarcimenti."
+   }
+  },
+  "castel-volturno": {
+   "nome": "The coast of Castel Volturno",
+   "etichetta": "Demolitions started in 2022",
+   "dove": "The sources name the Villaggio Coppola and the locality of Bagnara, not the individual buildings: the map frames the two localities.",
+   "testo": "In January 2001 the government commissioner for Castel Volturno described to the Chamber of Deputies the Villaggio Coppola, about 86 hectares at Pinetamare, as “one of the most glaring examples” of violation of state assets. On 20 December 2022, in the locality of Bagnara, work began to demolish another nine illegal buildings, chalets and small villas along the beach: these completed the fifteen demolitions provided for by a protocol between the Region, the prefecture, the municipality, the commissioner and the Ministry of the Interior. In July 2026 the Region of Campania authorised 292,192.39 euros for further demolitions on the Domitian coast.",
+   "zone": [
+    "Villaggio Coppola-Pinetamare",
+    "Bagnara"
+   ],
+   "it": {
+    "nome": "Il litorale di Castel Volturno",
+    "etichetta": "Demolizioni avviate nel 2022",
+    "dove": "Le fonti nominano il Villaggio Coppola e la località Bagnara, non i singoli edifici: la carta inquadra le due località.",
+    "testo": "Nel gennaio 2001 il commissario di governo per Castel Volturno descriveva alla Camera il Villaggio Coppola, circa 86 ettari a Pinetamare, come «uno degli esempi più macroscopici» di violazione dei beni dello Stato. Il 20 dicembre 2022, in località Bagnara, sono cominciati i lavori per abbattere altri nove immobili abusivi, chalet e villette lungo la spiaggia: con questi si completavano i quindici abbattimenti previsti da un protocollo tra Regione, prefettura, Comune, commissario e ministero dell'Interno. Nel luglio 2026 la Regione Campania ha autorizzato 292.192,39 euro per altre demolizioni sul litorale domitio."
+   }
+  },
+  "la-sonrisa": {
+   "nome": "The Grand Hotel La Sonrisa",
+   "etichetta": "Appeals pending in 2026",
+   "dove": "OpenStreetMap marks the Grand Hotel La Sonrisa as a hotel, with a point: the map draws the circle around that point, and the satellite view frames its surroundings. The rulings give neither the position nor the boundaries of the buildings of the complex: the frame does not say which buildings they concern, and may include others as well.",
+   "testo": "A hotel complex built between 1979 and 2011 on about 40,000 square metres, according to the owning companies themselves, confiscated in criminal proceedings for illegal land development and passed into the municipality's ownership. In 2026 the regional administrative court (Tar) of Campania wrote that the confiscation is final, “as things stand”, because of “the established lack of planning and building compliance” of the complex, and upheld none of the companies' appeals against the acts of the municipality, which in December 2024 had asked its departments to find a way to rehabilitate the complex or, failing that, to demolish it. Still pending, the Tar writes, are the companies' cases against the confiscation: in criminal proceedings and before the European Court of Human Rights.",
+   "zone": [
+    "Grand Hotel La Sonrisa"
+   ],
+   "it": {
+    "nome": "Il Grand Hotel La Sonrisa",
+    "etichetta": "Ricorsi pendenti nel 2026",
+    "dove": "OpenStreetMap segna il Grand Hotel La Sonrisa come albergo, con un punto: la carta disegna il cerchio intorno a quel punto, e la vista dal satellite ne inquadra i dintorni. Le sentenze non danno la posizione né i confini degli edifici del complesso: il riquadro non dice quali edifici riguardino, e può comprenderne anche altri.",
+    "testo": "Un complesso alberghiero costruito tra il 1979 e il 2011 su circa 40.000 metri quadri, secondo le stesse società proprietarie, confiscato in sede penale per lottizzazione abusiva e passato al patrimonio del Comune. Nel 2026 il Tar della Campania ha scritto che la confisca è definitiva, «allo stato», per «l'acclarata assenza di regolarità urbanistica ed edilizia» del complesso, e non ha accolto nessuno dei ricorsi delle società contro gli atti del Comune, che nel dicembre 2024 aveva chiesto ai suoi uffici di trovare il modo di recuperare il complesso o, in via residuale, di demolirlo. Restano pendenti, scrive il Tar, i giudizi delle società contro la confisca: in sede penale e davanti alla Corte europea dei diritti dell'uomo."
+   }
+  },
+  "fuenti": {
+   "nome": "Hotel Fuenti",
+   "etichetta": "Demolished",
+   "dove": "The map frames the locality of Fuenti as OpenStreetMap marks it, with the beach and the Giardini del Fuenti. The official sources consulted do not give the exact position of the hotel.",
+   "testo": "A hotel on the Amalfi Coast. In 1998 Parliament wrote its name into a law: works “not eligible for regularisation”, because they breach environmental and landscape constraints, are to be demolished by the Minister of the Environment, using the resources of the Ministry of Defence, if the competent authorities remain inactive after a formal warning. In January 2001, in a parliamentary committee, it is spoken of as a demolition that has already taken place, but with “resulting damage” still to be remedied. The official sources consulted do not give the exact year of the demolition.",
+   "zone": [
+    "Fuenti"
+   ],
+   "it": {
+    "nome": "Hotel Fuenti",
+    "etichetta": "Abbattuto",
+    "dove": "La carta inquadra la località Fuenti come la segna OpenStreetMap, con la spiaggia e i Giardini del Fuenti. Le fonti ufficiali consultate non danno la posizione esatta dell'albergo.",
+    "testo": "Un albergo sulla costiera amalfitana. Nel 1998 il Parlamento ne ha scritto il nome in una legge: le opere «non suscettibili di sanatoria», perché violano i vincoli ambientali e paesistici, le demolisce il ministro dell'Ambiente, con le strutture del ministero della Difesa, se le amministrazioni competenti restano inerti dopo una diffida. Nel gennaio 2001, in una commissione parlamentare, se ne parla come di un abbattimento già avvenuto, ma con «danni derivati» ancora da sanare. Le fonti ufficiali consultate non danno l'anno esatto della demolizione."
+   }
+  },
+  "alimuri": {
+   "nome": "The hotel at Alimuri",
+   "etichetta": "Demolished in 2014",
+   "dove": "The Senate places the building “in the municipality of Vico Equense”, but the places OpenStreetMap calls Alimuri lie, according to Istat boundaries, in the municipality of Meta. The sign therefore sits on the point OpenStreetMap uses for the municipality of Vico Equense and does not say where the building stood; there is no circle, and a click shows the whole municipality.",
+   "testo": "The skeleton of a hotel on the Sorrento coast, with a 1964 licence. In 1971 the municipality ordered its demolition; in 1976 the Region annulled the licences because they conflicted with the town plan, but the regional administrative court (Tar) of Campania (1979) and the Council of State (1982) declared the annulment unlawful because it came after the eighteen months allowed. While the litigation was pending, work had continued. With an agreement of 19 July 2007 the Ministry for Cultural Heritage took on the demolition, estimated at 300,000 euros; the demolition, with micro-charges, dates from 2014. More than an established case of illegal building, it is an eyesore that remained standing, unfinished, for more than forty years: the annulment of the licences fell over a question of time limits.",
+   "zone": [
+    "Municipality of Vico Equense"
+   ],
+   "it": {
+    "nome": "L'albergo di Alimuri",
+    "etichetta": "Abbattuto nel 2014",
+    "dove": "Il Senato colloca l'edificio «nel Comune di Vico Equense», ma i luoghi che OpenStreetMap chiama Alimuri stanno, secondo i confini Istat, nel Comune di Meta. Il segno sta perciò sul punto con cui OpenStreetMap indica il Comune di Vico Equense e non dice dove fosse l'edificio; non c'è un cerchio, e un clic mostra tutto il Comune.",
+    "testo": "Lo scheletro di un albergo sulla costiera sorrentina, con licenza del 1964. Nel 1971 il Comune ne ordinò la demolizione; nel 1976 la Regione annullò le licenze perché contrarie al piano urbanistico, ma il Tar della Campania (1979) e il Consiglio di Stato (1982) dichiararono l'annullamento illegittimo perché arrivato oltre i diciotto mesi previsti. Nelle more del contenzioso i lavori erano andati avanti. Con un accordo del 19 luglio 2007 il ministero per i Beni culturali si è preso l'abbattimento, stimato in 300.000 euro; la demolizione, con microcariche, è del 2014. Più che un abuso accertato, è un ecomostro rimasto in piedi, incompiuto, per più di quarant'anni: l'annullamento delle licenze è caduto per una questione di termini."
+   }
+  },
+  "pino-di-lenne": {
+   "nome": "The tourist complex at Pino di Lenne",
+   "etichetta": "Orders from 1986 not carried out (Tar, 2024)",
+   "dove": "The rulings speak of the tourist complex “in the wooded area near the river Lenne”, without a precise point: the map frames the locality of Pino di Lenne as OpenStreetMap marks it.",
+   "testo": "Along the river Lenne, at Palagiano, a tourist complex stands in a protected wooded area. The municipality ordered its demolition with four orders in 1986; the amnesty the company applied for in 1995 was refused in 2004 because of the hydrogeological hazard, and the Council of State upheld the refusal. In 2013 the same Council found in favour of Legambiente: “an illegal land development that had been the subject of a criminal conviction since 1987”, with “considerable devastation of an Aleppo pine wood”. The land passed to the municipality because the demolition orders were not carried out; in 2024 the regional administrative court (Tar) in Lecce rejected the company's claim for damages.",
+   "zone": [
+    "Pino di Lenne"
+   ],
+   "it": {
+    "nome": "Il complesso turistico di Pino di Lenne",
+    "etichetta": "Ordini del 1986 non eseguiti (Tar, 2024)",
+    "dove": "Le sentenze parlano del complesso turistico «nell'area boschiva vicina al fiume Lenne», senza un punto preciso: la carta inquadra la località Pino di Lenne come la segna OpenStreetMap.",
+    "testo": "Lungo il fiume Lenne, a Palagiano, un complesso turistico sorge in un'area boschiva vincolata. Il Comune ne ordinò la demolizione con quattro ordinanze nel 1986; il condono chiesto dalla società nel 1995 fu negato nel 2004 per il pericolo idrogeologico, e il Consiglio di Stato ha confermato il diniego. Nel 2013 lo stesso Consiglio ha dato ragione a Legambiente: «una lottizzazione abusiva che era stata oggetto di condanna penale fin dal 1987», con «una notevole devastazione di un bosco di pino d'Aleppo». Le aree sono passate al Comune perché gli ordini di demolizione non sono stati eseguiti; nel 2024 il Tar di Lecce ha respinto la domanda di risarcimento della società."
+   }
+  },
+  "torre-melissa": {
+   "nome": "The former furniture factory on state road 106",
+   "etichetta": "Demolished in 2023",
+   "dove": "The prefecture places the building along state road 106, “near KM 274+150”, in the hamlet of Torre: the map frames Torre Melissa, without a more precise point.",
+   "testo": "A six-storey building of 6,000 square metres that housed a furniture factory along state road 106, at Torre Melissa. Seized in 2007 in an investigation by the Catanzaro District Anti-Mafia Directorate, definitively confiscated in 2012 and entrusted to the municipality, it was demolished on 17 December 2023. The Region of Calabria called it “the illegal eyesore confiscated from the 'Ndrangheta”.",
+   "zone": [
+    "Torre Melissa"
+   ],
+   "it": {
+    "nome": "L'ex mobilificio sulla statale 106",
+    "etichetta": "Abbattuto nel 2023",
+    "dove": "La Prefettura colloca l'edificio lungo la statale 106, «nei pressi del KM 274+150», nella frazione Torre: la carta inquadra Torre Melissa, senza un punto più preciso.",
+    "testo": "Un palazzo di sei piani e 6.000 metri quadrati che ospitava un mobilificio lungo la statale 106, a Torre Melissa. Sequestrato nel 2007 in un'inchiesta della Direzione distrettuale antimafia di Catanzaro, confiscato in via definitiva nel 2012 e affidato al Comune, è stato demolito il 17 dicembre 2023. La Regione Calabria lo ha chiamato «l'ecomostro abusivo confiscato alla 'ndrangheta»."
+   }
+  },
+  "capo-colonna": {
+   "nome": "The villas of Capo Colonna",
+   "etichetta": "Demolitions started in 2020",
+   "dove": "The Ministry of the Interior speaks of villas “on the Capo Colonna promontory”, without identifying them one by one: the map frames the promontory.",
+   "testo": "On the Capo Colonna promontory, in an area where building is absolutely prohibited, five illegal villas had demolition orders dating back to the 1980s. On 20 July 2020 work began to demolish three of them; for the other two, the outcome of the cases before the regional administrative court (Tar) of Calabria was awaited. A 2025 ruling of the Tar cites a municipal project for the archaeological area, to be financed with funds from the National Recovery and Resilience Plan (Pnrr), which provides for the demolition of illegal works acquired by the municipality and the completion of the works by 31 March 2026.",
+   "zone": [
+    "Capo Colonna"
+   ],
+   "it": {
+    "nome": "Le ville di Capo Colonna",
+    "etichetta": "Demolizioni avviate nel 2020",
+    "dove": "Il ministero dell'Interno parla di ville «sul promontorio di Capo Colonna», senza indicarle una per una: la carta inquadra il promontorio.",
+    "testo": "Sul promontorio di Capo Colonna, in un'area di inedificabilità assoluta, cinque ville abusive avevano ordinanze di abbattimento risalenti agli anni Ottanta. Il 20 luglio 2020 sono cominciati i lavori per demolirne tre; per le altre due si attendeva l'esito dei giudizi davanti al Tar della Calabria. Una sentenza del Tar del 2025 cita un progetto del Comune per l'area archeologica, da finanziare con fondi del Pnrr, che prevede la demolizione di opere abusive acquisite al patrimonio comunale e la fine dei lavori entro il 31 marzo 2026."
+   }
+  },
+  "caminia": {
+   "nome": "The houses on state property at Caminia",
+   "etichetta": "Demolition upheld in 2024",
+   "dove": "The Council of State speaks of the state-owned area “in the locality of ‘Caminia’ in the municipality of Stalettì”, “below the railway line”, without identifying the individual houses: the map frames the locality.",
+   "testo": "At Caminia, in the municipality of Stalettì, some groups of citizens occupied an area of maritime state property below the Taranto-Reggio Calabria railway and built on it without authorisation, between 1965 and 1975. The municipality ordered its clearance and demolition, and the Council of State rejected the occupants' appeals in numerous rulings: the invitation to occupy in a 1964 municipal notice was not a building authorisation, and on public land, under constraint since 1966, no regularisation is possible. In 2024 it also upheld a demolition injunction. The rulings do not say whether the demolitions have been carried out.",
+   "zone": [
+    "Caminia"
+   ],
+   "it": {
+    "nome": "Le case sul demanio di Caminia",
+    "etichetta": "Demolizione confermata nel 2024",
+    "dove": "Il Consiglio di Stato parla dell'area demaniale «in loc. “Caminia” del Comune di Stalettì», «a valle del tracciato ferroviario», senza indicare le singole case: la carta inquadra la località.",
+    "testo": "A Caminia, nel Comune di Stalettì, alcuni nuclei di cittadini hanno occupato un'area del demanio marittimo a valle della ferrovia Taranto-Reggio Calabria e vi hanno costruito senza titolo, tra il 1965 e il 1975. Il Comune ne ha ordinato lo sgombero e la demolizione, e il Consiglio di Stato ha respinto con numerose sentenze i ricorsi degli occupanti: l'invito a occupare di un bando comunale del 1964 non era un titolo edilizio, e su un'area pubblica, vincolata dal 1966, nessuna sanatoria è possibile. Nel 2024 ha confermato anche un'ingiunzione di demolizione. Le sentenze non dicono se le demolizioni siano state eseguite."
+   }
+  },
+  "murazzorotto": {
+   "nome": "The Murazzorotto eyesore",
+   "etichetta": "Demolition started in 2026",
+   "dove": "The municipality places it at Murazzorotto, giving the name of a street that is not reported here; OpenStreetMap does not have the locality. The sign sits on the point OpenStreetMap uses for the municipality of Randazzo and does not say where the building is; there is no circle, and a click shows the whole municipality.",
+   "testo": "The municipality of Randazzo calls a building at Murazzorotto an “eyesore” and “a symbol of illegal building”, which it is demolishing, it writes, “after 40 years”. In March 2026 the extraordinary commission that runs the municipality began its demolition, “to protect the territory and public assets”, with the support of the Ministry of the Interior, the Prefecture of Catania and the police. The municipality's page does not say how large the building is, and we have not found one that says the demolition is finished.",
+   "zone": [
+    "Municipality of Randazzo"
+   ],
+   "it": {
+    "nome": "L'ecomostro di Murazzorotto",
+    "etichetta": "Demolizione avviata nel 2026",
+    "dove": "Il Comune lo colloca a Murazzorotto, con il nome di una strada che qui non si riporta; OpenStreetMap non ha la località. Il segno sta sul punto con cui OpenStreetMap indica il Comune di Randazzo e non dice dove sia l'edificio; non c'è un cerchio, e un clic mostra tutto il Comune.",
+    "testo": "Il Comune di Randazzo chiama «ecomostro» e «un simbolo di abusivismo» un edificio a Murazzorotto, che abbatte, scrive, «dopo 40 anni». Nel marzo 2026 la Commissione straordinaria che amministra il Comune ne ha avviato la demolizione, «a tutela del territorio e del patrimonio pubblico», con il supporto del ministero dell'Interno, della Prefettura di Catania e delle forze dell'ordine. La pagina del Comune non dice quanto sia grande l'edificio, e non ne abbiamo trovata una che dica finita la demolizione."
+   }
+  },
+  "triscina": {
+   "nome": "The seafront houses of Triscina",
+   "etichetta": "Demolitions started by 2019",
+   "dove": "The sources speak of the illegal buildings of Triscina within 150 metres of the shoreline, without identifying them one by one: the map frames the hamlet as OpenStreetMap marks it.",
+   "testo": "In the coastal hamlet of Triscina, at Castelvetrano, illegal building is “particularly widespread”, according to the report with which in 2018 the Minister of the Interior proposed extending the special administration of the municipality. The houses built within 150 metres of the shoreline, where building is not allowed, had demolition orders that were never carried out, and their ownership passed to the municipality. With an advance of three million euros from the Cassa depositi e prestiti, the prefect reported, the municipality approved a framework agreement for the demolitions. The tender was called on 12 January 2018; on 26 March 2019 the municipality asked the person responsible for one illegal building to pay for the demolition that had been carried out.",
+   "zone": [
+    "Triscina"
+   ],
+   "it": {
+    "nome": "Le case sul mare di Triscina",
+    "etichetta": "Demolizioni avviate entro il 2019",
+    "dove": "Le fonti parlano degli immobili abusivi di Triscina entro i 150 metri dalla battigia, senza indicarli uno per uno: la carta inquadra la frazione come la segna OpenStreetMap.",
+    "testo": "Nella frazione costiera di Triscina, a Castelvetrano, l'abusivismo edilizio è «particolarmente diffuso», si legge nella relazione con cui nel 2018 il ministro dell'Interno ha proposto di prorogare la gestione commissariale del Comune. Le case costruite entro i 150 metri dalla battigia, dove non si può edificare, avevano ordini di demolizione mai eseguiti, e la loro proprietà è passata al Comune. Con un'anticipazione di tre milioni di euro della Cassa depositi e prestiti, riferiva il prefetto, il Comune ha approvato un accordo quadro per le demolizioni. La gara è stata bandita il 12 gennaio 2018; il 26 marzo 2019 il Comune chiedeva al responsabile di un abuso di pagare la demolizione eseguita."
+   }
+  },
+  "valle-dei-templi": {
+   "nome": "Valle dei Templi",
+   "etichetta": "About 80 appeals pending in 2021",
+   "dove": "The ruling does not locate the individual buildings: the map frames the Valle dei Templi.",
+   "testo": "In 2021 the Council of Administrative Justice for Sicily (Cga) wrote that about eighty cases were pending before it on buildings built illegally in the area of the Valle dei Templi, which Unesco inscribed on the World Heritage List in December 1997. In one of them it suspended its decision and referred to the Constitutional Court a 1994 regional provision (article 5, paragraph 3, of regional law 17/1994), on landscape protection imposed after construction.",
+   "zone": [
+    "Valle dei Templi"
+   ],
+   "it": {
+    "nome": "Valle dei Templi",
+    "etichetta": "Circa 80 ricorsi pendenti nel 2021",
+    "dove": "La sentenza non localizza i singoli immobili: la carta inquadra la Valle dei Templi.",
+    "testo": "Nel 2021 il Consiglio di giustizia amministrativa per la Regione siciliana scriveva che davanti a lui pendevano circa ottanta giudizi su immobili costruiti abusivamente nell'area della Valle dei Templi, iscritta dall'Unesco nella lista del patrimonio mondiale nel dicembre 1997. In uno di questi ha sospeso la decisione e mandato alla Corte costituzionale una norma regionale del 1994 (art. 5, comma 3, della legge regionale 17/1994), sul vincolo paesaggistico arrivato dopo la costruzione."
+   }
+  },
+  "punta-grande": {
+   "nome": "The skeleton of Punta Grande",
+   "etichetta": "Demolished after 2013",
+   "dove": "The regional administrative court (Tar) places the complex “in the locality of Punta Grande”, without a precise point: the map frames the locality as OpenStreetMap marks it.",
+   "testo": "In 1989 the municipality of Realmonte granted permission to build a tourist hotel complex in the locality of Punta Grande. The works, carried out between 1989 and 1990, stopped there: in 2013 the regional administrative court (Tar) in Palermo described “a bare reinforced-concrete structure”, with exposed pillars and no infill walls, in a state of abandonment. The building authorisation was no longer valid: the municipality ordered demolition in 2012 and in 2013 the Tar rejected the owning company's appeal, calling the building an “illegal hotel structure”. After that ruling the company demolished the skeleton itself; in 2026 the Council of Administrative Justice for Sicily (Cga) rejected its claim for damages.",
+   "zone": [
+    "Punta Grande"
+   ],
+   "it": {
+    "nome": "Lo scheletro di Punta Grande",
+    "etichetta": "Abbattuto dopo il 2013",
+    "dove": "Il Tar colloca il complesso «in località Punta Grande», senza un punto preciso: la carta inquadra la località come la segna OpenStreetMap.",
+    "testo": "Nel 1989 il Comune di Realmonte concesse di costruire un complesso turistico alberghiero in località Punta Grande. I lavori, fatti tra il 1989 e il 1990, si fermarono lì: nel 2013 il Tar di Palermo descriveva «una struttura di cemento armato grezza», con pilastri a vista e senza tamponature, in stato di abbandono. Il titolo edilizio non aveva più efficacia: il Comune ordinò la demolizione nel 2012 e nel 2013 il Tar respinse il ricorso della società proprietaria, chiamando l'edificio «struttura alberghiera abusiva». Dopo quella sentenza la società abbatté lo scheletro da sé; nel 2026 il Consiglio di giustizia amministrativa ha respinto la sua richiesta di risarcimento."
+   }
+  },
+  "licata": {
+   "nome": "The seafront houses of Torre di Gaffe",
+   "etichetta": "Demolitions started in 2016",
+   "dove": "The Ministry of the Interior speaks of the “first illegal buildings near the sea” at Torre di Gaffe, without identifying them one by one: the map frames the locality.",
+   "testo": "In the weeks before 10 May 2016, on the orders of the Agrigento public prosecutor's office, the demolition began of the first illegal buildings near the sea, at Torre di Gaffe, “amid the protests and resistance of the owners”. That day, after the burning of the country house of the mayor's father, the Minister of the Interior went to Licata and said that the demolitions were continuing. The official sources consulted do not say how many houses have been demolished since then.",
+   "zone": [
+    "Torre di Gaffe"
+   ],
+   "it": {
+    "nome": "Le case sul mare di Torre di Gaffe",
+    "etichetta": "Demolizioni avviate nel 2016",
+    "dove": "Il ministero dell'Interno parla dei «primi edifici abusivi vicini al mare» a Torre di Gaffe, senza indicarli uno per uno: la carta inquadra la località.",
+    "testo": "Nelle settimane prima del 10 maggio 2016 è cominciato, su disposizione della procura di Agrigento, l'abbattimento dei primi edifici abusivi vicini al mare, a Torre di Gaffe, «tra le contestazioni e le resistenze dei proprietari». Quel giorno, dopo l'incendio della casa di campagna del padre del sindaco, il ministro dell'Interno è andato a Licata e ha detto che le demolizioni proseguivano. Le fonti ufficiali consultate non dicono quante case siano state abbattute da allora."
+   }
+  }
+ }
+}
