@@ -33,7 +33,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-06q";
+  const V = "2026-12-07b";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");  // "4.420": it-IT drops the dot below 10.000
@@ -332,13 +332,15 @@
       "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": hiColor(), "circle-stroke-width": 2.5 } });
     map.addLayer({ id: "eco-hit", type: "fill", source: "eco-area", minzoom: 7.5, layout: { visibility: "none" }, paint: { "fill-color": "#000000", "fill-opacity": 0.001 } });
     map.addLayer({ id: "eco-area", type: "line", source: "eco-area", minzoom: 7.5, layout: { visibility: "none" }, paint: { "line-color": state.sat ? "#FFFFFF" : css("--ink"), "line-width": 1.8, "line-dasharray": [2, 1.6] } });
-    // a hollow ring, like the demolished ecomostri; a little larger where several demolitions share a place
+    // a disc in electric blue (he asked for it on 2026-12-07: the hollow rings got lost on the paper-coloured land), a colour no
+    // other layer uses, edged in paper (white on the imagery) so it parts from the signs and its neighbours; a little larger
+    // where several demolitions share a place
     map.addSource("dem", { type: "geojson", data: DOCSITES });
     map.addLayer({ id: "dem-pt", type: "circle", source: "dem", layout: { visibility: state.dem ? "visible" : "none" }, paint: {
-      "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["+", 4, ["*", 1.3, ["sqrt", ["-", ["get", "n"], 1]]]], 10, ["+", 6.5, ["*", 2.2, ["sqrt", ["-", ["get", "n"], 1]]]]],
-      "circle-color": state.sat ? "rgba(0,0,0,0.25)" : css("--paper"),
-      "circle-stroke-color": state.sat ? "#FFFFFF" : css("--ink"),
-      "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 1.8, 10, 2.2]
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, ["+", 5, ["*", 1.3, ["sqrt", ["-", ["get", "n"], 1]]]], 10, ["+", 7.5, ["*", 2.2, ["sqrt", ["-", ["get", "n"], 1]]]]],
+      "circle-color": css("--dem"),
+      "circle-stroke-color": state.sat ? "#FFFFFF" : css("--paper"),
+      "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 1.2, 10, 1.8]
     } });
     applyVis();
     setHi();
@@ -626,7 +628,7 @@
   }
   if (DOCF.length) {
     const ys = DOCF.map((q) => +q.data.slice(0, 4)), inEco = DOCF.filter((q) => q.ecomostro).length;
-    $("dem-what").innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dem-ring" cx="8" cy="8" r="5.5"/></svg>${DOCF.length} demolizioni di edifici abusivi, eseguite o avviate, dal ${Math.min(...ys)} al ${Math.max(...ys)}, raccontate dal ministero dell'Interno e dalle prefetture${inEco ? `; ${inEco} sono negli ecomostri e stanno nelle loro schede` : ""}. Sono i casi documentati, non tutte le demolizioni. <button type="button" data-open-fonti>Fonti</button>`;
+    $("dem-what").innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dem-ring" cx="8" cy="8" r="6"/></svg>${DOCF.length} demolizioni di edifici abusivi, eseguite o avviate, dal ${Math.min(...ys)} al ${Math.max(...ys)}, raccontate dal ministero dell'Interno e dalle prefetture${inEco ? `; ${inEco} sono negli ecomostri e stanno nelle loro schede` : ""}. Sono i casi documentati, non tutte le demolizioni. <button type="button" data-open-fonti>Fonti</button>`;
   }
   $("dem-on").addEventListener("change", (e) => {
     state.dem = e.target.checked;
@@ -645,7 +647,7 @@
       <h2 id="detail-ttl" tabindex="-1">${esc(p.comune)}</h2>
       <p class="d-place">${esc(p.provincia)}, ${esc(p.regione)}</p>
       ${ps.map((q) => `<div class="dem-ep">
-        <p class="d-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dem-ring" cx="8" cy="8" r="5.5"/></svg>${esc(demWhen(q))}${q.stato === "avviata" ? " · lavori avviati" : ""}</p>
+        <p class="d-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dem-ring" cx="8" cy="8" r="6"/></svg>${esc(demWhen(q))}${q.stato === "avviata" ? " · lavori avviati" : ""}</p>
         <p class="d-text">${esc(q.tipo)}${q.edifici ? ` · ${q.edifici} ${q.edifici === 1 ? "edificio" : "edifici"}` : ""}${q.localita ? ` · ${esc(q.localita)}` : ""}</p>
         <blockquote class="d-quote">«${esc(q.citazione)}»</blockquote>
         <p class="d-from"><a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.fonte)}</a>${q.altre.map((u, i) => ` · <a href="${esc(u)}" target="_blank" rel="noopener">altra fonte${q.altre.length > 1 ? ` ${i + 1}` : ""}</a>`).join("")}</p>
