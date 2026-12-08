@@ -4,7 +4,9 @@
    answers in kind). The burger opens a sheet under the bar: the page's sections,
    the links to the site's other pages, a strip with the language switch, the accent colours and the
    social links, and Ko-fi. menu.js builds it from the bar's own links, so it speaks
-   the page's language, and it takes the page's own ground: the paper on Home, the board on Teaching and Coaching. */
+   the page's language, and it takes the page's own ground: the paper on Home, the board on Teaching and Coaching.
+   Above 720px it also styles the bar's one menu, Training (Formazione in Italian), whose panel opens Workshops (Corsi) and
+   Coaching; menu.js opens it. Each page's own nav rules give its button the bar's colour, stamp and tighter spacing. */
 
 nav ul li.burger-item { display: none; }
 .site-menu { display: none; }
@@ -76,13 +78,21 @@ html.sm-lock, html.sm-lock body { overflow: hidden; }
   background: var(--sm-line); color: var(--board, var(--paper)); box-shadow: 3px 3px 0 var(--orange); outline: none;
 }
 
-/* the site's other pages, side by side in the accent (peach on the boards), as at the end of the bar */
+/* the site's other pages, side by side in the accent (peach on the boards), as at the end of the bar; the bar's
+   Training menu becomes a row of its own under its name, small and dim, and the page you are on is underlined */
 .sm-pages { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 30px; }
 .sm-pages a {
   display: inline-block; padding: 4px 8px; margin: -4px -8px;
   font-family: var(--bar, "Jost", sans-serif); font-weight: 500; font-size: 16px; letter-spacing: .14em;
   text-transform: uppercase; text-decoration: none; color: var(--sm-page); -webkit-tap-highlight-color: transparent;
 }
+.sm-pages a[aria-current="page"] { text-decoration: underline 2px; text-underline-offset: 7px; }
+.sm-group { flex-basis: 100%; display: flex; flex-direction: column; gap: 12px; }
+.sm-group-label {
+  font-family: var(--bar, "Jost", sans-serif); font-weight: 500; font-size: 12px; letter-spacing: .18em;
+  text-transform: uppercase; color: color-mix(in srgb, var(--sm-line) 55%, transparent);
+}
+.sm-sub { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 30px; }
 
 /* the foot: one strip, between two hairlines, with the language switch on the left, the accent colours in the middle
    and the social links on the right; then Ko-fi */
@@ -125,6 +135,51 @@ html.sm-lock, html.sm-lock body { overflow: hidden; }
 .sm-kofi svg { width: 30px; height: 30px; margin: -9px 0 -3px; overflow: visible; fill: none; }
 .sm-kofi:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--orange); }
 .sm-kofi:focus-visible { outline: 2px solid var(--sm-line); outline-offset: 4px; }
+
+/* ---------- the bar's Training menu (Formazione) ----------
+   A page link that is a button: a small triangle after the word turns over when it opens. The panel hangs from the bar's
+   bottom rule, on the page's own ground (paper on Home, the board on Teaching and Coaching), framed as the Ko-fi tip is:
+   a 2px rule and the accent's hard shadow. Its rows take the stamp's colours on hover, and the page you are on is
+   underlined in the accent, as the bar marks its language. menu.js sets where the panel hangs (--drop-top, --drop-left)
+   and the invisible bridge (--drop-bridge) that keeps it open while the pointer crosses the bar's padding to reach it;
+   before menu.js runs, hover and keyboard focus open it with CSS alone */
+nav ul li.drop-item { position: relative; }
+nav .drop-toggle {
+  display: flex; align-items: center; gap: 7px;
+  background: none; border: 0; border-radius: 0; cursor: pointer; line-height: inherit;
+  font-family: var(--bar, "Jost", sans-serif); font-weight: 500; font-size: 14.5px; letter-spacing: .14em;
+  text-transform: uppercase; -webkit-tap-highlight-color: transparent;
+}
+nav .drop-toggle .caret { width: 8px; height: 5px; display: block; flex-shrink: 0; fill: currentColor; transition: transform .2s cubic-bezier(.2,.7,.2,1); }
+nav .drop-toggle[aria-expanded="true"] .caret { transform: rotate(180deg); }
+nav .drop {
+  position: absolute; z-index: 1; top: var(--drop-top, calc(100% + 18px)); left: var(--drop-left, -20px);
+  display: flex; flex-direction: column; min-width: 190px; padding: 8px 0;
+  background: var(--board-deep, var(--paper, #FFFFFF));
+  border: 2px solid var(--chalk, var(--ink));
+  box-shadow: 4px 4px 0 var(--orange);
+  visibility: hidden; opacity: 0; transform: translateY(-6px);
+  transition: opacity .15s ease, transform .22s cubic-bezier(.2,.7,.2,1), visibility 0s .22s;
+}
+nav .drop::before { content: ""; position: absolute; left: -2px; right: -2px; bottom: 100%; height: var(--drop-bridge, 20px); }
+nav .drop-item.open .drop,
+nav .drop-item:not(.js-drop):hover .drop,
+nav .drop-item:not(.js-drop):focus-within .drop {
+  visibility: visible; opacity: 1; transform: none;
+  transition: opacity .15s ease, transform .22s cubic-bezier(.2,.7,.2,1), visibility 0s;
+}
+nav .drop a {  /* the row's height is its line-height, not padding: accent.js takes a bar link taller than 1.5 lines for a wrapped label and folds the dots */
+  display: block; padding: 0 18px; margin: 0; line-height: 45px;
+  font-family: var(--bar, "Jost", sans-serif); font-weight: 500; font-size: 14.5px; letter-spacing: .14em;
+  text-transform: uppercase; white-space: nowrap; text-decoration: none;
+  color: var(--chalk, var(--ink));
+}
+nav .drop a[aria-current="page"] { text-decoration: underline 2px var(--orange); text-underline-offset: 6px; }
+nav .drop a:hover, nav .drop a:focus-visible { background: var(--chalk, var(--ink)); color: var(--board-deep, var(--paper, #FFFFFF)); outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  nav .drop, nav .drop-item.open .drop, nav .drop-item:not(.js-drop):hover .drop, nav .drop-item:not(.js-drop):focus-within .drop { transition: none; transform: none; }
+  nav .drop-toggle .caret { transition: none; }
+}
 
 /* opening: the rows come in one after another */
 .site-menu .sm-anim { opacity: 0; transform: translateY(10px); transition: opacity .3s ease, transform .45s cubic-bezier(.2,.7,.2,1); }

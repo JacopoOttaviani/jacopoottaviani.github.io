@@ -156,8 +156,8 @@
 <link rel="stylesheet" href="/assets/accent.css?v=2026-10-31">
 <script>try{document.documentElement.setAttribute("data-accent",localStorage.getItem("accent")||"coral")}catch(e){document.documentElement.setAttribute("data-accent","coral")}</script>
 <script src="/assets/accent.js?v=2026-10-31" defer></script>
-<link rel="stylesheet" href="/assets/menu.css?v=2026-12-06e">
-<script src="/assets/menu.js?v=2026-12-06e" defer></script>
+<link rel="stylesheet" href="/assets/menu.css?v=2026-12-08">
+<script src="/assets/menu.js?v=2026-12-08" defer></script>
 <style>
 :root {
   --ink: #1A1A1A;
@@ -223,7 +223,7 @@ nav ul li { display: flex; align-items: center; }
 nav ul li[hidden] { display: none; }
 /* the links to the site's other pages, in the accent colour, after a thin rule centred in the gap that sets them
    apart from the links that only scroll this page */
-nav ul a.page-link { color: var(--orange); white-space: nowrap; }
+nav ul .page-link { color: var(--orange); white-space: nowrap; }
 nav ul li:not(.page-item) + li.page-item::before { content: ""; flex-shrink: 0; width: 1.5px; height: 15px; margin-right: var(--gap); background: color-mix(in srgb, var(--ink) 28%, transparent); }
 nav ul a {
   font-family: var(--bar); font-weight: 500; font-size: 14.5px; letter-spacing: .14em;
@@ -231,9 +231,10 @@ nav ul a {
 }
 /* hover: the stamp. The word snaps into an ink tile with the accent's hard shadow, no easing, as the buttons do;
    padding and negative margin cancel out, so the tile grows around the word without moving its neighbours */
-nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a { padding: 4px 8px; margin: -4px -8px; }
-nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a:hover,
-nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a:focus-visible { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--orange); }
+nav ul > li:not(.nav-icon-item):not(.lang-item):not(.accent-item) > a, nav ul .drop-toggle { padding: 4px 8px; margin: -4px -8px; }
+nav ul > li:not(.nav-icon-item):not(.lang-item):not(.accent-item) > a:hover,
+nav ul > li:not(.nav-icon-item):not(.lang-item):not(.accent-item) > a:focus-visible,
+nav ul .drop-toggle:hover, nav ul .drop-toggle:focus-visible, nav ul .drop-toggle[aria-expanded="true"] { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--orange); }
 nav ul a.nav-icon { display: flex; align-items: center; }
 nav ul a.nav-icon svg { width: 16.8px; height: 16.8px; display: block; fill: var(--ink); transition: fill .25s ease; }
 nav ul a.nav-icon:hover svg { fill: var(--orange); }
@@ -285,15 +286,16 @@ nav ul a.nav-icon.kofi:hover svg { fill: none; }
   border-bottom: 2px solid var(--orange);
 }
 .lang-switch .sep { color: #ccc; }
-/* the bar stays one row at every width: in Jost the full row needs ~1236px (accent dot folded), so below that the gaps
-   and letter-spacing tighten (down to ~1065px), then the section and page links leave the bar as on phones. Each breakpoint sits at least ~27px
+/* the bar stays one row at every width: in Jost the full row needed ~1236px (accent dot folded), so below that the gaps
+   and letter-spacing tighten (down to ~1065px), then the section links and the Training menu leave the bar as on phones.
+   Since Teaching and Coaching became the one Training menu (2026-12-08) the rows are ~1126px and ~974px; the breakpoints were kept. Each breakpoint sits at least ~27px
    above its row, room for a classic scrollbar */
 nav ul { margin-left: 20px; }  /* the links keep clear of the logo; the accent dots fold rather than close this up */
 nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the social icons sit as a cluster, 12px apart, not at the bar's gap */
 @media (max-width: 1265px) {
   nav ul { --gap: 14px; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -6px; }
-  nav ul li:not(.nav-icon-item):not(.lang-item) a { letter-spacing: .08em; }
+  nav ul li:not(.nav-icon-item):not(.lang-item) a, nav ul .drop-toggle { letter-spacing: .08em; }
 }
 @media (max-width: 1095px) {
   nav ul { --gap: 18px; margin-left: 0; }
@@ -729,8 +731,13 @@ footer a:hover { color: var(--orange); }
     <li><a href="#work">Work</a></li>
     <li><a href="#publications">Essays</a></li>
     <li><a href="#contact">Say hi</a></li>
-    <li class="page-item"><a class="page-link" href="/teaching">Teaching</a></li>
-    <li class="page-item"><a class="page-link" href="/coaching">Coaching</a></li>
+    <li class="page-item drop-item">
+      <button class="page-link drop-toggle" type="button" aria-expanded="false" aria-controls="training-menu">Training<svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z"/></svg></button>
+      <div class="drop" id="training-menu">
+        <a href="/teaching">Workshops</a>
+        <a href="/coaching">Coaching</a>
+      </div>
+    </li>
     <li class="lang-item">
       <div class="lang-switch">
         <a href="/" class="active">EN</a>

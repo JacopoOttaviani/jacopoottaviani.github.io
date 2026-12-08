@@ -2,7 +2,8 @@
    site's other pages, a strip with the language switch, the accent colours and the social links, and Ko-fi (menu.css shows the burger
    and the sheet only at 720px and below, where the bar keeps only the logo and the burger).
    Everything in the sheet is read from the bar itself, so a label changed in the nav changes here too, in either language.
-   Loaded after accent.js (both deferred, in that order), whose dots it drives: a dot in the sheet clicks the bar's own. */
+   Loaded after accent.js (both deferred, in that order), whose dots it drives: a dot in the sheet clicks the bar's own.
+   Above 720px it also opens the bar's Training menu (Formazione), the last section of this file. */
 (function () {
   var nav = document.querySelector("nav");
   var ul = nav && nav.querySelector("ul");
@@ -58,12 +59,30 @@
   });
   if (!sections.children.length) sections.remove();
 
-  // the site's other pages
+  // the site's other pages; the bar's Training menu comes as a row of its own under its name
   var pages = el("ul", "sm-pages");
-  ul.querySelectorAll(":scope > li.page-item > a").forEach(function (a) {
-    var link = el("a", "", el("li", "", pages));
+  function pageLink(a, parent) {
+    var link = el("a", "", el("li", "", parent));
     link.href = a.getAttribute("href");
     link.textContent = a.textContent.trim();
+    if (a.hasAttribute("aria-current")) link.setAttribute("aria-current", a.getAttribute("aria-current"));
+  }
+  ul.querySelectorAll(":scope > li.page-item").forEach(function (li, n) {
+    var direct = li.querySelector(":scope > a");
+    if (direct) return pageLink(direct, pages);
+    var panel = li.querySelector(".drop");
+    if (!panel) return;
+    var group = el("li", "sm-group", pages);
+    var toggle = li.querySelector(".drop-toggle");
+    var sub = el("ul", "sm-sub");
+    if (toggle) {
+      var label = el("span", "sm-group-label", group);
+      label.id = "sm-group-" + n;
+      label.textContent = toggle.textContent.trim();
+      sub.setAttribute("aria-labelledby", label.id);
+    }
+    group.appendChild(sub);
+    panel.querySelectorAll("a").forEach(function (a) { pageLink(a, sub); });
   });
   if (pages.children.length) inner.appendChild(anim(pages));
 
@@ -183,4 +202,64 @@
   if (phone.addEventListener) phone.addEventListener("change", leave); else phone.addListener(leave);
   // back from Ko-fi or another page through the history cache: start closed
   window.addEventListener("pageshow", function (e) { if (e.persisted) setOpen(false); });
+
+  /* ---------- the bar's Training menu (Formazione): Workshops and Coaching ----------
+     A mouse resting on it opens it and leaving closes it, after a beat; a click or a tap opens it until a second click,
+     a click elsewhere, Esc or the focus leaving it (a click on a menu opened by the pointer keeps it open instead).
+     From the keyboard, Enter or Space opens it, Down goes into it and Up and Down move along it.
+     The panel hangs from the bar's bottom rule, its rows lined up under the word, wherever the bar's breakpoints put it. */
+  nav.querySelectorAll("li.drop-item").forEach(function (li) {
+    var btn = li.querySelector(".drop-toggle");
+    var panel = li.querySelector(".drop");
+    if (!btn || !panel) return;
+    li.classList.add("js-drop");
+    var links = Array.prototype.slice.call(panel.querySelectorAll("a"));
+    var open = false, pinned = false, timer = 0;
+    function place() {
+      var lr = li.getBoundingClientRect(), br = btn.getBoundingClientRect(), nr = nav.getBoundingClientRect();
+      var cs = getComputedStyle(panel), pad = links.length ? parseFloat(getComputedStyle(links[0]).paddingLeft) : 0;
+      var top = Math.round(nr.bottom - parseFloat(cs.borderTopWidth) - lr.top);
+      panel.style.setProperty("--drop-top", top + "px");
+      panel.style.setProperty("--drop-bridge", Math.max(0, top - lr.height) + "px");
+      panel.style.setProperty("--drop-left", Math.round(br.left + parseFloat(getComputedStyle(btn).paddingLeft) - pad - parseFloat(cs.borderLeftWidth) - lr.left) + "px");
+    }
+    function set(on, how) {
+      clearTimeout(timer);
+      pinned = on ? (pinned || how === "click") : false;
+      if (on === open) return;
+      open = on;
+      if (on) place();
+      li.classList.toggle("open", on);
+      btn.setAttribute("aria-expanded", on ? "true" : "false");
+    }
+    btn.addEventListener("click", function () {
+      if (open && !pinned) { pinned = true; return; }
+      set(!open, "click");
+    });
+    li.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") set(true, "hover"); });
+    li.addEventListener("pointerleave", function (e) {
+      if (e.pointerType !== "mouse" || pinned) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () { set(false); }, 220);
+    });
+    document.addEventListener("click", function (e) { if (open && !li.contains(e.target)) set(false); });
+    li.addEventListener("focusout", function (e) { if (open && e.relatedTarget && !li.contains(e.relatedTarget)) set(false); });
+    li.addEventListener("keydown", function (e) {
+      var at = links.indexOf(document.activeElement);
+      if (e.key === "Escape" && open) {
+        set(false);
+        btn.focus();
+      } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        if (e.target === btn && e.key === "ArrowUp") return;
+        e.preventDefault();
+        if (!open) set(true, "click");
+        var next = e.target === btn ? 0 : (at + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
+        if (links[next]) links[next].focus();
+      }
+    });
+    window.addEventListener("resize", function () { if (open) place(); });
+    function shut() { set(false); }
+    if (phone.addEventListener) phone.addEventListener("change", shut); else phone.addListener(shut);
+    window.addEventListener("pageshow", function (e) { if (e.persisted) shut(); });
+  });
 })();

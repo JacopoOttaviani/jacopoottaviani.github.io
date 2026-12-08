@@ -220,8 +220,8 @@
 <link rel="stylesheet" href="/assets/accent.css?v=2026-10-31">
 <script>try{document.documentElement.setAttribute("data-accent",localStorage.getItem("accent")||"coral")}catch(e){document.documentElement.setAttribute("data-accent","coral")}</script>
 <script src="/assets/accent.js?v=2026-10-31" defer></script>
-<link rel="stylesheet" href="/assets/menu.css?v=2026-12-06e">
-<script src="/assets/menu.js?v=2026-12-06e" defer></script>
+<link rel="stylesheet" href="/assets/menu.css?v=2026-12-08">
+<script src="/assets/menu.js?v=2026-12-08" defer></script>
 <style>
 :root {
   --board: #0C3B2A;          /* chalkboard green — the dark cousin of the homepage's #0E8C5A */
@@ -301,12 +301,13 @@ nav ul a {
 }
 /* hover: the stamp. The word snaps into a chalk tile with the accent's hard shadow, no easing, as the buttons do;
    padding and negative margin cancel out, so the tile grows around the word without moving its neighbours */
-nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a { padding: 4px 8px; margin: -4px -8px; }
-nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a:hover,
-nav ul li:not(.nav-icon-item):not(.lang-item):not(.accent-item) a:focus-visible { background: var(--chalk); color: var(--board); box-shadow: 3px 3px 0 var(--orange); }
+nav ul > li:not(.nav-icon-item):not(.lang-item):not(.accent-item) > a, nav ul .drop-toggle { padding: 4px 8px; margin: -4px -8px; }
+nav ul > li:not(.nav-icon-item):not(.lang-item):not(.accent-item) > a:hover,
+nav ul > li:not(.nav-icon-item):not(.lang-item):not(.accent-item) > a:focus-visible,
+nav ul .drop-toggle:hover, nav ul .drop-toggle:focus-visible, nav ul .drop-toggle[aria-expanded="true"] { background: var(--chalk); color: var(--board); box-shadow: 3px 3px 0 var(--orange); }
 /* the links to the site's other pages, in peach, after a thin chalk rule centred in the gap that sets them apart
    from the links that only scroll this page */
-nav ul a.page-link { color: var(--peach); white-space: nowrap; }
+nav ul .page-link { color: var(--peach); white-space: nowrap; }
 nav ul li:not(.page-item) + li.page-item::before { content: ""; flex-shrink: 0; width: 1.5px; height: 15px; margin-right: var(--gap); background: color-mix(in srgb, var(--chalk) 32%, transparent); }
 nav ul a.nav-icon { display: flex; align-items: center; }
 nav ul a.nav-icon svg { width: 16.8px; height: 16.8px; display: block; fill: var(--chalk); transition: fill .25s ease; }
@@ -359,21 +360,21 @@ nav ul a.nav-icon.kofi:hover svg { fill: none; }
   border-bottom: 2px solid var(--orange);
 }
 .lang-switch .sep { color: rgba(247,244,234,.35); }
-/* the bar stays one row at every width: in Jost the full row needs ~1274px (accent dot folded), so below that, as on
-   the home page, the gaps and letter-spacing tighten, then the "/ formazione" tag goes (~1119px), then the section links
-   leave the bar (~1008px), then the page links too (~577px; the step is Coaching's, 625px). Each breakpoint sits at
-   least ~27px above its row, room for a classic scrollbar */
+/* the bar stays one row at every width: in Jost the full row needs ~1309px (accent dot folded), so below that, as on
+   the home page, the gaps and letter-spacing tighten, then the "/ formazione" tag goes (~1151px), then the section links
+   leave the bar (~1040px), leaving Home and the Formazione menu until the burger takes over at 720px. Each breakpoint
+   sits at least ~27px above its row, room for a classic scrollbar (rows measured 2026-12-08, with the Formazione menu) */
 nav ul { margin-left: 20px; }  /* the links keep clear of the logo; the accent dots fold rather than close this up */
 nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the social icons sit as a cluster, 12px apart, not at the bar's gap */
-@media (max-width: 1305px) {
+@media (max-width: 1340px) {
   nav ul { --gap: 14px; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -6px; }
-  nav ul li:not(.nav-icon-item):not(.lang-item) a { letter-spacing: .08em; }
+  nav ul li:not(.nav-icon-item):not(.lang-item) a, nav ul .drop-toggle { letter-spacing: .08em; }
 }
-@media (max-width: 1150px) {  /* below this the "/ formazione" tag makes way for the links */
+@media (max-width: 1180px) {  /* below this the "/ formazione" tag makes way for the links */
   nav .logo .sub { display: none; }
 }
-@media (max-width: 1035px) {
+@media (max-width: 1070px) {
   nav ul { --gap: 18px; margin-left: 0; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -8px; }
   nav ul li:not(.page-item):not(.lang-item):not(.nav-icon-item) { display: none; }
@@ -670,7 +671,13 @@ footer a:hover { color: var(--orange); }
     <li><a href="#universita">Università</a></li>
     <li><a href="#prenota">Prenota</a></li>
     <li class="page-item"><a class="page-link" href="/it/">Home</a></li>
-    <li class="page-item"><a class="page-link" href="/it/coaching">Coaching</a></li>
+    <li class="page-item drop-item">
+      <button class="page-link drop-toggle" type="button" aria-expanded="false" aria-controls="training-menu">Formazione<svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z"/></svg></button>
+      <div class="drop" id="training-menu">
+        <a href="/it/teaching" aria-current="page">Corsi</a>
+        <a href="/it/coaching">Coaching</a>
+      </div>
+    </li>
     <li class="lang-item">
       <div class="lang-switch">
         <a href="/teaching">EN</a>
