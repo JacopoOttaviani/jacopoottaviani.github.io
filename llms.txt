@@ -22,6 +22,8 @@ communicators worldwide.
   while reporting, verification and editorial judgement stay human.
 - Writes a first-person essay series on AI and data journalism for the
   Reuters Institute for the Study of Journalism, University of Oxford:
+  - "How I used a swarm of AI agents to create a site contextualising Italy's crime numbers" (2026)
+    https://reutersinstitute.politics.ox.ac.uk/news/how-i-used-swarm-ai-agents-create-site-contextualising-italys-crime-numbers
   - "From prompts to loops: How AI entered every stage of my data journalism" (2026)
     https://reutersinstitute.politics.ox.ac.uk/news/prompts-loops-how-ai-entered-every-stage-my-data-journalism
   - "From weeks of work to days: How I rebuilt two data journalism projects with AI" (2026)
