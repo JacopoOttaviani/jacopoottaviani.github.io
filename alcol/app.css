@@ -78,6 +78,15 @@ button, select, input { font: inherit; color: inherit; }
 .bar .ico { width: 17px; height: 17px; flex: none; }
 .bar .cup, .site-foot .cup { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .bar .bar-link span { white-space: nowrap; }
+/* the language links, as on the other bilingual project pages (ecomostri) */
+.bar-lang { display: flex; align-items: center; margin-left: 4px; padding-left: 10px; border-left: 1.5px solid var(--rule); }
+.bar .bar-lang a { padding: 7px 5px; }
+.bar-lang a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--wine); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.bar-lang a[aria-current="page"]:hover { background: none; color: var(--ink); box-shadow: none; }
+.bar-lang .sep { color: var(--ink-3); padding: 0 1px; }
+.bar-lang .short { display: none; }
+@media (max-width: 1100px) { .bar-lang .full { display: none; } .bar-lang .short { display: inline; } }
+@media (max-width: 560px) { .bar-lang { margin-left: 2px; padding-left: 6px; } }
 .bar-theme { display: inline-grid; place-items: center; width: 33px; height: 31px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
 .bar-theme:hover, .bar-theme:focus-visible { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--wine); }
 .bar-theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -116,6 +125,10 @@ button, select, input { font: inherit; color: inherit; }
 .facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding-top: 8px; border-top: 2px solid var(--ink); }
 .facts dd { font: 700 27px/1 var(--head); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 .facts dt { font: 400 12px/1.35 var(--sans); color: var(--ink-2); }
+/* the link to the cost page, under the four figures */
+.cost-link { margin: 0; padding-top: 12px; padding-bottom: 12px; }
+.cost-link a { display: block; font: 600 15px/1.35 var(--serif); color: var(--ink); text-decoration: underline; text-decoration-color: var(--wine); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.cost-link a:hover, .cost-link a:focus-visible { text-decoration-thickness: 3px; }
 .linklike { border: 0; background: none; padding: 0; font: inherit; color: var(--ink); text-decoration: underline; text-decoration-color: var(--wine); text-underline-offset: 2px; cursor: pointer; }
 .f-note a { color: var(--ink); text-decoration-color: var(--wine); text-underline-offset: 2px; }
 .f-group[hidden] { display: none; }
