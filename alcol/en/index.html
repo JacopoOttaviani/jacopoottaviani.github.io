@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Analytics counts only the live site, as on the other pages -->
+<script>if (location.hostname !== "jacopoottaviani.com") window["ga-disable-G-8NHK2YNN9T"] = true;</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8NHK2YNN9T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8NHK2YNN9T');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alcohol in Italy and Europe: a map of the official data</title>
+<meta name="description" content="A map of alcoholism in Italy and Europe from the official Istat and Eurostat data: deaths from alcohol dependence province by province, hospital stays, risky drinking.">
+<meta name="author" content="Jacopo Ottaviani">
+<link rel="canonical" href="https://jacopoottaviani.com/alcol/en/">
+<link rel="alternate" hreflang="it" href="https://jacopoottaviani.com/alcol/it/">
+<link rel="alternate" hreflang="en" href="https://jacopoottaviani.com/alcol/en/">
+<link rel="alternate" hreflang="x-default" href="https://jacopoottaviani.com/alcol/it/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alcohol in Italy and Europe">
+<meta property="og:description" content="Deaths from alcohol dependence or abuse in every Italian province, hospital stays and risky drinking in every region, compared with Europe's regions: the official Istat and Eurostat data on a map.">
+<meta property="og:url" content="https://jacopoottaviani.com/alcol/en/">
+<meta property="og:site_name" content="Jacopo Ottaviani">
+<meta property="og:locale" content="en_GB">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
+<link rel="stylesheet" href="../app.css?v=2026-12-09d">
+</head>
+<body>
+
+<nav class="bar" aria-label="Jacopo Ottaviani">
+  <div class="bar-crumbs">
+    <a class="bar-home" href="https://jacopoottaviani.com/" aria-label="JacopoOttaviani.com"><svg class="bar-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg><span>JacopoOttaviani.com</span></a>
+    <span class="bar-sep" aria-hidden="true">›</span>
+    <span class="bar-here" aria-current="page">Alcohol</span>
+  </div>
+  <div class="bar-right">
+    <button type="button" class="bar-link" id="fonti-btn" aria-haspopup="dialog" aria-label="Sources and data"><span>Sources and data</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg></button>
+    <a class="bar-link" href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a>
+    <a class="bar-link" href="https://ko-fi.com/jacopoottaviani" target="_blank" rel="noopener" aria-label="Buy me a coffee on Ko-fi"><svg class="ico cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8q-1.3-1.5 0-3t0-3M10.5 8q-1.3-1.5 0-3t0-3M13.5 8q-1.3-1.5 0-3t0-3"/><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9M2 21.8h17"/></svg><span>Buy me a coffee</span></a>
+    <div class="bar-lang" role="group" aria-label="Language">
+      <a href="../it/" data-lang-link="it" hreflang="it" lang="it" aria-label="Italiano"><span class="full">Italiano</span><span class="short">IT</span></a><span class="sep" aria-hidden="true">/</span><a href="./" data-lang-link="en" hreflang="en" lang="en" aria-current="page" aria-label="English"><span class="full">English</span><span class="short">EN</span></a>
+    </div>
+    <button type="button" class="bar-theme" id="theme-btn" aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  </div>
+</nav>
+
+<main class="app">
+  <aside class="side" id="side" aria-labelledby="ttl">
+    <header class="side-head">
+      <p class="kicker" id="kicker">Official Istat data</p>
+      <h1 id="ttl">Alcohol in Italy</h1>
+      <p class="lede" id="lede">Where people die of alcohol dependence, where they end up in hospital, where they drink too much: deaths province by province, hospital stays and drinking region by region, as Istat, Italy's statistics office, publishes them.</p>
+    </header>
+
+    <section class="blk" aria-labelledby="h-it" data-area="it">
+      <h2 class="blk-h" id="h-it">Italy in four figures</h2>
+      <dl class="facts">
+        <div><dt>deaths a year from alcohol dependence or abuse, on average in <span data-fact="per"></span></dt><dd data-fact="morti">–</dd></div>
+        <div><dt>hospital stays for mental disorders due to alcohol in <span data-fact="ric-y"></span></dt><dd data-fact="ricoveri">–</dd></div>
+        <div><dt>of people aged 11 and over drink in a risky way (<span data-fact="cons-y"></span>)</dt><dd data-fact="rischio">–</dd></div>
+        <div><dt>people treated by alcohol dependence services in 2024</dt><dd>42,224</dd></div>
+      </dl>
+      <p class="f-note">Sources: Istat, Health for All and the survey on everyday life (<i lang="it">Aspetti della vita quotidiana</i>); the last figure is the Ministry of Health's (<a href="https://www.salute.gov.it/new/sites/default/files/2026-10/Relazione%20Parlamento%20alcol%202025.pdf" target="_blank" rel="noopener">report to Parliament, 2025</a>) and cannot be compared with earlier years'. <button type="button" class="linklike" data-open-fonti>All sources</button></p>
+    </section>
+
+    <section class="blk" aria-labelledby="h-eu" data-area="eu" hidden>
+      <h2 class="blk-h" id="h-eu">Europe in four figures</h2>
+      <dl class="facts">
+        <div><dt>deaths a year in the European Union from mental disorders due to alcohol, on average in <span data-fact="e-per"></span></dt><dd data-fact="ue-morti-n">–</dd></div>
+        <div><dt>deaths a year per 100,000 people in the EU, age-standardised; in Italy <span data-fact="it-morti-v"></span></dt><dd data-fact="ue-morti-v">–</dd></div>
+        <div><dt>hospital stays in Italy for alcoholic liver disease in <span data-fact="e-ric-y"></span></dt><dd data-fact="it-ric-n">–</dd></div>
+        <div><dt>litres of pure alcohol per head in Italy, aged 15 and over, WHO estimate for <span data-fact="oms-y"></span> (three-year average)</dt><dd data-fact="oms-it">–</dd></div>
+      </dl>
+      <p class="f-note">Sources: Eurostat, statistics on causes of death and hospital stays; World Health Organization (WHO), Global Health Observatory. They cannot be compared with the Istat figures of the map of Italy: definitions and methods differ. <button type="button" class="linklike" data-open-fonti>All sources</button></p>
+    </section>
+
+    <p class="blk cost-link"><a href="costs/">What alcohol costs Italy and Europe, in lives and in euros<span aria-hidden="true"> →</span></a></p>
+
+    <section class="blk" aria-labelledby="h-f">
+      <h2 class="blk-h" id="h-f">What the map shows</h2>
+      <fieldset class="f-group f-ind" data-area="it">
+        <legend class="sr">Indicator</legend>
+        <label class="opt"><input type="radio" name="ind" value="morti" checked><span class="dot"></span><span>Deaths from alcohol dependence or abuse</span><span class="lvl">Provinces</span></label>
+        <label class="opt"><input type="radio" name="ind" value="ricoveri"><span class="dot"></span><span>Hospital stays for mental disorders due to alcohol</span><span class="lvl">Regions</span></label>
+        <label class="opt"><input type="radio" name="ind" value="consumo"><span class="dot"></span><span>Risky drinking</span><span class="lvl">Regions</span></label>
+      </fieldset>
+      <fieldset class="f-group f-ind" data-area="eu" hidden>
+        <legend class="sr">Indicator</legend>
+        <label class="opt"><input type="radio" name="ind" value="e_ric"><span class="dot"></span><span>Hospital stays for alcoholic liver disease</span><span class="lvl">Regions</span></label>
+        <label class="opt"><input type="radio" name="ind" value="e_morti"><span class="dot"></span><span>Deaths from mental disorders due to alcohol</span><span class="lvl">Regions</span></label>
+      </fieldset>
+      <div class="f-group" id="g-tipo" hidden>
+        <span class="f-lab" id="l-tipo">Behaviour</span>
+        <div class="seg" role="group" aria-labelledby="l-tipo">
+          <button type="button" data-tipo="rischio" aria-pressed="true">At least one</button>
+          <button type="button" data-tipo="binge" aria-pressed="false">Binge</button>
+          <button type="button" data-tipo="eccedentario" aria-pressed="false">Habitual</button>
+        </div>
+      </div>
+      <div class="f-group">
+        <span class="f-lab" id="l-sesso">Who</span>
+        <div class="seg" role="group" aria-labelledby="l-sesso">
+          <button type="button" data-sesso="T" aria-pressed="true">All</button>
+          <button type="button" data-sesso="M" aria-pressed="false">Men</button>
+          <button type="button" data-sesso="F" aria-pressed="false">Women</button>
+        </div>
+      </div>
+      <div class="f-group" id="g-anno" hidden>
+        <label class="f-lab" for="anno">Year</label>
+        <div class="years">
+          <button type="button" class="play" id="play" aria-pressed="false" aria-label="Play the years"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z"/></svg></button>
+          <input type="range" id="anno" min="2010" max="2024" step="1" value="2024">
+          <output for="anno" id="anno-out">2024</output>
+        </div>
+      </div>
+      <p class="f-note" id="f-note"></p>
+    </section>
+
+    <section class="blk card" id="card" aria-live="polite" aria-labelledby="c-place"></section>
+
+    <section class="blk" aria-labelledby="h-rank">
+      <h2 class="blk-h" id="h-rank">Ranking <small id="rank-sub"></small></h2>
+      <div class="chart" id="ch-rank"></div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-serie" data-area="it">
+      <h2 class="blk-h" id="h-serie">Deaths in Italy, year by year</h2>
+      <div class="chart" id="ch-morti"></div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-ric" data-area="it">
+      <h2 class="blk-h" id="h-ric">Hospital stays in Italy, year by year</h2>
+      <div class="chart" id="ch-ricoveri"></div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-eta" data-area="it">
+      <h2 class="blk-h" id="h-eta">Who drinks at risk, by age</h2>
+      <div class="chart" id="ch-eta"></div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-ue" data-area="eu" hidden>
+      <h2 class="blk-h" id="h-ue">Deaths in the EU and in Italy, over time</h2>
+      <div class="chart" id="ch-ue"></div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-oms" data-area="eu" hidden>
+      <h2 class="blk-h" id="h-oms">How much people drink, country by country <small id="oms-sub"></small></h2>
+      <div class="chart" id="ch-oms"></div>
+    </section>
+
+    <div class="help">
+      <p data-area="it">Hover over the map to read the values, tap a province or a region for its figures; tap it again, or use “Back to Italy”, to go back to the national figures.</p>
+      <p data-area="eu" hidden>Hover over the map to read the values, tap a region for its figures; tap it again, or use “Back to Europe”, to go back to the overall picture. The “Italy” button at the top of the map goes back to the Istat data.</p>
+      <p data-area="it">Why are there no municipalities? <button type="button" class="linklike" data-open-fonti>I explain it in “Sources and data”</button>.</p>
+      <p data-area="eu" hidden>The overseas regions (such as Réunion or the Canary Islands) are outside the frame but in the ranking: tap them to go there. Regions with no data are grey.</p>
+    </div>
+  </aside>
+  <div class="mapwrap">
+    <div id="map" role="region" aria-label="Map"></div>
+    <div class="map-tl" id="map-tl">
+      <div class="area-sw seg" role="group" aria-label="Map of Italy or of Europe">
+        <button type="button" data-area-btn="it" aria-pressed="true">Italy</button>
+        <button type="button" data-area-btn="eu" aria-pressed="false">Europe</button>
+      </div>
+    </div>
+    <section class="map-legend" id="legend" aria-labelledby="h-leg">
+      <h2 class="sr" id="h-leg">Legend</h2>
+      <p class="what" id="what"></p>
+      <p class="lg-unit" id="lg-unit" aria-hidden="true"></p>
+      <div class="legend" aria-hidden="true">
+        <div class="lg-steps"><i style="background:var(--r1)"></i><i style="background:var(--r2)"></i><i style="background:var(--r3)"></i><i style="background:var(--r4)"></i><i style="background:var(--r5)"></i></div>
+        <div class="lg-ticks" id="lg-ticks"></div>
+      </div>
+      <p class="lg-nd" id="lg-nd" hidden><i></i>No data</p>
+      <p class="lg-legend sr" id="lg-text"></p>
+      <p class="src" id="src"></p>
+    </section>
+    <p class="map-error" id="map-error" hidden>The map did not load. The data can still be downloaded from “Sources and data”, at the top.</p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <a class="home" href="https://jacopoottaviani.com/">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>
+    <span>JacopoOttaviani.com</span>
+  </a>
+  <a href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+    <span>LinkedIn</span>
+  </a>
+  <a href="https://ko-fi.com/jacopoottaviani" target="_blank" rel="noopener">
+    <svg class="ico cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8q-1.3-1.5 0-3t0-3M10.5 8q-1.3-1.5 0-3t0-3M13.5 8q-1.3-1.5 0-3t0-3"/><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9M2 21.8h17"/></svg>
+    <span>Buy me a coffee</span>
+  </a>
+  <p class="note">Data from Istat (Health for All, June 2026; <i lang="it">Aspetti della vita quotidiana</i> 2025), the Ministry of Health, Eurostat and WHO. European boundaries © EuroGeographics for the administrative boundaries. Basemap © OpenFreeMap, © OpenStreetMap contributors. <a href="#fonti" data-open-fonti>Sources and data</a></p>
+</footer>
+
+<dialog class="fonti" id="fonti" aria-labelledby="fonti-ttl">
+  <div class="fonti-in">
+    <header>
+      <h2 id="fonti-ttl">Sources and data</h2>
+      <button type="button" class="x-close" id="fonti-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+
+    <section>
+      <h3>What “alcoholism” means on this map</h3>
+      <p>There is no census of people dependent on alcohol. Official statistics measure its effects from three sides, and the map shows all three: who dies of it, who ends up in hospital, how many drink in a way that Istat and the Ministry of Health consider risky. They are all Istat data, except the number of people treated by the services, which is the Ministry of Health's.</p>
+      <p>The “Europe” view uses Eurostat's data and the estimates of the World Health Organization (WHO) instead. Definitions, codes and methods differ from Istat's: the figures of the two views must not be compared with each other.</p>
+    </section>
+
+    <section>
+      <h3>Deaths from alcohol dependence or abuse, by province</h3>
+      <p>These are the deaths whose underlying cause is a mental disorder due to alcohol (dependence or abuse) or degeneration of the nervous system due to alcohol: ICD-10 codes F10.0-F10.2 and G31.2, as Istat defines them. They do not include the other deaths linked to alcohol, such as those from alcoholic cirrhosis, cancers or road crashes: they are a part of the harm, the most direct one.</p>
+      <p>Source: Istat, <a href="https://www.istat.it/sistema-informativo-6/health-for-all-italia/" target="_blank" rel="noopener">Health for All - Italia</a>, June 2026 release (<a href="https://www.istat.it/wp-content/uploads/2026/04/HFA_giugno.zip">HFA_giugno.zip</a>), indicators 5660-5662 (death rates by residence) and 5666-5667 (deaths). The latest year available is 2023.</p>
+      <p>How the map's figures are calculated:</p>
+      <ul>
+        <li>For every province and year, Istat gives the death rate by province of residence, rounded to two decimals, and the number of deaths by the place where they happened. The map counts residents: their deaths are rebuilt from the rates, by looking for the whole numbers of deaths, men and women, that give the three published rates. Almost always the rates allow a single number. In a few large provinces they allow more than one, and the map picks the one closest to the count by place of death; over five years the deaths may be <span data-fact="ambigue">a few more or fewer</span>, and the province's card gives the range. In every province and year, the rebuilt number differs by at most three deaths from the count by place of death.</li>
+        <li>In a province, few people a year die of these causes: in half of the provinces, <span data-fact="mediana">a few</span> or fewer in five years. This is why the map adds up the five years from 2019 to 2023 and divides them by the population of the same years: the result is the number of deaths a year per million people. Where deaths are few, a single death more or less changes the value a lot: each province's card says how many there are.</li>
+        <li>The rate is crude, not age-standardised: Istat does not publish a standardised rate for this indicator. Differences between provinces may also depend on the age of their residents.</li>
+        <li>South Sardinia: Istat gives the Sardinian provinces of Sassari, Nuoro, Oristano and Cagliari but not South Sardinia, which here is Sardinia minus the other four. Bolzano and Trento are the two autonomous provinces.</li>
+        <li>The chart “Deaths in Italy, year by year” and the first of the four figures count instead the deaths from these causes that happened in Italy, as Istat publishes them: from 2019 to 2023 they are <span data-fact="morti-luogo"></span>, against <span data-fact="morti-res"></span> deaths of residents rebuilt for the map.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Hospital stays for mental disorders due to alcohol, by region</h3>
+      <p>These are hospital discharges, in-patients and day cases, for mental disorders linked to alcohol abuse, per 100,000 people of the region of residence, from 2010 to 2024. Stays are counted, not people: someone admitted twice counts twice. The rate is crude, as for deaths; Bolzano and Trento are separate.</p>
+      <p>Source: Istat, <a href="https://www.istat.it/sistema-informativo-6/health-for-all-italia/" target="_blank" rel="noopener">Health for All - Italia</a>, June 2026, from the Ministry of Health's hospital discharge records: indicators 5630-5632 (rates by residence, per 10,000 people, which the map multiplies by ten) and 5636-5637 (discharges, for the chart of Italy).</p>
+    </section>
+
+    <section>
+      <h3>Risky drinking, by region</h3>
+      <p>These are the people aged 11 and over who drink in at least one of two risky ways, per 100 people of the same region, in 2025:</p>
+      <ul>
+        <li><strong>habitual excess</strong>: more than two units of alcohol a day for men, more than one for women and for people aged 65 and over, any alcoholic drink in the year for people under 18;</li>
+        <li><strong>binge drinking</strong>: six or more alcoholic drinks on one occasion.</li>
+      </ul>
+      <p>Source: Istat, <a href="https://www.istat.it/comunicato-stampa/fattori-di-rischio-per-la-salute-peso-sedentarieta-fumo-e-alcol-anno-2025/" target="_blank" rel="noopener" lang="it">Fattori di rischio per la salute: peso, sedentarietà, fumo e alcol, anno 2025</a> (health risk factors: weight, inactivity, smoking and alcohol, 2025), <a href="https://www.istat.it/wp-content/uploads/2026/04/tavole_allegate_Fumo_Alcol_Eccesso-di-peso_Sedentarieta2025.xls">annexed tables</a> 12 (age and sex), 13 (regions) and 13a (regions, standardised rates). The data come from the sample survey <i lang="it">Aspetti della vita quotidiana</i> (everyday life): they are estimates from a sample, with their margin of error. The regional tables do not split them between men and women. The map uses the crude percentages, the only ones published for all three behaviours; each region's card also gives the age-standardised rate.</p>
+    </section>
+
+    <section>
+      <h3>People treated by the services</h3>
+      <p>The Ministry of Health counts the people treated by alcohol dependence services: 42,224 in 2024, 74.5% of them men (the Minister of Health's <a href="https://www.salute.gov.it/new/sites/default/files/2026-10/Relazione%20Parlamento%20alcol%202025.pdf" target="_blank" rel="noopener">report to Parliament</a> on the measures taken under law 125/2001, 2025, p. 105). They include people who turn to the services without being formally taken into care. The figure comes from the national information system on addictions (SIND); the previous year's report counted instead 64,856 people taken into care in 2023 by the 442 services the ministry surveyed (<a href="https://www.epicentro.iss.it/alcol/pdf/RELAZIONE%20ALCOL%20AL%20PARLAMENTO%202024.pdf" target="_blank" rel="noopener">2024 report</a>, p. 82). Sources and definitions differ: the two figures must not be compared. The map does not use them by region: they count the people who reach the services, so they also depend on how many services there are and how many send their data.</p>
+    </section>
+
+    <section>
+      <h3>Europe: hospital stays for alcoholic liver disease</h3>
+      <p>These are in-patient stays (discharges of in-patients, without day cases) for alcoholic liver disease, ICD-10 code K70, per 100,000 people of the region of residence, from <span data-fact="e-ric-y0">2022</span> to <span data-fact="e-ric-y">2024</span>: Eurostat's regional table starts in <span data-fact="e-ric-y0">2022</span>. Stays are counted, not people. It is a disease wholly due to alcohol, and Eurostat gives it for more countries than stays for mental disorders due to alcohol, the measure of the “Italy” view: those lack, among others, Germany, Denmark and the Netherlands. Eurostat gives no value for the European Union: the ranking's line and the opening card are Italy.</p>
+      <p>Source: Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_rinpat2_reg/default/table" target="_blank" rel="noopener">hlth_rinpat2_reg</a> (per 100,000 people) and <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_rinpat1_reg/default/table" target="_blank" rel="noopener">hlth_rinpat1_reg</a> (number), by NUTS 2 region of residence; hlth_rinpat2 and hlth_rinpat1 for the national values. <a href="https://ec.europa.eu/eurostat/cache/metadata/en/hlth_hosd_esms.htm" target="_blank" rel="noopener">Methodological notes</a>.</p>
+    </section>
+
+    <section>
+      <h3>Europe: deaths from mental disorders due to alcohol</h3>
+      <p>These are deaths whose underlying cause is a mental or behavioural disorder due to the use of alcohol, ICD-10 code F10, by NUTS 2 region of residence. For regions Eurostat publishes three-year averages: the map shows the latest, <span data-fact="e-per">2021–2023</span>. The rate is age-standardised to the 2013 European standard population: it says how many would die if every region had the same age structure, and so it compares younger and older regions. The number of deaths is the three-year average, residents who died abroad included.</p>
+      <ul>
+        <li>Code F10 does not match the “Italy” view, which also counts degeneration of the nervous system due to alcohol (G31.2) and works out a crude rate by province: the two figures differ and must not be compared.</li>
+        <li>Eurostat gives no value for the Aosta Valley for the latest periods; for women more regions are missing. They are grey on the map.</li>
+        <li>Only the latest period is on the map: before 2020–2022 the Netherlands and Portugal use NUTS codes from earlier versions, which do not fit the 2024 boundaries. The chart of the EU and Italy shows every period from <span data-fact="e-serie0">2011–2013</span>.</li>
+        <li>Turkey is left out: in the annual series Eurostat flags its rates as a different definition, and it has no hospital data. The United Kingdom is not in Eurostat's data for these years; Albania, Bosnia and Herzegovina, Kosovo, North Macedonia and Montenegro have their boundaries but no data.</li>
+      </ul>
+      <p>Source: Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_ysdr2/default/table" target="_blank" rel="noopener">hlth_cd_ysdr2</a> (standardised rate, three-year average), <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_yro/default/table" target="_blank" rel="noopener">hlth_cd_yro</a> (number of deaths) and hlth_cd_asdr2 (annual series, for Turkey). <a href="https://ec.europa.eu/eurostat/cache/metadata/en/hlth_cdeath_sims.htm" target="_blank" rel="noopener">Methodological notes</a>.</p>
+    </section>
+
+    <section>
+      <h3>Europe: how much people drink</h3>
+      <p>These are the litres of pure alcohol drunk in a year per head, aged 15 and over, estimated by WHO for every country as a three-year average, with the uncertainty range: the indicator “Alcohol, total per capita (15+) consumption” (SA_0000001688), indicator 3.5.2 of the Sustainable Development Goals. They are national estimates: WHO does not give them by region. <span id="oms-copia-s">WHO also publishes a value for <span data-fact="oms-copia">2024</span>, the same in every country as the year before's: the map uses <span data-fact="oms-y">2023</span>.</span></p>
+      <p>Source: WHO, <a href="https://www.who.int/data/gho/data/indicators/indicator-details/GHO/total-(recorded-unrecorded)-alcohol-per-capita-(15-)-consumption" target="_blank" rel="noopener">Global Health Observatory</a>, read from its <a href="https://ghoapi.azureedge.net/api/SA_0000001688" target="_blank" rel="noopener">API</a>.</p>
+    </section>
+
+    <section>
+      <h3>Why there are no finer data</h3>
+      <p>In Istat's Health for All database, deaths from alcohol dependence or abuse are the only alcohol indicator available by province; hospital stays and drinking stop at the region. I found no official data published by municipality; for deaths, anyway, the numbers would be too small to compare. The estimates of risky drinking by local health authority (ASL) from the PASSI surveillance of the Istituto superiore di sanità, Italy's national health institute, are not published as open data.</p>
+      <p>For Europe, the NUTS 2 region is the finest level of Eurostat's tables on alcohol: in Italy they are the 19 regions and the autonomous provinces of Bolzano and Trento. No table goes down to the provinces.</p>
+    </section>
+
+    <section>
+      <h3>Boundaries and basemap</h3>
+      <p>Istat boundaries of provinces and regions, reworked from <a href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noopener">openpolis/geojson-italy</a> (CC BY 4.0) and simplified: the 107 provinces in force until 2024, those of the data. European regions: Eurostat, <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics" target="_blank" rel="noopener">GISCO</a>, NUTS 2024 at level 2, scale 1:20 million, simplified; © EuroGeographics for the administrative boundaries. Basemap © <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+    </section>
+
+    <section>
+      <h3>Data and code</h3>
+      <div class="downloads">
+        <a href="../data/morti_province.csv" download>Deaths by province, CSV</a>
+        <a href="../data/morti_italia_anni.csv" download>Deaths in Italy by year, CSV</a>
+        <a href="../data/ricoveri_regioni.csv" download>Hospital stays by region, CSV</a>
+        <a href="../data/consumo_regioni_2025.csv" download>Risky drinking by region, CSV</a>
+        <a href="../data/dati.json" download>All the data, JSON</a>
+        <a href="../data/europa_ricoveri_fegato_nuts2.csv" download>Europe: hospital stays for alcoholic liver disease, CSV</a>
+        <a href="../data/europa_morti_alcol_nuts2.csv" download>Europe: deaths from mental disorders due to alcohol, CSV</a>
+        <a href="../data/europa_consumo_oms_paesi.csv" download>Europe: litres per head by country (WHO), CSV</a>
+        <a href="../data/europa.json" download>Europe, all the data, JSON</a>
+      </div>
+      <p>The script that downloads Istat's files, reads them and checks the figures is in the <a href="../pipeline/build_data.py">pipeline</a> folder: <a href="../pipeline/build_data.py">build_data.py</a>, with <a href="../pipeline/hfa_read.py">hfa_read.py</a> for the Health for All format; the one for the European data is <a href="../pipeline/build_europe.py">build_europe.py</a>. The data files keep the Italian column names. To report an error, contact me on <a href="https://jacopoottaviani.com/#contact">jacopoottaviani.com</a>.</p>
+    </section>
+
+    <section class="author">
+      <h3><svg class="author-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>The author</h3>
+      <p>Jacopo Ottaviani is a data journalist and computer scientist. His work has appeared in The Guardian, Der Spiegel and El País, among others. He writes about AI and journalism for the Reuters Institute. <a href="https://jacopoottaviani.com/">jacopoottaviani.com</a></p>
+    </section>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
+<script src="../app.js?v=2026-12-09d"></script>
+</body>
+</html>
