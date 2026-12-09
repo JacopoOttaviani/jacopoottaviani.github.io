@@ -1,0 +1,322 @@
+codice_istat,provincia,regione,periodo,sesso,decessi_residenti_ricostruiti,decessi_minimo_possibile,decessi_massimo_possibile,popolazione_media,morti_annue_per_milione
+001,Torino,Piemonte,2019-2023,T,73,72,73,2216981,6.6
+002,Vercelli,Piemonte,2019-2023,T,11,11,11,167210,13.2
+003,Novara,Piemonte,2019-2023,T,8,8,8,363390,4.4
+004,Cuneo,Piemonte,2019-2023,T,25,25,25,582645,8.6
+005,Asti,Piemonte,2019-2023,T,15,15,15,209602,14.3
+006,Alessandria,Piemonte,2019-2023,T,23,23,23,410756,11.2
+007,Aosta,Valle d'Aosta,2019-2023,T,3,3,3,123976,4.8
+008,Imperia,Liguria,2019-2023,T,8,8,8,209096,7.7
+009,Savona,Liguria,2019-2023,T,9,9,9,269533,6.7
+010,Genova,Liguria,2019-2023,T,19,19,19,821643,4.6
+011,La Spezia,Liguria,2019-2023,T,6,6,6,215977,5.6
+012,Varese,Lombardia,2019-2023,T,17,17,17,881008,3.9
+013,Como,Lombardia,2019-2023,T,14,14,14,596807,4.7
+014,Sondrio,Lombardia,2019-2023,T,7,7,7,179316,7.8
+015,Milano,Lombardia,2019-2023,T,63,60,65,3239509,3.9
+016,Bergamo,Lombardia,2019-2023,T,25,25,25,1105955,4.5
+017,Brescia,Lombardia,2019-2023,T,33,33,33,1255863,5.3
+018,Pavia,Lombardia,2019-2023,T,25,25,25,537453,9.3
+019,Cremona,Lombardia,2019-2023,T,9,9,9,353310,5.1
+020,Mantova,Lombardia,2019-2023,T,14,14,14,406200,6.9
+021,Bolzano,Provincia autonoma di Bolzano,2019-2023,T,35,35,35,533648,13.1
+022,Trento,Provincia autonoma di Trento,2019-2023,T,19,19,19,543198,7.0
+023,Verona,Veneto,2019-2023,T,19,19,19,925429,4.1
+024,Vicenza,Veneto,2019-2023,T,27,27,27,854090,6.3
+025,Belluno,Veneto,2019-2023,T,14,14,14,199564,14.0
+026,Treviso,Veneto,2019-2023,T,20,20,20,880488,4.5
+027,Venezia,Veneto,2019-2023,T,25,25,25,841683,5.9
+028,Padova,Veneto,2019-2023,T,19,19,19,931723,4.1
+029,Rovigo,Veneto,2019-2023,T,7,7,7,229956,6.1
+030,Udine,Friuli-Venezia Giulia,2019-2023,T,27,27,27,521319,10.4
+031,Gorizia,Friuli-Venezia Giulia,2019-2023,T,8,8,8,138205,11.6
+032,Trieste,Friuli-Venezia Giulia,2019-2023,T,9,9,9,230014,7.8
+033,Piacenza,Emilia-Romagna,2019-2023,T,10,10,10,284731,7.0
+034,Parma,Emilia-Romagna,2019-2023,T,8,8,8,451686,3.5
+035,Reggio nell'Emilia,Emilia-Romagna,2019-2023,T,13,13,13,527746,4.9
+036,Modena,Emilia-Romagna,2019-2023,T,14,14,14,704700,4.0
+037,Bologna,Emilia-Romagna,2019-2023,T,33,33,33,1015918,6.5
+038,Ferrara,Emilia-Romagna,2019-2023,T,10,10,10,341606,5.9
+039,Ravenna,Emilia-Romagna,2019-2023,T,7,7,7,386934,3.6
+040,Forlì-Cesena,Emilia-Romagna,2019-2023,T,9,9,9,393003,4.6
+041,Pesaro e Urbino,Marche,2019-2023,T,7,7,7,352626,4.0
+042,Ancona,Marche,2019-2023,T,6,6,6,464122,2.6
+043,Macerata,Marche,2019-2023,T,4,4,4,307009,2.6
+044,Ascoli Piceno,Marche,2019-2023,T,4,4,4,203505,3.9
+045,Massa-Carrara,Toscana,2019-2023,T,2,2,2,189499,2.1
+046,Lucca,Toscana,2019-2023,T,10,10,10,382760,5.2
+047,Pistoia,Toscana,2019-2023,T,5,5,5,290353,3.4
+048,Firenze,Toscana,2019-2023,T,11,11,11,992656,2.2
+049,Livorno,Toscana,2019-2023,T,8,8,8,328868,4.9
+050,Pisa,Toscana,2019-2023,T,3,3,3,417661,1.4
+051,Arezzo,Toscana,2019-2023,T,10,10,10,336300,5.9
+052,Siena,Toscana,2019-2023,T,4,4,4,262752,3.0
+053,Grosseto,Toscana,2019-2023,T,9,9,9,217870,8.3
+054,Perugia,Umbria,2019-2023,T,11,11,11,642990,3.4
+055,Terni,Umbria,2019-2023,T,6,6,6,219859,5.5
+056,Viterbo,Lazio,2019-2023,T,13,13,13,309049,8.4
+057,Rieti,Lazio,2019-2023,T,1,1,1,151439,1.3
+058,Roma,Lazio,2019-2023,T,83,79,88,4234635,3.9
+059,Latina,Lazio,2019-2023,T,9,9,9,565665,3.2
+060,Frosinone,Lazio,2019-2023,T,10,10,10,472299,4.2
+061,Caserta,Campania,2019-2023,T,10,10,10,907545,2.2
+062,Benevento,Campania,2019-2023,T,3,3,3,267123,2.2
+063,Napoli,Campania,2019-2023,T,32,29,33,2999891,2.1
+064,Avellino,Campania,2019-2023,T,2,2,2,403844,1.0
+065,Salerno,Campania,2019-2023,T,12,12,12,1069089,2.2
+066,L'Aquila,Abruzzo,2019-2023,T,4,4,4,290897,2.8
+067,Teramo,Abruzzo,2019-2023,T,8,8,8,301201,5.3
+068,Pescara,Abruzzo,2019-2023,T,6,6,6,314358,3.8
+069,Chieti,Abruzzo,2019-2023,T,9,9,9,375272,4.8
+070,Campobasso,Molise,2019-2023,T,6,6,6,213485,5.6
+071,Foggia,Puglia,2019-2023,T,7,7,7,601261,2.3
+072,Bari,Puglia,2019-2023,T,26,26,26,1228107,4.2
+073,Taranto,Puglia,2019-2023,T,11,11,11,560683,3.9
+074,Brindisi,Puglia,2019-2023,T,7,7,7,382101,3.7
+075,Lecce,Puglia,2019-2023,T,15,15,15,776358,3.9
+076,Potenza,Basilicata,2019-2023,T,7,7,7,351967,4.0
+077,Matera,Basilicata,2019-2023,T,3,3,3,192641,3.1
+078,Cosenza,Calabria,2019-2023,T,12,12,12,679317,3.5
+079,Catanzaro,Calabria,2019-2023,T,8,8,8,345168,4.6
+080,Reggio di Calabria,Calabria,2019-2023,T,8,8,8,524281,3.1
+081,Trapani,Sicilia,2019-2023,T,7,7,7,418050,3.3
+082,Palermo,Sicilia,2019-2023,T,11,11,11,1212183,1.8
+083,Messina,Sicilia,2019-2023,T,6,6,6,605934,2.0
+084,Agrigento,Sicilia,2019-2023,T,9,9,9,417598,4.3
+085,Caltanissetta,Sicilia,2019-2023,T,3,3,3,252823,2.4
+086,Enna,Sicilia,2019-2023,T,2,2,2,157497,2.5
+087,Catania,Sicilia,2019-2023,T,15,15,15,1074643,2.8
+088,Ragusa,Sicilia,2019-2023,T,4,4,4,316369,2.5
+089,Siracusa,Sicilia,2019-2023,T,7,7,7,386762,3.6
+090,Sassari,Sardegna,2019-2023,T,19,19,19,478422,7.9
+091,Nuoro,Sardegna,2019-2023,T,12,12,12,201543,11.9
+092,Cagliari,Sardegna,2019-2023,T,10,10,10,421583,4.7
+093,Pordenone,Friuli-Venezia Giulia,2019-2023,T,11,11,11,310288,7.1
+094,Isernia,Molise,2019-2023,T,4,4,4,81335,9.8
+095,Oristano,Sardegna,2019-2023,T,4,4,4,152446,5.2
+096,Biella,Piemonte,2019-2023,T,11,11,11,171198,12.9
+097,Lecco,Lombardia,2019-2023,T,6,6,6,333635,3.6
+098,Lodi,Lombardia,2019-2023,T,7,7,7,227686,6.1
+099,Rimini,Emilia-Romagna,2019-2023,T,15,15,15,338015,8.9
+100,Prato,Toscana,2019-2023,T,7,7,7,259587,5.4
+101,Crotone,Calabria,2019-2023,T,2,2,2,165127,2.4
+102,Vibo Valentia,Calabria,2019-2023,T,2,2,2,152521,2.6
+103,Verbano-Cusio-Ossola,Piemonte,2019-2023,T,5,5,5,155011,6.5
+108,Monza e della Brianza,Lombardia,2019-2023,T,11,11,11,871282,2.5
+109,Fermo,Marche,2019-2023,T,1,1,1,169516,1.2
+110,Barletta-Andria-Trani,Puglia,2019-2023,T,4,4,4,381649,2.1
+111,Sud Sardegna,Sardegna,2019-2023,T,17,17,17,338722,10.0
+001,Torino,Piemonte,2019-2023,M,64,64,64,1074494,11.9
+002,Vercelli,Piemonte,2019-2023,M,9,9,9,81469,22.1
+003,Novara,Piemonte,2019-2023,M,6,6,6,177218,6.8
+004,Cuneo,Piemonte,2019-2023,M,21,21,21,288322,14.6
+005,Asti,Piemonte,2019-2023,M,11,11,11,102910,21.4
+006,Alessandria,Piemonte,2019-2023,M,19,19,19,200028,19.0
+007,Aosta,Valle d'Aosta,2019-2023,M,3,3,3,60699,9.9
+008,Imperia,Liguria,2019-2023,M,7,7,7,101242,13.8
+009,Savona,Liguria,2019-2023,M,8,8,8,129636,12.3
+010,Genova,Liguria,2019-2023,M,17,17,17,392868,8.7
+011,La Spezia,Liguria,2019-2023,M,6,6,6,104807,11.4
+012,Varese,Lombardia,2019-2023,M,12,12,12,429448,5.6
+013,Como,Lombardia,2019-2023,M,12,12,12,293570,8.2
+014,Sondrio,Lombardia,2019-2023,M,6,6,6,88283,13.6
+015,Milano,Lombardia,2019-2023,M,49,46,49,1575639,6.2
+016,Bergamo,Lombardia,2019-2023,M,23,23,23,549463,8.4
+017,Brescia,Lombardia,2019-2023,M,26,26,26,621551,8.4
+018,Pavia,Lombardia,2019-2023,M,21,21,21,263366,15.9
+019,Cremona,Lombardia,2019-2023,M,6,6,6,174574,6.9
+020,Mantova,Lombardia,2019-2023,M,11,11,11,200356,11.0
+021,Bolzano,Provincia autonoma di Bolzano,2019-2023,M,30,30,30,264482,22.7
+022,Trento,Provincia autonoma di Trento,2019-2023,M,16,16,16,267359,12.0
+023,Verona,Veneto,2019-2023,M,18,18,18,455246,7.9
+024,Vicenza,Veneto,2019-2023,M,22,22,22,422260,10.4
+025,Belluno,Veneto,2019-2023,M,12,12,12,97238,24.7
+026,Treviso,Veneto,2019-2023,M,18,18,18,434116,8.3
+027,Venezia,Veneto,2019-2023,M,20,20,20,409608,9.8
+028,Padova,Veneto,2019-2023,M,14,14,14,455945,6.1
+029,Rovigo,Veneto,2019-2023,M,6,6,6,112379,10.7
+030,Udine,Friuli-Venezia Giulia,2019-2023,M,21,21,21,253327,16.6
+031,Gorizia,Friuli-Venezia Giulia,2019-2023,M,7,7,7,68148,20.5
+032,Trieste,Friuli-Venezia Giulia,2019-2023,M,9,9,9,110721,16.3
+033,Piacenza,Emilia-Romagna,2019-2023,M,8,8,8,139930,11.4
+034,Parma,Emilia-Romagna,2019-2023,M,7,7,7,221686,6.3
+035,Reggio nell'Emilia,Emilia-Romagna,2019-2023,M,6,6,6,260519,4.6
+036,Modena,Emilia-Romagna,2019-2023,M,8,8,8,346606,4.6
+037,Bologna,Emilia-Romagna,2019-2023,M,26,26,26,491701,10.6
+038,Ferrara,Emilia-Romagna,2019-2023,M,8,8,8,165052,9.7
+039,Ravenna,Emilia-Romagna,2019-2023,M,5,5,5,188838,5.3
+040,Forlì-Cesena,Emilia-Romagna,2019-2023,M,7,7,7,192008,7.3
+041,Pesaro e Urbino,Marche,2019-2023,M,6,6,6,172681,6.9
+042,Ancona,Marche,2019-2023,M,5,5,5,225624,4.4
+043,Macerata,Marche,2019-2023,M,4,4,4,149537,5.3
+044,Ascoli Piceno,Marche,2019-2023,M,4,4,4,98808,8.1
+045,Massa-Carrara,Toscana,2019-2023,M,2,2,2,91896,4.4
+046,Lucca,Toscana,2019-2023,M,6,6,6,185324,6.5
+047,Pistoia,Toscana,2019-2023,M,3,3,3,140519,4.3
+048,Firenze,Toscana,2019-2023,M,9,9,9,477640,3.8
+049,Livorno,Toscana,2019-2023,M,5,5,5,158828,6.3
+050,Pisa,Toscana,2019-2023,M,2,2,2,203682,2.0
+051,Arezzo,Toscana,2019-2023,M,7,7,7,164347,8.5
+052,Siena,Toscana,2019-2023,M,2,2,2,126999,3.1
+053,Grosseto,Toscana,2019-2023,M,8,8,8,105695,15.1
+054,Perugia,Umbria,2019-2023,M,9,9,9,311160,5.8
+055,Terni,Umbria,2019-2023,M,6,6,6,105730,11.3
+056,Viterbo,Lazio,2019-2023,M,10,10,10,151740,13.2
+057,Rieti,Lazio,2019-2023,M,1,1,1,75289,2.7
+058,Roma,Lazio,2019-2023,M,67,64,69,2033836,6.6
+059,Latina,Lazio,2019-2023,M,9,9,9,279961,6.4
+060,Frosinone,Lazio,2019-2023,M,8,8,8,232153,6.9
+061,Caserta,Campania,2019-2023,M,10,10,10,444751,4.5
+062,Benevento,Campania,2019-2023,M,3,3,3,130855,4.6
+063,Napoli,Campania,2019-2023,M,27,25,27,1457627,3.7
+064,Avellino,Campania,2019-2023,M,1,1,1,198322,1.0
+065,Salerno,Campania,2019-2023,M,10,10,10,523838,3.8
+066,L'Aquila,Abruzzo,2019-2023,M,3,3,3,144115,4.2
+067,Teramo,Abruzzo,2019-2023,M,7,7,7,147453,9.5
+068,Pescara,Abruzzo,2019-2023,M,4,4,4,151854,5.3
+069,Chieti,Abruzzo,2019-2023,M,7,7,7,183118,7.6
+070,Campobasso,Molise,2019-2023,M,6,6,6,105041,11.4
+071,Foggia,Puglia,2019-2023,M,7,7,7,295924,4.7
+072,Bari,Puglia,2019-2023,M,20,20,20,598972,6.7
+073,Taranto,Puglia,2019-2023,M,10,10,10,272212,7.3
+074,Brindisi,Puglia,2019-2023,M,5,5,5,184799,5.4
+075,Lecce,Puglia,2019-2023,M,14,14,14,373101,7.5
+076,Potenza,Basilicata,2019-2023,M,6,6,6,173237,6.9
+077,Matera,Basilicata,2019-2023,M,2,2,2,94950,4.2
+078,Cosenza,Calabria,2019-2023,M,12,12,12,332658,7.2
+079,Catanzaro,Calabria,2019-2023,M,8,8,8,168335,9.5
+080,Reggio di Calabria,Calabria,2019-2023,M,6,6,6,255264,4.7
+081,Trapani,Sicilia,2019-2023,M,6,6,6,205472,5.8
+082,Palermo,Sicilia,2019-2023,M,11,11,11,586421,3.8
+083,Messina,Sicilia,2019-2023,M,4,4,4,292627,2.7
+084,Agrigento,Sicilia,2019-2023,M,8,8,8,203250,7.9
+085,Caltanissetta,Sicilia,2019-2023,M,3,3,3,122439,4.9
+086,Enna,Sicilia,2019-2023,M,2,2,2,76192,5.2
+087,Catania,Sicilia,2019-2023,M,15,15,15,521899,5.7
+088,Ragusa,Sicilia,2019-2023,M,4,4,4,157169,5.1
+089,Siracusa,Sicilia,2019-2023,M,6,6,6,190617,6.3
+090,Sassari,Sardegna,2019-2023,M,16,16,16,235389,13.6
+091,Nuoro,Sardegna,2019-2023,M,9,9,9,99269,18.1
+092,Cagliari,Sardegna,2019-2023,M,8,8,8,203750,7.9
+093,Pordenone,Friuli-Venezia Giulia,2019-2023,M,9,9,9,152690,11.8
+094,Isernia,Molise,2019-2023,M,2,2,2,40342,9.9
+095,Oristano,Sardegna,2019-2023,M,3,3,3,75038,8.0
+096,Biella,Piemonte,2019-2023,M,9,9,9,82518,21.8
+097,Lecco,Lombardia,2019-2023,M,6,6,6,164723,7.3
+098,Lodi,Lombardia,2019-2023,M,6,6,6,112781,10.6
+099,Rimini,Emilia-Romagna,2019-2023,M,12,12,12,163764,14.7
+100,Prato,Toscana,2019-2023,M,6,6,6,127177,9.4
+101,Crotone,Calabria,2019-2023,M,2,2,2,81895,4.9
+102,Vibo Valentia,Calabria,2019-2023,M,2,2,2,75449,5.3
+103,Verbano-Cusio-Ossola,Piemonte,2019-2023,M,4,4,4,75288,10.6
+108,Monza e della Brianza,Lombardia,2019-2023,M,11,11,11,427140,5.2
+109,Fermo,Marche,2019-2023,M,1,1,1,82981,2.4
+110,Barletta-Andria-Trani,Puglia,2019-2023,M,3,3,3,188580,3.2
+111,Sud Sardegna,Sardegna,2019-2023,M,13,13,13,167962,15.5
+001,Torino,Piemonte,2019-2023,F,9,8,9,1142487,1.6
+002,Vercelli,Piemonte,2019-2023,F,2,2,2,85740,4.7
+003,Novara,Piemonte,2019-2023,F,2,2,2,186172,2.1
+004,Cuneo,Piemonte,2019-2023,F,4,4,4,294323,2.7
+005,Asti,Piemonte,2019-2023,F,4,4,4,106692,7.5
+006,Alessandria,Piemonte,2019-2023,F,4,4,4,210728,3.8
+007,Aosta,Valle d'Aosta,2019-2023,F,0,0,0,63277,0.0
+008,Imperia,Liguria,2019-2023,F,1,1,1,107854,1.9
+009,Savona,Liguria,2019-2023,F,1,1,1,139897,1.4
+010,Genova,Liguria,2019-2023,F,2,2,2,428775,0.9
+011,La Spezia,Liguria,2019-2023,F,0,0,0,111171,0.0
+012,Varese,Lombardia,2019-2023,F,5,5,5,451560,2.2
+013,Como,Lombardia,2019-2023,F,2,2,2,303237,1.3
+014,Sondrio,Lombardia,2019-2023,F,1,1,1,91033,2.2
+015,Milano,Lombardia,2019-2023,F,14,14,16,1663870,1.7
+016,Bergamo,Lombardia,2019-2023,F,2,2,2,556492,0.7
+017,Brescia,Lombardia,2019-2023,F,7,7,7,634312,2.2
+018,Pavia,Lombardia,2019-2023,F,4,4,4,274086,2.9
+019,Cremona,Lombardia,2019-2023,F,3,3,3,178737,3.4
+020,Mantova,Lombardia,2019-2023,F,3,3,3,205844,2.9
+021,Bolzano,Provincia autonoma di Bolzano,2019-2023,F,5,5,5,269166,3.7
+022,Trento,Provincia autonoma di Trento,2019-2023,F,3,3,3,275839,2.2
+023,Verona,Veneto,2019-2023,F,1,1,1,470183,0.4
+024,Vicenza,Veneto,2019-2023,F,5,5,5,431830,2.3
+025,Belluno,Veneto,2019-2023,F,2,2,2,102326,3.9
+026,Treviso,Veneto,2019-2023,F,2,2,2,446372,0.9
+027,Venezia,Veneto,2019-2023,F,5,5,5,432075,2.3
+028,Padova,Veneto,2019-2023,F,5,5,5,475778,2.1
+029,Rovigo,Veneto,2019-2023,F,1,1,1,117577,1.7
+030,Udine,Friuli-Venezia Giulia,2019-2023,F,6,6,6,267992,4.5
+031,Gorizia,Friuli-Venezia Giulia,2019-2023,F,1,1,1,70057,2.9
+032,Trieste,Friuli-Venezia Giulia,2019-2023,F,0,0,0,119294,0.0
+033,Piacenza,Emilia-Romagna,2019-2023,F,2,2,2,144802,2.8
+034,Parma,Emilia-Romagna,2019-2023,F,1,1,1,230000,0.9
+035,Reggio nell'Emilia,Emilia-Romagna,2019-2023,F,7,7,7,267227,5.2
+036,Modena,Emilia-Romagna,2019-2023,F,6,6,6,358094,3.4
+037,Bologna,Emilia-Romagna,2019-2023,F,7,7,7,524217,2.7
+038,Ferrara,Emilia-Romagna,2019-2023,F,2,2,2,176554,2.3
+039,Ravenna,Emilia-Romagna,2019-2023,F,2,2,2,198096,2.0
+040,Forlì-Cesena,Emilia-Romagna,2019-2023,F,2,2,2,200995,2.0
+041,Pesaro e Urbino,Marche,2019-2023,F,1,1,1,179945,1.1
+042,Ancona,Marche,2019-2023,F,1,1,1,238498,0.8
+043,Macerata,Marche,2019-2023,F,0,0,0,157472,0.0
+044,Ascoli Piceno,Marche,2019-2023,F,0,0,0,104698,0.0
+045,Massa-Carrara,Toscana,2019-2023,F,0,0,0,97603,0.0
+046,Lucca,Toscana,2019-2023,F,4,4,4,197436,4.1
+047,Pistoia,Toscana,2019-2023,F,2,2,2,149834,2.7
+048,Firenze,Toscana,2019-2023,F,2,2,2,515016,0.8
+049,Livorno,Toscana,2019-2023,F,3,3,3,170040,3.5
+050,Pisa,Toscana,2019-2023,F,1,1,1,213979,0.9
+051,Arezzo,Toscana,2019-2023,F,3,3,3,171952,3.5
+052,Siena,Toscana,2019-2023,F,2,2,2,135752,2.9
+053,Grosseto,Toscana,2019-2023,F,1,1,1,112175,1.8
+054,Perugia,Umbria,2019-2023,F,2,2,2,331829,1.2
+055,Terni,Umbria,2019-2023,F,0,0,0,114128,0.0
+056,Viterbo,Lazio,2019-2023,F,3,3,3,157308,3.8
+057,Rieti,Lazio,2019-2023,F,0,0,0,76150,0.0
+058,Roma,Lazio,2019-2023,F,16,14,19,2200799,1.5
+059,Latina,Lazio,2019-2023,F,0,0,0,285704,0.0
+060,Frosinone,Lazio,2019-2023,F,2,2,2,240146,1.7
+061,Caserta,Campania,2019-2023,F,0,0,0,462794,0.0
+062,Benevento,Campania,2019-2023,F,0,0,0,136268,0.0
+063,Napoli,Campania,2019-2023,F,5,4,6,1542264,0.6
+064,Avellino,Campania,2019-2023,F,1,1,1,205522,1.0
+065,Salerno,Campania,2019-2023,F,2,2,2,545250,0.7
+066,L'Aquila,Abruzzo,2019-2023,F,1,1,1,146782,1.4
+067,Teramo,Abruzzo,2019-2023,F,1,1,1,153748,1.3
+068,Pescara,Abruzzo,2019-2023,F,2,2,2,162504,2.5
+069,Chieti,Abruzzo,2019-2023,F,2,2,2,192154,2.1
+070,Campobasso,Molise,2019-2023,F,0,0,0,108444,0.0
+071,Foggia,Puglia,2019-2023,F,0,0,0,305337,0.0
+072,Bari,Puglia,2019-2023,F,6,6,6,629134,1.9
+073,Taranto,Puglia,2019-2023,F,1,1,1,288471,0.7
+074,Brindisi,Puglia,2019-2023,F,2,2,2,197302,2.0
+075,Lecce,Puglia,2019-2023,F,1,1,1,403258,0.5
+076,Potenza,Basilicata,2019-2023,F,1,1,1,178730,1.1
+077,Matera,Basilicata,2019-2023,F,1,1,1,97691,2.0
+078,Cosenza,Calabria,2019-2023,F,0,0,0,346658,0.0
+079,Catanzaro,Calabria,2019-2023,F,0,0,0,176833,0.0
+080,Reggio di Calabria,Calabria,2019-2023,F,2,2,2,269017,1.5
+081,Trapani,Sicilia,2019-2023,F,1,1,1,212578,0.9
+082,Palermo,Sicilia,2019-2023,F,0,0,0,625762,0.0
+083,Messina,Sicilia,2019-2023,F,2,2,2,313307,1.3
+084,Agrigento,Sicilia,2019-2023,F,1,1,1,214348,0.9
+085,Caltanissetta,Sicilia,2019-2023,F,0,0,0,130384,0.0
+086,Enna,Sicilia,2019-2023,F,0,0,0,81304,0.0
+087,Catania,Sicilia,2019-2023,F,0,0,0,552744,0.0
+088,Ragusa,Sicilia,2019-2023,F,0,0,0,159200,0.0
+089,Siracusa,Sicilia,2019-2023,F,1,1,1,196145,1.0
+090,Sassari,Sardegna,2019-2023,F,3,3,3,243033,2.5
+091,Nuoro,Sardegna,2019-2023,F,3,3,3,102275,5.9
+092,Cagliari,Sardegna,2019-2023,F,2,2,2,217833,1.8
+093,Pordenone,Friuli-Venezia Giulia,2019-2023,F,2,2,2,157598,2.5
+094,Isernia,Molise,2019-2023,F,2,2,2,40994,9.8
+095,Oristano,Sardegna,2019-2023,F,1,1,1,77408,2.6
+096,Biella,Piemonte,2019-2023,F,2,2,2,88680,4.5
+097,Lecco,Lombardia,2019-2023,F,0,0,0,168912,0.0
+098,Lodi,Lombardia,2019-2023,F,1,1,1,114904,1.7
+099,Rimini,Emilia-Romagna,2019-2023,F,3,3,3,174251,3.4
+100,Prato,Toscana,2019-2023,F,1,1,1,132410,1.5
+101,Crotone,Calabria,2019-2023,F,0,0,0,83232,0.0
+102,Vibo Valentia,Calabria,2019-2023,F,0,0,0,77072,0.0
+103,Verbano-Cusio-Ossola,Piemonte,2019-2023,F,1,1,1,79722,2.5
+108,Monza e della Brianza,Lombardia,2019-2023,F,0,0,0,444141,0.0
+109,Fermo,Marche,2019-2023,F,0,0,0,86534,0.0
+110,Barletta-Andria-Trani,Puglia,2019-2023,F,1,1,1,193069,1.0
+111,Sud Sardegna,Sardegna,2019-2023,F,4,4,4,170760,4.7
