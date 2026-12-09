@@ -1,0 +1,1732 @@
+periodo,codice_nuts,regione,paese,sesso,tasso_standardizzato_per_100000,morti_l_anno_media
+2011-2013,AT,,Austria,T,5.47,446
+2011-2013,BE,,Belgio,T,3.81,407
+2011-2013,BG,,Bulgaria,T,0.23,18
+2011-2013,CH,,Svizzera,T,2.79,213
+2011-2013,CY,,Cipro,T,0.54,3
+2011-2013,CZ,,Cechia,T,1.32,136
+2011-2013,DE,,Germania,T,5.96,5134
+2011-2013,DK,,Danimarca,T,12.71,692
+2011-2013,EE,,Estonia,T,6.67,87
+2011-2013,EL,,Grecia,T,0.2,21
+2011-2013,ES,,Spagna,T,0.63,277
+2011-2013,FI,,Finlandia,T,3.51,192
+2011-2013,FR,,Francia,T,4.63,2888
+2011-2013,HR,,Croazia,T,5.54,239
+2011-2013,HU,,Ungheria,T,3.35,331
+2011-2013,IE,,Irlanda,T,0.18,6
+2011-2013,IS,,Islanda,T,2.65,6
+2011-2013,IT,,Italia,T,0.35,219
+2011-2013,LT,,Lituania,T,0.85,25
+2011-2013,LU,,Lussemburgo,T,3.92,18
+2011-2013,LV,,Lettonia,T,7.9,162
+2011-2013,MT,,Malta,T,0.45,2
+2011-2013,NL,,Paesi Bassi,T,1.77,283
+2011-2013,NO,,Norvegia,T,3.8,166
+2011-2013,PL,,Polonia,T,4.17,1553
+2011-2013,PT,,Portogallo,T,0.92,98
+2011-2013,RO,,Romania,T,0.63,121
+2011-2013,RS,,Serbia,T,3.24,242
+2011-2013,SE,,Svezia,T,2.23,205
+2011-2013,SI,,Slovenia,T,7.96,162
+2011-2013,SK,,Slovacchia,T,1.81,93
+2011-2013,EU27_2020,Unione europea (27 paesi),,T,3.15,13819
+2011-2013,AT,,Austria,M,9.75,365
+2011-2013,BE,,Belgio,M,5.94,303
+2011-2013,BG,,Bulgaria,M,0.47,17
+2011-2013,CH,,Svizzera,M,4.46,158
+2011-2013,CY,,Cipro,M,1.08,3
+2011-2013,CZ,,Cechia,M,2.36,114
+2011-2013,DE,,Germania,M,9.68,3980
+2011-2013,DK,,Danimarca,M,19.96,528
+2011-2013,EE,,Estonia,M,11.86,69
+2011-2013,EL,,Grecia,M,0.37,20
+2011-2013,ES,,Spagna,M,1.16,234
+2011-2013,FI,,Finlandia,M,6,152
+2011-2013,FR,,Francia,M,7.89,2318
+2011-2013,HR,,Croazia,M,10.87,207
+2011-2013,HU,,Ungheria,M,6.51,280
+2011-2013,IE,,Irlanda,M,0.32,5
+2011-2013,IS,,Islanda,M,4.58,5
+2011-2013,IT,,Italia,M,0.6,175
+2011-2013,LT,,Lituania,M,1.65,21
+2011-2013,LU,,Lussemburgo,M,6.65,15
+2011-2013,LV,,Lettonia,M,14.13,122
+2011-2013,MT,,Malta,M,0.74,1
+2011-2013,NL,,Paesi Bassi,M,2.84,217
+2011-2013,NO,,Norvegia,M,6.35,134
+2011-2013,PL,,Polonia,M,7.63,1333
+2011-2013,PT,,Portogallo,M,1.68,82
+2011-2013,RO,,Romania,M,1.17,104
+2011-2013,RS,,Serbia,M,6.54,224
+2011-2013,SE,,Svezia,M,3.65,160
+2011-2013,SI,,Slovenia,M,14.22,134
+2011-2013,SK,,Slovacchia,M,3.45,82
+2011-2013,EU27_2020,Unione europea (27 paesi),,M,5.36,11042
+2011-2013,AT,,Austria,F,1.84,81
+2011-2013,BE,,Belgio,F,1.87,104
+2011-2013,CH,,Svizzera,F,1.34,54
+2011-2013,CZ,,Cechia,F,0.41,22
+2011-2013,DE,,Germania,F,2.55,1153
+2011-2013,DK,,Danimarca,F,5.83,164
+2011-2013,EE,,Estonia,F,2.52,18
+2011-2013,ES,,Spagna,F,0.18,43
+2011-2013,FI,,Finlandia,F,1.39,41
+2011-2013,FR,,Francia,F,1.71,570
+2011-2013,HR,,Croazia,F,1.31,32
+2011-2013,HU,,Ungheria,F,0.94,51
+2011-2013,IT,,Italia,F,0.13,45
+2011-2013,LT,,Lituania,F,0.25,4
+2011-2013,LU,,Lussemburgo,F,1.36,3
+2011-2013,LV,,Lettonia,F,3.26,39
+2011-2013,NL,,Paesi Bassi,F,0.78,65
+2011-2013,NO,,Norvegia,F,1.44,32
+2011-2013,PL,,Polonia,F,1.12,220
+2011-2013,PT,,Portogallo,F,0.27,16
+2011-2013,RO,,Romania,F,0.16,17
+2011-2013,RS,,Serbia,F,0.43,17
+2011-2013,SE,,Svezia,F,0.94,45
+2011-2013,SI,,Slovenia,F,2.61,28
+2011-2013,SK,,Slovacchia,F,0.43,12
+2011-2013,EU27_2020,Unione europea (27 paesi),,F,1.19,2777
+2012-2014,AT,,Austria,T,5.49,455
+2012-2014,BE,,Belgio,T,3.86,415
+2012-2014,BG,,Bulgaria,T,0.27,21
+2012-2014,CH,,Svizzera,T,2.72,209
+2012-2014,CY,,Cipro,T,0.67,4
+2012-2014,CZ,,Cechia,T,1.26,131
+2012-2014,DE,,Germania,T,5.98,5196
+2012-2014,DK,,Danimarca,T,12.34,678
+2012-2014,EE,,Estonia,T,5.75,76
+2012-2014,EL,,Grecia,T,0.15,16
+2012-2014,ES,,Spagna,T,0.61,269
+2012-2014,FI,,Finlandia,T,3.85,214
+2012-2014,FR,,Francia,T,4.38,2762
+2012-2014,HR,,Croazia,T,5.42,235
+2012-2014,HU,,Ungheria,T,3.39,335
+2012-2014,IE,,Irlanda,T,0.22,8
+2012-2014,IS,,Islanda,T,2.01,5
+2012-2014,IT,,Italia,T,0.33,215
+2012-2014,LT,,Lituania,T,0.85,25
+2012-2014,LU,,Lussemburgo,T,4.85,23
+2012-2014,LV,,Lettonia,T,7.22,147
+2012-2014,MT,,Malta,T,0.42,2
+2012-2014,NL,,Paesi Bassi,T,2.2,358
+2012-2014,NO,,Norvegia,T,3.4,152
+2012-2014,PL,,Polonia,T,3.81,1431
+2012-2014,PT,,Portogallo,T,0.84,90
+2012-2014,RO,,Romania,T,0.87,169
+2012-2014,RS,,Serbia,T,3.44,257
+2012-2014,SE,,Svezia,T,2.13,200
+2012-2014,SI,,Slovenia,T,9.06,186
+2012-2014,SK,,Slovacchia,T,2.1,110
+2012-2014,EU27_2020,Unione europea (27 paesi),,T,3.11,13771
+2012-2014,AT,,Austria,M,9.78,371
+2012-2014,BE,,Belgio,M,5.97,306
+2012-2014,BG,,Bulgaria,M,0.54,20
+2012-2014,CH,,Svizzera,M,4.11,147
+2012-2014,CY,,Cipro,M,1.35,4
+2012-2014,CZ,,Cechia,M,2.16,106
+2012-2014,DE,,Germania,M,9.69,4022
+2012-2014,DK,,Danimarca,M,19.53,522
+2012-2014,EE,,Estonia,M,10.61,62
+2012-2014,EL,,Grecia,M,0.29,15
+2012-2014,ES,,Spagna,M,1.13,229
+2012-2014,FI,,Finlandia,M,6.72,171
+2012-2014,FR,,Francia,M,7.54,2234
+2012-2014,HR,,Croazia,M,10.38,200
+2012-2014,HU,,Ungheria,M,6.58,284
+2012-2014,IE,,Irlanda,M,0.33,6
+2012-2014,IS,,Islanda,M,3.65,4
+2012-2014,IT,,Italia,M,0.58,171
+2012-2014,LT,,Lituania,M,1.7,21
+2012-2014,LU,,Lussemburgo,M,7.55,18
+2012-2014,LV,,Lettonia,M,12.95,112
+2012-2014,MT,,Malta,M,0.71,1
+2012-2014,NL,,Paesi Bassi,M,3.58,279
+2012-2014,NO,,Norvegia,M,5.54,119
+2012-2014,PL,,Polonia,M,6.92,1218
+2012-2014,PT,,Portogallo,M,1.61,78
+2012-2014,RO,,Romania,M,1.64,147
+2012-2014,RS,,Serbia,M,6.96,238
+2012-2014,SE,,Svezia,M,3.46,155
+2012-2014,SI,,Slovenia,M,16.3,154
+2012-2014,SK,,Slovacchia,M,3.86,93
+2012-2014,EU27_2020,Unione europea (27 paesi),,M,5.29,11000
+2012-2014,AT,,Austria,F,1.89,84
+2012-2014,BE,,Belgio,F,1.94,109
+2012-2014,CH,,Svizzera,F,1.5,62
+2012-2014,CZ,,Cechia,F,0.46,24
+2012-2014,DE,,Germania,F,2.56,1174
+2012-2014,DK,,Danimarca,F,5.51,157
+2012-2014,EE,,Estonia,F,1.84,13
+2012-2014,ES,,Spagna,F,0.16,39
+2012-2014,FI,,Finlandia,F,1.44,43
+2012-2014,FR,,Francia,F,1.56,528
+2012-2014,HR,,Croazia,F,1.44,35
+2012-2014,HU,,Ungheria,F,0.94,51
+2012-2014,IT,,Italia,F,0.13,44
+2012-2014,LT,,Lituania,F,0.22,4
+2012-2014,LU,,Lussemburgo,F,2.26,5
+2012-2014,LV,,Lettonia,F,3.01,35
+2012-2014,NL,,Paesi Bassi,F,0.93,79
+2012-2014,NO,,Norvegia,F,1.43,33
+2012-2014,PL,,Polonia,F,1.07,212
+2012-2014,PT,,Portogallo,F,0.2,12
+2012-2014,RO,,Romania,F,0.21,22
+2012-2014,RS,,Serbia,F,0.47,19
+2012-2014,SE,,Svezia,F,0.93,45
+2012-2014,SI,,Slovenia,F,2.88,32
+2012-2014,SK,,Slovacchia,F,0.61,17
+2012-2014,EU27_2020,Unione europea (27 paesi),,F,1.18,2771
+2013-2015,AT,,Austria,T,5.65,475
+2013-2015,BE,,Belgio,T,3.79,411
+2013-2015,BG,,Bulgaria,T,0.31,23
+2013-2015,CH,,Svizzera,T,2.75,216
+2013-2015,CY,,Cipro,T,0.72,5
+2013-2015,CZ,,Cechia,T,1.23,131
+2013-2015,DE,,Germania,T,6.12,5365
+2013-2015,DK,,Danimarca,T,12.1,673
+2013-2015,EE,,Estonia,T,4.79,63
+2013-2015,EL,,Grecia,T,0.18,20
+2013-2015,ES,,Spagna,T,0.59,262
+2013-2015,FI,,Finlandia,T,3.85,216
+2013-2015,FR,,Francia,T,4.16,2655
+2013-2015,HR,,Croazia,T,5.13,225
+2013-2015,HU,,Ungheria,T,3.41,340
+2013-2015,IE,,Irlanda,T,0.38,14
+2013-2015,IS,,Islanda,T,2.18,6
+2013-2015,IT,,Italia,T,0.33,214
+2013-2015,LT,,Lituania,T,0.75,22
+2013-2015,LU,,Lussemburgo,T,5.1,25
+2013-2015,LV,,Lettonia,T,7.59,154
+2013-2015,MT,,Malta,T,0.42,2
+2013-2015,NL,,Paesi Bassi,T,2.75,453
+2013-2015,NO,,Norvegia,T,3.24,146
+2013-2015,PL,,Polonia,T,4.16,1573
+2013-2015,PT,,Portogallo,T,0.78,85
+2013-2015,RO,,Romania,T,1.07,209
+2013-2015,RS,,Serbia,T,3.51,262
+2013-2015,SE,,Svezia,T,2.22,211
+2013-2015,SI,,Slovenia,T,10.71,222
+2013-2015,SK,,Slovacchia,T,2.31,122
+2013-2015,EU27_2020,Unione europea (27 paesi),,T,3.17,14171
+2013-2015,AT,,Austria,M,9.99,384
+2013-2015,BE,,Belgio,M,5.8,302
+2013-2015,BG,,Bulgaria,M,0.58,21
+2013-2015,CH,,Svizzera,M,4.12,151
+2013-2015,CY,,Cipro,M,1.42,4
+2013-2015,CZ,,Cechia,M,2.06,104
+2013-2015,DE,,Germania,M,9.85,4128
+2013-2015,DK,,Danimarca,M,19.22,518
+2013-2015,EE,,Estonia,M,9.27,55
+2013-2015,EL,,Grecia,M,0.34,18
+2013-2015,ES,,Spagna,M,1.12,230
+2013-2015,FI,,Finlandia,M,6.79,174
+2013-2015,FR,,Francia,M,7.2,2156
+2013-2015,HR,,Croazia,M,9.81,192
+2013-2015,HU,,Ungheria,M,6.64,290
+2013-2015,IE,,Irlanda,M,0.59,10
+2013-2015,IS,,Islanda,M,4.11,5
+2013-2015,IT,,Italia,M,0.56,170
+2013-2015,LT,,Lituania,M,1.49,19
+2013-2015,LU,,Lussemburgo,M,7.68,18
+2013-2015,LV,,Lettonia,M,13.85,120
+2013-2015,MT,,Malta,M,0.74,1
+2013-2015,NL,,Paesi Bassi,M,4.37,346
+2013-2015,NO,,Norvegia,M,5.31,114
+2013-2015,PL,,Polonia,M,7.61,1345
+2013-2015,PT,,Portogallo,M,1.57,76
+2013-2015,RO,,Romania,M,2,180
+2013-2015,RS,,Serbia,M,7.12,245
+2013-2015,SE,,Svezia,M,3.62,165
+2013-2015,SI,,Slovenia,M,19.13,183
+2013-2015,SK,,Slovacchia,M,4.26,104
+2013-2015,EU27_2020,Unione europea (27 paesi),,M,5.39,11313
+2013-2015,AT,,Austria,F,2.04,92
+2013-2015,BE,,Belgio,F,1.93,110
+2013-2015,CH,,Svizzera,F,1.56,65
+2013-2015,CZ,,Cechia,F,0.49,27
+2013-2015,DE,,Germania,F,2.68,1236
+2013-2015,DK,,Danimarca,F,5.39,155
+2013-2015,EE,,Estonia,F,1.19,9
+2013-2015,EL,,Grecia,F,0.03,2
+2013-2015,ES,,Spagna,F,0.13,32
+2013-2015,FI,,Finlandia,F,1.39,42
+2013-2015,FR,,Francia,F,1.46,498
+2013-2015,HR,,Croazia,F,1.36,33
+2013-2015,HU,,Ungheria,F,0.91,50
+2013-2015,IT,,Italia,F,0.12,44
+2013-2015,LT,,Lituania,F,0.2,3
+2013-2015,LU,,Lussemburgo,F,2.8,7
+2013-2015,LV,,Lettonia,F,2.87,34
+2013-2015,NL,,Paesi Bassi,F,1.25,107
+2013-2015,NO,,Norvegia,F,1.37,32
+2013-2015,PL,,Polonia,F,1.13,228
+2013-2015,PT,,Portogallo,F,0.15,9
+2013-2015,RO,,Romania,F,0.28,30
+2013-2015,RS,,Serbia,F,0.44,18
+2013-2015,SE,,Svezia,F,0.94,46
+2013-2015,SI,,Slovenia,F,3.6,40
+2013-2015,SK,,Slovacchia,F,0.63,18
+2013-2015,EU27_2020,Unione europea (27 paesi),,F,1.2,2857
+2014-2016,AT,,Austria,T,5.71,487
+2014-2016,BE,,Belgio,T,3.59,394
+2014-2016,BG,,Bulgaria,T,0.36,28
+2014-2016,CH,,Svizzera,T,2.56,204
+2014-2016,CY,,Cipro,T,0.54,4
+2014-2016,CZ,,Cechia,T,1.22,131
+2014-2016,DE,,Germania,T,6.05,5358
+2014-2016,DK,,Danimarca,T,11.75,661
+2014-2016,EE,,Estonia,T,4.78,63
+2014-2016,EL,,Grecia,T,0.22,24
+2014-2016,ES,,Spagna,T,0.57,260
+2014-2016,FI,,Finlandia,T,3.92,223
+2014-2016,FR,,Francia,T,4.01,2587
+2014-2016,HR,,Croazia,T,5.09,222
+2014-2016,HU,,Ungheria,T,3.56,356
+2014-2016,IE,,Irlanda,T,0.51,18
+2014-2016,IS,,Islanda,T,2.12,6
+2014-2016,IT,,Italia,T,0.34,225
+2014-2016,LT,,Lituania,T,0.82,24
+2014-2016,LU,,Lussemburgo,T,4.37,22
+2014-2016,LV,,Lettonia,T,7.19,145
+2014-2016,MT,,Malta,T,0.29,1
+2014-2016,NL,,Paesi Bassi,T,2.85,477
+2014-2016,NO,,Norvegia,T,3.08,142
+2014-2016,PL,,Polonia,T,5.26,2002
+2014-2016,PT,,Portogallo,T,0.8,87
+2014-2016,RO,,Romania,T,1.33,260
+2014-2016,RS,,Serbia,T,3.45,261
+2014-2016,SE,,Svezia,T,2.3,221
+2014-2016,SI,,Slovenia,T,12.13,255
+2014-2016,SK,,Slovacchia,T,2.73,146
+2014-2016,EU27_2020,Unione europea (27 paesi),,T,3.25,14683
+2014-2016,AT,,Austria,M,10.05,394
+2014-2016,BE,,Belgio,M,5.52,289
+2014-2016,BG,,Bulgaria,M,0.69,25
+2014-2016,CH,,Svizzera,M,3.85,144
+2014-2016,CY,,Cipro,M,0.98,3
+2014-2016,CZ,,Cechia,M,2.07,106
+2014-2016,DE,,Germania,M,9.82,4159
+2014-2016,DK,,Danimarca,M,18.63,507
+2014-2016,EE,,Estonia,M,9.23,54
+2014-2016,EL,,Grecia,M,0.41,21
+2014-2016,ES,,Spagna,M,1.09,228
+2014-2016,FI,,Finlandia,M,6.98,182
+2014-2016,FR,,Francia,M,6.86,2079
+2014-2016,HR,,Croazia,M,9.88,192
+2014-2016,HU,,Ungheria,M,6.89,304
+2014-2016,IE,,Irlanda,M,0.75,13
+2014-2016,IS,,Islanda,M,3.26,4
+2014-2016,IT,,Italia,M,0.6,183
+2014-2016,LT,,Lituania,M,1.7,22
+2014-2016,LU,,Lussemburgo,M,6.01,15
+2014-2016,LV,,Lettonia,M,13.48,116
+2014-2016,MT,,Malta,M,0.47,1
+2014-2016,NL,,Paesi Bassi,M,4.46,361
+2014-2016,NO,,Norvegia,M,5.21,114
+2014-2016,PL,,Polonia,M,9.64,1718
+2014-2016,PT,,Portogallo,M,1.61,78
+2014-2016,RO,,Romania,M,2.48,222
+2014-2016,RS,,Serbia,M,6.95,244
+2014-2016,SE,,Svezia,M,3.8,176
+2014-2016,SI,,Slovenia,M,22.35,216
+2014-2016,SK,,Slovacchia,M,5.04,125
+2014-2016,EU27_2020,Unione europea (27 paesi),,M,5.55,11790
+2014-2016,AT,,Austria,F,2.03,93
+2014-2016,BE,,Belgio,F,1.82,104
+2014-2016,BG,,Bulgaria,F,0.06,2
+2014-2016,CH,,Svizzera,F,1.43,60
+2014-2016,CZ,,Cechia,F,0.47,26
+2014-2016,DE,,Germania,F,2.57,1199
+2014-2016,DK,,Danimarca,F,5.29,154
+2014-2016,EE,,Estonia,F,1.14,8
+2014-2016,EL,,Grecia,F,0.05,3
+2014-2016,ES,,Spagna,F,0.13,33
+2014-2016,FI,,Finlandia,F,1.36,41
+2014-2016,FR,,Francia,F,1.46,507
+2014-2016,HR,,Croazia,F,1.24,30
+2014-2016,HU,,Ungheria,F,0.94,52
+2014-2016,IE,,Irlanda,F,0.31,6
+2014-2016,IT,,Italia,F,0.11,42
+2014-2016,LT,,Lituania,F,0.14,2
+2014-2016,LU,,Lussemburgo,F,2.83,7
+2014-2016,LV,,Lettonia,F,2.45,29
+2014-2016,NL,,Paesi Bassi,F,1.33,115
+2014-2016,NO,,Norvegia,F,1.14,27
+2014-2016,PL,,Polonia,F,1.4,284
+2014-2016,PT,,Portogallo,F,0.15,9
+2014-2016,RO,,Romania,F,0.36,38
+2014-2016,RS,,Serbia,F,0.44,18
+2014-2016,SE,,Svezia,F,0.92,46
+2014-2016,SI,,Slovenia,F,3.54,39
+2014-2016,SK,,Slovacchia,F,0.72,21
+2014-2016,EU27_2020,Unione europea (27 paesi),,F,1.2,2892
+2015-2017,AT,,Austria,T,5.79,500
+2015-2017,BE,,Belgio,T,3.7,410
+2015-2017,BG,,Bulgaria,T,0.34,26
+2015-2017,CH,,Svizzera,T,2.38,194
+2015-2017,CY,,Cipro,T,0.39,3
+2015-2017,CZ,,Cechia,T,1.24,134
+2015-2017,DE,,Germania,T,6.01,5357
+2015-2017,DK,,Danimarca,T,11.01,625
+2015-2017,EE,,Estonia,T,4.89,64
+2015-2017,EL,,Grecia,T,0.29,32
+2015-2017,ES,,Spagna,T,0.54,251
+2015-2017,FI,,Finlandia,T,3.77,216
+2015-2017,FR,,Francia,T,3.9,2544
+2015-2017,HR,,Croazia,T,4.53,198
+2015-2017,HU,,Ungheria,T,3.49,350
+2015-2017,IE,,Irlanda,T,0.55,20
+2015-2017,IS,,Islanda,T,2.9,8
+2015-2017,IT,,Italia,T,0.33,222
+2015-2017,LT,,Lituania,T,0.75,22
+2015-2017,LU,,Lussemburgo,T,4,21
+2015-2017,LV,,Lettonia,T,7.1,142
+2015-2017,MT,,Malta,T,0.47,2
+2015-2017,NL,,Paesi Bassi,T,2.96,503
+2015-2017,NO,,Norvegia,T,2.92,136
+2015-2017,PL,,Polonia,T,6.71,2578
+2015-2017,PT,,Portogallo,T,0.78,86
+2015-2017,RO,,Romania,T,1.28,250
+2015-2017,RS,,Serbia,T,3.37,254
+2015-2017,SE,,Svezia,T,2.29,223
+2015-2017,SI,,Slovenia,T,14.4,306
+2015-2017,SK,,Slovacchia,T,2.62,142
+2015-2017,EU27_2020,Unione europea (27 paesi),,T,3.34,15227
+2015-2017,AT,,Austria,M,10.17,403
+2015-2017,BE,,Belgio,M,5.72,301
+2015-2017,BG,,Bulgaria,M,0.63,23
+2015-2017,CH,,Svizzera,M,3.68,141
+2015-2017,CY,,Cipro,M,0.65,2
+2015-2017,CZ,,Cechia,M,2.14,110
+2015-2017,DE,,Germania,M,9.82,4196
+2015-2017,DK,,Danimarca,M,17.34,477
+2015-2017,EE,,Estonia,M,9.41,55
+2015-2017,EL,,Grecia,M,0.52,27
+2015-2017,ES,,Spagna,M,1.02,218
+2015-2017,FI,,Finlandia,M,6.58,175
+2015-2017,FR,,Francia,M,6.64,2036
+2015-2017,HR,,Croazia,M,8.87,173
+2015-2017,HU,,Ungheria,M,6.76,299
+2015-2017,IE,,Irlanda,M,0.8,13
+2015-2017,IS,,Islanda,M,4.67,6
+2015-2017,IT,,Italia,M,0.58,180
+2015-2017,LT,,Lituania,M,1.53,19
+2015-2017,LU,,Lussemburgo,M,5.14,14
+2015-2017,LV,,Lettonia,M,13.62,117
+2015-2017,MT,,Malta,M,1,2
+2015-2017,NL,,Paesi Bassi,M,4.58,378
+2015-2017,NO,,Norvegia,M,4.88,109
+2015-2017,PL,,Polonia,M,12.35,2221
+2015-2017,PT,,Portogallo,M,1.51,74
+2015-2017,RO,,Romania,M,2.38,214
+2015-2017,RS,,Serbia,M,6.73,236
+2015-2017,SE,,Svezia,M,3.7,172
+2015-2017,SI,,Slovenia,M,26.02,257
+2015-2017,SK,,Slovacchia,M,4.84,123
+2015-2017,EU27_2020,Unione europea (27 paesi),,M,5.72,12281
+2015-2017,AT,,Austria,F,2.06,96
+2015-2017,BE,,Belgio,F,1.87,109
+2015-2017,BG,,Bulgaria,F,0.08,3
+2015-2017,CH,,Svizzera,F,1.23,53
+2015-2017,CZ,,Cechia,F,0.43,24
+2015-2017,DE,,Germania,F,2.48,1162
+2015-2017,DK,,Danimarca,F,5.03,148
+2015-2017,EE,,Estonia,F,1.16,9
+2015-2017,EL,,Grecia,F,0.08,5
+2015-2017,ES,,Spagna,F,0.13,33
+2015-2017,FI,,Finlandia,F,1.35,41
+2015-2017,FR,,Francia,F,1.45,508
+2015-2017,HR,,Croazia,F,1.03,25
+2015-2017,HU,,Ungheria,F,0.92,51
+2015-2017,IE,,Irlanda,F,0.34,6
+2015-2017,IS,,Islanda,F,1.21,2
+2015-2017,IT,,Italia,F,0.11,42
+2015-2017,LT,,Lituania,F,0.15,2
+2015-2017,LU,,Lussemburgo,F,2.94,8
+2015-2017,LV,,Lettonia,F,2.14,25
+2015-2017,NL,,Paesi Bassi,F,1.42,125
+2015-2017,NO,,Norvegia,F,1.08,26
+2015-2017,PL,,Polonia,F,1.74,356
+2015-2017,PT,,Portogallo,F,0.2,12
+2015-2017,RO,,Romania,F,0.33,36
+2015-2017,RS,,Serbia,F,0.45,18
+2015-2017,SE,,Svezia,F,1.02,51
+2015-2017,SI,,Slovenia,F,4.39,49
+2015-2017,SK,,Slovacchia,F,0.68,20
+2015-2017,EU27_2020,Unione europea (27 paesi),,F,1.21,2945
+2016-2018,AT,,Austria,T,5.83,512
+2016-2018,BE,,Belgio,T,3.59,400
+2016-2018,BG,,Bulgaria,T,0.35,27
+2016-2018,CH,,Svizzera,T,2.22,183
+2016-2018,CY,,Cipro,T,0.35,3
+2016-2018,CZ,,Cechia,T,1.22,132
+2016-2018,DE,,Germania,T,5.81,5227
+2016-2018,DK,,Danimarca,T,9.62,551
+2016-2018,EE,,Estonia,T,4.55,59
+2016-2018,EL,,Grecia,T,0.27,30
+2016-2018,ES,,Spagna,T,0.5,236
+2016-2018,FI,,Finlandia,T,3.92,226
+2016-2018,FR,,Francia,T,3.92,2572
+2016-2018,HR,,Croazia,T,4.29,187
+2016-2018,HU,,Ungheria,T,3.83,386
+2016-2018,IE,,Irlanda,T,0.51,19
+2016-2018,IS,,Islanda,T,2.32,7
+2016-2018,IT,,Italia,T,0.35,236
+2016-2018,LT,,Lituania,T,0.69,20
+2016-2018,LU,,Lussemburgo,T,4.22,23
+2016-2018,LV,,Lettonia,T,6.28,125
+2016-2018,MT,,Malta,T,0.59,3
+2016-2018,NL,,Paesi Bassi,T,3.07,528
+2016-2018,NO,,Norvegia,T,2.95,139
+2016-2018,PL,,Polonia,T,7.66,2958
+2016-2018,PT,,Portogallo,T,0.79,88
+2016-2018,RO,,Romania,T,1.26,247
+2016-2018,RS,,Serbia,T,3.22,243
+2016-2018,SE,,Svezia,T,2.4,238
+2016-2018,SI,,Slovenia,T,15.61,337
+2016-2018,SK,,Slovacchia,T,2.87,156
+2016-2018,EU27_2020,Unione europea (27 paesi),,T,3.38,15527
+2016-2018,AT,,Austria,M,10.04,407
+2016-2018,BE,,Belgio,M,5.69,301
+2016-2018,BG,,Bulgaria,M,0.67,24
+2016-2018,CH,,Svizzera,M,3.32,129
+2016-2018,CY,,Cipro,M,0.55,2
+2016-2018,CZ,,Cechia,M,2.11,109
+2016-2018,DE,,Germania,M,9.56,4115
+2016-2018,DK,,Danimarca,M,15.05,419
+2016-2018,EE,,Estonia,M,8.79,51
+2016-2018,EL,,Grecia,M,0.47,24
+2016-2018,ES,,Spagna,M,0.95,204
+2016-2018,FI,,Finlandia,M,6.74,180
+2016-2018,FR,,Francia,M,6.65,2050
+2016-2018,HR,,Croazia,M,8.57,167
+2016-2018,HU,,Ungheria,M,7.43,330
+2016-2018,IE,,Irlanda,M,0.81,15
+2016-2018,IS,,Islanda,M,3.82,5
+2016-2018,IT,,Italia,M,0.62,194
+2016-2018,LT,,Lituania,M,1.45,18
+2016-2018,LU,,Lussemburgo,M,5.51,15
+2016-2018,LV,,Lettonia,M,12.31,106
+2016-2018,MT,,Malta,M,1.08,2
+2016-2018,NL,,Paesi Bassi,M,4.84,405
+2016-2018,NO,,Norvegia,M,4.85,110
+2016-2018,PL,,Polonia,M,14.12,2555
+2016-2018,PT,,Portogallo,M,1.54,77
+2016-2018,RO,,Romania,M,2.37,214
+2016-2018,RS,,Serbia,M,6.4,224
+2016-2018,SE,,Svezia,M,3.92,186
+2016-2018,SI,,Slovenia,M,28.29,282
+2016-2018,SK,,Slovacchia,M,5.38,136
+2016-2018,EU27_2020,Unione europea (27 paesi),,M,5.82,12590
+2016-2018,AT,,Austria,F,2.22,105
+2016-2018,BE,,Belgio,F,1.68,99
+2016-2018,BG,,Bulgaria,F,0.06,2
+2016-2018,CH,,Svizzera,F,1.25,54
+2016-2018,CZ,,Cechia,F,0.41,23
+2016-2018,DE,,Germania,F,2.34,1112
+2016-2018,DK,,Danimarca,F,4.45,132
+2016-2018,EE,,Estonia,F,1.09,8
+2016-2018,EL,,Grecia,F,0.09,5
+2016-2018,ES,,Spagna,F,0.13,32
+2016-2018,FI,,Finlandia,F,1.51,46
+2016-2018,FR,,Francia,F,1.47,522
+2016-2018,HR,,Croazia,F,0.84,20
+2016-2018,HU,,Ungheria,F,1.01,56
+2016-2018,IE,,Irlanda,F,0.24,5
+2016-2018,IS,,Islanda,F,0.88,1
+2016-2018,IT,,Italia,F,0.11,42
+2016-2018,LT,,Lituania,F,0.12,2
+2016-2018,LU,,Lussemburgo,F,2.84,8
+2016-2018,LV,,Lettonia,F,1.63,19
+2016-2018,NL,,Paesi Bassi,F,1.39,124
+2016-2018,NO,,Norvegia,F,1.18,29
+2016-2018,PL,,Polonia,F,1.96,403
+2016-2018,PT,,Portogallo,F,0.18,11
+2016-2018,RO,,Romania,F,0.31,33
+2016-2018,RS,,Serbia,F,0.46,19
+2016-2018,SE,,Svezia,F,1.02,52
+2016-2018,SI,,Slovenia,F,4.76,55
+2016-2018,SK,,Slovacchia,F,0.69,20
+2016-2018,EU27_2020,Unione europea (27 paesi),,F,1.2,2937
+2017-2019,AT,,Austria,T,5.8,516
+2017-2019,BE,,Belgio,T,3.51,394
+2017-2019,BG,,Bulgaria,T,0.39,29
+2017-2019,CH,,Svizzera,T,2.23,187
+2017-2019,CY,,Cipro,T,0.39,3
+2017-2019,CZ,,Cechia,T,1.32,146
+2017-2019,DE,,Germania,T,5.54,5011
+2017-2019,DK,,Danimarca,T,8.2,475
+2017-2019,EE,,Estonia,T,4.12,54
+2017-2019,EL,,Grecia,T,0.31,35
+2017-2019,ES,,Spagna,T,0.48,227
+2017-2019,FI,,Finlandia,T,4.03,237
+2017-2019,FR,,Francia,T,3.94,2605
+2017-2019,HR,,Croazia,T,5.03,220
+2017-2019,HU,,Ungheria,T,4.08,413
+2017-2019,IE,,Irlanda,T,0.5,19
+2017-2019,IS,,Islanda,T,2.1,6
+2017-2019,IT,,Italia,T,0.35,236
+2017-2019,LI,,Liechtenstein,T,0,0
+2017-2019,LT,,Lituania,T,0.68,20
+2017-2019,LU,,Lussemburgo,T,3.85,21
+2017-2019,LV,,Lettonia,T,5.9,117
+2017-2019,MT,,Malta,T,0.59,3
+2017-2019,NL,,Paesi Bassi,T,2.98,519
+2017-2019,NO,,Norvegia,T,2.7,129
+2017-2019,PL,,Polonia,T,8.21,3189
+2017-2019,PT,,Portogallo,T,0.82,92
+2017-2019,RO,,Romania,T,1.22,240
+2017-2019,RS,,Serbia,T,3.2,239
+2017-2019,SE,,Svezia,T,2.67,269
+2017-2019,SI,,Slovenia,T,18.11,396
+2017-2019,SK,,Slovacchia,T,3.45,188
+2017-2019,EU27_2020,Unione europea (27 paesi),,T,3.39,15507
+2017-2019,AT,,Austria,M,9.85,405
+2017-2019,BE,,Belgio,M,5.6,297
+2017-2019,BG,,Bulgaria,M,0.72,26
+2017-2019,CH,,Svizzera,M,3.44,135
+2017-2019,CY,,Cipro,M,0.56,2
+2017-2019,CZ,,Cechia,M,2.27,119
+2017-2019,DE,,Germania,M,9.09,3932
+2017-2019,DK,,Danimarca,M,12.92,363
+2017-2019,EE,,Estonia,M,8.11,47
+2017-2019,EL,,Grecia,M,0.57,30
+2017-2019,ES,,Spagna,M,0.91,200
+2017-2019,FI,,Finlandia,M,6.92,188
+2017-2019,FR,,Francia,M,6.74,2092
+2017-2019,HR,,Croazia,M,9.97,193
+2017-2019,HU,,Ungheria,M,7.86,351
+2017-2019,IE,,Irlanda,M,0.85,15
+2017-2019,IS,,Islanda,M,3.68,5
+2017-2019,IT,,Italia,M,0.61,192
+2017-2019,LI,,Liechtenstein,M,0,0
+2017-2019,LT,,Lituania,M,1.42,18
+2017-2019,LU,,Lussemburgo,M,4.73,13
+2017-2019,LV,,Lettonia,M,11.38,98
+2017-2019,MT,,Malta,M,1.11,2
+2017-2019,NL,,Paesi Bassi,M,4.74,399
+2017-2019,NO,,Norvegia,M,4.42,101
+2017-2019,PL,,Polonia,M,15.06,2751
+2017-2019,PT,,Portogallo,M,1.6,81
+2017-2019,RO,,Romania,M,2.26,205
+2017-2019,RS,,Serbia,M,6.27,218
+2017-2019,SE,,Svezia,M,4.4,212
+2017-2019,SI,,Slovenia,M,32.97,332
+2017-2019,SK,,Slovacchia,M,6.45,163
+2017-2019,EU27_2020,Unione europea (27 paesi),,M,5.83,12594
+2017-2019,AT,,Austria,F,2.33,111
+2017-2019,BE,,Belgio,F,1.62,97
+2017-2019,BG,,Bulgaria,F,0.08,3
+2017-2019,CH,,Svizzera,F,1.17,51
+2017-2019,CY,,Cipro,F,0.25,1
+2017-2019,CZ,,Cechia,F,0.47,27
+2017-2019,DE,,Germania,F,2.24,1079
+2017-2019,DK,,Danimarca,F,3.71,112
+2017-2019,EE,,Estonia,F,0.93,7
+2017-2019,EL,,Grecia,F,0.09,5
+2017-2019,ES,,Spagna,F,0.11,27
+2017-2019,FI,,Finlandia,F,1.56,49
+2017-2019,FR,,Francia,F,1.44,513
+2017-2019,HR,,Croazia,F,1.09,27
+2017-2019,HU,,Ungheria,F,1.12,62
+2017-2019,IE,,Irlanda,F,0.19,4
+2017-2019,IS,,Islanda,F,0.63,1
+2017-2019,IT,,Italia,F,0.12,44
+2017-2019,LI,,Liechtenstein,F,0,0
+2017-2019,LT,,Lituania,F,0.13,2
+2017-2019,LU,,Lussemburgo,F,2.89,8
+2017-2019,LV,,Lettonia,F,1.66,19
+2017-2019,MT,,Malta,F,0.12,0
+2017-2019,NL,,Paesi Bassi,F,1.33,120
+2017-2019,NO,,Norvegia,F,1.13,28
+2017-2019,PL,,Polonia,F,2.12,438
+2017-2019,PT,,Portogallo,F,0.18,11
+2017-2019,RO,,Romania,F,0.33,34
+2017-2019,RS,,Serbia,F,0.51,21
+2017-2019,SE,,Svezia,F,1.11,57
+2017-2019,SI,,Slovenia,F,5.43,64
+2017-2019,SK,,Slovacchia,F,0.88,25
+2017-2019,EU27_2020,Unione europea (27 paesi),,F,1.19,2913
+2018-2020,AT,,Austria,T,5.98,540
+2018-2020,BE,,Belgio,T,3.46,390
+2018-2020,BG,,Bulgaria,T,0.51,39
+2018-2020,CH,,Svizzera,T,2.19,185
+2018-2020,CY,,Cipro,T,0.47,4
+2018-2020,CZ,,Cechia,T,1.53,169
+2018-2020,DE,,Germania,T,5.46,4979
+2018-2020,DK,,Danimarca,T,7.56,442
+2018-2020,EE,,Estonia,T,4.17,56
+2018-2020,EL,,Grecia,T,0.32,36
+2018-2020,ES,,Spagna,T,0.48,232
+2018-2020,FI,,Finlandia,T,3.97,236
+2018-2020,FR,,Francia,T,3.92,2609
+2018-2020,HR,,Croazia,T,5.98,263
+2018-2020,HU,,Ungheria,T,4.82,490
+2018-2020,IE,,Irlanda,T,0.56,23
+2018-2020,IS,,Islanda,T,1.88,5
+2018-2020,IT,,Italia,T,0.38,256
+2018-2020,LI,,Liechtenstein,T,0.83,0
+2018-2020,LT,,Lituania,T,0.66,19
+2018-2020,LU,,Lussemburgo,T,3.91,21
+2018-2020,LV,,Lettonia,T,5.79,115
+2018-2020,MT,,Malta,T,0.42,2
+2018-2020,NL,,Paesi Bassi,T,3,528
+2018-2020,NO,,Norvegia,T,2.67,130
+2018-2020,PL,,Polonia,T,8.92,3477
+2018-2020,PT,,Portogallo,T,0.89,101
+2018-2020,RO,,Romania,T,1.21,238
+2018-2020,RS,,Serbia,T,3.2,239
+2018-2020,SE,,Svezia,T,2.88,293
+2018-2020,SI,,Slovenia,T,18.4,407
+2018-2020,SK,,Slovacchia,T,3.81,208
+2018-2020,EU27_2020,Unione europea (27 paesi),,T,3.47,16172
+2018-2020,AT,,Austria,M,10.2,428
+2018-2020,BE,,Belgio,M,5.46,294
+2018-2020,BG,,Bulgaria,M,0.96,35
+2018-2020,CH,,Svizzera,M,3.27,131
+2018-2020,CY,,Cipro,M,0.62,2
+2018-2020,CZ,,Cechia,M,2.62,136
+2018-2020,DE,,Germania,M,8.9,3872
+2018-2020,DK,,Danimarca,M,11.75,332
+2018-2020,EE,,Estonia,M,7.57,45
+2018-2020,EL,,Grecia,M,0.55,29
+2018-2020,ES,,Spagna,M,0.93,206
+2018-2020,FI,,Finlandia,M,6.84,188
+2018-2020,FR,,Francia,M,6.76,2115
+2018-2020,HR,,Croazia,M,11.78,231
+2018-2020,HU,,Ungheria,M,9.39,424
+2018-2020,IE,,Irlanda,M,1,19
+2018-2020,IS,,Islanda,M,3.59,4
+2018-2020,IT,,Italia,M,0.66,209
+2018-2020,LI,,Liechtenstein,M,1.71,0
+2018-2020,LT,,Lituania,M,1.38,17
+2018-2020,LU,,Lussemburgo,M,5.04,13
+2018-2020,LV,,Lettonia,M,10.96,94
+2018-2020,MT,,Malta,M,0.82,2
+2018-2020,NL,,Paesi Bassi,M,4.86,413
+2018-2020,NO,,Norvegia,M,4.34,102
+2018-2020,PL,,Polonia,M,16.32,2986
+2018-2020,PT,,Portogallo,M,1.77,90
+2018-2020,RO,,Romania,M,2.2,201
+2018-2020,RS,,Serbia,M,6.22,217
+2018-2020,SE,,Svezia,M,4.78,235
+2018-2020,SI,,Slovenia,M,33.81,343
+2018-2020,SK,,Slovacchia,M,7.33,186
+2018-2020,EU27_2020,Unione europea (27 paesi),,M,5.98,13146
+2018-2020,AT,,Austria,F,2.32,112
+2018-2020,BE,,Belgio,F,1.6,96
+2018-2020,BG,,Bulgaria,F,0.11,4
+2018-2020,CH,,Svizzera,F,1.22,55
+2018-2020,CY,,Cipro,F,0.34,1
+2018-2020,CZ,,Cechia,F,0.56,32
+2018-2020,DE,,Germania,F,2.28,1107
+2018-2020,DK,,Danimarca,F,3.58,110
+2018-2020,EE,,Estonia,F,1.49,11
+2018-2020,EL,,Grecia,F,0.11,7
+2018-2020,ES,,Spagna,F,0.1,25
+2018-2020,FI,,Finlandia,F,1.48,48
+2018-2020,FR,,Francia,F,1.37,494
+2018-2020,HR,,Croazia,F,1.32,32
+2018-2020,HU,,Ungheria,F,1.2,67
+2018-2020,IE,,Irlanda,F,0.17,4
+2018-2020,IS,,Islanda,F,0.42,1
+2018-2020,IT,,Italia,F,0.13,47
+2018-2020,LI,,Liechtenstein,F,0,0
+2018-2020,LT,,Lituania,F,0.14,2
+2018-2020,LU,,Lussemburgo,F,2.82,8
+2018-2020,LV,,Lettonia,F,1.8,20
+2018-2020,MT,,Malta,F,0.12,0
+2018-2020,NL,,Paesi Bassi,F,1.26,115
+2018-2020,NO,,Norvegia,F,1.13,28
+2018-2020,PL,,Polonia,F,2.37,491
+2018-2020,PT,,Portogallo,F,0.18,12
+2018-2020,RO,,Romania,F,0.34,37
+2018-2020,RS,,Serbia,F,0.55,22
+2018-2020,SE,,Svezia,F,1.11,58
+2018-2020,SI,,Slovenia,F,5.39,64
+2018-2020,SK,,Slovacchia,F,0.78,22
+2018-2020,EU27_2020,Unione europea (27 paesi),,F,1.21,3026
+2019-2021,AT,,Austria,T,6.2,566
+2019-2021,BE,,Belgio,T,3.4,389
+2019-2021,BG,,Bulgaria,T,0.56,42
+2019-2021,CH,,Svizzera,T,2.25,194
+2019-2021,CY,,Cipro,T,0.45,4
+2019-2021,CZ,,Cechia,T,1.8,200
+2019-2021,DE,,Germania,T,5.38,4933
+2019-2021,DK,,Danimarca,T,7.64,453
+2019-2021,EE,,Estonia,T,4.9,67
+2019-2021,EL,,Grecia,T,0.39,44
+2019-2021,ES,,Spagna,T,0.48,233
+2019-2021,FI,,Finlandia,T,3.81,231
+2019-2021,FR,,Francia,T,3.9,2616
+2019-2021,HR,,Croazia,T,7.03,310
+2019-2021,HU,,Ungheria,T,5.05,516
+2019-2021,IE,,Irlanda,T,0.53,22
+2019-2021,IS,,Islanda,T,2.18,6
+2019-2021,IT,,Italia,T,0.41,278
+2019-2021,LI,,Liechtenstein,T,2.27,1
+2019-2021,LT,,Lituania,T,0.76,23
+2019-2021,LU,,Lussemburgo,T,3.35,19
+2019-2021,LV,,Lettonia,T,7.51,149
+2019-2021,MT,,Malta,T,0.35,2
+2019-2021,NL,,Paesi Bassi,T,2.92,520
+2019-2021,NO,,Norvegia,T,2.51,125
+2019-2021,PL,,Polonia,T,8.98,3511
+2019-2021,PT,,Portogallo,T,0.93,107
+2019-2021,RO,,Romania,T,1.33,263
+2019-2021,RS,,Serbia,T,3.35,250
+2019-2021,SE,,Svezia,T,3.05,313
+2019-2021,SI,,Slovenia,T,18.11,405
+2019-2021,SK,,Slovacchia,T,3.74,207
+2019-2021,EU27_2020,Unione europea (27 paesi),,T,3.5,16418
+2019-2021,AT,,Austria,M,10.53,448
+2019-2021,BE,,Belgio,M,5.37,295
+2019-2021,BG,,Bulgaria,M,1.01,36
+2019-2021,CH,,Svizzera,M,3.57,146
+2019-2021,CY,,Cipro,M,0.67,3
+2019-2021,CZ,,Cechia,M,3.11,163
+2019-2021,DE,,Germania,M,8.74,3822
+2019-2021,DK,,Danimarca,M,11.91,340
+2019-2021,EE,,Estonia,M,8.89,54
+2019-2021,EL,,Grecia,M,0.69,37
+2019-2021,ES,,Spagna,M,0.92,209
+2019-2021,FI,,Finlandia,M,6.65,186
+2019-2021,FR,,Francia,M,6.78,2140
+2019-2021,HR,,Croazia,M,13.88,274
+2019-2021,HU,,Ungheria,M,9.98,452
+2019-2021,IE,,Irlanda,M,0.86,17
+2019-2021,IS,,Islanda,M,4.04,5
+2019-2021,IT,,Italia,M,0.72,228
+2019-2021,LI,,Liechtenstein,M,3.18,1
+2019-2021,LT,,Lituania,M,1.51,19
+2019-2021,LU,,Lussemburgo,M,4.53,12
+2019-2021,LV,,Lettonia,M,14.04,119
+2019-2021,MT,,Malta,M,0.66,1
+2019-2021,NL,,Paesi Bassi,M,4.75,410
+2019-2021,NO,,Norvegia,M,4.06,97
+2019-2021,PL,,Polonia,M,16.39,3017
+2019-2021,PT,,Portogallo,M,1.85,94
+2019-2021,RO,,Romania,M,2.44,224
+2019-2021,RS,,Serbia,M,6.56,229
+2019-2021,SE,,Svezia,M,4.95,246
+2019-2021,SI,,Slovenia,M,32.95,340
+2019-2021,SK,,Slovacchia,M,7.2,186
+2019-2021,EU27_2020,Unione europea (27 paesi),,M,6.03,13371
+2019-2021,AT,,Austria,F,2.44,118
+2019-2021,BE,,Belgio,F,1.55,94
+2019-2021,BG,,Bulgaria,F,0.16,6
+2019-2021,CH,,Svizzera,F,1.04,48
+2019-2021,CY,,Cipro,F,0.24,1
+2019-2021,CZ,,Cechia,F,0.63,36
+2019-2021,DE,,Germania,F,2.27,1111
+2019-2021,DK,,Danimarca,F,3.64,113
+2019-2021,EE,,Estonia,F,1.74,13
+2019-2021,EL,,Grecia,F,0.11,7
+2019-2021,ES,,Spagna,F,0.09,24
+2019-2021,FI,,Finlandia,F,1.35,45
+2019-2021,FR,,Francia,F,1.31,475
+2019-2021,HR,,Croazia,F,1.48,36
+2019-2021,HU,,Ungheria,F,1.16,64
+2019-2021,IE,,Irlanda,F,0.24,5
+2019-2021,IS,,Islanda,F,0.62,1
+2019-2021,IT,,Italia,F,0.14,50
+2019-2021,LI,,Liechtenstein,F,1.44,0
+2019-2021,LT,,Lituania,F,0.2,3
+2019-2021,LU,,Lussemburgo,F,2.22,6
+2019-2021,LV,,Lettonia,F,2.59,30
+2019-2021,MT,,Malta,F,0.17,0
+2019-2021,NL,,Paesi Bassi,F,1.19,110
+2019-2021,NO,,Norvegia,F,1.1,28
+2019-2021,PL,,Polonia,F,2.39,494
+2019-2021,PT,,Portogallo,F,0.2,13
+2019-2021,RO,,Romania,F,0.36,39
+2019-2021,RS,,Serbia,F,0.52,21
+2019-2021,SE,,Svezia,F,1.27,67
+2019-2021,SI,,Slovenia,F,5.43,65
+2019-2021,SK,,Slovacchia,F,0.74,21
+2019-2021,EU27_2020,Unione europea (27 paesi),,F,1.21,3047
+2020-2022,AT,,Austria,T,6.56,608
+2020-2022,BE,,Belgio,T,3.5,405
+2020-2022,BG,,Bulgaria,T,0.49,37
+2020-2022,CH,,Svizzera,T,2.26,199
+2020-2022,CY,,Cipro,T,0.53,4
+2020-2022,CZ,,Cechia,T,1.96,218
+2020-2022,DE,,Germania,T,5.59,5155
+2020-2022,DK,,Danimarca,T,7.71,462
+2020-2022,EE,,Estonia,T,5.61,77
+2020-2022,EL,,Grecia,T,0.49,56
+2020-2022,ES,,Spagna,T,0.48,239
+2020-2022,FI,,Finlandia,T,3.71,228
+2020-2022,FR,,Francia,T,3.95,2676
+2020-2022,HR,,Croazia,T,7.24,318
+2020-2022,HU,,Ungheria,T,5.41,552
+2020-2022,IE,,Irlanda,T,0.59,26
+2020-2022,IS,,Islanda,T,1.99,6
+2020-2022,IT,,Italia,T,0.43,293
+2020-2022,LI,,Liechtenstein,T,2.27,1
+2020-2022,LT,,Lituania,T,0.7,21
+2020-2022,LU,,Lussemburgo,T,3.9,22
+2020-2022,LV,,Lettonia,T,7.76,153
+2020-2022,MT,,Malta,T,0.56,3
+2020-2022,NL,,Paesi Bassi,T,3.08,555
+2020-2022,NO,,Norvegia,T,2.67,136
+2020-2022,PL,,Polonia,T,9.23,3592
+2020-2022,PT,,Portogallo,T,0.89,103
+2020-2022,RO,,Romania,T,1.36,269
+2020-2022,RS,,Serbia,T,3.73,275
+2020-2022,SE,,Svezia,T,2.97,309
+2020-2022,SI,,Slovenia,T,16.21,367
+2020-2022,SK,,Slovacchia,T,3.17,176
+2020-2022,EU27_2020,Unione europea (27 paesi),,T,3.58,16925
+2020-2022,AT,,Austria,M,11.1,481
+2020-2022,BE,,Belgio,M,5.52,309
+2020-2022,BG,,Bulgaria,M,0.89,31
+2020-2022,CH,,Svizzera,M,3.51,146
+2020-2022,CY,,Cipro,M,0.91,4
+2020-2022,CZ,,Cechia,M,3.36,177
+2020-2022,DE,,Germania,M,9.09,3990
+2020-2022,DK,,Danimarca,M,12.05,347
+2020-2022,EE,,Estonia,M,10.12,62
+2020-2022,EL,,Grecia,M,0.88,47
+2020-2022,ES,,Spagna,M,0.9,206
+2020-2022,FI,,Finlandia,M,6.42,182
+2020-2022,FR,,Francia,M,6.83,2177
+2020-2022,HR,,Croazia,M,14.4,286
+2020-2022,HU,,Ungheria,M,10.82,490
+2020-2022,IE,,Irlanda,M,0.82,17
+2020-2022,IS,,Islanda,M,3.6,5
+2020-2022,IT,,Italia,M,0.76,245
+2020-2022,LI,,Liechtenstein,M,3.18,1
+2020-2022,LT,,Lituania,M,1.33,17
+2020-2022,LU,,Lussemburgo,M,5.58,15
+2020-2022,LV,,Lettonia,M,14.58,123
+2020-2022,MT,,Malta,M,0.77,2
+2020-2022,NL,,Paesi Bassi,M,5.06,443
+2020-2022,NO,,Norvegia,M,4.24,104
+2020-2022,PL,,Polonia,M,16.97,3101
+2020-2022,PT,,Portogallo,M,1.75,91
+2020-2022,RO,,Romania,M,2.54,233
+2020-2022,RS,,Serbia,M,7.06,244
+2020-2022,SE,,Svezia,M,4.75,239
+2020-2022,SI,,Slovenia,M,28.17,297
+2020-2022,SK,,Slovacchia,M,6.24,162
+2020-2022,EU27_2020,Unione europea (27 paesi),,M,6.17,13775
+2020-2022,AT,,Austria,F,2.57,127
+2020-2022,BE,,Belgio,F,1.58,97
+2020-2022,BG,,Bulgaria,F,0.14,5
+2020-2022,CH,,Svizzera,F,1.13,53
+2020-2022,CY,,Cipro,F,0.17,1
+2020-2022,CZ,,Cechia,F,0.71,41
+2020-2022,DE,,Germania,F,2.36,1164
+2020-2022,DK,,Danimarca,F,3.68,116
+2020-2022,EE,,Estonia,F,1.93,15
+2020-2022,EL,,Grecia,F,0.14,8
+2020-2022,ES,,Spagna,F,0.12,33
+2020-2022,FI,,Finlandia,F,1.36,46
+2020-2022,FR,,Francia,F,1.36,499
+2020-2022,HR,,Croazia,F,1.36,33
+2020-2022,HU,,Ungheria,F,1.11,62
+2020-2022,IE,,Irlanda,F,0.37,8
+2020-2022,IS,,Islanda,F,0.62,1
+2020-2022,IT,,Italia,F,0.13,49
+2020-2022,LI,,Liechtenstein,F,1.44,0
+2020-2022,LT,,Lituania,F,0.21,4
+2020-2022,LU,,Lussemburgo,F,2.35,7
+2020-2022,LV,,Lettonia,F,2.65,30
+2020-2022,MT,,Malta,F,0.46,1
+2020-2022,NL,,Paesi Bassi,F,1.2,112
+2020-2022,NO,,Norvegia,F,1.22,32
+2020-2022,PL,,Polonia,F,2.38,491
+2020-2022,PT,,Portogallo,F,0.2,13
+2020-2022,RO,,Romania,F,0.33,36
+2020-2022,RS,,Serbia,F,0.8,31
+2020-2022,SE,,Svezia,F,1.3,70
+2020-2022,SI,,Slovenia,F,5.8,70
+2020-2022,SK,,Slovacchia,F,0.47,14
+2020-2022,EU27_2020,Unione europea (27 paesi),,F,1.24,3150
+2021-2023,AT11,Burgenland,Austria,T,4.92,17
+2021-2023,AT12,Niederösterreich,Austria,T,7.48,140
+2021-2023,AT13,Wien,Austria,T,7.21,130
+2021-2023,AT21,Kärnten,Austria,T,6.28,41
+2021-2023,AT22,Steiermark,Austria,T,7.77,108
+2021-2023,AT31,Oberösterreich,Austria,T,6.14,97
+2021-2023,AT32,Salzburg,Austria,T,6.47,37
+2021-2023,AT33,Tirol,Austria,T,4.28,34
+2021-2023,AT34,Vorarlberg,Austria,T,8.28,32
+2021-2023,BE10,Région de Bruxelles-Capitale/ Brussels Hoofdstedelijk Gewest,Belgio,T,3.32,33
+2021-2023,BE21,Prov. Antwerpen,Belgio,T,1.95,38
+2021-2023,BE22,Prov. Limburg (BE),Belgio,T,1.32,13
+2021-2023,BE23,Prov. Oost-Vlaanderen,Belgio,T,3.04,48
+2021-2023,BE24,Prov. Vlaams-Brabant,Belgio,T,2.05,24
+2021-2023,BE25,Prov. West-Vlaanderen,Belgio,T,3.91,52
+2021-2023,BE31,Prov. Brabant wallon,Belgio,T,2.68,11
+2021-2023,BE32,Prov. Hainaut,Belgio,T,5.57,77
+2021-2023,BE33,Prov. Liège,Belgio,T,4.83,54
+2021-2023,BE34,Prov. Luxembourg (BE),Belgio,T,5.04,14
+2021-2023,BE35,Prov. Namur,Belgio,T,5.65,29
+2021-2023,BG31,Severozapaden,Bulgaria,T,0.87,7
+2021-2023,BG32,Severen tsentralen,Bulgaria,T,0.6,5
+2021-2023,BG33,Severoiztochen,Bulgaria,T,0.79,8
+2021-2023,BG34,Yugoiztochen,Bulgaria,T,0.28,3
+2021-2023,BG41,Yugozapaden,Bulgaria,T,0.25,5
+2021-2023,CH01,Région lémanique,Svizzera,T,1.9,31
+2021-2023,CH02,Espace Mittelland,Svizzera,T,2.97,60
+2021-2023,CH03,Nordwestschweiz,Svizzera,T,2.45,31
+2021-2023,CH04,Zürich,Svizzera,T,2.89,43
+2021-2023,CH05,Ostschweiz,Svizzera,T,2.48,32
+2021-2023,CH06,Zentralschweiz,Svizzera,T,2.24,19
+2021-2023,CY00,Kýpros,Cipro,T,0.55,5
+2021-2023,CZ01,Praha,Cechia,T,0.67,9
+2021-2023,CZ02,Střední Čechy,Cechia,T,1.32,18
+2021-2023,CZ03,Jihozápad,Cechia,T,1.82,24
+2021-2023,CZ04,Severozápad,Cechia,T,1.35,16
+2021-2023,CZ05,Severovýchod,Cechia,T,1.62,27
+2021-2023,CZ06,Jihovýchod,Cechia,T,1.38,25
+2021-2023,CZ07,Střední Morava,Cechia,T,4.98,65
+2021-2023,CZ08,Moravskoslezsko,Cechia,T,3.03,39
+2021-2023,DE11,Stuttgart,Germania,T,4.81,210
+2021-2023,DE12,Karlsruhe,Germania,T,4.2,127
+2021-2023,DE13,Freiburg,Germania,T,4.2,106
+2021-2023,DE14,Tübingen,Germania,T,3.38,68
+2021-2023,DE21,Oberbayern,Germania,T,4.34,211
+2021-2023,DE22,Niederbayern,Germania,T,3.59,49
+2021-2023,DE23,Oberpfalz,Germania,T,4.05,49
+2021-2023,DE24,Oberfranken,Germania,T,3.02,38
+2021-2023,DE25,Mittelfranken,Germania,T,4.97,95
+2021-2023,DE26,Unterfranken,Germania,T,3.25,49
+2021-2023,DE27,Schwaben,Germania,T,4.8,100
+2021-2023,DE30,Berlin,Germania,T,4.77,173
+2021-2023,DE40,Brandenburg,Germania,T,4.77,150
+2021-2023,DE50,Bremen,Germania,T,10.3,74
+2021-2023,DE60,Hamburg,Germania,T,9.5,166
+2021-2023,DE71,Darmstadt,Germania,T,5.69,241
+2021-2023,DE72,Gießen,Germania,T,5.85,67
+2021-2023,DE73,Kassel,Germania,T,4.74,65
+2021-2023,DE80,Mecklenburg-Vorpommern,Germania,T,9.92,198
+2021-2023,DE91,Braunschweig,Germania,T,9.93,175
+2021-2023,DE92,Hannover,Germania,T,15.39,363
+2021-2023,DE93,Lüneburg,Germania,T,8.85,176
+2021-2023,DE94,Weser-Ems,Germania,T,7.23,202
+2021-2023,DEA1,Düsseldorf,Germania,T,4.81,277
+2021-2023,DEA2,Köln,Germania,T,4.62,222
+2021-2023,DEA3,Münster,Germania,T,4.67,135
+2021-2023,DEA4,Detmold,Germania,T,5.72,128
+2021-2023,DEA5,Arnsberg,Germania,T,5.59,224
+2021-2023,DEB1,Koblenz,Germania,T,3.85,68
+2021-2023,DEB2,Trier,Germania,T,4.84,29
+2021-2023,DEB3,Rheinhessen-Pfalz,Germania,T,3.51,81
+2021-2023,DEC0,Saarland,Germania,T,7.43,85
+2021-2023,DED2,Dresden,Germania,T,5.88,109
+2021-2023,DED4,Chemnitz,Germania,T,6.18,108
+2021-2023,DED5,Leipzig,Germania,T,7.54,86
+2021-2023,DEE0,Sachsen-Anhalt,Germania,T,8.4,223
+2021-2023,DEF0,Schleswig-Holstein,Germania,T,8.25,279
+2021-2023,DEG0,Thüringen,Germania,T,5.2,134
+2021-2023,DK01,Hovedstaden,Danimarca,T,7.23,124
+2021-2023,DK02,Sjælland,Danimarca,T,9.02,90
+2021-2023,DK03,Syddanmark,Danimarca,T,7.55,102
+2021-2023,DK04,Midtjylland,Danimarca,T,7.36,100
+2021-2023,DK05,Nordjylland,Danimarca,T,9.35,60
+2021-2023,EE00,Eesti,Estonia,T,5.79,80
+2021-2023,EL30,Attiki,Grecia,T,0.32,13
+2021-2023,EL42,Notio Aigaio,Grecia,T,0.51,2
+2021-2023,EL43,Kriti,Grecia,T,0.43,3
+2021-2023,EL51,"Anatoliki Makedonia, Thraki",Grecia,T,0.62,4
+2021-2023,EL52,Kentriki Makedonia,Grecia,T,0.64,12
+2021-2023,EL61,Thessalia,Grecia,T,1.09,8
+2021-2023,EL62,Ionia Nisia,Grecia,T,0.42,1
+2021-2023,EL63,Dytiki Elláda,Grecia,T,0.67,5
+2021-2023,EL64,Sterea Elláda,Grecia,T,0.77,5
+2021-2023,EL65,Peloponnisos,Grecia,T,0.56,4
+2021-2023,ES11,Galicia,Spagna,T,0.68,23
+2021-2023,ES12,Principado de Asturias,Spagna,T,1.15,15
+2021-2023,ES13,Cantabria,Spagna,T,0.44,3
+2021-2023,ES21,País Vasco,Spagna,T,0.45,11
+2021-2023,ES22,Comunidad Foral de Navarra,Spagna,T,0.52,4
+2021-2023,ES23,La Rioja,Spagna,T,0.79,3
+2021-2023,ES24,Aragón,Spagna,T,0.32,5
+2021-2023,ES30,Comunidad de Madrid,Spagna,T,0.32,21
+2021-2023,ES41,Castilla y León,Spagna,T,0.71,21
+2021-2023,ES42,Castilla-La Mancha,Spagna,T,0.43,9
+2021-2023,ES43,Extremadura,Spagna,T,0.67,8
+2021-2023,ES51,Cataluña,Spagna,T,0.37,29
+2021-2023,ES52,Comunitat Valenciana,Spagna,T,0.48,26
+2021-2023,ES53,Illes Balears,Spagna,T,0.87,9
+2021-2023,ES61,Andalucía,Spagna,T,0.42,37
+2021-2023,ES62,Región de Murcia,Spagna,T,0.79,11
+2021-2023,ES70,Canarias,Spagna,T,0.46,10
+2021-2023,FI19,Länsi-Suomi,Finlandia,T,3.22,52
+2021-2023,FI1B,Helsinki-Uusimaa,Finlandia,T,4.11,67
+2021-2023,FI1C,Etelä-Suomi,Finlandia,T,3.61,52
+2021-2023,FI1D,Pohjois- ja Itä-Suomi,Finlandia,T,4.65,70
+2021-2023,FR10,Ile-de-France,Francia,T,2.74,297
+2021-2023,FRB0,Centre — Val de Loire,Francia,T,5.32,146
+2021-2023,FRC1,Bourgogne,Francia,T,4.69,83
+2021-2023,FRC2,Franche-Comté,Francia,T,4.74,57
+2021-2023,FRD1,Basse-Normandie,Francia,T,5.31,83
+2021-2023,FRD2,Haute-Normandie,Francia,T,5.98,111
+2021-2023,FRE1,Nord-Pas de Calais,Francia,T,5.4,211
+2021-2023,FRE2,Picardie,Francia,T,4.76,92
+2021-2023,FRF1,Alsace,Francia,T,3.63,72
+2021-2023,FRF2,Champagne-Ardenne,Francia,T,5.24,71
+2021-2023,FRF3,Lorraine,Francia,T,4.1,99
+2021-2023,FRG0,Pays de la Loire,Francia,T,5.18,202
+2021-2023,FRH0,Bretagne,Francia,T,6.45,232
+2021-2023,FRI1,Aquitaine,Francia,T,3.41,129
+2021-2023,FRI2,Limousin,Francia,T,5.62,45
+2021-2023,FRI3,Poitou-Charentes,Francia,T,4.01,83
+2021-2023,FRJ1,Languedoc-Roussillon,Francia,T,3.7,115
+2021-2023,FRJ2,Midi-Pyrénées,Francia,T,2.67,88
+2021-2023,FRK1,Auvergne,Francia,T,4.58,69
+2021-2023,FRK2,Rhône-Alpes,Francia,T,2.68,176
+2021-2023,FRL0,Provence-Alpes-Côte d’Azur,Francia,T,3.19,176
+2021-2023,FRM0,Corse,Francia,T,2.01,8
+2021-2023,FRY1,Guadeloupe,Francia,T,5.9,26
+2021-2023,FRY2,Martinique,Francia,T,3.6,15
+2021-2023,FRY3,Guyane,Francia,T,2.45,4
+2021-2023,FRY4,La Réunion,Francia,T,6.64,54
+2021-2023,HR02,Panonska Hrvatska,Croazia,T,11.91,143
+2021-2023,HR03,Jadranska Hrvatska,Croazia,T,4.8,72
+2021-2023,HR05,Grad Zagreb,Croazia,T,3.65,29
+2021-2023,HR06,Sjeverna Hrvatska,Croazia,T,10.1,89
+2021-2023,HU11,Budapest,Ungheria,T,2.03,35
+2021-2023,HU12,Pest,Ungheria,T,3.14,40
+2021-2023,HU21,Közép-Dunántúl,Ungheria,T,6.08,70
+2021-2023,HU22,Nyugat-Dunántúl,Ungheria,T,5.86,63
+2021-2023,HU23,Dél-Dunántúl,Ungheria,T,6.86,68
+2021-2023,HU31,Észak-Magyarország,Ungheria,T,8.22,96
+2021-2023,HU32,Észak-Alföld,Ungheria,T,4.2,61
+2021-2023,HU33,Dél-Alföld,Ungheria,T,6.07,81
+2021-2023,IE04,Northern and Western,Irlanda,T,0.95,8
+2021-2023,IE05,Southern,Irlanda,T,0.72,12
+2021-2023,IE06,Eastern and Midland,Irlanda,T,0.74,16
+2021-2023,IS00,Ísland,Islanda,T,2.55,8
+2021-2023,ITC1,Piemonte,Italia,T,0.81,42
+2021-2023,ITC3,Liguria,Italia,T,0.48,9
+2021-2023,ITC4,Lombardia,Italia,T,0.43,49
+2021-2023,ITF1,Abruzzo,Italia,T,0.36,5
+2021-2023,ITF2,Molise,Italia,T,0.68,3
+2021-2023,ITF3,Campania,Italia,T,0.18,11
+2021-2023,ITF4,Puglia,Italia,T,0.34,16
+2021-2023,ITF5,Basilicata,Italia,T,0.35,2
+2021-2023,ITF6,Calabria,Italia,T,0.33,7
+2021-2023,ITG1,Sicilia,Italia,T,0.22,12
+2021-2023,ITG2,Sardegna,Italia,T,0.61,13
+2021-2023,ITH1,Provincia Autonoma di Bolzano/Bozen,Italia,T,1.67,10
+2021-2023,ITH2,Provincia Autonoma di Trento,Italia,T,0.76,5
+2021-2023,ITH3,Veneto,Italia,T,0.54,31
+2021-2023,ITH4,Friuli-Venezia Giulia,Italia,T,0.74,11
+2021-2023,ITH5,Emilia-Romagna,Italia,T,0.48,25
+2021-2023,ITI1,Toscana,Italia,T,0.37,16
+2021-2023,ITI2,Umbria,Italia,T,0.4,4
+2021-2023,ITI3,Marche,Italia,T,0.25,5
+2021-2023,ITI4,Lazio,Italia,T,0.36,23
+2021-2023,LT01,Sostinės regionas,Lituania,T,0.28,2
+2021-2023,LT02,Vidurio ir vakarų Lietuvos regionas,Lituania,T,0.7,15
+2021-2023,LU00,Luxembourg,Lussemburgo,T,3.65,21
+2021-2023,LV00,Latvija,Lettonia,T,7.29,144
+2021-2023,MT00,Malta,Malta,T,0.6,3
+2021-2023,NL11,Groningen,Paesi Bassi,T,4.03,25
+2021-2023,NL12,Friesland (NL),Paesi Bassi,T,3.68,26
+2021-2023,NL13,Drenthe,Paesi Bassi,T,3.63,21
+2021-2023,NL21,Overijssel,Paesi Bassi,T,3.23,39
+2021-2023,NL22,Gelderland,Paesi Bassi,T,2.63,60
+2021-2023,NL23,Flevoland,Paesi Bassi,T,2.95,12
+2021-2023,NL32,Noord-Holland,Paesi Bassi,T,4.05,117
+2021-2023,NL34,Zeeland,Paesi Bassi,T,4.84,21
+2021-2023,NL41,Noord-Brabant,Paesi Bassi,T,2.51,68
+2021-2023,NL42,Limburg (NL),Paesi Bassi,T,2.92,38
+2021-2023,NO02,Innlandet,Norvegia,T,2.51,11
+2021-2023,NO06,Trøndelag/Trööndelage,Norvegia,T,2.11,10
+2021-2023,NO07,Nord-Norge,Norvegia,T,3.48,18
+2021-2023,NO08,Oslo og Viken,Norvegia,T,3.18,55
+2021-2023,NO09,Agder og Sør-Østlandet,Norvegia,T,2.5,19
+2021-2023,NO0A,Vestlandet,Norvegia,T,2.38,31
+2021-2023,PL21,Małopolskie,Polonia,T,7.72,254
+2021-2023,PL22,Śląskie,Polonia,T,3.23,151
+2021-2023,PL41,Wielkopolskie,Polonia,T,7.26,254
+2021-2023,PL42,Zachodniopomorskie,Polonia,T,12.08,215
+2021-2023,PL43,Lubuskie,Polonia,T,10.4,109
+2021-2023,PL51,Dolnośląskie,Polonia,T,7.39,224
+2021-2023,PL52,Opolskie,Polonia,T,8.44,83
+2021-2023,PL61,Kujawsko-pomorskie,Polonia,T,9.32,194
+2021-2023,PL62,Warmińsko-mazurskie,Polonia,T,9.38,134
+2021-2023,PL63,Pomorskie,Polonia,T,18.79,427
+2021-2023,PL71,Łódzkie,Polonia,T,8.06,207
+2021-2023,PL72,Świętokrzyskie,Polonia,T,7.31,90
+2021-2023,PL81,Lubelskie,Polonia,T,5.88,121
+2021-2023,PL82,Podkarpackie,Polonia,T,8.73,178
+2021-2023,PL84,Podlaskie,Polonia,T,9.31,105
+2021-2023,PL91,Warszawski stołeczny,Polonia,T,3.63,115
+2021-2023,PL92,Mazowiecki regionalny,Polonia,T,14.2,329
+2021-2023,PT11,Norte,Portogallo,T,0.75,31
+2021-2023,PT15,Algarve,Portogallo,T,0.6,3
+2021-2023,PT20,Região Autónoma dos Açores,Portogallo,T,2.77,7
+2021-2023,PT30,Região Autónoma da Madeira,Portogallo,T,2.65,8
+2021-2023,RO11,Nord-Vest,Romania,T,0.7,18
+2021-2023,RO12,Centru,Romania,T,1.12,26
+2021-2023,RO21,Nord-Est,Romania,T,1.82,57
+2021-2023,RO22,Sud-Est,Romania,T,1.51,38
+2021-2023,RO31,Sud-Muntenia,Romania,T,1.68,52
+2021-2023,RO32,Bucureşti-Ilfov,Romania,T,0.37,8
+2021-2023,RO41,Sud-Vest Oltenia,Romania,T,1.5,31
+2021-2023,RO42,Vest,Romania,T,1.17,22
+2021-2023,RS11,City of Belgrade,Serbia,T,2.1,37
+2021-2023,RS12,Autonomous Province of Vojvodina,Serbia,T,4.47,88
+2021-2023,RS21,Region Šumadije i Zapadne Srbije,Serbia,T,3.73,75
+2021-2023,RS22,Region Južne i Istočne Srbije,Serbia,T,2.83,46
+2021-2023,SE11,Stockholm,Svezia,T,2.4,50
+2021-2023,SE12,Östra Mellansverige,Svezia,T,2.82,51
+2021-2023,SE21,Småland med öarna,Svezia,T,2.7,27
+2021-2023,SE22,Sydsverige,Svezia,T,3.36,52
+2021-2023,SE23,Västsverige,Svezia,T,3.27,68
+2021-2023,SE31,Norra Mellansverige,Svezia,T,3.56,36
+2021-2023,SE32,Mellersta Norrland,Svezia,T,4.35,18
+2021-2023,SE33,Övre Norrland,Svezia,T,4.78,27
+2021-2023,SI03,Vzhodna Slovenija,Slovenia,T,19.72,244
+2021-2023,SI04,Zahodna Slovenija,Slovenia,T,14.22,150
+2021-2023,SK02,Západné Slovensko,Slovacchia,T,2.34,46
+2021-2023,SK03,Stredné Slovensko,Slovacchia,T,1.72,24
+2021-2023,SK04,Východné Slovensko,Slovacchia,T,3.15,49
+2021-2023,AT,,Austria,T,6.8,639
+2021-2023,BE,,Belgio,T,3.38,395
+2021-2023,BG,,Bulgaria,T,0.4,29
+2021-2023,CH,,Svizzera,T,2.44,219
+2021-2023,CY,,Cipro,T,0.55,5
+2021-2023,CZ,,Cechia,T,2,224
+2021-2023,DE,,Germania,T,5.79,5343
+2021-2023,DK,,Danimarca,T,7.83,476
+2021-2023,EE,,Estonia,T,5.79,80
+2021-2023,EL,,Grecia,T,0.52,59
+2021-2023,ES,,Spagna,T,0.49,246
+2021-2023,FI,,Finlandia,T,3.88,242
+2021-2023,FR,,Francia,T,4.01,2748
+2021-2023,HR,,Croazia,T,7.63,334
+2021-2023,HU,,Ungheria,T,5.07,516
+2021-2023,IE,,Irlanda,T,0.78,36
+2021-2023,IS,,Islanda,T,2.55,8
+2021-2023,IT,,Italia,T,0.44,298
+2021-2023,LI,,Liechtenstein,T,3.12,1
+2021-2023,LT,,Lituania,T,0.69,21
+2021-2023,LU,,Lussemburgo,T,3.65,21
+2021-2023,LV,,Lettonia,T,7.29,144
+2021-2023,MT,,Malta,T,0.6,3
+2021-2023,NL,,Paesi Bassi,T,3.2,583
+2021-2023,NO,,Norvegia,T,2.77,144
+2021-2023,PL,,Polonia,T,8.33,3216
+2021-2023,PT,,Portogallo,T,0.8,96
+2021-2023,RO,,Romania,T,1.32,261
+2021-2023,RS,,Serbia,T,3.35,247
+2021-2023,SE,,Svezia,T,3.13,330
+2021-2023,SI,,Slovenia,T,17.24,396
+2021-2023,SK,,Slovacchia,T,2.3,129
+2021-2023,EU27_2020,Unione europea (27 paesi),,T,3.5,16659
+2021-2023,AT11,Burgenland,Austria,M,8.75,15
+2021-2023,AT12,Niederösterreich,Austria,M,12.55,111
+2021-2023,AT13,Wien,Austria,M,11.99,99
+2021-2023,AT21,Kärnten,Austria,M,10.76,33
+2021-2023,AT22,Steiermark,Austria,M,13.25,85
+2021-2023,AT31,Oberösterreich,Austria,M,10.03,76
+2021-2023,AT32,Salzburg,Austria,M,10.53,28
+2021-2023,AT33,Tirol,Austria,M,6.87,26
+2021-2023,AT34,Vorarlberg,Austria,M,13.98,25
+2021-2023,BE10,Région de Bruxelles-Capitale/ Brussels Hoofdstedelijk Gewest,Belgio,M,5.07,24
+2021-2023,BE21,Prov. Antwerpen,Belgio,M,3.27,31
+2021-2023,BE22,Prov. Limburg (BE),Belgio,M,2.24,11
+2021-2023,BE23,Prov. Oost-Vlaanderen,Belgio,M,4.98,38
+2021-2023,BE24,Prov. Vlaams-Brabant,Belgio,M,3.28,18
+2021-2023,BE25,Prov. West-Vlaanderen,Belgio,M,6.16,40
+2021-2023,BE31,Prov. Brabant wallon,Belgio,M,3.21,6
+2021-2023,BE32,Prov. Hainaut,Belgio,M,8.93,58
+2021-2023,BE33,Prov. Liège,Belgio,M,7.65,41
+2021-2023,BE34,Prov. Luxembourg (BE),Belgio,M,7.46,10
+2021-2023,BE35,Prov. Namur,Belgio,M,8.2,21
+2021-2023,BG31,Severozapaden,Bulgaria,M,1.8,7
+2021-2023,BG32,Severen tsentralen,Bulgaria,M,1.05,4
+2021-2023,BG33,Severoiztochen,Bulgaria,M,1.65,7
+2021-2023,BG34,Yugoiztochen,Bulgaria,M,0.52,3
+2021-2023,BG41,Yugozapaden,Bulgaria,M,0.39,4
+2021-2023,CH01,Région lémanique,Svizzera,M,2.87,21
+2021-2023,CH02,Espace Mittelland,Svizzera,M,4.82,46
+2021-2023,CH03,Nordwestschweiz,Svizzera,M,3.92,24
+2021-2023,CH04,Zürich,Svizzera,M,4.75,33
+2021-2023,CH05,Ostschweiz,Svizzera,M,3.96,25
+2021-2023,CH06,Zentralschweiz,Svizzera,M,3.04,13
+2021-2023,CY00,Kýpros,Cipro,M,1.05,4
+2021-2023,CZ01,Praha,Cechia,M,1.1,7
+2021-2023,CZ02,Střední Čechy,Cechia,M,2.09,13
+2021-2023,CZ03,Jihozápad,Cechia,M,3.39,22
+2021-2023,CZ04,Severozápad,Cechia,M,2.4,13
+2021-2023,CZ05,Severovýchod,Cechia,M,2.61,20
+2021-2023,CZ06,Jihovýchod,Cechia,M,2.33,20
+2021-2023,CZ07,Střední Morava,Cechia,M,8.72,54
+2021-2023,CZ08,Moravskoslezsko,Cechia,M,5.04,31
+2021-2023,DE11,Stuttgart,Germania,M,7.83,164
+2021-2023,DE12,Karlsruhe,Germania,M,6.88,99
+2021-2023,DE13,Freiburg,Germania,M,6.9,82
+2021-2023,DE14,Tübingen,Germania,M,5.7,55
+2021-2023,DE21,Oberbayern,Germania,M,6.65,154
+2021-2023,DE22,Niederbayern,Germania,M,5.33,36
+2021-2023,DE23,Oberpfalz,Germania,M,6.29,36
+2021-2023,DE24,Oberfranken,Germania,M,4.55,27
+2021-2023,DE25,Mittelfranken,Germania,M,7.72,70
+2021-2023,DE26,Unterfranken,Germania,M,5.26,38
+2021-2023,DE27,Schwaben,Germania,M,7.8,77
+2021-2023,DE30,Berlin,Germania,M,7.77,131
+2021-2023,DE40,Brandenburg,Germania,M,7.88,120
+2021-2023,DE50,Bremen,Germania,M,16.93,56
+2021-2023,DE60,Hamburg,Germania,M,16.13,134
+2021-2023,DE71,Darmstadt,Germania,M,9.05,183
+2021-2023,DE72,Gießen,Germania,M,9.9,54
+2021-2023,DE73,Kassel,Germania,M,7.24,48
+2021-2023,DE80,Mecklenburg-Vorpommern,Germania,M,16.87,163
+2021-2023,DE91,Braunschweig,Germania,M,16.08,137
+2021-2023,DE92,Hannover,Germania,M,24.87,278
+2021-2023,DE93,Lüneburg,Germania,M,14.2,136
+2021-2023,DE94,Weser-Ems,Germania,M,11.81,160
+2021-2023,DEA1,Düsseldorf,Germania,M,7.76,209
+2021-2023,DEA2,Köln,Germania,M,7.08,160
+2021-2023,DEA3,Münster,Germania,M,7.8,107
+2021-2023,DEA4,Detmold,Germania,M,8.96,95
+2021-2023,DEA5,Arnsberg,Germania,M,9.15,171
+2021-2023,DEB1,Koblenz,Germania,M,6.24,52
+2021-2023,DEB2,Trier,Germania,M,8.56,24
+2021-2023,DEB3,Rheinhessen-Pfalz,Germania,M,5.36,59
+2021-2023,DEC0,Saarland,Germania,M,12.36,67
+2021-2023,DED2,Dresden,Germania,M,10.13,90
+2021-2023,DED4,Chemnitz,Germania,M,10.71,89
+2021-2023,DED5,Leipzig,Germania,M,12.57,68
+2021-2023,DEE0,Sachsen-Anhalt,Germania,M,14.45,186
+2021-2023,DEF0,Schleswig-Holstein,Germania,M,12.83,205
+2021-2023,DEG0,Thüringen,Germania,M,8.84,111
+2021-2023,DK01,Hovedstaden,Danimarca,M,11.31,90
+2021-2023,DK02,Sjælland,Danimarca,M,14.54,70
+2021-2023,DK03,Syddanmark,Danimarca,M,12.32,80
+2021-2023,DK04,Midtjylland,Danimarca,M,11.53,76
+2021-2023,DK05,Nordjylland,Danimarca,M,14.48,45
+2021-2023,EE00,Eesti,Estonia,M,11.08,68
+2021-2023,EL30,Attiki,Grecia,M,0.63,12
+2021-2023,EL43,Kriti,Grecia,M,0.78,2
+2021-2023,EL51,"Anatoliki Makedonia, Thraki",Grecia,M,1.28,4
+2021-2023,EL52,Kentriki Makedonia,Grecia,M,1.13,10
+2021-2023,EL61,Thessalia,Grecia,M,2.17,8
+2021-2023,EL62,Ionia Nisia,Grecia,M,0.85,1
+2021-2023,EL63,Dytiki Elláda,Grecia,M,1.24,4
+2021-2023,EL64,Sterea Elláda,Grecia,M,1.57,5
+2021-2023,EL65,Peloponnisos,Grecia,M,1.06,3
+2021-2023,ES11,Galicia,Spagna,M,1.38,21
+2021-2023,ES12,Principado de Asturias,Spagna,M,2.22,13
+2021-2023,ES13,Cantabria,Spagna,M,0.78,3
+2021-2023,ES21,País Vasco,Spagna,M,0.78,9
+2021-2023,ES22,Comunidad Foral de Navarra,Spagna,M,1.07,4
+2021-2023,ES24,Aragón,Spagna,M,0.63,4
+2021-2023,ES30,Comunidad de Madrid,Spagna,M,0.59,17
+2021-2023,ES41,Castilla y León,Spagna,M,1.28,19
+2021-2023,ES42,Castilla-La Mancha,Spagna,M,0.85,9
+2021-2023,ES43,Extremadura,Spagna,M,1.25,7
+2021-2023,ES51,Cataluña,Spagna,M,0.68,25
+2021-2023,ES52,Comunitat Valenciana,Spagna,M,0.83,21
+2021-2023,ES53,Illes Balears,Spagna,M,1.41,7
+2021-2023,ES61,Andalucía,Spagna,M,0.76,31
+2021-2023,ES62,Región de Murcia,Spagna,M,1.41,9
+2021-2023,ES70,Canarias,Spagna,M,0.75,7
+2021-2023,FI19,Länsi-Suomi,Finlandia,M,6.04,46
+2021-2023,FI1B,Helsinki-Uusimaa,Finlandia,M,7.13,51
+2021-2023,FI1C,Etelä-Suomi,Finlandia,M,6.13,40
+2021-2023,FI1D,Pohjois- ja Itä-Suomi,Finlandia,M,8.03,58
+2021-2023,FR10,Ile-de-France,Francia,M,4.54,229
+2021-2023,FRB0,Centre — Val de Loire,Francia,M,9.49,123
+2021-2023,FRC1,Bourgogne,Francia,M,7.74,65
+2021-2023,FRC2,Franche-Comté,Francia,M,8.58,49
+2021-2023,FRD1,Basse-Normandie,Francia,M,9.28,69
+2021-2023,FRD2,Haute-Normandie,Francia,M,9.38,82
+2021-2023,FRE1,Nord-Pas de Calais,Francia,M,9.07,165
+2021-2023,FRE2,Picardie,Francia,M,8.07,74
+2021-2023,FRF1,Alsace,Francia,M,6.4,60
+2021-2023,FRF2,Champagne-Ardenne,Francia,M,9.3,59
+2021-2023,FRF3,Lorraine,Francia,M,7.02,81
+2021-2023,FRG0,Pays de la Loire,Francia,M,8.96,166
+2021-2023,FRH0,Bretagne,Francia,M,11.2,192
+2021-2023,FRI1,Aquitaine,Francia,M,5.72,102
+2021-2023,FRI2,Limousin,Francia,M,10.02,38
+2021-2023,FRI3,Poitou-Charentes,Francia,M,7.07,68
+2021-2023,FRJ1,Languedoc-Roussillon,Francia,M,6.28,91
+2021-2023,FRJ2,Midi-Pyrénées,Francia,M,4.5,70
+2021-2023,FRK1,Auvergne,Francia,M,8.32,59
+2021-2023,FRK2,Rhône-Alpes,Francia,M,4.48,139
+2021-2023,FRL0,Provence-Alpes-Côte d’Azur,Francia,M,5.4,137
+2021-2023,FRM0,Corse,Francia,M,3.49,7
+2021-2023,FRY1,Guadeloupe,Francia,M,12.1,23
+2021-2023,FRY2,Martinique,Francia,M,8.24,15
+2021-2023,FRY3,Guyane,Francia,M,4.49,4
+2021-2023,FRY4,La Réunion,Francia,M,12.18,46
+2021-2023,HR02,Panonska Hrvatska,Croazia,M,24.13,131
+2021-2023,HR03,Jadranska Hrvatska,Croazia,M,9.4,65
+2021-2023,HR05,Grad Zagreb,Croazia,M,6.98,23
+2021-2023,HR06,Sjeverna Hrvatska,Croazia,M,20.71,82
+2021-2023,HU11,Budapest,Ungheria,M,3.98,29
+2021-2023,HU12,Pest,Ungheria,M,6.27,34
+2021-2023,HU21,Közép-Dunántúl,Ungheria,M,11.88,61
+2021-2023,HU22,Nyugat-Dunántúl,Ungheria,M,11.2,55
+2021-2023,HU23,Dél-Dunántúl,Ungheria,M,14.22,62
+2021-2023,HU31,Észak-Magyarország,Ungheria,M,16.36,85
+2021-2023,HU32,Észak-Alföld,Ungheria,M,8.06,50
+2021-2023,HU33,Dél-Alföld,Ungheria,M,12.54,75
+2021-2023,IE04,Northern and Western,Irlanda,M,1.09,5
+2021-2023,IE05,Southern,Irlanda,M,1.14,9
+2021-2023,IE06,Eastern and Midland,Irlanda,M,1.06,11
+2021-2023,IS00,Ísland,Islanda,M,4.3,7
+2021-2023,ITC1,Piemonte,Italia,M,1.44,35
+2021-2023,ITC3,Liguria,Italia,M,0.92,8
+2021-2023,ITC4,Lombardia,Italia,M,0.75,41
+2021-2023,ITF1,Abruzzo,Italia,M,0.65,5
+2021-2023,ITF2,Molise,Italia,M,1.06,2
+2021-2023,ITF3,Campania,Italia,M,0.3,9
+2021-2023,ITF4,Puglia,Italia,M,0.64,14
+2021-2023,ITF5,Basilicata,Italia,M,0.61,2
+2021-2023,ITF6,Calabria,Italia,M,0.69,7
+2021-2023,ITG1,Sicilia,Italia,M,0.42,11
+2021-2023,ITG2,Sardegna,Italia,M,1.05,10
+2021-2023,ITH1,Provincia Autonoma di Bolzano/Bozen,Italia,M,3.26,9
+2021-2023,ITH2,Provincia Autonoma di Trento,Italia,M,1.17,4
+2021-2023,ITH3,Veneto,Italia,M,0.95,26
+2021-2023,ITH4,Friuli-Venezia Giulia,Italia,M,1.34,9
+2021-2023,ITH5,Emilia-Romagna,Italia,M,0.8,19
+2021-2023,ITI1,Toscana,Italia,M,0.55,11
+2021-2023,ITI2,Umbria,Italia,M,0.73,3
+2021-2023,ITI3,Marche,Italia,M,0.47,4
+2021-2023,ITI4,Lazio,Italia,M,0.63,19
+2021-2023,LT01,Sostinės regionas,Lituania,M,0.55,2
+2021-2023,LT02,Vidurio ir vakarų Lietuvos regionas,Lituania,M,1.3,13
+2021-2023,LU00,Luxembourg,Lussemburgo,M,5.44,15
+2021-2023,LV00,Latvija,Lettonia,M,13.57,114
+2021-2023,MT00,Malta,Malta,M,0.78,2
+2021-2023,NL11,Groningen,Paesi Bassi,M,6.73,20
+2021-2023,NL12,Friesland (NL),Paesi Bassi,M,5.54,19
+2021-2023,NL13,Drenthe,Paesi Bassi,M,6.28,18
+2021-2023,NL21,Overijssel,Paesi Bassi,M,5.29,31
+2021-2023,NL22,Gelderland,Paesi Bassi,M,4.02,44
+2021-2023,NL23,Flevoland,Paesi Bassi,M,5.22,10
+2021-2023,NL32,Noord-Holland,Paesi Bassi,M,6.59,92
+2021-2023,NL34,Zeeland,Paesi Bassi,M,8.5,18
+2021-2023,NL41,Noord-Brabant,Paesi Bassi,M,3.76,51
+2021-2023,NL42,Limburg (NL),Paesi Bassi,M,4.69,30
+2021-2023,NO02,Innlandet,Norvegia,M,3.69,8
+2021-2023,NO06,Trøndelag/Trööndelage,Norvegia,M,3.18,7
+2021-2023,NO07,Nord-Norge,Norvegia,M,5.74,14
+2021-2023,NO08,Oslo og Viken,Norvegia,M,4.93,40
+2021-2023,NO09,Agder og Sør-Østlandet,Norvegia,M,3.65,13
+2021-2023,NO0A,Vestlandet,Norvegia,M,4.25,26
+2021-2023,PL21,Małopolskie,Polonia,M,14.57,227
+2021-2023,PL22,Śląskie,Polonia,M,5.83,126
+2021-2023,PL41,Wielkopolskie,Polonia,M,13.24,219
+2021-2023,PL42,Zachodniopomorskie,Polonia,M,21.17,179
+2021-2023,PL43,Lubuskie,Polonia,M,18.29,91
+2021-2023,PL51,Dolnośląskie,Polonia,M,13.32,188
+2021-2023,PL52,Opolskie,Polonia,M,15.97,74
+2021-2023,PL61,Kujawsko-pomorskie,Polonia,M,17.34,170
+2021-2023,PL62,Warmińsko-mazurskie,Polonia,M,17.35,116
+2021-2023,PL63,Pomorskie,Polonia,M,32.82,349
+2021-2023,PL71,Łódzkie,Polonia,M,15.28,182
+2021-2023,PL72,Świętokrzyskie,Polonia,M,14.46,87
+2021-2023,PL81,Lubelskie,Polonia,M,10.94,108
+2021-2023,PL82,Podkarpackie,Polonia,M,16.66,164
+2021-2023,PL84,Podlaskie,Polonia,M,17.51,94
+2021-2023,PL91,Warszawski stołeczny,Polonia,M,7.13,101
+2021-2023,PL92,Mazowiecki regionalny,Polonia,M,27.06,300
+2021-2023,PT11,Norte,Portogallo,M,1.49,28
+2021-2023,PT15,Algarve,Portogallo,M,1.15,3
+2021-2023,PT20,Região Autónoma dos Açores,Portogallo,M,5.46,6
+2021-2023,PT30,Região Autónoma da Madeira,Portogallo,M,5.58,7
+2021-2023,RO11,Nord-Vest,Romania,M,1.18,14
+2021-2023,RO12,Centru,Romania,M,2.09,22
+2021-2023,RO21,Nord-Est,Romania,M,3.31,48
+2021-2023,RO22,Sud-Est,Romania,M,3.11,36
+2021-2023,RO31,Sud-Muntenia,Romania,M,3.14,45
+2021-2023,RO32,Bucureşti-Ilfov,Romania,M,0.89,8
+2021-2023,RO41,Sud-Vest Oltenia,Romania,M,2.84,28
+2021-2023,RO42,Vest,Romania,M,2.39,21
+2021-2023,RS11,City of Belgrade,Serbia,M,4.32,33
+2021-2023,RS12,Autonomous Province of Vojvodina,Serbia,M,8.87,82
+2021-2023,RS21,Region Šumadije i Zapadne Srbije,Serbia,M,6.46,63
+2021-2023,RS22,Region Južne i Istočne Srbije,Serbia,M,5.16,40
+2021-2023,SE11,Stockholm,Svezia,M,3.9,38
+2021-2023,SE12,Östra Mellansverige,Svezia,M,4.56,40
+2021-2023,SE21,Småland med öarna,Svezia,M,4.17,20
+2021-2023,SE22,Sydsverige,Svezia,M,5.65,42
+2021-2023,SE23,Västsverige,Svezia,M,5.26,54
+2021-2023,SE31,Norra Mellansverige,Svezia,M,5.52,27
+2021-2023,SE32,Mellersta Norrland,Svezia,M,6.8,14
+2021-2023,SE33,Övre Norrland,Svezia,M,7.63,22
+2021-2023,SI03,Vzhodna Slovenija,Slovenia,M,33.81,199
+2021-2023,SI04,Zahodna Slovenija,Slovenia,M,24.36,118
+2021-2023,SK02,Západné Slovensko,Slovacchia,M,4.73,43
+2021-2023,SK03,Stredné Slovensko,Slovacchia,M,3.08,21
+2021-2023,SK04,Východné Slovensko,Slovacchia,M,6.03,44
+2021-2023,AT,,Austria,M,11.39,500
+2021-2023,BE,,Belgio,M,5.31,300
+2021-2023,BG,,Bulgaria,M,0.76,26
+2021-2023,CH,,Svizzera,M,3.86,163
+2021-2023,CY,,Cipro,M,1.05,4
+2021-2023,CZ,,Cechia,M,3.42,181
+2021-2023,DE,,Germania,M,9.41,4132
+2021-2023,DK,,Danimarca,M,12.4,360
+2021-2023,EE,,Estonia,M,11.08,68
+2021-2023,EL,,Grecia,M,1,54
+2021-2023,ES,,Spagna,M,0.9,209
+2021-2023,FI,,Finlandia,M,6.8,196
+2021-2023,FR,,Francia,M,6.89,2219
+2021-2023,HR,,Croazia,M,15.28,302
+2021-2023,HU,,Ungheria,M,10.1,453
+2021-2023,IE,,Irlanda,M,1.1,25
+2021-2023,IS,,Islanda,M,4.3,7
+2021-2023,IT,,Italia,M,0.77,247
+2021-2023,LI,,Liechtenstein,M,4.87,1
+2021-2023,LT,,Lituania,M,1.27,17
+2021-2023,LU,,Lussemburgo,M,5.44,15
+2021-2023,LV,,Lettonia,M,13.57,114
+2021-2023,MT,,Malta,M,0.78,2
+2021-2023,NL,,Paesi Bassi,M,5.14,456
+2021-2023,NO,,Norvegia,M,4.42,110
+2021-2023,PL,,Polonia,M,15.42,2800
+2021-2023,PT,,Portogallo,M,1.54,84
+2021-2023,RO,,Romania,M,2.53,231
+2021-2023,RS,,Serbia,M,6.33,219
+2021-2023,SE,,Svezia,M,5.03,257
+2021-2023,SI,,Slovenia,M,29.58,318
+2021-2023,SK,,Slovacchia,M,4.46,118
+2021-2023,EU27_2020,Unione europea (27 paesi),,M,6.02,13523
+2021-2023,AT11,Burgenland,Austria,F,1.57,3
+2021-2023,AT12,Niederösterreich,Austria,F,3,29
+2021-2023,AT13,Wien,Austria,F,3.13,30
+2021-2023,AT21,Kärnten,Austria,F,2.25,8
+2021-2023,AT22,Steiermark,Austria,F,3.04,22
+2021-2023,AT31,Oberösterreich,Austria,F,2.57,21
+2021-2023,AT32,Salzburg,Austria,F,2.87,9
+2021-2023,AT33,Tirol,Austria,F,2.1,9
+2021-2023,AT34,Vorarlberg,Austria,F,3.27,7
+2021-2023,BE10,Région de Bruxelles-Capitale/ Brussels Hoofdstedelijk Gewest,Belgio,F,1.67,9
+2021-2023,BE21,Prov. Antwerpen,Belgio,F,0.67,7
+2021-2023,BE22,Prov. Limburg (BE),Belgio,F,0.43,2
+2021-2023,BE23,Prov. Oost-Vlaanderen,Belgio,F,1.21,10
+2021-2023,BE24,Prov. Vlaams-Brabant,Belgio,F,0.94,6
+2021-2023,BE25,Prov. West-Vlaanderen,Belgio,F,1.67,12
+2021-2023,BE31,Prov. Brabant wallon,Belgio,F,2.15,5
+2021-2023,BE32,Prov. Hainaut,Belgio,F,2.53,19
+2021-2023,BE33,Prov. Liège,Belgio,F,2.25,13
+2021-2023,BE34,Prov. Luxembourg (BE),Belgio,F,2.76,4
+2021-2023,BE35,Prov. Namur,Belgio,F,3.06,9
+2021-2023,CH01,Région lémanique,Svizzera,F,1.16,10
+2021-2023,CH02,Espace Mittelland,Svizzera,F,1.29,14
+2021-2023,CH03,Nordwestschweiz,Svizzera,F,1.07,7
+2021-2023,CH04,Zürich,Svizzera,F,1.28,10
+2021-2023,CH05,Ostschweiz,Svizzera,F,1.06,7
+2021-2023,CH06,Zentralschweiz,Svizzera,F,1.46,6
+2021-2023,CZ01,Praha,Cechia,F,0.28,2
+2021-2023,CZ02,Střední Čechy,Cechia,F,0.7,5
+2021-2023,CZ03,Jihozápad,Cechia,F,0.41,3
+2021-2023,CZ04,Severozápad,Cechia,F,0.38,2
+2021-2023,CZ05,Severovýchod,Cechia,F,0.76,7
+2021-2023,CZ06,Jihovýchod,Cechia,F,0.52,5
+2021-2023,CZ07,Střední Morava,Cechia,F,1.66,11
+2021-2023,CZ08,Moravskoslezsko,Cechia,F,1.26,9
+2021-2023,DE11,Stuttgart,Germania,F,2.03,46
+2021-2023,DE12,Karlsruhe,Germania,F,1.77,29
+2021-2023,DE13,Freiburg,Germania,F,1.71,24
+2021-2023,DE14,Tübingen,Germania,F,1.22,13
+2021-2023,DE21,Oberbayern,Germania,F,2.18,56
+2021-2023,DE22,Niederbayern,Germania,F,1.89,13
+2021-2023,DE23,Oberpfalz,Germania,F,1.93,13
+2021-2023,DE24,Oberfranken,Germania,F,1.67,11
+2021-2023,DE25,Mittelfranken,Germania,F,2.41,25
+2021-2023,DE26,Unterfranken,Germania,F,1.41,11
+2021-2023,DE27,Schwaben,Germania,F,2.05,22
+2021-2023,DE30,Berlin,Germania,F,2.13,43
+2021-2023,DE40,Brandenburg,Germania,F,1.82,30
+2021-2023,DE50,Bremen,Germania,F,4.36,18
+2021-2023,DE60,Hamburg,Germania,F,3.45,32
+2021-2023,DE71,Darmstadt,Germania,F,2.6,58
+2021-2023,DE72,Gießen,Germania,F,2.1,12
+2021-2023,DE73,Kassel,Germania,F,2.32,17
+2021-2023,DE80,Mecklenburg-Vorpommern,Germania,F,3.36,34
+2021-2023,DE91,Braunschweig,Germania,F,4.21,38
+2021-2023,DE92,Hannover,Germania,F,6.6,84
+2021-2023,DE93,Lüneburg,Germania,F,3.85,41
+2021-2023,DE94,Weser-Ems,Germania,F,2.89,43
+2021-2023,DEA1,Düsseldorf,Germania,F,2.17,68
+2021-2023,DEA2,Köln,Germania,F,2.36,62
+2021-2023,DEA3,Münster,Germania,F,1.85,28
+2021-2023,DEA4,Detmold,Germania,F,2.66,33
+2021-2023,DEA5,Arnsberg,Germania,F,2.43,53
+2021-2023,DEB1,Koblenz,Germania,F,1.61,16
+2021-2023,DEB2,Trier,Germania,F,1.52,5
+2021-2023,DEB3,Rheinhessen-Pfalz,Germania,F,1.85,22
+2021-2023,DEC0,Saarland,Germania,F,2.87,18
+2021-2023,DED2,Dresden,Germania,F,1.8,19
+2021-2023,DED4,Chemnitz,Germania,F,1.96,19
+2021-2023,DED5,Leipzig,Germania,F,2.96,18
+2021-2023,DEE0,Sachsen-Anhalt,Germania,F,2.72,37
+2021-2023,DEF0,Schleswig-Holstein,Germania,F,4.05,74
+2021-2023,DEG0,Thüringen,Germania,F,1.61,23
+2021-2023,DK01,Hovedstaden,Danimarca,F,3.69,34
+2021-2023,DK02,Sjælland,Danimarca,F,3.8,20
+2021-2023,DK03,Syddanmark,Danimarca,F,3.03,22
+2021-2023,DK04,Midtjylland,Danimarca,F,3.46,25
+2021-2023,DK05,Nordjylland,Danimarca,F,4.39,15
+2021-2023,EE00,Eesti,Estonia,F,1.57,12
+2021-2023,EL52,Kentriki Makedonia,Grecia,F,0.19,2
+2021-2023,ES11,Galicia,Spagna,F,0.1,2
+2021-2023,ES21,País Vasco,Spagna,F,0.15,2
+2021-2023,ES30,Comunidad de Madrid,Spagna,F,0.1,4
+2021-2023,ES41,Castilla y León,Spagna,F,0.17,3
+2021-2023,ES51,Cataluña,Spagna,F,0.11,5
+2021-2023,ES52,Comunitat Valenciana,Spagna,F,0.16,5
+2021-2023,ES53,Illes Balears,Spagna,F,0.43,2
+2021-2023,ES61,Andalucía,Spagna,F,0.13,6
+2021-2023,ES62,Región de Murcia,Spagna,F,0.28,2
+2021-2023,ES70,Canarias,Spagna,F,0.22,3
+2021-2023,FI19,Länsi-Suomi,Finlandia,F,0.73,6
+2021-2023,FI1B,Helsinki-Uusimaa,Finlandia,F,1.73,16
+2021-2023,FI1C,Etelä-Suomi,Finlandia,F,1.52,12
+2021-2023,FI1D,Pohjois- ja Itä-Suomi,Finlandia,F,1.53,12
+2021-2023,FR10,Ile-de-France,Francia,F,1.17,68
+2021-2023,FRB0,Centre — Val de Loire,Francia,F,1.53,23
+2021-2023,FRC1,Bourgogne,Francia,F,1.88,18
+2021-2023,FRC2,Franche-Comté,Francia,F,1.14,7
+2021-2023,FRD1,Basse-Normandie,Francia,F,1.59,14
+2021-2023,FRD2,Haute-Normandie,Francia,F,2.89,29
+2021-2023,FRE1,Nord-Pas de Calais,Francia,F,2.17,46
+2021-2023,FRE2,Picardie,Francia,F,1.68,18
+2021-2023,FRF1,Alsace,Francia,F,1.07,12
+2021-2023,FRF2,Champagne-Ardenne,Francia,F,1.6,12
+2021-2023,FRF3,Lorraine,Francia,F,1.45,18
+2021-2023,FRG0,Pays de la Loire,Francia,F,1.73,36
+2021-2023,FRH0,Bretagne,Francia,F,2.04,40
+2021-2023,FRI1,Aquitaine,Francia,F,1.34,28
+2021-2023,FRI2,Limousin,Francia,F,1.56,7
+2021-2023,FRI3,Poitou-Charentes,Francia,F,1.26,14
+2021-2023,FRJ1,Languedoc-Roussillon,Francia,F,1.38,24
+2021-2023,FRJ2,Midi-Pyrénées,Francia,F,0.99,18
+2021-2023,FRK1,Auvergne,Francia,F,1.11,9
+2021-2023,FRK2,Rhône-Alpes,Francia,F,1.06,37
+2021-2023,FRL0,Provence-Alpes-Côte d’Azur,Francia,F,1.23,39
+2021-2023,FRM0,Corse,Francia,F,0.68,1
+2021-2023,FRY4,La Réunion,Francia,F,1.77,7
+2021-2023,HR02,Panonska Hrvatska,Croazia,F,1.79,11
+2021-2023,HR03,Jadranska Hrvatska,Croazia,F,0.94,7
+2021-2023,HR05,Grad Zagreb,Croazia,F,1.26,6
+2021-2023,HR06,Sjeverna Hrvatska,Croazia,F,1.44,7
+2021-2023,HU11,Budapest,Ungheria,F,0.56,6
+2021-2023,HU12,Pest,Ungheria,F,0.8,6
+2021-2023,HU21,Közép-Dunántúl,Ungheria,F,1.37,9
+2021-2023,HU22,Nyugat-Dunántúl,Ungheria,F,1.5,8
+2021-2023,HU23,Dél-Dunántúl,Ungheria,F,1.07,6
+2021-2023,HU31,Észak-Magyarország,Ungheria,F,1.78,11
+2021-2023,HU32,Észak-Alföld,Ungheria,F,1.42,11
+2021-2023,HU33,Dél-Alföld,Ungheria,F,0.77,6
+2021-2023,IE04,Northern and Western,Irlanda,F,0.81,4
+2021-2023,IE06,Eastern and Midland,Irlanda,F,0.43,5
+2021-2023,IS00,Ísland,Islanda,F,0.85,1
+2021-2023,ITC1,Piemonte,Italia,F,0.24,7
+2021-2023,ITC4,Lombardia,Italia,F,0.14,9
+2021-2023,ITF4,Puglia,Italia,F,0.08,2
+2021-2023,ITG2,Sardegna,Italia,F,0.23,3
+2021-2023,ITH3,Veneto,Italia,F,0.16,5
+2021-2023,ITH4,Friuli-Venezia Giulia,Italia,F,0.18,2
+2021-2023,ITH5,Emilia-Romagna,Italia,F,0.2,6
+2021-2023,ITI1,Toscana,Italia,F,0.21,5
+2021-2023,ITI4,Lazio,Italia,F,0.11,4
+2021-2023,LT02,Vidurio ir vakarų Lietuvos regionas,Lituania,F,0.2,3
+2021-2023,LU00,Luxembourg,Lussemburgo,F,1.98,6
+2021-2023,LV00,Latvija,Lettonia,F,2.59,30
+2021-2023,NL11,Groningen,Paesi Bassi,F,1.38,4
+2021-2023,NL12,Friesland (NL),Paesi Bassi,F,1.81,7
+2021-2023,NL13,Drenthe,Paesi Bassi,F,1.15,3
+2021-2023,NL21,Overijssel,Paesi Bassi,F,1.18,8
+2021-2023,NL22,Gelderland,Paesi Bassi,F,1.38,16
+2021-2023,NL23,Flevoland,Paesi Bassi,F,0.81,2
+2021-2023,NL32,Noord-Holland,Paesi Bassi,F,1.69,25
+2021-2023,NL34,Zeeland,Paesi Bassi,F,1.33,3
+2021-2023,NL41,Noord-Brabant,Paesi Bassi,F,1.26,18
+2021-2023,NL42,Limburg (NL),Paesi Bassi,F,1.19,8
+2021-2023,NO02,Innlandet,Norvegia,F,1.39,3
+2021-2023,NO06,Trøndelag/Trööndelage,Norvegia,F,1.14,3
+2021-2023,NO07,Nord-Norge,Norvegia,F,1.29,3
+2021-2023,NO08,Oslo og Viken,Norvegia,F,1.63,15
+2021-2023,NO09,Agder og Sør-Østlandet,Norvegia,F,1.43,6
+2021-2023,NO0A,Vestlandet,Norvegia,F,0.72,5
+2021-2023,PL21,Małopolskie,Polonia,F,1.57,27
+2021-2023,PL22,Śląskie,Polonia,F,0.96,24
+2021-2023,PL41,Wielkopolskie,Polonia,F,1.89,34
+2021-2023,PL42,Zachodniopomorskie,Polonia,F,3.95,37
+2021-2023,PL43,Lubuskie,Polonia,F,3.27,19
+2021-2023,PL51,Dolnośląskie,Polonia,F,2.23,36
+2021-2023,PL52,Opolskie,Polonia,F,1.72,9
+2021-2023,PL61,Kujawsko-pomorskie,Polonia,F,2.12,24
+2021-2023,PL62,Warmińsko-mazurskie,Polonia,F,2.29,18
+2021-2023,PL63,Pomorskie,Polonia,F,6.56,78
+2021-2023,PL71,Łódzkie,Polonia,F,1.79,24
+2021-2023,PL72,Świętokrzyskie,Polonia,F,0.55,3
+2021-2023,PL81,Lubelskie,Polonia,F,1.24,13
+2021-2023,PL82,Podkarpackie,Polonia,F,1.4,15
+2021-2023,PL84,Podlaskie,Polonia,F,1.95,11
+2021-2023,PL91,Warszawski stołeczny,Polonia,F,0.75,14
+2021-2023,PL92,Mazowiecki regionalny,Polonia,F,2.46,29
+2021-2023,PT11,Norte,Portogallo,F,0.13,3
+2021-2023,RO11,Nord-Vest,Romania,F,0.25,3
+2021-2023,RO12,Centru,Romania,F,0.31,4
+2021-2023,RO21,Nord-Est,Romania,F,0.51,9
+2021-2023,RO22,Sud-Est,Romania,F,0.14,2
+2021-2023,RO31,Sud-Muntenia,Romania,F,0.44,7
+2021-2023,RO41,Sud-Vest Oltenia,Romania,F,0.33,4
+2021-2023,RS11,City of Belgrade,Serbia,F,0.33,3
+2021-2023,RS12,Autonomous Province of Vojvodina,Serbia,F,0.62,7
+2021-2023,RS21,Region Šumadije i Zapadne Srbije,Serbia,F,1.18,12
+2021-2023,RS22,Region Južne i Istočne Srbije,Serbia,F,0.65,6
+2021-2023,SE11,Stockholm,Svezia,F,1.1,12
+2021-2023,SE12,Östra Mellansverige,Svezia,F,1.2,11
+2021-2023,SE21,Småland med öarna,Svezia,F,1.32,7
+2021-2023,SE22,Sydsverige,Svezia,F,1.29,10
+2021-2023,SE23,Västsverige,Svezia,F,1.37,15
+2021-2023,SE31,Norra Mellansverige,Svezia,F,1.73,9
+2021-2023,SE33,Övre Norrland,Svezia,F,1.93,6
+2021-2023,SI03,Vzhodna Slovenija,Slovenia,F,6.96,45
+2021-2023,SI04,Zahodna Slovenija,Slovenia,F,5.64,32
+2021-2023,SK03,Stredné Slovensko,Slovacchia,F,0.47,3
+2021-2023,SK04,Východné Slovensko,Slovacchia,F,0.53,4
+2021-2023,AT,,Austria,F,2.77,138
+2021-2023,BE,,Belgio,F,1.54,95
+2021-2023,BG,,Bulgaria,F,0.09,3
+2021-2023,CH,,Svizzera,F,1.16,55
+2021-2023,CY,,Cipro,F,0.08,0
+2021-2023,CZ,,Cechia,F,0.74,43
+2021-2023,DE,,Germania,F,2.45,1211
+2021-2023,DK,,Danimarca,F,3.58,115
+2021-2023,EE,,Estonia,F,1.57,12
+2021-2023,EL,,Grecia,F,0.08,5
+2021-2023,ES,,Spagna,F,0.14,37
+2021-2023,FI,,Finlandia,F,1.37,46
+2021-2023,FR,,Francia,F,1.43,529
+2021-2023,HR,,Croazia,F,1.34,32
+2021-2023,HU,,Ungheria,F,1.12,63
+2021-2023,IE,,Irlanda,F,0.47,11
+2021-2023,IS,,Islanda,F,0.85,1
+2021-2023,IT,,Italia,F,0.14,51
+2021-2023,LI,,Liechtenstein,F,1.44,0
+2021-2023,LT,,Lituania,F,0.21,4
+2021-2023,LU,,Lussemburgo,F,1.98,6
+2021-2023,LV,,Lettonia,F,2.59,30
+2021-2023,MT,,Malta,F,0.45,1
+2021-2023,NL,,Paesi Bassi,F,1.34,127
+2021-2023,NO,,Norvegia,F,1.28,34
+2021-2023,PL,,Polonia,F,2.04,417
+2021-2023,PT,,Portogallo,F,0.18,12
+2021-2023,RO,,Romania,F,0.28,30
+2021-2023,RS,,Serbia,F,0.72,28
+2021-2023,SE,,Svezia,F,1.37,74
+2021-2023,SI,,Slovenia,F,6.38,78
+2021-2023,SK,,Slovacchia,F,0.37,11
+2021-2023,EU27_2020,Unione europea (27 paesi),,F,1.23,3136

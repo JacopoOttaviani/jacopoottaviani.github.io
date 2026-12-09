@@ -1,8 +1,10 @@
-/* L'alcol in Italia: a map of the official data on alcohol, with a sidebar of filters and charts.
-   Three indicators, one at a time: deaths from alcohol dependence or abuse by province (Istat, Health for All), hospital
+/* L'alcol in Italia e in Europa: a map of the official data on alcohol, with a sidebar of filters and charts.
+   Italia: three indicators, one at a time: deaths from alcohol dependence or abuse by province (Istat, Health for All), hospital
    discharges for alcohol-related mental disorders by region (same source) and risky drinking by region (Istat survey, 2025).
-   Every figure on screen is read from the files in data/, written by pipeline/build_data.py; none is typed here
-   (the one exception is the Ministry of Health's count of people treated, written and cited in index.html). */
+   Europa (the switch on the map, ?vista=europa): Eurostat's NUTS 2 regions, hospital stays for alcoholic liver disease and
+   deaths from mental disorders due to alcohol, with WHO's estimates of how much each country drinks.
+   Every figure on screen is read from the files in data/, written by pipeline/build_data.py and pipeline/build_europe.py;
+   none is typed here (the one exception is the Ministry of Health's count of people treated, written and cited in index.html). */
 
 /* light/dark button in the menu bar: the choice is remembered (localStorage "theme", shared with the site's other projects)
    and applied before paint by the script in <head>; without a choice the page follows the system */
@@ -34,11 +36,12 @@
 })();
 
 (async function () {
-  const V = "2026-12-09a";
+  const V = "2026-12-09c";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fInt = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");   // "7.816": it-IT drops the dot below 10.000
   const f1 = (v) => (v == null ? "–" : (Math.round(v * 10) / 10).toFixed(1).replace(".", ","));
+  const f2 = (v) => (v == null ? "–" : (Math.round(v * 100) / 100).toFixed(2).replace(".", ","));
   const fT = (v) => (Math.round(v * 10) % 10 ? f1(v) : fInt(v));   // an axis tick: 10, not 10,0
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -47,6 +50,31 @@
   let D, GP, GR;
   try { [D, GP, GR] = await Promise.all([get("data/dati.json"), get("data/province.geojson"), get("data/regioni.geojson")]); }
   catch (e) { console.error(e); $("map-error").hidden = false; return; }
+
+  // Europe: data/europa.json and data/nuts2.geojson, loaded at the first switch to Europe (or at once with ?vista=europa)
+  let E = null, GE = null, NUTSB = {}, E_RY = [], E_MY = null, E_PER_T = "", euP = null;
+  const loadEU = () => (euP ||= readEU().then((ok) => { if (!ok) euP = null; return ok; }));
+  async function readEU() {
+    try { [E, GE] = await Promise.all([get("data/europa.json"), get("data/nuts2.geojson")]); }
+    catch (e) { console.error(e); E = GE = null; return false; }
+    NUTSB = Object.fromEntries(GE.features.map((f) => [f.properties.k, f.properties]));
+    E_RY = E.ricoveri.anni; E_MY = E.morti.anno; E_PER_T = `${E_MY - 2}–${E_MY}`;
+    if (state.eanno == null) state.eanno = E_RY[E_RY.length - 1];
+    fact("e-per", E_PER_T);
+    fact("ue-morti-n", fInt(E.morti.ue.T[E_MY].n));
+    fact("ue-morti-v", f1(E.morti.ue.T[E_MY].v));
+    fact("it-morti-v", f2(E.morti.paesi.T[E_MY].IT));
+    const ly = E_RY[E_RY.length - 1];
+    fact("e-ric-y", String(ly));
+    fact("it-ric-n", fInt(E.ricoveri.paesi_n.T[ly].IT));
+    fact("oms-y", String(E.oms.anno));
+    fact("e-ric-y0", String(E_RY[0]));
+    fact("e-serie0", `${E.morti.serie[0] - 2}–${E.morti.serie[0]}`);
+    fact("oms-copia", E.oms.anni_copia.join(", "));
+    $("oms-copia-s").hidden = !E.oms.anni_copia.length;
+    fact("oms-it", f1(E.oms.paesi.IT.v));
+    return true;
+  }
 
   /* ── data ── */
   const PER = D.morti.periodi[0];                       // "2019-2023"
@@ -73,26 +101,40 @@
       note: "Consumo abituale eccedentario: più di due unità alcoliche al giorno per gli uomini, più di una per le donne e per chi ha 65 anni o più, qualsiasi bevanda alcolica nell'anno sotto i 18 anni." }
   };
 
-  const state = { ind: "morti", sesso: "T", tipo: "rischio", anno: RLAST, sel: null };
+  // ind: morti, ricoveri, consumo (Italia) or e_ric, e_morti (Europa); last: the indicator to go back to in each area
+  const state = { ind: "morti", sesso: "T", tipo: "rischio", anno: RLAST, eanno: null, sel: null, last: { it: "morti", eu: "e_ric" } };
+  const isEU = () => state.ind.startsWith("e_");
   const sex = () => (state.ind === "consumo" ? "T" : state.sesso);
-  const level = () => (state.ind === "morti" ? "prov" : "reg");
+  const level = () => (isEU() ? "nuts" : state.ind === "morti" ? "prov" : "reg");
+  const paese = (k) => E.paesi[E.regioni[k].paese];
+  // a region's short name, for the ranking: the first of its names, at most 15 letters, and its country's code
+  const nutsShort = (k) => {
+    let n = E.regioni[k].nome.split("/")[0].replace(/^Provincia Autonoma di /, "").trim();
+    if (n.length > 16) n = n.slice(0, 15).trimEnd() + "…";
+    return `${n} (${E.regioni[k].paese})`;
+  };
 
   // the values of the current view: { key: number }, and Italy's
   function values() {
     const s = sex();
+    if (state.ind === "e_ric") return Object.fromEntries(Object.entries(E.ricoveri.regioni[s][state.eanno] || {}).map(([k, o]) => [k, o.v]));
+    if (state.ind === "e_morti") return Object.fromEntries(Object.entries(E.morti.regioni[s][E_MY] || {}).map(([k, o]) => [k, o.v]));
     if (state.ind === "morti") return Object.fromEntries(Object.entries(D.morti.province[s][PER]).map(([k, o]) => [k, o.v]));
     if (state.ind === "ricoveri") return Object.fromEntries(Object.entries(D.ricoveri.regioni[s][state.anno]).map(([k, o]) => [k, o.v]));
     const t = D.consumo[TIPI[state.tipo].key];
     return Object.fromEntries(Object.entries(t).filter(([k]) => k !== "IT"));
   }
+  // the reference: Italy (on the European maps, Italy's national value)
   function italy() {
     const s = sex();
+    if (state.ind === "e_ric") return E.ricoveri.paesi[s][state.eanno].IT;
+    if (state.ind === "e_morti") return E.morti.paesi[s][E_MY].IT;
     if (state.ind === "morti") return D.morti.italia[s][PER].v;
     if (state.ind === "ricoveri") return D.ricoveri.italia[s][state.anno].v;
     return D.consumo[TIPI[state.tipo].key].IT;
   }
-  const nameOf = (k) => (level() === "prov" ? PROV[k].nome : regName(k));
-  const shortOf = (k) => (level() === "prov" ? PROV[k].nome : regShort(k));
+  const nameOf = (k) => (level() === "nuts" ? E.regioni[k].nome : level() === "prov" ? PROV[k].nome : regName(k));
+  const shortOf = (k) => (level() === "nuts" ? nutsShort(k) : level() === "prov" ? PROV[k].nome : regShort(k));
 
   // five classes, quintiles: of the 107 provinces, of the 21 regions, and for the discharges of every year at once, so that a
   // colour means the same rate in 2010 and in 2024 (the regions grow lighter as the rate falls)
@@ -101,7 +143,9 @@
   function breaks() {
     let all;
     if (state.ind === "ricoveri") all = RYEARS.flatMap((y) => Object.values(D.ricoveri.regioni[sex()][y]).map((o) => o.v));
+    else if (state.ind === "e_ric") all = E_RY.flatMap((y) => Object.values(E.ricoveri.regioni[sex()][y] || {}).map((o) => o.v));
     else all = Object.values(values());
+    all = all.filter((v) => v != null);
     // many zeros (the women's deaths: a fifth of the provinces had none) make the first class "none", the others quartiles
     const pos = all.filter((v) => v > 0);
     const b = quant(all, 0.2) > 0 ? [0.2, 0.4, 0.6, 0.8].map((q) => nice(quant(all, q))) : [Math.min(...pos), ...[0.25, 0.5, 0.75].map((q) => nice(quant(pos, q)))];
@@ -112,13 +156,18 @@
 
   /* ── words ── */
   function unit(short) {
+    if (state.ind === "e_ric") return short ? "ricoveri per 100.000" : "ricoveri ogni 100.000 abitanti";
+    if (state.ind === "e_morti") return short ? "morti l'anno per 100.000" : "morti l'anno ogni 100.000 abitanti";
     if (state.ind === "morti") return short ? "morti l'anno per milione" : "morti l'anno ogni milione di abitanti";
     if (state.ind === "ricoveri") return short ? "ricoveri per 100.000" : "ricoveri ogni 100.000 abitanti";
     return short ? "%" : "per cento";
   }
-  const fv = (v) => (state.ind === "consumo" ? f1(v) + "%" : f1(v));
+  // the European deaths go down to 0,12 per 100.000: two decimals, or the Italian regions would tie
+  const fv = (v) => (state.ind === "consumo" ? f1(v) + "%" : state.ind === "e_morti" && v != null && v < 10 ? f2(v) : f1(v));
   function title() {
     const s = SEX[sex()];
+    if (state.ind === "e_ric") return { t: "Ricoveri per malattia alcolica del fegato" + (s ? `, ${s}` : ""), sub: `Ricoveri ogni 100.000 abitanti nel ${state.eanno}, per regione di residenza (NUTS 2).` };
+    if (state.ind === "e_morti") return { t: "Morti per disturbi psichici da alcol" + (s ? `, ${s}` : ""), sub: `Morti l'anno ogni 100.000 abitanti, media ${E_PER_T}, a parità di età (tasso standardizzato), per regione di residenza (NUTS 2).` };
     if (state.ind === "morti") return { t: "Morti per dipendenza o abuso di alcol" + (s ? `, ${s}` : ""), sub: `Morti l'anno ogni milione di abitanti, media ${PER_T}, per provincia di residenza.` };
     if (state.ind === "ricoveri") return { t: "Ricoveri per disturbi psichici da alcol" + (s ? `, ${s}` : ""), sub: `Ricoveri ogni 100.000 abitanti nel ${state.anno}, per regione di residenza.` };
     return { t: TIPI[state.tipo].nome, sub: `Per cento delle ${TIPI[state.tipo].what}, per regione, ${CY}.` };
@@ -176,7 +225,7 @@
     let g = "";
     for (let v = 0; v <= max + 1e-9; v += step) g += `<line class="${v ? "grid" : "base"}" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${m.l - 6}" y="${Y(v) + 3.5}" text-anchor="end">${o.fmtAx ? o.fmtAx(v) : fT(v)}</text>`;
     const every = n > 16 ? 5 : n > 8 ? 2 : 1;
-    o.x.forEach((x, i) => { if ((n - 1 - i) % every === 0) g += `<text class="ax" x="${X(i)}" y="${H - 6}" text-anchor="middle">${x}</text>`; });
+    o.x.forEach((x, i) => { if ((n - 1 - i) % every === 0) g += `<text class="ax" x="${X(i)}" y="${H - 6}" text-anchor="middle">${o.tick ? o.tick(i) : x}</text>`; });
     const path = (v) => v.map((y, i) => (y == null ? "" : `${i && v[i - 1] != null ? "L" : "M"}${X(i).toFixed(1)},${Y(y).toFixed(1)}`)).join("");
     // direct labels at the line ends, pushed apart if they would touch
     const ends = o.series.map((s, i) => ({ i, y: Y(s.v[n - 1]), txt: `${s.name} ${o.fmt(s.v[n - 1])}` })).sort((a, b) => a.y - b.y);
@@ -236,11 +285,11 @@
   function rankChart() {
     const el = $("ch-rank"), vals = values(), it = italy();
     const all = Object.entries(vals).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1] || shortOf(a[0]).localeCompare(shortOf(b[0]), "it"));
-    const TOP = level() === "prov" ? 15 : all.length;
+    const many = level() !== "reg", TOP = many ? 15 : all.length;
     let rows = all.slice(0, TOP);
     const selIn = state.sel && vals[state.sel] != null && !rows.some(([k]) => k === state.sel);
     if (selIn) rows = [...rows, null, all.find(([k]) => k === state.sel)];
-    const W = Math.max(260, el.clientWidth), lw = 122, vw = 46, rh = 17, m = { t: 6, b: 22 };
+    const W = Math.max(260, el.clientWidth), lw = level() === "nuts" ? 150 : 122, vw = 46, rh = 17, m = { t: 6, b: 22 };
     const H = m.t + rows.length * rh + m.b, max = Math.max(...all.map(([, v]) => v), it);
     const step = niceStep(max, 3), top = Math.ceil(max / step) * step;
     const X = (v) => lw + (v / top) * (W - lw - vw);
@@ -257,22 +306,26 @@
       g += `<rect class="row-hit" data-k="${k}" x="0" y="${y}" width="${W}" height="${rh}"/>`;
     });
     g += `<line class="bar-it" x1="${X(it)}" x2="${X(it)}" y1="${m.t - 2}" y2="${H - m.b}"/>`;
-    const n = all.length, what = level() === "prov" ? "province" : "regioni e province autonome";
+    const n = all.length, what = level() === "nuts" ? "regioni europee" : level() === "prov" ? "province" : "regioni e province autonome";
+    const areaName = level() === "nuts" ? "Regione" : level() === "prov" ? "Provincia" : "Regione";
+    const cap = level() === "nuts" ? `Le ${TOP} regioni con il valore più alto su ${n}${selIn ? ", poi quella scelta" : ""}; tutte nella tabella. La linea tratteggiata è il valore nazionale dell'Italia.`
+      : level() === "prov" ? `Le ${TOP} province con il valore più alto su ${n}${selIn ? ", poi quella scelta" : ""}; tutte nella tabella.` : `Tutte le ${n} regioni e province autonome.`;
+    const head = level() === "nuts" ? ["#", "Regione", "Paese", unit(true)] : ["#", areaName, unit(true).replace(/^%$/, "per cento")];
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`Classifica delle ${what}: ${title().t}. Al primo posto ${nameOf(all[0][0])}, ${fv(all[0][1])}; Italia ${fv(it)}.`)}">${g}</svg>
       <div class="ch-tip" hidden></div>
-      <div class="ch-key"><span><i class="sq"></i>${level() === "prov" ? "Provincia" : "Regione"}</span><span><i class="it"></i>Italia, ${fv(it)}</span></div>
-      <p class="ch-cap">${level() === "prov" ? `Le ${TOP} province con il valore più alto su ${n}${selIn ? ", poi quella scelta" : ""}; tutte nella tabella.` : `Tutte le ${n} regioni e province autonome.`} Tocca una barra per vederla sulla mappa.</p>
-      ${tableBlock(el, "ch-rank-t", ["#", level() === "prov" ? "Provincia" : "Regione", unit(true).replace(/^%$/, "per cento")],
-        all.map(([k, v]) => [String(rankOf(k)), `<button type="button" class="linklike" data-pick="${k}">${esc(nameOf(k))}</button>`, fv(v)]), false)}`;
+      <div class="ch-key"><span><i class="sq"></i>${areaName}</span><span><i class="it"></i>Italia, ${fv(it)}</span></div>
+      <p class="ch-cap">${cap} Tocca una barra per vederla sulla mappa.</p>
+      ${tableBlock(el, "ch-rank-t", head,
+        all.map(([k, v]) => [String(rankOf(k)), `<button type="button" class="linklike" data-pick="${k}">${esc(nameOf(k))}</button>`, ...(level() === "nuts" ? [esc(paese(k))] : []), fv(v)]), false)}`;
     el.querySelectorAll(".row-hit").forEach((r) => {
       const k = r.dataset.k, y = +r.getAttribute("y");
-      r.addEventListener("pointerenter", () => showTip(el, X(vals[k]), y + 2, `<b>${esc(nameOf(k))}</b><br>${fv(vals[k])} ${esc(unit(true).replace(/^%$/, ""))}<br>${rankOf(k)}ª su ${n}`));
+      r.addEventListener("pointerenter", () => showTip(el, X(vals[k]), y + 2, `<b>${esc(nameOf(k))}</b>${level() === "nuts" ? ` · ${esc(paese(k))}` : ""}<br>${fv(vals[k])} ${esc(unit(true).replace(/^%$/, ""))}<br>${rankOf(k)}ª su ${n}`));
       r.addEventListener("pointerleave", () => hideTip(el));
       r.addEventListener("click", () => pick(k, true));
     });
     el.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => pick(b.dataset.pick, true)));
     wireTable(el);
-    $("rank-sub").textContent = level() === "prov" ? `province, ${PER_T}` : state.ind === "ricoveri" ? `regioni, ${state.anno}` : `regioni, ${CY}`;
+    $("rank-sub").textContent = level() === "nuts" ? `regioni, ${state.ind === "e_ric" ? state.eanno : E_PER_T}` : level() === "prov" ? `province, ${PER_T}` : state.ind === "ricoveri" ? `regioni, ${state.anno}` : `regioni, ${CY}`;
   }
 
   function nationalCharts() {
@@ -299,6 +352,52 @@
     });
   }
 
+  // Europe: deaths in the EU and in Italy over time (three-year averages), and WHO's litres per head by country
+  function euCharts() {
+    if (!E) return;
+    const s = sex(), ys = E.morti.serie, sx = SEX[s] ? `, ${SEX[s]}` : "";
+    const per = (y) => `${y - 2}–${y}`;
+    const ue = ys.map((y) => (E.morti.ue[s][y] || {}).v ?? null), it = ys.map((y) => (E.morti.paesi[s][y] || {}).IT ?? null);
+    lineChart($("ch-ue"), {
+      x: ys.map(per), tick: (i) => String(ys[i]), series: [{ name: "UE", v: ue, cls: "a" }, { name: "Italia", v: it, cls: "b" }], fmt: f2,
+      label: `Morti per disturbi psichici da alcol ogni 100.000 abitanti, a parità di età${sx}, nell'Unione europea e in Italia, medie di tre anni dal ${per(ys[0])} al ${per(ys[ys.length - 1])}: nell'ultimo periodo ${f2(ue[ue.length - 1])} nell'UE e ${f2(it[it.length - 1])} in Italia.`,
+      cap: `Morti l'anno ogni 100.000 abitanti, a parità di età${sx}. Ogni punto è la media dei tre anni che finiscono quell'anno: il ${ys[ys.length - 1]} è la media ${E_PER_T}. Fonte: Eurostat.`,
+      head: ["Periodo", "UE", "Italia"]
+    });
+    omsChart();
+  }
+  function omsChart() {
+    const el = $("ch-oms"), O = E.oms;
+    const rows = Object.entries(O.paesi).sort((a, b) => b[1].v - a[1].v || E.paesi[a[0]].localeCompare(E.paesi[b[0]], "it"));
+    const W = Math.max(260, el.clientWidth), lw = 128, vw = 34, rh = 16, m = { t: 6, b: 22 };
+    const H = m.t + rows.length * rh + m.b, max = Math.max(...rows.map(([, o]) => o.hi), O.eur ? O.eur.hi : 0);
+    const step = niceStep(max, 3), top = Math.ceil(max / step) * step, X = (v) => lw + (v / top) * (W - lw - vw);
+    let g = "";
+    for (let v = 0; v <= top + 1e-9; v += step) g += `<line class="${v ? "grid" : "base"}" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}"/><text class="ax" x="${X(v)}" y="${H - 7}" text-anchor="middle">${fT(v)}</text>`;
+    rows.forEach(([c, o], i) => {
+      const y = m.t + i * rh, on = c === "IT", x1 = X(o.v), bh = 10, by = y + (rh - bh) / 2, rr = Math.min(3, x1 - lw);
+      g += `<text class="row-txt${on ? " on" : ""}" x="${lw - 8}" y="${y + 11.5}" text-anchor="end">${esc(E.paesi[c])}</text>`;
+      g += `<path class="${on ? "bar-sel" : "bar-a"}" d="M${lw},${by}H${x1 - rr}Q${x1},${by} ${x1},${by + rr}V${by + bh - rr}Q${x1},${by + bh} ${x1 - rr},${by + bh}H${lw}Z"/>`;
+      g += `<line class="ci" x1="${X(o.lo)}" x2="${X(o.hi)}" y1="${y + rh / 2}" y2="${y + rh / 2}"/>`;
+      if (on || i === 0) g += `<text class="lab" x="${X(o.hi) + 5}" y="${y + 11.5}">${f1(o.v)}</text>`;
+      g += `<rect class="row-hit" data-c="${c}" x="0" y="${y}" width="${W}" height="${rh}"/>`;
+    });
+    if (O.eur) g += `<line class="bar-it" x1="${X(O.eur.v)}" x2="${X(O.eur.v)}" y1="${m.t - 2}" y2="${H - m.b}"/>`;
+    const it = O.paesi.IT, rIt = 1 + rows.filter(([, o]) => o.v > it.v).length;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`Litri di alcol puro a testa per paese, stime dell'OMS per il ${O.anno}: al primo posto ${E.paesi[rows[0][0]]}, ${f1(rows[0][1].v)}; Italia ${f1(it.v)}, ${rIt}ª su ${rows.length}.`)}">${g}</svg>
+      <div class="ch-tip" hidden></div>
+      <div class="ch-key"><span><i class="sq"></i>Paese</span>${O.eur ? `<span><i class="it"></i>Regione europea dell'OMS, ${f1(O.eur.v)}</span>` : ""}</div>
+      <p class="ch-cap">Litri di alcol puro a testa in un anno, dai 15 anni in su: consumo totale, stimato dall'OMS per il ${O.anno} come media di tre anni. La riga sottile è l'intervallo di incertezza della stima. Fonte: OMS, Global Health Observatory.</p>
+      ${tableBlock(el, "ch-oms-t", ["Paese", "Litri", "Minimo", "Massimo"], rows.map(([c, o]) => [esc(E.paesi[c]), f1(o.v), f1(o.lo), f1(o.hi)]))}`;
+    el.querySelectorAll(".row-hit").forEach((r) => {
+      const c = r.dataset.c, o = O.paesi[c], y = +r.getAttribute("y");
+      r.addEventListener("pointerenter", () => showTip(el, X(o.v), y + 2, `<b>${esc(E.paesi[c])}</b><br>${f1(o.v)} litri a testa<br>tra ${f1(o.lo)} e ${f1(o.hi)}`));
+      r.addEventListener("pointerleave", () => hideTip(el));
+    });
+    wireTable(el);
+    $("oms-sub").textContent = `litri a testa, ${O.anno}`;
+  }
+
   /* ── the card: Italy, or the selected area ── */
   function card() {
     const el = $("card"), k = state.sel, s = sex(), sx = SEX[s] ? ` · ${SEX[s][0].toUpperCase() + SEX[s].slice(1)}` : "";
@@ -306,7 +405,36 @@
     const vals = values(), n = Object.values(vals).filter((v) => v != null).length;
     const rankOf = (key) => 1 + Object.values(vals).filter((v) => v > vals[key]).length;
     let place, sub, big, small, rows = "", note = "", spark = false;
-    if (state.ind === "morti") {
+    if (isEU()) {
+      const eRic = state.ind === "e_ric", y = eRic ? state.eanno : E_MY, when = eRic ? String(y) : E_PER_T;
+      const T = eRic ? E.ricoveri : E.morti, reg = T.regioni[s][y] || {}, nat = T.paesi[s][y] || {}, natN = T.paesi_n[s][y] || {};
+      const nv = Object.values(nat).filter((v) => v != null);
+      const natRank = (c) => `${1 + nv.filter((v) => v > nat[c]).length}º su ${nv.length} paesi`;
+      const nLab = eRic ? `Ricoveri nel ${y}` : "Morti l'anno, in media";
+      if (k) {
+        const r = E.regioni[k], o = reg[k], c = r.paese, w = E.oms.paesi[c];
+        place = esc(r.nome); sub = `Regione · ${esc(E.paesi[c])} · ${when}${sx}`;
+        big = o ? fv(o.v) : "–";
+        small = o ? (eRic ? `ricoveri ogni 100.000 abitanti nel ${y}` : `morti l'anno ogni 100.000 abitanti, media ${E_PER_T}, a parità di età`) : "Eurostat non dà il dato di questa regione";
+        if (o) rows += (o.n != null ? row(nLab, fInt(o.n)) : "") + row("Posizione", `${rankOf(k)}ª su ${n}`);
+        if (nat[c] != null) rows += row(esc(E.paesi[c]), fv(nat[c]));
+        if (c !== "IT" && nat.IT != null) rows += row("Italia", fv(nat.IT));
+        if (!eRic) rows += row("Unione europea", fv(E.morti.ue[s][y].v));
+        if (w) rows += row(`Alcol a testa, ${esc(E.paesi[c])} (OMS, ${E.oms.anno})`, `${f1(w.v)} litri`);
+      } else if (eRic) {
+        place = "Italia"; sub = `Valore nazionale · ${y}${sx}`;
+        big = fv(nat.IT); small = `ricoveri ogni 100.000 abitanti nel ${y}`;
+        rows += row(`Ricoveri nel ${y}`, fInt(natN.IT)) + row("Uomini", fv(E.ricoveri.paesi.M[y].IT)) + row("Donne", fv(E.ricoveri.paesi.F[y].IT))
+          + row("Posizione dell'Italia", natRank("IT"));
+        note = "Eurostat non dà un valore per l'Unione europea: la scheda mostra l'Italia, per confronto. Tocca una regione per i suoi numeri.";
+      } else {
+        const u = E.morti.ue[s][y];
+        place = "Unione europea"; sub = `27 paesi · ${E_PER_T}${sx}`;
+        big = fv(u.v); small = `morti l'anno ogni 100.000 abitanti, media ${E_PER_T}, a parità di età`;
+        rows += row(nLab, fInt(u.n)) + row("Uomini", fv(E.morti.ue.M[y].v)) + row("Donne", fv(E.morti.ue.F[y].v))
+          + row("Italia", fv(nat.IT)) + row("Posizione dell'Italia", natRank("IT"));
+      }
+    } else if (state.ind === "morti") {
       const o = k ? D.morti.province[s][PER][k] : D.morti.italia[s][PER];
       place = k ? `${PROV[k].nome} <span class="c-sigla">(${esc(PROV[k].sigla)})</span>` : "Italia";
       sub = k ? (regOf(k) === "21" || regOf(k) === "22" ? "Provincia autonoma" : `Provincia · ${esc(regName(regOf(k)))}`) + sx : `Tutte le province${sx}`;
@@ -343,7 +471,7 @@
       <p class="c-big">${big}<small>${small}</small></p>
       <dl class="c-rows">${rows}</dl>${note ? `<p class="c-note">${note}</p>` : ""}
       ${spark ? `<div class="chart" id="ch-card"></div>` : ""}
-      ${k ? `<button type="button" class="c-back" id="c-back">Torna all'Italia</button>` : ""}`;
+      ${k ? `<button type="button" class="c-back" id="c-back">${isEU() ? "Torna all'Europa" : "Torna all'Italia"}</button>` : ""}`;
     if (spark) {
       const ys = RYEARS, it = ys.map((y) => D.ricoveri.italia[s][y].v);
       const series = k ? [{ name: regShort(k), v: ys.map((y) => D.ricoveri.regioni[s][y][k].v), cls: "a" }, { name: "Italia", v: it, cls: "b" }] : [{ name: "Italia", v: it, cls: "a" }];
@@ -361,8 +489,16 @@
     });
     document.querySelectorAll("[data-tipo]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tipo === state.tipo));
     $("g-tipo").hidden = state.ind !== "consumo";
-    $("g-anno").hidden = state.ind !== "ricoveri";
-    $("anno").value = state.anno; $("anno-out").textContent = state.anno;
+    $("g-anno").hidden = state.ind !== "ricoveri" && state.ind !== "e_ric";
+    const ys = years();
+    $("anno").min = ys[0]; $("anno").max = ys[ys.length - 1]; $("anno").value = yGet(); $("anno-out").textContent = yGet();
+    if (isEU()) {
+      const nT = Object.keys(E.morti.regioni.T[E_MY]).length, nF = Object.keys(E.morti.regioni.F[E_MY]).length;
+      $("f-note").textContent = state.ind === "e_ric"
+        ? `Ricoveri ordinari, per regione di residenza (NUTS 2): in Italia le 19 regioni e le province autonome di Bolzano e Trento. La tabella regionale di Eurostat parte dal ${E_RY[0]}.`
+        : `Per regione di residenza (NUTS 2), media dei tre anni ${E_PER_T} e a parità di età: il tasso standardizzato di Eurostat, che confronta regioni più giovani e più vecchie. Eurostat dà ${nT} regioni, ${nF} per le donne.`;
+      return;
+    }
     $("f-note").textContent = state.ind === "morti"
       ? `Per provincia di residenza, somma dei cinque anni ${PER_T}: in ogni provincia i morti sono pochi, la scheda dice quanti.`
       : state.ind === "ricoveri" ? `Per regione di residenza; Bolzano e Trento sono separate. Health for All non li dà per provincia.`
@@ -375,13 +511,14 @@
     const f = (v) => (v === 0 ? "0" : state.ind === "consumo" ? f1(v) : v >= 10 ? fInt(v) : f1(v));
     const zero = min === 0 && b[0] > 0 && !Object.values(values()).some((v) => v > 0 && v < b[0]);
     $("lg-ticks").innerHTML = ticks.map((v, i) => `<span style="left:${pos[i]}%">${i === 0 ? f(Math.floor(v * 10) / 10) : i === 5 ? f(Math.ceil(v * 10) / 10) : f(v)}</span>`).join("");
-    if ($("map-key")) $("map-key").innerHTML = `<p class="mk-t">${esc(state.ind === "consumo" ? "Per cento" : unit(true)[0].toUpperCase() + unit(true).slice(1))}</p>
-      <div class="lg-steps">${[1, 2, 3, 4, 5].map((i) => `<i style="background:var(--r${i})"></i>`).join("")}</div>
-      <div class="lg-ticks"><span style="left:0">${f(Math.floor(min * 10) / 10)}</span><span style="left:40%">${f(b[1])}</span><span style="left:100%">${f(Math.ceil(max * 10) / 10)}</span></div>`;
+    // on phones the legend drops the long subtitle and shows only the unit
+    $("lg-unit").textContent = state.ind === "consumo" ? "Per cento" : unit(true)[0].toUpperCase() + unit(true).slice(1);
     $("lg-text").textContent = zero
       ? `Cinque classi, dal più chiaro al più scuro: nessun decesso, poi da ${f(b[0])} a ${f(b[1])}, fino a ${f(b[2])}, fino a ${f(b[3])}, oltre ${f(b[3])} ${unit(true)}.`
       : `Cinque classi, dal più chiaro al più scuro: fino a ${f(b[0])}, poi fino a ${f(b[1])}, ${f(b[2])}, ${f(b[3])}, oltre ${f(b[3])} ${unit(true)}.`;
-    $("src").innerHTML = (state.ind === "consumo" ? "Fonte: Istat, Aspetti della vita quotidiana, 2025." : "Fonte: Istat, Health for All - Italia, giugno 2026.")
+    $("lg-nd").hidden = !isEU();
+    if (isEU()) $("lg-text").textContent += " In grigio le aree senza dati.";
+    $("src").innerHTML = (isEU() ? "Fonte: Eurostat. Confini © EuroGeographics." : state.ind === "consumo" ? "Fonte: Istat, Aspetti della vita quotidiana, 2025." : "Fonte: Istat, Health for All - Italia, giugno 2026.")
       + ` <button type="button" data-open-fonti>Come sono calcolati</button>`;
   }
 
@@ -390,7 +527,15 @@
   let map = null, popup = null, hoverK = null;
   const sys = matchMedia("(prefers-color-scheme: dark)");
   const isDark = () => document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" && sys.matches);
-  const ITALY = [[6.6, 36.6], [18.55, 47.1]];
+  const ITALY = [[6.6, 35.45], [18.55, 47.1]]; // down to Lampedusa, so the legend box never hides it
+  // from Iceland to Cyprus, from Crete to the North Cape; the outermost regions (Canaries, Azores, Réunion…) are off the frame
+  const EUROPE = [[-24.6, 34.5], [34.6, 71.2]];
+  const AREA = {
+    it: { b: ITALY, max: [[-4, 31], [28, 52]], min: 3.5, home: "Tutta l'Italia" },
+    eu: { b: EUROPE, max: null, min: 1.5, home: "Tutta l'Europa" }
+  };
+  const area = () => (isEU() ? "eu" : "it");
+  const homeB = () => AREA[area()].b;
 
   // OpenFreeMap (OpenStreetMap data, no key): positron in light mode, dark in dark mode, with only place names and the
   // land in the page's --paper-2, the surface the ramp was checked against (app.css)
@@ -419,7 +564,7 @@
         l.layout = { ...layout, "text-field": name, "text-anchor": "center", "text-offset": [0, 0] };
         l.paint = { ...l.paint, "text-color": dark ? "#E6DDD8" : "#2A2326", "text-halo-color": dark ? "#18141A" : "#F7F3EC", "text-halo-width": 1.6, "text-halo-blur": 0.3 };
         if (/city/.test(l.id)) {
-          out.push({ ...l, id: l.id + "-big", minzoom: 4, maxzoom: 7, filter: ["all", l.filter, ["<=", ["get", "rank"], 5]] });
+          out.push({ ...l, id: l.id + "-big", minzoom: 3.5, maxzoom: 7, filter: ["all", l.filter, ["<=", ["get", "rank"], 5]] });
           l.minzoom = 7;
         } else if (/town/.test(l.id)) l.minzoom = 9;
         else if (/village/.test(l.id)) l.minzoom = 11;
@@ -447,6 +592,15 @@
     const pairs = Object.entries(vals).flatMap(([k, v]) => (v == null ? [] : [k, R[Math.min(4, cls(v, b))]]));
     return lvl === level() && pairs.length ? ["match", ["get", "k"], ...pairs, css("--nodata")] : css("--nodata");
   }
+  function addEU() {
+    if (!GE || map.getLayer("eu-fill")) return;
+    if (!map.getSource("eu")) map.addSource("eu", { type: "geojson", data: GE });
+    const before = (map.getStyle().layers.find((l) => l.type === "symbol") || {}).id, ink = css("--ink");
+    map.addLayer({ id: "eu-fill", type: "fill", source: "eu", paint: { "fill-color": fillExpr("nuts") } }, before);
+    map.addLayer({ id: "eu-line", type: "line", source: "eu", paint: { "line-color": css("--edge"), "line-width": ["interpolate", ["linear"], ["zoom"], 2, 0.3, 5, 0.7, 9, 1.6] } }, before);
+    map.addLayer({ id: "hov-e", type: "line", source: "eu", filter: ["==", ["get", "k"], ""], paint: { "line-color": ink, "line-width": 1.5 } }, before);
+    map.addLayer({ id: "sel-e", type: "line", source: "eu", filter: ["==", ["get", "k"], ""], paint: { "line-color": ink, "line-width": 2.4 } }, before);
+  }
   function addLayers() {
     if (!map.getSource("prov")) {
       map.addSource("prov", { type: "geojson", data: GP });
@@ -463,50 +617,82 @@
     map.addLayer({ id: "hov-r", type: "line", source: "reg", filter: ["==", ["get", "k"], ""], paint: { "line-color": ink, "line-width": 1.5 } }, before);
     map.addLayer({ id: "sel", type: "line", source: "prov", filter: ["==", ["get", "k"], ""], paint: { "line-color": ink, "line-width": 2.6 } }, before);
     map.addLayer({ id: "sel-r", type: "line", source: "reg", filter: ["==", ["get", "k"], ""], paint: { "line-color": ink, "line-width": 2.6 } }, before);
+    addEU();
     paintMap();
   }
   function paintMap() {
     if (!map || !map.getLayer("prov-fill")) return;
-    const p = level() === "prov";
-    map.setLayoutProperty("prov-fill", "visibility", p ? "visible" : "none");
-    map.setLayoutProperty("prov-line", "visibility", p ? "visible" : "none");
-    map.setLayoutProperty("reg-fill", "visibility", p ? "none" : "visible");
-    map.setPaintProperty(p ? "prov-fill" : "reg-fill", "fill-color", fillExpr(level()));
+    const L = level(), p = L === "prov", e = L === "nuts", has = !!map.getLayer("eu-fill");
+    const vis = (on, ...ids) => ids.forEach((id) => { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); });
+    vis(p, "prov-fill", "prov-line", "hov", "sel");
+    vis(L === "reg", "reg-fill");
+    vis(!e, "reg-line", "hov-r", "sel-r");
+    vis(e, "eu-fill", "eu-line", "hov-e", "sel-e");
+    if (!e || has) map.setPaintProperty(e ? "eu-fill" : p ? "prov-fill" : "reg-fill", "fill-color", fillExpr(L));
     map.setPaintProperty("reg-line", "line-width", p ? ["interpolate", ["linear"], ["zoom"], 4, 1.1, 9, 2.6] : ["interpolate", ["linear"], ["zoom"], 4, 0.7, 9, 1.6]);
     const f = (k) => ["==", ["get", "k"], k || ""];
-    map.setFilter("hov", f(p ? hoverK : null)); map.setFilter("hov-r", f(p ? null : hoverK));
-    map.setFilter("sel", f(p ? state.sel : null)); map.setFilter("sel-r", f(p ? null : state.sel));
+    map.setFilter("hov", f(p ? hoverK : null)); map.setFilter("hov-r", f(L === "reg" ? hoverK : null));
+    map.setFilter("sel", f(p ? state.sel : null)); map.setFilter("sel-r", f(L === "reg" ? state.sel : null));
+    if (has) { map.setFilter("hov-e", f(e ? hoverK : null)); map.setFilter("sel-e", f(e ? state.sel : null)); }
     const lv = document.querySelector(".map-level");
-    if (lv) lv.textContent = p ? `Province · ${PER_T}` : state.ind === "ricoveri" ? `Regioni · ${state.anno}` : `Regioni · ${CY}`;
+    if (lv) lv.textContent = e ? `Regioni NUTS 2 · ${state.ind === "e_ric" ? state.eanno : E_PER_T}` : p ? `Province · ${PER_T}` : state.ind === "ricoveri" ? `Regioni · ${state.anno}` : `Regioni · ${CY}`;
   }
   const tipHTML = (k) => {
     const v = values()[k];
+    if (level() === "nuts") {
+      const r = E.regioni[k];
+      if (!r) return "";
+      const o = ((state.ind === "e_ric" ? E.ricoveri.regioni[sex()][state.eanno] : E.morti.regioni[sex()][E_MY]) || {})[k];
+      const extra = o && o.n != null ? `<br>${fInt(o.n)} ${state.ind === "e_ric" ? (o.n === 1 ? "ricovero" : "ricoveri") : (o.n === 1 ? "morto l'anno, in media" : "morti l'anno, in media")}` : "";
+      return `<b>${esc(r.nome)}</b> · ${esc(E.paesi[r.paese])}<br>${v == null ? "Nessun dato" : `${fv(v)} ${esc(unit(true))}`}${extra}`;
+    }
     let extra = "";
     if (state.ind === "morti") extra = `<br>${fInt(D.morti.province[sex()][PER][k].n)} morti in ${NYEARS} anni`;
     return `<b>${esc(nameOf(k))}</b><br>${fv(v)} ${esc(state.ind === "consumo" ? "" : unit(true))}${extra}`;
   };
-  const bboxOf = (k) => (level() === "prov" ? PROV[k] : REGB[k]).bbox;
+  const bboxOf = (k) => (level() === "nuts" ? NUTSB[k] : level() === "prov" ? PROV[k] : REGB[k]).bbox;
   const pad = () => (matchMedia("(max-width: 860px)").matches ? 24 : 36);
+  // a framing leaves room for the legend box (bottom left) and for the switch and level boxes (top left): beside both, or
+  // above the legend and below or beside the switch, whichever keeps the area larger
+  const boxPad = (bounds, n) => {
+    const lg = $("legend"), tl = $("map-tl"), base = { top: n, right: n, bottom: n, left: n };
+    if (!map) return base;
+    const above = lg.offsetParent.clientHeight - lg.offsetTop + 12, tlR = tl.offsetLeft + tl.offsetWidth + 12, tlB = tl.offsetTop + tl.offsetHeight + 8;
+    const c = [{ ...base, left: Math.max(lg.offsetLeft + lg.offsetWidth + 12, tlR) }, { ...base, bottom: above, top: Math.max(n, tlB) }, { ...base, bottom: above, left: Math.max(n, tlR) }];
+    const z = c.map((p) => { const cam = map.cameraForBounds(bounds, { padding: p }); return cam ? cam.zoom : -1; });
+    return c[z.indexOf(Math.max(...z))];
+  };
+  const homePad = () => boxPad(homeB(), 20);
+  let atHome = true; // the view is still the framing of all Italy (or Europe), not moved by hand or to an area
   function flyTo(k) {
     if (!map) return;
-    if (!k) { map.fitBounds(ITALY, { padding: 20, duration: reduce.matches ? 0 : 700 }); return; }
-    const b = bboxOf(k);
-    map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: pad(), maxZoom: 8.5, duration: reduce.matches ? 0 : 700 });
+    atHome = !k;
+    if (!k) { map.fitBounds(homeB(), { padding: homePad(), duration: reduce.matches ? 0 : 700 }); return; }
+    const b = bboxOf(k), bb = [[b[0], b[1]], [b[2], b[3]]];
+    // the European boundaries are drawn at 1:20 million: closer than zoom 6.5 their edges look coarse
+    map.fitBounds(bb, { padding: boxPad(bb, pad()), maxZoom: isEU() ? 6.5 : 8.5, duration: reduce.matches ? 0 : 700 });
   }
 
   if (window.maplibregl) {
     try {
       map = new maplibregl.Map({
-        container: "map", style: clone(await baseStyle(isDark())), bounds: ITALY, fitBoundsOptions: { padding: 20 },
-        minZoom: 4, maxZoom: 11, maxBounds: [[-4, 31], [28, 52]], dragRotate: false, pitchWithRotate: false,
+        container: "map", style: clone(await baseStyle(isDark())), bounds: ITALY, fitBoundsOptions: { padding: homePad() },
+        minZoom: AREA.it.min, maxZoom: 11, maxBounds: AREA.it.max, dragRotate: false, pitchWithRotate: false,
         attributionControl: { compact: true }
       });
     } catch (e) { console.error(e); $("map-error").hidden = false; }
   }
   if (map) {
     map.touchZoomRotate.disableRotation();
-    map.once("load", () => map.fitBounds(ITALY, { padding: 20, duration: 0 }));
-    new ResizeObserver(() => map.resize()).observe($("map"));
+    // frame Italy around the legend now, so the view does not jump when the tiles arrive; again on load, once the layout is final
+    map.fitBounds(homeB(), { padding: homePad(), duration: 0 });
+    map.once("load", () => { if (atHome && !state.sel) map.fitBounds(homeB(), { padding: homePad(), duration: 0 }); });
+    map.on("movestart", (e) => { if (e.originalEvent) atHome = false; });
+    // when the map or the legend changes size (another indicator has a longer title), the area is framed again, unless the reader has moved the map
+    const refit = () => { if (atHome && !state.sel) map.fitBounds(homeB(), { padding: homePad(), duration: 0 }); };
+    new ResizeObserver(() => { map.resize(); refit(); }).observe($("map"));
+    new ResizeObserver(refit).observe($("legend"));
+    new ResizeObserver(refit).observe($("map-tl"));
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     map.addControl({
       onAdd() {
@@ -515,8 +701,7 @@
         c.querySelector("button").addEventListener("click", () => flyTo(null)); return c;
       }, onRemove() {}
     }, "top-right");
-    const lv = document.createElement("p"); lv.className = "map-level"; lv.setAttribute("aria-hidden", "true"); $("map").parentNode.appendChild(lv);
-    const mk = document.createElement("div"); mk.className = "map-key"; mk.id = "map-key"; mk.setAttribute("aria-hidden", "true"); $("map").parentNode.appendChild(mk);
+    const lv = document.createElement("p"); lv.className = "map-level"; lv.setAttribute("aria-hidden", "true"); $("map-tl").appendChild(lv);
     popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "tt", offset: 12, maxWidth: "260px" });
 
     let darkNow = isDark();
@@ -531,7 +716,7 @@
     new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     map.on("style.load", addLayers);
 
-    const fills = ["prov-fill", "reg-fill"];
+    const fills = ["prov-fill", "reg-fill", "eu-fill"];
     const keyAt = (e) => { const f = map.queryRenderedFeatures(e.point, { layers: fills.filter((l) => map.getLayer(l)) })[0]; return f ? f.properties.k : null; };
     map.on("mousemove", (e) => {
       const k = keyAt(e);
@@ -555,7 +740,47 @@
   }
   function update() {
     controls(); legend(); paintMap(); card(); rankChart();
+    if (isEU()) euCharts();
   }
+
+  /* ── the Italia / Europa switch ── */
+  const TXT = {
+    it: { kicker: $("kicker").textContent, ttl: $("ttl").textContent, lede: $("lede").textContent },
+    eu: { kicker: "Dati ufficiali Eurostat e OMS", ttl: "L'alcol in Europa",
+      lede: "Dove si finisce in ospedale per la malattia alcolica del fegato, dove si muore per disturbi psichici da alcol come la dipendenza: le regioni d'Europa a confronto con i dati Eurostat, e quanto si beve in ogni paese secondo le stime dell'Organizzazione mondiale della sanità." }
+  };
+  const areaBtns = document.querySelectorAll("[data-area-btn]");
+  async function setArea(a) {
+    if (a === area()) return;
+    if (a === "eu" && !E) {
+      areaBtns.forEach((b) => { b.disabled = true; });
+      const ok = await loadEU();
+      areaBtns.forEach((b) => { b.disabled = false; });
+      if (!ok) { $("map-error").hidden = false; return; }
+    }
+    // the data may have been read already (the sources dialog reads it) without the layers: add them, once
+    if (a === "eu" && map && map.getLayer("prov-fill")) addEU();
+    state.last[area()] = state.ind;
+    stop(); if (popup) popup.remove(); hoverK = null;
+    state.ind = state.last[a]; state.sel = null;
+    document.querySelector(`input[name="ind"][value="${state.ind}"]`).checked = true;
+    document.querySelectorAll("[data-area]").forEach((e) => { e.hidden = e.dataset.area !== a; });
+    areaBtns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.areaBtn === a));
+    for (const id of ["kicker", "ttl", "lede"]) $(id).textContent = TXT[a][id];
+    const u = new URL(location.href);
+    if (a === "eu") u.searchParams.set("vista", "europa"); else u.searchParams.delete("vista");
+    history.replaceState(null, "", u);
+    const rb = document.querySelector(".ctl-reset button");
+    if (rb) { rb.title = AREA[a].home; rb.setAttribute("aria-label", "Torna a t" + AREA[a].home.slice(1)); }
+    update();
+    if (map) {
+      // Europe: free the view first, then frame it; Italy: frame it first, then hold the view on it
+      if (a === "eu") { map.setMaxBounds(null); map.setMinZoom(AREA.eu.min); }
+      else map.once("moveend", () => { if (area() === "it") { map.setMinZoom(AREA.it.min); map.setMaxBounds(AREA.it.max); } });
+      flyTo(null);
+    }
+  }
+  areaBtns.forEach((b) => b.addEventListener("click", () => setArea(b.dataset.areaBtn)));
   document.querySelectorAll('input[name="ind"]').forEach((r) => r.addEventListener("change", () => {
     const was = level();
     state.ind = r.value;
@@ -566,28 +791,37 @@
   }));
   document.querySelectorAll("[data-sesso]").forEach((b) => b.addEventListener("click", () => { state.sesso = b.dataset.sesso; update(); }));
   document.querySelectorAll("[data-tipo]").forEach((b) => b.addEventListener("click", () => { state.tipo = b.dataset.tipo; update(); }));
-  $("anno").addEventListener("input", (e) => { state.anno = +e.target.value; stop(); update(); });
+  // the year slider: Istat's discharges in Italy, Eurostat's hospital stays in Europe
+  const years = () => (isEU() ? E_RY : RYEARS);
+  const yGet = () => (isEU() ? state.eanno : state.anno);
+  const ySet = (y) => { if (isEU()) state.eanno = y; else state.anno = y; };
+  $("anno").addEventListener("input", (e) => { ySet(+e.target.value); stop(); update(); });
   let timer = null;
   function stop() { clearInterval(timer); timer = null; $("play").setAttribute("aria-pressed", "false"); $("play").setAttribute("aria-label", "Fai scorrere gli anni"); }
   $("play").addEventListener("click", () => {
     if (timer) return stop();
-    if (state.anno >= RLAST) state.anno = RFIRST;
+    const ys = years();
+    if (yGet() >= ys[ys.length - 1]) ySet(ys[0]);
     $("play").setAttribute("aria-pressed", "true"); $("play").setAttribute("aria-label", "Ferma");
     update();
     timer = setInterval(() => {
-      if (state.anno >= RLAST) return stop();
-      state.anno += 1; update();
+      if (yGet() >= years()[years().length - 1]) return stop();
+      ySet(yGet() + 1); update();
     }, 900);
   });
 
   update();
   nationalCharts();
+  if (new URLSearchParams(location.search).get("vista") === "europa") setArea("eu");
+  // the sources dialog quotes the European periods and years: read them from the data when it opens
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-open-fonti], #fonti-btn")) loadEU(); });
+  if (location.hash === "#fonti") loadEU();
   // redraw the charts at the new width when the sidebar changes size
   let lastW = $("side").clientWidth, rt = null;
   new ResizeObserver(() => {
     const w = $("side").clientWidth;
     if (w === lastW) return;
     lastW = w; clearTimeout(rt);
-    rt = setTimeout(() => { nationalCharts(); card(); rankChart(); }, 120);
+    rt = setTimeout(() => { nationalCharts(); card(); rankChart(); if (isEU()) euCharts(); }, 120);
   }).observe($("side"));
 })();

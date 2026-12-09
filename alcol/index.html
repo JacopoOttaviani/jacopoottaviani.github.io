@@ -12,20 +12,20 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>L'alcol in Italia: la mappa dei dati ufficiali</title>
-<meta name="description" content="La mappa dell'alcolismo in Italia con i dati ufficiali Istat: morti per dipendenza da alcol provincia per provincia, ricoveri e consumo a rischio per regione.">
+<title>L'alcol in Italia e in Europa: la mappa dei dati ufficiali</title>
+<meta name="description" content="La mappa dell'alcolismo in Italia e in Europa con i dati ufficiali Istat ed Eurostat: morti per dipendenza da alcol provincia per provincia, ricoveri, consumo a rischio.">
 <meta name="author" content="Jacopo Ottaviani">
 <link rel="canonical" href="https://jacopoottaviani.com/alcol/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="L'alcol in Italia">
-<meta property="og:description" content="Morti per dipendenza o abuso di alcol in ogni provincia, ricoveri e consumo a rischio in ogni regione: i dati ufficiali Istat su una mappa.">
+<meta property="og:title" content="L'alcol in Italia e in Europa">
+<meta property="og:description" content="Morti per dipendenza o abuso di alcol in ogni provincia, ricoveri e consumo a rischio in ogni regione, e il confronto con le regioni d'Europa: i dati ufficiali Istat ed Eurostat su una mappa.">
 <meta property="og:url" content="https://jacopoottaviani.com/alcol/">
 <meta property="og:site_name" content="Jacopo Ottaviani">
 <meta property="og:locale" content="it_IT">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="app.css?v=2026-12-09a">
+<link rel="stylesheet" href="app.css?v=2026-12-09c">
 </head>
 <body>
 
@@ -46,12 +46,12 @@
 <main class="app">
   <aside class="side" id="side" aria-labelledby="ttl">
     <header class="side-head">
-      <p class="kicker">Dati ufficiali Istat</p>
+      <p class="kicker" id="kicker">Dati ufficiali Istat</p>
       <h1 id="ttl">L'alcol in Italia</h1>
-      <p class="lede">Dove si muore per dipendenza dall'alcol, dove si finisce in ospedale, dove si beve troppo: i decessi provincia per provincia, ricoveri e consumi regione per regione, come li pubblica l'Istat.</p>
+      <p class="lede" id="lede">Dove si muore per dipendenza dall'alcol, dove si finisce in ospedale, dove si beve troppo: i decessi provincia per provincia, ricoveri e consumi regione per regione, come li pubblica l'Istat.</p>
     </header>
 
-    <section class="blk" aria-labelledby="h-it">
+    <section class="blk" aria-labelledby="h-it" data-area="it">
       <h2 class="blk-h" id="h-it">L'Italia in quattro numeri</h2>
       <dl class="facts">
         <div><dt>morti l'anno per dipendenza o abuso di alcol, in media nel <span data-fact="per"></span></dt><dd data-fact="morti">–</dd></div>
@@ -62,13 +62,29 @@
       <p class="f-note">Fonti: Istat, Health for All e indagine Aspetti della vita quotidiana; l'ultimo numero è del ministero della Salute (<a href="https://www.salute.gov.it/new/sites/default/files/2026-10/Relazione%20Parlamento%20alcol%202025.pdf" target="_blank" rel="noopener">Relazione al Parlamento 2025</a>) e non si confronta con quelli degli anni prima. <button type="button" class="linklike" data-open-fonti>Tutte le fonti</button></p>
     </section>
 
+    <section class="blk" aria-labelledby="h-eu" data-area="eu" hidden>
+      <h2 class="blk-h" id="h-eu">L'Europa in quattro numeri</h2>
+      <dl class="facts">
+        <div><dt>morti l'anno nell'Unione europea per disturbi psichici da alcol, in media nel <span data-fact="e-per"></span></dt><dd data-fact="ue-morti-n">–</dd></div>
+        <div><dt>morti l'anno ogni 100.000 abitanti nell'UE, a parità di età; in Italia <span data-fact="it-morti-v"></span></dt><dd data-fact="ue-morti-v">–</dd></div>
+        <div><dt>ricoveri in Italia per malattia alcolica del fegato nel <span data-fact="e-ric-y"></span></dt><dd data-fact="it-ric-n">–</dd></div>
+        <div><dt>litri di alcol puro a testa in Italia, dai 15 anni in su, stima dell'OMS per il <span data-fact="oms-y"></span> (media di tre anni)</dt><dd data-fact="oms-it">–</dd></div>
+      </dl>
+      <p class="f-note">Fonti: Eurostat, statistiche sulle cause di morte e sui ricoveri ospedalieri; Organizzazione mondiale della sanità (OMS), Global Health Observatory. Non si confrontano con i numeri Istat della mappa dell'Italia: definizioni e calcoli sono diversi. <button type="button" class="linklike" data-open-fonti>Tutte le fonti</button></p>
+    </section>
+
     <section class="blk" aria-labelledby="h-f">
       <h2 class="blk-h" id="h-f">Cosa mostra la mappa</h2>
-      <fieldset class="f-group f-ind">
+      <fieldset class="f-group f-ind" data-area="it">
         <legend class="sr">Indicatore</legend>
         <label class="opt"><input type="radio" name="ind" value="morti" checked><span class="dot"></span><span>Morti per dipendenza o abuso di alcol</span><span class="lvl">Province</span></label>
         <label class="opt"><input type="radio" name="ind" value="ricoveri"><span class="dot"></span><span>Ricoveri per disturbi psichici da alcol</span><span class="lvl">Regioni</span></label>
         <label class="opt"><input type="radio" name="ind" value="consumo"><span class="dot"></span><span>Consumo a rischio</span><span class="lvl">Regioni</span></label>
+      </fieldset>
+      <fieldset class="f-group f-ind" data-area="eu" hidden>
+        <legend class="sr">Indicatore</legend>
+        <label class="opt"><input type="radio" name="ind" value="e_ric"><span class="dot"></span><span>Ricoveri per malattia alcolica del fegato</span><span class="lvl">Regioni</span></label>
+        <label class="opt"><input type="radio" name="ind" value="e_morti"><span class="dot"></span><span>Morti per disturbi psichici da alcol</span><span class="lvl">Regioni</span></label>
       </fieldset>
       <div class="f-group" id="g-tipo" hidden>
         <span class="f-lab" id="l-tipo">Comportamento</span>
@@ -97,17 +113,6 @@
       <p class="f-note" id="f-note"></p>
     </section>
 
-    <section class="blk" aria-labelledby="h-leg">
-      <h2 class="sr" id="h-leg">Legenda</h2>
-      <p class="what" id="what"></p>
-      <div class="legend" aria-hidden="true">
-        <div class="lg-steps"><i style="background:var(--r1)"></i><i style="background:var(--r2)"></i><i style="background:var(--r3)"></i><i style="background:var(--r4)"></i><i style="background:var(--r5)"></i></div>
-        <div class="lg-ticks" id="lg-ticks"></div>
-      </div>
-      <p class="lg-legend sr" id="lg-text"></p>
-      <p class="src" id="src"></p>
-    </section>
-
     <section class="blk card" id="card" aria-live="polite" aria-labelledby="c-place"></section>
 
     <section class="blk" aria-labelledby="h-rank">
@@ -115,28 +120,58 @@
       <div class="chart" id="ch-rank"></div>
     </section>
 
-    <section class="blk" aria-labelledby="h-serie">
+    <section class="blk" aria-labelledby="h-serie" data-area="it">
       <h2 class="blk-h" id="h-serie">Morti in Italia, anno per anno</h2>
       <div class="chart" id="ch-morti"></div>
     </section>
 
-    <section class="blk" aria-labelledby="h-ric">
+    <section class="blk" aria-labelledby="h-ric" data-area="it">
       <h2 class="blk-h" id="h-ric">Ricoveri in Italia, anno per anno</h2>
       <div class="chart" id="ch-ricoveri"></div>
     </section>
 
-    <section class="blk" aria-labelledby="h-eta">
+    <section class="blk" aria-labelledby="h-eta" data-area="it">
       <h2 class="blk-h" id="h-eta">Chi beve a rischio, per età</h2>
       <div class="chart" id="ch-eta"></div>
     </section>
 
+    <section class="blk" aria-labelledby="h-ue" data-area="eu" hidden>
+      <h2 class="blk-h" id="h-ue">Morti nell'UE e in Italia, nel tempo</h2>
+      <div class="chart" id="ch-ue"></div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-oms" data-area="eu" hidden>
+      <h2 class="blk-h" id="h-oms">Quanto si beve, paese per paese <small id="oms-sub"></small></h2>
+      <div class="chart" id="ch-oms"></div>
+    </section>
+
     <div class="help">
-      <p>Passa sulla mappa per leggere i valori, tocca una provincia o una regione per i suoi numeri; toccala di nuovo, o usa «Torna all'Italia», per tornare ai numeri nazionali.</p>
-      <p>Perché non ci sono i comuni? <button type="button" class="linklike" data-open-fonti>Lo spiego in «Fonti e dati»</button>.</p>
+      <p data-area="it">Passa sulla mappa per leggere i valori, tocca una provincia o una regione per i suoi numeri; toccala di nuovo, o usa «Torna all'Italia», per tornare ai numeri nazionali.</p>
+      <p data-area="eu" hidden>Passa sulla mappa per leggere i valori, tocca una regione per i suoi numeri; toccala di nuovo, o usa «Torna all'Europa», per tornare al quadro generale. Il pulsante «Italia» in alto sulla mappa riporta ai dati Istat.</p>
+      <p data-area="it">Perché non ci sono i comuni? <button type="button" class="linklike" data-open-fonti>Lo spiego in «Fonti e dati»</button>.</p>
+      <p data-area="eu" hidden>Le regioni d'oltremare (come la Riunione o le Canarie) sono fuori dall'inquadratura ma nella classifica: toccale per andarci. In grigio le regioni senza dati.</p>
     </div>
   </aside>
   <div class="mapwrap">
     <div id="map" role="region" aria-label="Mappa"></div>
+    <div class="map-tl" id="map-tl">
+      <div class="area-sw seg" role="group" aria-label="Mappa dell'Italia o dell'Europa">
+        <button type="button" data-area-btn="it" aria-pressed="true">Italia</button>
+        <button type="button" data-area-btn="eu" aria-pressed="false">Europa</button>
+      </div>
+    </div>
+    <section class="map-legend" id="legend" aria-labelledby="h-leg">
+      <h2 class="sr" id="h-leg">Legenda</h2>
+      <p class="what" id="what"></p>
+      <p class="lg-unit" id="lg-unit" aria-hidden="true"></p>
+      <div class="legend" aria-hidden="true">
+        <div class="lg-steps"><i style="background:var(--r1)"></i><i style="background:var(--r2)"></i><i style="background:var(--r3)"></i><i style="background:var(--r4)"></i><i style="background:var(--r5)"></i></div>
+        <div class="lg-ticks" id="lg-ticks"></div>
+      </div>
+      <p class="lg-nd" id="lg-nd" hidden><i></i>Nessun dato</p>
+      <p class="lg-legend sr" id="lg-text"></p>
+      <p class="src" id="src"></p>
+    </section>
     <p class="map-error" id="map-error" hidden>La mappa non si è caricata. I dati restano scaricabili da «Fonti e dati», in alto.</p>
   </div>
 </main>
@@ -154,7 +189,7 @@
     <svg class="ico cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8q-1.3-1.5 0-3t0-3M10.5 8q-1.3-1.5 0-3t0-3M13.5 8q-1.3-1.5 0-3t0-3"/><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9M2 21.8h17"/></svg>
     <span>Offrimi un caffè</span>
   </a>
-  <p class="note">Dati Istat (Health for All, giugno 2026; Aspetti della vita quotidiana 2025) e ministero della Salute. Mappa di base © OpenFreeMap, © i contributori di OpenStreetMap. <a href="#fonti" data-open-fonti>Fonti e dati</a></p>
+  <p class="note">Dati Istat (Health for All, giugno 2026; Aspetti della vita quotidiana 2025), ministero della Salute, Eurostat e OMS. Confini europei © EuroGeographics per i confini amministrativi. Mappa di base © OpenFreeMap, © i contributori di OpenStreetMap. <a href="#fonti" data-open-fonti>Fonti e dati</a></p>
 </footer>
 
 <dialog class="fonti" id="fonti" aria-labelledby="fonti-ttl">
@@ -167,6 +202,7 @@
     <section>
       <h3>Cosa vuol dire «alcolismo» in questa mappa</h3>
       <p>Non esiste un censimento delle persone dipendenti dall'alcol. Le statistiche ufficiali ne misurano gli effetti da tre lati, e la mappa li mostra tutti e tre: chi ne muore, chi finisce in ospedale, quanti bevono in un modo che l'Istat e il ministero della Salute considerano a rischio. Sono tutti dati dell'Istat, tranne il numero delle persone trattate dai servizi, che è del ministero della Salute.</p>
+      <p>La vista «Europa» usa invece i dati di Eurostat e le stime dell'Organizzazione mondiale della sanità (OMS). Definizioni, codici e calcoli sono diversi da quelli dell'Istat: i numeri delle due viste non vanno confrontati tra loro.</p>
     </section>
 
     <section>
@@ -205,13 +241,38 @@
     </section>
 
     <section>
+      <h3>Europa: ricoveri per malattia alcolica del fegato</h3>
+      <p>Sono i ricoveri ordinari (le dimissioni dei pazienti ricoverati, senza i day hospital) per malattia alcolica del fegato, il codice ICD-10 K70, ogni 100.000 abitanti della regione di residenza, dal <span data-fact="e-ric-y0">2022</span> al <span data-fact="e-ric-y">2024</span>: la tabella regionale di Eurostat parte dal <span data-fact="e-ric-y0">2022</span>. Si contano i ricoveri, non le persone. È una malattia dovuta tutta all'alcol, e Eurostat la dà per più paesi dei ricoveri per disturbi psichici da alcol, la misura della vista «Italia»: per quelli mancano, tra gli altri, la Germania, la Danimarca e i Paesi Bassi. Eurostat non dà un valore per l'Unione europea: la linea della classifica e la scheda di partenza sono l'Italia.</p>
+      <p>Fonte: Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_rinpat2_reg/default/table" target="_blank" rel="noopener">hlth_rinpat2_reg</a> (ogni 100.000 abitanti) e <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_rinpat1_reg/default/table" target="_blank" rel="noopener">hlth_rinpat1_reg</a> (numero), per regione NUTS 2 di residenza; hlth_rinpat2 e hlth_rinpat1 per i valori nazionali. <a href="https://ec.europa.eu/eurostat/cache/metadata/en/hlth_hosd_esms.htm" target="_blank" rel="noopener">Note metodologiche</a>.</p>
+    </section>
+
+    <section>
+      <h3>Europa: morti per disturbi psichici da alcol</h3>
+      <p>Sono i decessi con causa iniziale un disturbo psichico o comportamentale dovuto all'uso di alcol, il codice ICD-10 F10, per regione NUTS 2 di residenza. Eurostat pubblica per le regioni la media di tre anni: la mappa mostra la più recente, <span data-fact="e-per">2021–2023</span>. Il tasso è standardizzato per età sulla popolazione europea standard del 2013: dice quanti morirebbero se ogni regione avesse la stessa struttura per età, e così confronta regioni più giovani e più vecchie. Il numero dei morti è la media dei tre anni, compresi i residenti morti all'estero.</p>
+      <ul>
+        <li>Il codice F10 non coincide con quello della vista «Italia», che conta anche la degenerazione del sistema nervoso dovuta all'alcol (G31.2) e calcola un tasso grezzo per provincia: i due numeri sono diversi e non vanno confrontati.</li>
+        <li>Eurostat non dà il valore della Valle d'Aosta per i periodi più recenti; per le donne mancano più regioni. Sulla mappa sono in grigio.</li>
+        <li>Solo l'ultimo periodo è sulla mappa: prima del 2020–2022 i Paesi Bassi e il Portogallo usano codici NUTS di versioni precedenti, che non stanno sui confini del 2024. Il grafico dell'UE e dell'Italia mostra tutti i periodi dal <span data-fact="e-serie0">2011–2013</span>.</li>
+        <li>La Turchia è esclusa: nella serie annuale Eurostat segna i suoi tassi come di definizione diversa, e non ha dati sui ricoveri. Il Regno Unito non è nei dati Eurostat di questi anni; Albania, Bosnia ed Erzegovina, Kosovo, Macedonia del Nord e Montenegro hanno i confini ma non i dati.</li>
+      </ul>
+      <p>Fonte: Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_ysdr2/default/table" target="_blank" rel="noopener">hlth_cd_ysdr2</a> (tasso standardizzato, media di tre anni), <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_yro/default/table" target="_blank" rel="noopener">hlth_cd_yro</a> (numero dei morti) e hlth_cd_asdr2 (serie annuale, per la Turchia). <a href="https://ec.europa.eu/eurostat/cache/metadata/en/hlth_cdeath_sims.htm" target="_blank" rel="noopener">Note metodologiche</a>.</p>
+    </section>
+
+    <section>
+      <h3>Europa: quanto si beve</h3>
+      <p>Sono i litri di alcol puro bevuti in un anno a testa, dai 15 anni in su, stimati dall'OMS per ogni paese come media di tre anni, con l'intervallo di incertezza: l'indicatore «Alcohol, total per capita (15+) consumption» (SA_0000001688), l'indicatore 3.5.2 degli obiettivi di sviluppo sostenibile. Sono stime nazionali: l'OMS non le dà per regione. <span id="oms-copia-s">L'OMS pubblica anche un valore per il <span data-fact="oms-copia">2024</span>, uguale in ogni paese a quello dell'anno prima: la mappa usa il <span data-fact="oms-y">2023</span>.</span></p>
+      <p>Fonte: OMS, <a href="https://www.who.int/data/gho/data/indicators/indicator-details/GHO/total-(recorded-unrecorded)-alcohol-per-capita-(15-)-consumption" target="_blank" rel="noopener">Global Health Observatory</a>, letto dalla sua <a href="https://ghoapi.azureedge.net/api/SA_0000001688" target="_blank" rel="noopener">API</a>.</p>
+    </section>
+
+    <section>
       <h3>Perché non ci sono dati più fini</h3>
       <p>Nel database Health for All dell'Istat, i decessi per dipendenza o abuso di alcol sono l'unico indicatore sull'alcol disponibile per provincia; ricoveri e consumi si fermano alla regione. Non ho trovato dati ufficiali pubblicati per comune; per i decessi, comunque, i numeri sarebbero troppo piccoli per un confronto. Le stime del consumo a rischio per azienda sanitaria (ASL) della sorveglianza PASSI dell'Istituto superiore di sanità non sono pubblicate in forma aperta.</p>
+      <p>Per l'Europa, la regione NUTS 2 è il livello più fine delle tabelle Eurostat sull'alcol: in Italia sono le 19 regioni e le province autonome di Bolzano e Trento. Nessuna tabella arriva alle province.</p>
     </section>
 
     <section>
       <h3>Confini e mappa di base</h3>
-      <p>Confini Istat di province e regioni, rielaborati da <a href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noopener">openpolis/geojson-italy</a> (CC BY 4.0) e semplificati: le 107 province in vigore fino al 2024, quelle dei dati. Mappa di base © <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">i contributori di OpenStreetMap</a>.</p>
+      <p>Confini Istat di province e regioni, rielaborati da <a href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noopener">openpolis/geojson-italy</a> (CC BY 4.0) e semplificati: le 107 province in vigore fino al 2024, quelle dei dati. Regioni europee: Eurostat, <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics" target="_blank" rel="noopener">GISCO</a>, NUTS 2024 al livello 2, scala 1:20 milioni, semplificate; © EuroGeographics per i confini amministrativi. Mappa di base © <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">i contributori di OpenStreetMap</a>.</p>
     </section>
 
     <section>
@@ -222,8 +283,12 @@
         <a href="data/ricoveri_regioni.csv" download>Ricoveri per regione, CSV</a>
         <a href="data/consumo_regioni_2025.csv" download>Consumo a rischio per regione, CSV</a>
         <a href="data/dati.json" download>Tutti i dati, JSON</a>
+        <a href="data/europa_ricoveri_fegato_nuts2.csv" download>Europa: ricoveri per malattia alcolica del fegato, CSV</a>
+        <a href="data/europa_morti_alcol_nuts2.csv" download>Europa: morti per disturbi psichici da alcol, CSV</a>
+        <a href="data/europa_consumo_oms_paesi.csv" download>Europa: litri a testa per paese (OMS), CSV</a>
+        <a href="data/europa.json" download>Europa, tutti i dati, JSON</a>
       </div>
-      <p>Lo script che scarica i file dell'Istat, li legge e controlla i numeri è nella cartella <a href="pipeline/build_data.py">pipeline</a>: <a href="pipeline/build_data.py">build_data.py</a>, con <a href="pipeline/hfa_read.py">hfa_read.py</a> per il formato di Health for All. Per segnalare un errore, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
+      <p>Lo script che scarica i file dell'Istat, li legge e controlla i numeri è nella cartella <a href="pipeline/build_data.py">pipeline</a>: <a href="pipeline/build_data.py">build_data.py</a>, con <a href="pipeline/hfa_read.py">hfa_read.py</a> per il formato di Health for All; quello dei dati europei è <a href="pipeline/build_europe.py">build_europe.py</a>. Per segnalare un errore, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
     </section>
 
     <section class="author">
@@ -234,6 +299,6 @@
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="app.js?v=2026-12-09a"></script>
+<script src="app.js?v=2026-12-09c"></script>
 </body>
 </html>
