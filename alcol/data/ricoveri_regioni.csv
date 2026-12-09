@@ -1,0 +1,991 @@
+anno,codice,regione,sesso,dimissioni_per_100000_residenti
+2010,01,Piemonte,T,28.0
+2010,02,Valle d'Aosta,T,50.8
+2010,03,Lombardia,T,28.2
+2010,05,Veneto,T,29.2
+2010,06,Friuli-Venezia Giulia,T,43.9
+2010,07,Liguria,T,43.7
+2010,08,Emilia-Romagna,T,26.6
+2010,09,Toscana,T,18.2
+2010,10,Umbria,T,24.5
+2010,11,Marche,T,31.3
+2010,12,Lazio,T,21.7
+2010,13,Abruzzo,T,30.7
+2010,14,Molise,T,34.4
+2010,15,Campania,T,15.9
+2010,16,Puglia,T,13.7
+2010,17,Basilicata,T,16.0
+2010,18,Calabria,T,11.0
+2010,19,Sicilia,T,10.1
+2010,20,Sardegna,T,20.6
+2010,21,Provincia autonoma di Bolzano,T,86.2
+2010,22,Provincia autonoma di Trento,T,27.9
+2010,IT,Italia,T,23.7
+2010,01,Piemonte,M,44.4
+2010,02,Valle d'Aosta,M,76.5
+2010,03,Lombardia,M,41.0
+2010,05,Veneto,M,42.2
+2010,06,Friuli-Venezia Giulia,M,66.2
+2010,07,Liguria,M,67.2
+2010,08,Emilia-Romagna,M,38.8
+2010,09,Toscana,M,25.9
+2010,10,Umbria,M,30.8
+2010,11,Marche,M,45.1
+2010,12,Lazio,M,33.0
+2010,13,Abruzzo,M,49.3
+2010,14,Molise,M,64.8
+2010,15,Campania,M,26.6
+2010,16,Puglia,M,22.3
+2010,17,Basilicata,M,26.0
+2010,18,Calabria,M,18.8
+2010,19,Sicilia,M,17.1
+2010,20,Sardegna,M,34.2
+2010,21,Provincia autonoma di Bolzano,M,123.0
+2010,22,Provincia autonoma di Trento,M,43.1
+2010,IT,Italia,M,36.1
+2010,01,Piemonte,F,12.5
+2010,02,Valle d'Aosta,F,26.0
+2010,03,Lombardia,F,16.0
+2010,05,Veneto,F,16.8
+2010,06,Friuli-Venezia Giulia,F,22.9
+2010,07,Liguria,F,22.5
+2010,08,Emilia-Romagna,F,15.1
+2010,09,Toscana,F,11.0
+2010,10,Umbria,F,18.6
+2010,11,Marche,F,18.3
+2010,12,Lazio,F,11.3
+2010,13,Abruzzo,F,13.2
+2010,14,Molise,F,5.5
+2010,15,Campania,F,5.9
+2010,16,Puglia,F,5.6
+2010,17,Basilicata,F,6.3
+2010,18,Calabria,F,3.7
+2010,19,Sicilia,F,3.6
+2010,20,Sardegna,F,7.4
+2010,21,Provincia autonoma di Bolzano,F,50.4
+2010,22,Provincia autonoma di Trento,F,13.4
+2010,IT,Italia,F,12.1
+2011,01,Piemonte,T,29.8
+2011,02,Valle d'Aosta,T,51.0
+2011,03,Lombardia,T,27.0
+2011,05,Veneto,T,26.6
+2011,06,Friuli-Venezia Giulia,T,41.9
+2011,07,Liguria,T,43.4
+2011,08,Emilia-Romagna,T,27.5
+2011,09,Toscana,T,16.5
+2011,10,Umbria,T,27.8
+2011,11,Marche,T,35.7
+2011,12,Lazio,T,18.0
+2011,13,Abruzzo,T,34.4
+2011,14,Molise,T,28.4
+2011,15,Campania,T,14.0
+2011,16,Puglia,T,13.9
+2011,17,Basilicata,T,14.6
+2011,18,Calabria,T,9.8
+2011,19,Sicilia,T,10.6
+2011,20,Sardegna,T,25.7
+2011,21,Provincia autonoma di Bolzano,T,83.6
+2011,22,Provincia autonoma di Trento,T,24.7
+2011,IT,Italia,T,23.1
+2011,01,Piemonte,M,46.9
+2011,02,Valle d'Aosta,M,75.5
+2011,03,Lombardia,M,38.6
+2011,05,Veneto,M,38.9
+2011,06,Friuli-Venezia Giulia,M,65.3
+2011,07,Liguria,M,64.0
+2011,08,Emilia-Romagna,M,39.3
+2011,09,Toscana,M,22.8
+2011,10,Umbria,M,41.4
+2011,11,Marche,M,53.7
+2011,12,Lazio,M,26.0
+2011,13,Abruzzo,M,53.6
+2011,14,Molise,M,48.0
+2011,15,Campania,M,23.9
+2011,16,Puglia,M,23.2
+2011,17,Basilicata,M,24.2
+2011,18,Calabria,M,17.0
+2011,19,Sicilia,M,18.6
+2011,20,Sardegna,M,44.5
+2011,21,Provincia autonoma di Bolzano,M,123.8
+2011,22,Provincia autonoma di Trento,M,33.4
+2011,IT,Italia,M,35.1
+2011,01,Piemonte,F,13.9
+2011,02,Valle d'Aosta,F,27.6
+2011,03,Lombardia,F,16.1
+2011,05,Veneto,F,15.0
+2011,06,Friuli-Venezia Giulia,F,20.0
+2011,07,Liguria,F,24.8
+2011,08,Emilia-Romagna,F,16.4
+2011,09,Toscana,F,10.7
+2011,10,Umbria,F,15.3
+2011,11,Marche,F,18.9
+2011,12,Lazio,F,10.6
+2011,13,Abruzzo,F,16.3
+2011,14,Molise,F,9.9
+2011,15,Campania,F,4.6
+2011,16,Puglia,F,5.1
+2011,17,Basilicata,F,5.4
+2011,18,Calabria,F,3.0
+2011,19,Sicilia,F,3.2
+2011,20,Sardegna,F,7.7
+2011,21,Provincia autonoma di Bolzano,F,44.4
+2011,22,Provincia autonoma di Trento,F,16.3
+2011,IT,Italia,F,11.9
+2012,01,Piemonte,T,24.4
+2012,02,Valle d'Aosta,T,70.0
+2012,03,Lombardia,T,24.5
+2012,05,Veneto,T,23.5
+2012,06,Friuli-Venezia Giulia,T,41.4
+2012,07,Liguria,T,42.6
+2012,08,Emilia-Romagna,T,28.3
+2012,09,Toscana,T,17.6
+2012,10,Umbria,T,25.9
+2012,11,Marche,T,35.2
+2012,12,Lazio,T,16.5
+2012,13,Abruzzo,T,30.0
+2012,14,Molise,T,21.4
+2012,15,Campania,T,13.7
+2012,16,Puglia,T,13.6
+2012,17,Basilicata,T,8.7
+2012,18,Calabria,T,8.7
+2012,19,Sicilia,T,7.8
+2012,20,Sardegna,T,27.2
+2012,21,Provincia autonoma di Bolzano,T,81.8
+2012,22,Provincia autonoma di Trento,T,20.3
+2012,IT,Italia,T,21.5
+2012,01,Piemonte,M,37.6
+2012,02,Valle d'Aosta,M,109.5
+2012,03,Lombardia,M,36.0
+2012,05,Veneto,M,34.1
+2012,06,Friuli-Venezia Giulia,M,62.3
+2012,07,Liguria,M,60.5
+2012,08,Emilia-Romagna,M,40.2
+2012,09,Toscana,M,24.5
+2012,10,Umbria,M,33.7
+2012,11,Marche,M,50.2
+2012,12,Lazio,M,23.8
+2012,13,Abruzzo,M,48.1
+2012,14,Molise,M,36.7
+2012,15,Campania,M,22.4
+2012,16,Puglia,M,22.2
+2012,17,Basilicata,M,11.3
+2012,18,Calabria,M,14.4
+2012,19,Sicilia,M,12.7
+2012,20,Sardegna,M,45.1
+2012,21,Provincia autonoma di Bolzano,M,121.8
+2012,22,Provincia autonoma di Trento,M,33.8
+2012,IT,Italia,M,32.2
+2012,01,Piemonte,F,12.0
+2012,02,Valle d'Aosta,F,32.2
+2012,03,Lombardia,F,13.7
+2012,05,Veneto,F,13.5
+2012,06,Friuli-Venezia Giulia,F,21.9
+2012,07,Liguria,F,26.5
+2012,08,Emilia-Romagna,F,17.2
+2012,09,Toscana,F,11.2
+2012,10,Umbria,F,18.7
+2012,11,Marche,F,21.1
+2012,12,Lazio,F,9.8
+2012,13,Abruzzo,F,12.9
+2012,14,Molise,F,6.9
+2012,15,Campania,F,5.5
+2012,16,Puglia,F,5.5
+2012,17,Basilicata,F,6.1
+2012,18,Calabria,F,3.4
+2012,19,Sicilia,F,3.2
+2012,20,Sardegna,F,10.1
+2012,21,Provincia autonoma di Bolzano,F,43.1
+2012,22,Provincia autonoma di Trento,F,7.4
+2012,IT,Italia,F,11.5
+2013,01,Piemonte,T,23.6
+2013,02,Valle d'Aosta,T,68.6
+2013,03,Lombardia,T,23.2
+2013,05,Veneto,T,20.7
+2013,06,Friuli-Venezia Giulia,T,34.4
+2013,07,Liguria,T,40.6
+2013,08,Emilia-Romagna,T,23.9
+2013,09,Toscana,T,16.6
+2013,10,Umbria,T,25.6
+2013,11,Marche,T,38.4
+2013,12,Lazio,T,13.9
+2013,13,Abruzzo,T,31.7
+2013,14,Molise,T,22.3
+2013,15,Campania,T,11.1
+2013,16,Puglia,T,12.9
+2013,17,Basilicata,T,5.9
+2013,18,Calabria,T,6.1
+2013,19,Sicilia,T,6.7
+2013,20,Sardegna,T,22.3
+2013,21,Provincia autonoma di Bolzano,T,82.9
+2013,22,Provincia autonoma di Trento,T,22.5
+2013,IT,Italia,T,19.7
+2013,01,Piemonte,M,35.7
+2013,02,Valle d'Aosta,M,121.5
+2013,03,Lombardia,M,33.7
+2013,05,Veneto,M,29.1
+2013,06,Friuli-Venezia Giulia,M,54.0
+2013,07,Liguria,M,57.5
+2013,08,Emilia-Romagna,M,32.3
+2013,09,Toscana,M,22.9
+2013,10,Umbria,M,35.8
+2013,11,Marche,M,55.5
+2013,12,Lazio,M,20.6
+2013,13,Abruzzo,M,48.8
+2013,14,Molise,M,30.0
+2013,15,Campania,M,19.5
+2013,16,Puglia,M,21.6
+2013,17,Basilicata,M,9.2
+2013,18,Calabria,M,9.9
+2013,19,Sicilia,M,11.4
+2013,20,Sardegna,M,37.4
+2013,21,Provincia autonoma di Bolzano,M,121.9
+2013,22,Provincia autonoma di Trento,M,37.2
+2013,IT,Italia,M,29.4
+2013,01,Piemonte,F,12.3
+2013,02,Valle d'Aosta,F,18.3
+2013,03,Lombardia,F,13.2
+2013,05,Veneto,F,12.6
+2013,06,Friuli-Venezia Giulia,F,15.9
+2013,07,Liguria,F,25.4
+2013,08,Emilia-Romagna,F,15.9
+2013,09,Toscana,F,10.7
+2013,10,Umbria,F,16.2
+2013,11,Marche,F,22.4
+2013,12,Lazio,F,7.7
+2013,13,Abruzzo,F,15.6
+2013,14,Molise,F,14.9
+2013,15,Campania,F,3.3
+2013,16,Puglia,F,4.7
+2013,17,Basilicata,F,2.7
+2013,18,Calabria,F,2.5
+2013,19,Sicilia,F,2.2
+2013,20,Sardegna,F,7.9
+2013,21,Provincia autonoma di Bolzano,F,45.0
+2013,22,Provincia autonoma di Trento,F,8.4
+2013,IT,Italia,F,10.5
+2014,01,Piemonte,T,23.1
+2014,02,Valle d'Aosta,T,39.7
+2014,03,Lombardia,T,20.8
+2014,05,Veneto,T,19.8
+2014,06,Friuli-Venezia Giulia,T,24.5
+2014,07,Liguria,T,41.9
+2014,08,Emilia-Romagna,T,24.3
+2014,09,Toscana,T,14.8
+2014,10,Umbria,T,25.9
+2014,11,Marche,T,37.6
+2014,12,Lazio,T,14.0
+2014,13,Abruzzo,T,24.8
+2014,14,Molise,T,18.2
+2014,15,Campania,T,8.6
+2014,16,Puglia,T,11.5
+2014,17,Basilicata,T,5.2
+2014,18,Calabria,T,5.0
+2014,19,Sicilia,T,5.1
+2014,20,Sardegna,T,21.5
+2014,21,Provincia autonoma di Bolzano,T,74.3
+2014,22,Provincia autonoma di Trento,T,18.8
+2014,IT,Italia,T,18.0
+2014,01,Piemonte,M,33.4
+2014,02,Valle d'Aosta,M,63.8
+2014,03,Lombardia,M,31.0
+2014,05,Veneto,M,28.2
+2014,06,Friuli-Venezia Giulia,M,39.0
+2014,07,Liguria,M,59.6
+2014,08,Emilia-Romagna,M,32.5
+2014,09,Toscana,M,18.8
+2014,10,Umbria,M,41.0
+2014,11,Marche,M,55.4
+2014,12,Lazio,M,20.5
+2014,13,Abruzzo,M,37.2
+2014,14,Molise,M,31.3
+2014,15,Campania,M,14.7
+2014,16,Puglia,M,19.7
+2014,17,Basilicata,M,5.7
+2014,18,Calabria,M,7.8
+2014,19,Sicilia,M,8.2
+2014,20,Sardegna,M,36.8
+2014,21,Provincia autonoma di Bolzano,M,105.5
+2014,22,Provincia autonoma di Trento,M,29.7
+2014,IT,Italia,M,26.7
+2014,01,Piemonte,F,13.4
+2014,02,Valle d'Aosta,F,16.7
+2014,03,Lombardia,F,11.1
+2014,05,Veneto,F,11.8
+2014,06,Friuli-Venezia Giulia,F,10.9
+2014,07,Liguria,F,25.8
+2014,08,Emilia-Romagna,F,16.6
+2014,09,Toscana,F,11.1
+2014,10,Umbria,F,12.0
+2014,11,Marche,F,21.0
+2014,12,Lazio,F,8.0
+2014,13,Abruzzo,F,13.0
+2014,14,Molise,F,5.6
+2014,15,Campania,F,2.8
+2014,16,Puglia,F,3.7
+2014,17,Basilicata,F,4.8
+2014,18,Calabria,F,2.4
+2014,19,Sicilia,F,2.2
+2014,20,Sardegna,F,6.8
+2014,21,Provincia autonoma di Bolzano,F,43.9
+2014,22,Provincia autonoma di Trento,F,8.4
+2014,IT,Italia,F,9.8
+2015,01,Piemonte,T,22.1
+2015,02,Valle d'Aosta,T,40.5
+2015,03,Lombardia,T,21.3
+2015,05,Veneto,T,18.5
+2015,06,Friuli-Venezia Giulia,T,20.7
+2015,07,Liguria,T,40.1
+2015,08,Emilia-Romagna,T,19.8
+2015,09,Toscana,T,13.1
+2015,10,Umbria,T,20.5
+2015,11,Marche,T,35.1
+2015,12,Lazio,T,14.0
+2015,13,Abruzzo,T,22.7
+2015,14,Molise,T,18.5
+2015,15,Campania,T,7.6
+2015,16,Puglia,T,11.5
+2015,17,Basilicata,T,6.1
+2015,18,Calabria,T,4.6
+2015,19,Sicilia,T,5.7
+2015,20,Sardegna,T,21.0
+2015,21,Provincia autonoma di Bolzano,T,87.2
+2015,22,Provincia autonoma di Trento,T,16.2
+2015,IT,Italia,T,17.2
+2015,01,Piemonte,M,32.4
+2015,02,Valle d'Aosta,M,62.2
+2015,03,Lombardia,M,30.9
+2015,05,Veneto,M,27.1
+2015,06,Friuli-Venezia Giulia,M,31.3
+2015,07,Liguria,M,56.5
+2015,08,Emilia-Romagna,M,27.0
+2015,09,Toscana,M,16.6
+2015,10,Umbria,M,28.4
+2015,11,Marche,M,49.9
+2015,12,Lazio,M,20.8
+2015,13,Abruzzo,M,33.5
+2015,14,Molise,M,30.6
+2015,15,Campania,M,12.8
+2015,16,Puglia,M,18.5
+2015,17,Basilicata,M,9.9
+2015,18,Calabria,M,7.9
+2015,19,Sicilia,M,9.2
+2015,20,Sardegna,M,34.6
+2015,21,Provincia autonoma di Bolzano,M,130.6
+2015,22,Provincia autonoma di Trento,M,26.7
+2015,IT,Italia,M,25.4
+2015,01,Piemonte,F,12.4
+2015,02,Valle d'Aosta,F,19.8
+2015,03,Lombardia,F,12.2
+2015,05,Veneto,F,10.3
+2015,06,Friuli-Venezia Giulia,F,10.7
+2015,07,Liguria,F,25.3
+2015,08,Emilia-Romagna,F,13.1
+2015,09,Toscana,F,9.9
+2015,10,Umbria,F,13.3
+2015,11,Marche,F,21.1
+2015,12,Lazio,F,7.7
+2015,13,Abruzzo,F,12.4
+2015,14,Molise,F,6.9
+2015,15,Campania,F,2.6
+2015,16,Puglia,F,4.9
+2015,17,Basilicata,F,2.4
+2015,18,Calabria,F,1.6
+2015,19,Sicilia,F,2.5
+2015,20,Sardegna,F,7.9
+2015,21,Provincia autonoma di Bolzano,F,45.0
+2015,22,Provincia autonoma di Trento,F,6.2
+2015,IT,Italia,F,9.5
+2016,01,Piemonte,T,21.6
+2016,02,Valle d'Aosta,T,34.3
+2016,03,Lombardia,T,20.0
+2016,05,Veneto,T,17.9
+2016,06,Friuli-Venezia Giulia,T,20.5
+2016,07,Liguria,T,34.0
+2016,08,Emilia-Romagna,T,19.2
+2016,09,Toscana,T,10.5
+2016,10,Umbria,T,20.1
+2016,11,Marche,T,34.3
+2016,12,Lazio,T,11.5
+2016,13,Abruzzo,T,21.0
+2016,14,Molise,T,14.3
+2016,15,Campania,T,8.1
+2016,16,Puglia,T,11.3
+2016,17,Basilicata,T,8.3
+2016,18,Calabria,T,5.2
+2016,19,Sicilia,T,5.6
+2016,20,Sardegna,T,24.6
+2016,21,Provincia autonoma di Bolzano,T,64.0
+2016,22,Provincia autonoma di Trento,T,20.7
+2016,IT,Italia,T,16.2
+2016,01,Piemonte,M,31.5
+2016,02,Valle d'Aosta,M,57.5
+2016,03,Lombardia,M,29.5
+2016,05,Veneto,M,25.3
+2016,06,Friuli-Venezia Giulia,M,30.5
+2016,07,Liguria,M,48.4
+2016,08,Emilia-Romagna,M,24.6
+2016,09,Toscana,M,13.7
+2016,10,Umbria,M,28.4
+2016,11,Marche,M,48.2
+2016,12,Lazio,M,17.4
+2016,13,Abruzzo,M,34.6
+2016,14,Molise,M,19.5
+2016,15,Campania,M,12.8
+2016,16,Puglia,M,18.6
+2016,17,Basilicata,M,13.8
+2016,18,Calabria,M,7.9
+2016,19,Sicilia,M,9.4
+2016,20,Sardegna,M,41.1
+2016,21,Provincia autonoma di Bolzano,M,97.2
+2016,22,Provincia autonoma di Trento,M,32.8
+2016,IT,Italia,M,23.9
+2016,01,Piemonte,F,12.2
+2016,02,Valle d'Aosta,F,12.2
+2016,03,Lombardia,F,10.9
+2016,05,Veneto,F,10.9
+2016,06,Friuli-Venezia Giulia,F,11.2
+2016,07,Liguria,F,20.9
+2016,08,Emilia-Romagna,F,14.1
+2016,09,Toscana,F,7.5
+2016,10,Umbria,F,12.4
+2016,11,Marche,F,21.4
+2016,12,Lazio,F,6.1
+2016,13,Abruzzo,F,8.2
+2016,14,Molise,F,9.3
+2016,15,Campania,F,3.6
+2016,16,Puglia,F,4.4
+2016,17,Basilicata,F,3.1
+2016,18,Calabria,F,2.7
+2016,19,Sicilia,F,1.9
+2016,20,Sardegna,F,8.7
+2016,21,Provincia autonoma di Bolzano,F,31.7
+2016,22,Provincia autonoma di Trento,F,9.1
+2016,IT,Italia,F,8.9
+2017,01,Piemonte,T,23.6
+2017,02,Valle d'Aosta,T,41.1
+2017,03,Lombardia,T,20.0
+2017,05,Veneto,T,17.6
+2017,06,Friuli-Venezia Giulia,T,20.3
+2017,07,Liguria,T,33.8
+2017,08,Emilia-Romagna,T,20.9
+2017,09,Toscana,T,14.7
+2017,10,Umbria,T,22.2
+2017,11,Marche,T,30.2
+2017,12,Lazio,T,12.1
+2017,13,Abruzzo,T,18.4
+2017,14,Molise,T,10.3
+2017,15,Campania,T,7.7
+2017,16,Puglia,T,9.9
+2017,17,Basilicata,T,5.6
+2017,18,Calabria,T,6.4
+2017,19,Sicilia,T,4.2
+2017,20,Sardegna,T,16.0
+2017,21,Provincia autonoma di Bolzano,T,70.7
+2017,22,Provincia autonoma di Trento,T,12.6
+2017,IT,Italia,T,16.2
+2017,01,Piemonte,M,34.6
+2017,02,Valle d'Aosta,M,63.1
+2017,03,Lombardia,M,28.0
+2017,05,Veneto,M,26.1
+2017,06,Friuli-Venezia Giulia,M,31.2
+2017,07,Liguria,M,47.8
+2017,08,Emilia-Romagna,M,28.8
+2017,09,Toscana,M,19.7
+2017,10,Umbria,M,33.8
+2017,11,Marche,M,41.5
+2017,12,Lazio,M,17.4
+2017,13,Abruzzo,M,30.8
+2017,14,Molise,M,17.0
+2017,15,Campania,M,12.8
+2017,16,Puglia,M,16.1
+2017,17,Basilicata,M,9.3
+2017,18,Calabria,M,8.8
+2017,19,Sicilia,M,6.5
+2017,20,Sardegna,M,26.0
+2017,21,Provincia autonoma di Bolzano,M,105.4
+2017,22,Provincia autonoma di Trento,M,17.4
+2017,IT,Italia,M,23.6
+2017,01,Piemonte,F,13.2
+2017,02,Valle d'Aosta,F,20.1
+2017,03,Lombardia,F,12.3
+2017,05,Veneto,F,9.6
+2017,06,Friuli-Venezia Giulia,F,10.0
+2017,07,Liguria,F,21.0
+2017,08,Emilia-Romagna,F,13.4
+2017,09,Toscana,F,10.1
+2017,10,Umbria,F,11.5
+2017,11,Marche,F,19.5
+2017,12,Lazio,F,7.2
+2017,13,Abruzzo,F,6.7
+2017,14,Molise,F,3.8
+2017,15,Campania,F,2.9
+2017,16,Puglia,F,4.0
+2017,17,Basilicata,F,2.1
+2017,18,Calabria,F,4.1
+2017,19,Sicilia,F,1.9
+2017,20,Sardegna,F,6.3
+2017,21,Provincia autonoma di Bolzano,F,36.8
+2017,22,Provincia autonoma di Trento,F,8.0
+2017,IT,Italia,F,9.1
+2018,01,Piemonte,T,22.1
+2018,02,Valle d'Aosta,T,60.3
+2018,03,Lombardia,T,18.9
+2018,05,Veneto,T,18.2
+2018,06,Friuli-Venezia Giulia,T,19.9
+2018,07,Liguria,T,29.7
+2018,08,Emilia-Romagna,T,20.1
+2018,09,Toscana,T,13.3
+2018,10,Umbria,T,20.9
+2018,11,Marche,T,37.4
+2018,12,Lazio,T,12.4
+2018,13,Abruzzo,T,16.4
+2018,14,Molise,T,12.7
+2018,15,Campania,T,5.3
+2018,16,Puglia,T,9.3
+2018,17,Basilicata,T,4.4
+2018,18,Calabria,T,6.1
+2018,19,Sicilia,T,4.2
+2018,20,Sardegna,T,17.2
+2018,21,Provincia autonoma di Bolzano,T,63.8
+2018,22,Provincia autonoma di Trento,T,13.7
+2018,IT,Italia,T,15.6
+2018,01,Piemonte,M,31.4
+2018,02,Valle d'Aosta,M,76.3
+2018,03,Lombardia,M,26.8
+2018,05,Veneto,M,26.5
+2018,06,Friuli-Venezia Giulia,M,30.7
+2018,07,Liguria,M,44.8
+2018,08,Emilia-Romagna,M,27.0
+2018,09,Toscana,M,17.4
+2018,10,Umbria,M,29.9
+2018,11,Marche,M,50.4
+2018,12,Lazio,M,19.0
+2018,13,Abruzzo,M,25.8
+2018,14,Molise,M,19.8
+2018,15,Campania,M,9.1
+2018,16,Puglia,M,14.7
+2018,17,Basilicata,M,6.5
+2018,18,Calabria,M,9.3
+2018,19,Sicilia,M,7.1
+2018,20,Sardegna,M,27.1
+2018,21,Provincia autonoma di Bolzano,M,92.4
+2018,22,Provincia autonoma di Trento,M,20.0
+2018,IT,Italia,M,22.6
+2018,01,Piemonte,F,13.3
+2018,02,Valle d'Aosta,F,45.0
+2018,03,Lombardia,F,11.3
+2018,05,Veneto,F,10.2
+2018,06,Friuli-Venezia Giulia,F,9.8
+2018,07,Liguria,F,15.9
+2018,08,Emilia-Romagna,F,13.6
+2018,09,Toscana,F,9.4
+2018,10,Umbria,F,12.7
+2018,11,Marche,F,25.1
+2018,12,Lazio,F,6.2
+2018,13,Abruzzo,F,7.4
+2018,14,Molise,F,5.8
+2018,15,Campania,F,1.8
+2018,16,Puglia,F,4.2
+2018,17,Basilicata,F,2.4
+2018,18,Calabria,F,3.1
+2018,19,Sicilia,F,1.4
+2018,20,Sardegna,F,7.7
+2018,21,Provincia autonoma di Bolzano,F,35.9
+2018,22,Provincia autonoma di Trento,F,7.6
+2018,IT,Italia,F,8.9
+2019,01,Piemonte,T,20.0
+2019,02,Valle d'Aosta,T,48.6
+2019,03,Lombardia,T,18.6
+2019,05,Veneto,T,17.5
+2019,06,Friuli-Venezia Giulia,T,21.7
+2019,07,Liguria,T,29.7
+2019,08,Emilia-Romagna,T,17.3
+2019,09,Toscana,T,13.3
+2019,10,Umbria,T,21.0
+2019,11,Marche,T,34.8
+2019,12,Lazio,T,10.1
+2019,13,Abruzzo,T,18.2
+2019,14,Molise,T,12.2
+2019,15,Campania,T,4.6
+2019,16,Puglia,T,7.8
+2019,17,Basilicata,T,3.0
+2019,18,Calabria,T,5.9
+2019,19,Sicilia,T,3.5
+2019,20,Sardegna,T,17.6
+2019,21,Provincia autonoma di Bolzano,T,66.6
+2019,22,Provincia autonoma di Trento,T,14.6
+2019,IT,Italia,T,14.7
+2019,01,Piemonte,M,29.3
+2019,02,Valle d'Aosta,M,61.9
+2019,03,Lombardia,M,26.4
+2019,05,Veneto,M,24.2
+2019,06,Friuli-Venezia Giulia,M,33.1
+2019,07,Liguria,M,41.9
+2019,08,Emilia-Romagna,M,24.0
+2019,09,Toscana,M,18.7
+2019,10,Umbria,M,31.3
+2019,11,Marche,M,50.4
+2019,12,Lazio,M,15.4
+2019,13,Abruzzo,M,27.1
+2019,14,Molise,M,15.4
+2019,15,Campania,M,7.2
+2019,16,Puglia,M,13.5
+2019,17,Basilicata,M,5.4
+2019,18,Calabria,M,9.1
+2019,19,Sicilia,M,5.4
+2019,20,Sardegna,M,29.1
+2019,21,Provincia autonoma di Bolzano,M,100.0
+2019,22,Provincia autonoma di Trento,M,22.9
+2019,IT,Italia,M,21.5
+2019,01,Piemonte,F,11.2
+2019,02,Valle d'Aosta,F,35.8
+2019,03,Lombardia,F,11.1
+2019,05,Veneto,F,11.1
+2019,06,Friuli-Venezia Giulia,F,10.9
+2019,07,Liguria,F,18.5
+2019,08,Emilia-Romagna,F,10.9
+2019,09,Toscana,F,8.3
+2019,10,Umbria,F,11.4
+2019,11,Marche,F,19.9
+2019,12,Lazio,F,5.2
+2019,13,Abruzzo,F,9.7
+2019,14,Molise,F,9.1
+2019,15,Campania,F,2.2
+2019,16,Puglia,F,2.4
+2019,17,Basilicata,F,0.7
+2019,18,Calabria,F,2.9
+2019,19,Sicilia,F,1.8
+2019,20,Sardegna,F,6.4
+2019,21,Provincia autonoma di Bolzano,F,33.9
+2019,22,Provincia autonoma di Trento,F,6.5
+2019,IT,Italia,F,8.2
+2020,01,Piemonte,T,15.6
+2020,02,Valle d'Aosta,T,32.1
+2020,03,Lombardia,T,12.5
+2020,05,Veneto,T,13.0
+2020,06,Friuli-Venezia Giulia,T,17.9
+2020,07,Liguria,T,22.7
+2020,08,Emilia-Romagna,T,12.8
+2020,09,Toscana,T,9.7
+2020,10,Umbria,T,14.4
+2020,11,Marche,T,27.9
+2020,12,Lazio,T,6.7
+2020,13,Abruzzo,T,14.8
+2020,14,Molise,T,12.4
+2020,15,Campania,T,2.8
+2020,16,Puglia,T,6.2
+2020,17,Basilicata,T,2.5
+2020,18,Calabria,T,3.9
+2020,19,Sicilia,T,2.6
+2020,20,Sardegna,T,12.1
+2020,21,Provincia autonoma di Bolzano,T,50.4
+2020,22,Provincia autonoma di Trento,T,10.5
+2020,IT,Italia,T,10.7
+2020,01,Piemonte,M,22.7
+2020,02,Valle d'Aosta,M,42.7
+2020,03,Lombardia,M,17.7
+2020,05,Veneto,M,18.0
+2020,06,Friuli-Venezia Giulia,M,25.8
+2020,07,Liguria,M,35.9
+2020,08,Emilia-Romagna,M,18.2
+2020,09,Toscana,M,13.0
+2020,10,Umbria,M,20.8
+2020,11,Marche,M,40.7
+2020,12,Lazio,M,10.6
+2020,13,Abruzzo,M,23.2
+2020,14,Molise,M,19.1
+2020,15,Campania,M,4.7
+2020,16,Puglia,M,10.1
+2020,17,Basilicata,M,2.6
+2020,18,Calabria,M,6.3
+2020,19,Sicilia,M,4.0
+2020,20,Sardegna,M,19.5
+2020,21,Provincia autonoma di Bolzano,M,68.8
+2020,22,Provincia autonoma di Trento,M,15.7
+2020,IT,Italia,M,15.7
+2020,01,Piemonte,F,8.8
+2020,02,Valle d'Aosta,F,22.0
+2020,03,Lombardia,F,7.5
+2020,05,Veneto,F,8.2
+2020,06,Friuli-Venezia Giulia,F,10.5
+2020,07,Liguria,F,10.5
+2020,08,Emilia-Romagna,F,7.7
+2020,09,Toscana,F,6.7
+2020,10,Umbria,F,8.5
+2020,11,Marche,F,15.8
+2020,12,Lazio,F,3.0
+2020,13,Abruzzo,F,6.7
+2020,14,Molise,F,6.0
+2020,15,Campania,F,1.0
+2020,16,Puglia,F,2.5
+2020,17,Basilicata,F,2.5
+2020,18,Calabria,F,1.7
+2020,19,Sicilia,F,1.2
+2020,20,Sardegna,F,4.9
+2020,21,Provincia autonoma di Bolzano,F,32.3
+2020,22,Provincia autonoma di Trento,F,5.4
+2020,IT,Italia,F,6.0
+2021,01,Piemonte,T,15.9
+2021,02,Valle d'Aosta,T,46.9
+2021,03,Lombardia,T,15.2
+2021,05,Veneto,T,14.8
+2021,06,Friuli-Venezia Giulia,T,13.8
+2021,07,Liguria,T,26.2
+2021,08,Emilia-Romagna,T,13.6
+2021,09,Toscana,T,8.8
+2021,10,Umbria,T,17.4
+2021,11,Marche,T,28.6
+2021,12,Lazio,T,7.5
+2021,13,Abruzzo,T,15.6
+2021,14,Molise,T,10.9
+2021,15,Campania,T,2.7
+2021,16,Puglia,T,5.8
+2021,17,Basilicata,T,2.0
+2021,18,Calabria,T,5.0
+2021,19,Sicilia,T,3.1
+2021,20,Sardegna,T,12.9
+2021,21,Provincia autonoma di Bolzano,T,51.0
+2021,22,Provincia autonoma di Trento,T,9.4
+2021,IT,Italia,T,11.6
+2021,01,Piemonte,M,23.5
+2021,02,Valle d'Aosta,M,64.4
+2021,03,Lombardia,M,20.7
+2021,05,Veneto,M,20.8
+2021,06,Friuli-Venezia Giulia,M,21.7
+2021,07,Liguria,M,33.2
+2021,08,Emilia-Romagna,M,18.2
+2021,09,Toscana,M,12.6
+2021,10,Umbria,M,21.4
+2021,11,Marche,M,39.2
+2021,12,Lazio,M,11.5
+2021,13,Abruzzo,M,23.6
+2021,14,Molise,M,16.7
+2021,15,Campania,M,4.4
+2021,16,Puglia,M,9.0
+2021,17,Basilicata,M,3.4
+2021,18,Calabria,M,8.4
+2021,19,Sicilia,M,5.1
+2021,20,Sardegna,M,20.5
+2021,21,Provincia autonoma di Bolzano,M,76.4
+2021,22,Provincia autonoma di Trento,M,14.2
+2021,IT,Italia,M,16.6
+2021,01,Piemonte,F,8.8
+2021,02,Valle d'Aosta,F,30.1
+2021,03,Lombardia,F,9.9
+2021,05,Veneto,F,9.1
+2021,06,Friuli-Venezia Giulia,F,6.3
+2021,07,Liguria,F,19.7
+2021,08,Emilia-Romagna,F,9.2
+2021,09,Toscana,F,5.3
+2021,10,Umbria,F,13.7
+2021,11,Marche,F,18.5
+2021,12,Lazio,F,3.7
+2021,13,Abruzzo,F,8.0
+2021,14,Molise,F,5.4
+2021,15,Campania,F,1.0
+2021,16,Puglia,F,2.7
+2021,17,Basilicata,F,0.7
+2021,18,Calabria,F,1.7
+2021,19,Sicilia,F,1.2
+2021,20,Sardegna,F,5.7
+2021,21,Provincia autonoma di Bolzano,F,26.0
+2021,22,Provincia autonoma di Trento,F,4.7
+2021,IT,Italia,F,6.8
+2022,01,Piemonte,T,16.5
+2022,02,Valle d'Aosta,T,33.3
+2022,03,Lombardia,T,16.0
+2022,05,Veneto,T,15.8
+2022,06,Friuli-Venezia Giulia,T,15.1
+2022,07,Liguria,T,25.8
+2022,08,Emilia-Romagna,T,13.5
+2022,09,Toscana,T,9.4
+2022,10,Umbria,T,17.0
+2022,11,Marche,T,27.7
+2022,12,Lazio,T,9.0
+2022,13,Abruzzo,T,14.6
+2022,14,Molise,T,6.9
+2022,15,Campania,T,3.0
+2022,16,Puglia,T,6.1
+2022,17,Basilicata,T,3.5
+2022,18,Calabria,T,3.6
+2022,19,Sicilia,T,2.7
+2022,20,Sardegna,T,9.2
+2022,21,Provincia autonoma di Bolzano,T,55.9
+2022,22,Provincia autonoma di Trento,T,15.9
+2022,IT,Italia,T,11.9
+2022,01,Piemonte,M,24.6
+2022,02,Valle d'Aosta,M,54.7
+2022,03,Lombardia,M,22.0
+2022,05,Veneto,M,22.5
+2022,06,Friuli-Venezia Giulia,M,24.0
+2022,07,Liguria,M,36.4
+2022,08,Emilia-Romagna,M,18.1
+2022,09,Toscana,M,12.8
+2022,10,Umbria,M,23.6
+2022,11,Marche,M,38.6
+2022,12,Lazio,M,13.6
+2022,13,Abruzzo,M,22.3
+2022,14,Molise,M,10.4
+2022,15,Campania,M,4.5
+2022,16,Puglia,M,9.3
+2022,17,Basilicata,M,6.0
+2022,18,Calabria,M,5.8
+2022,19,Sicilia,M,4.4
+2022,20,Sardegna,M,13.9
+2022,21,Provincia autonoma di Bolzano,M,83.2
+2022,22,Provincia autonoma di Trento,M,25.1
+2022,IT,Italia,M,17.2
+2022,01,Piemonte,F,8.9
+2022,02,Valle d'Aosta,F,12.7
+2022,03,Lombardia,F,10.3
+2022,05,Veneto,F,9.3
+2022,06,Friuli-Venezia Giulia,F,6.5
+2022,07,Liguria,F,16.0
+2022,08,Emilia-Romagna,F,9.1
+2022,09,Toscana,F,6.2
+2022,10,Umbria,F,10.8
+2022,11,Marche,F,17.4
+2022,12,Lazio,F,4.7
+2022,13,Abruzzo,F,7.2
+2022,14,Molise,F,3.4
+2022,15,Campania,F,1.5
+2022,16,Puglia,F,3.0
+2022,17,Basilicata,F,1.1
+2022,18,Calabria,F,1.5
+2022,19,Sicilia,F,1.1
+2022,20,Sardegna,F,4.6
+2022,21,Provincia autonoma di Bolzano,F,29.0
+2022,22,Provincia autonoma di Trento,F,6.9
+2022,IT,Italia,F,6.9
+2023,01,Piemonte,T,19.2
+2023,02,Valle d'Aosta,T,42.3
+2023,03,Lombardia,T,16.4
+2023,05,Veneto,T,18.1
+2023,06,Friuli-Venezia Giulia,T,14.7
+2023,07,Liguria,T,28.9
+2023,08,Emilia-Romagna,T,13.0
+2023,09,Toscana,T,9.3
+2023,10,Umbria,T,14.7
+2023,11,Marche,T,24.8
+2023,12,Lazio,T,10.7
+2023,13,Abruzzo,T,15.6
+2023,14,Molise,T,12.4
+2023,15,Campania,T,2.8
+2023,16,Puglia,T,5.4
+2023,17,Basilicata,T,3.5
+2023,18,Calabria,T,5.0
+2023,19,Sicilia,T,3.1
+2023,20,Sardegna,T,7.7
+2023,21,Provincia autonoma di Bolzano,T,65.5
+2023,22,Provincia autonoma di Trento,T,30.9
+2023,IT,Italia,T,12.8
+2023,01,Piemonte,M,27.9
+2023,02,Valle d'Aosta,M,58.0
+2023,03,Lombardia,M,23.3
+2023,05,Veneto,M,26.0
+2023,06,Friuli-Venezia Giulia,M,25.2
+2023,07,Liguria,M,43.3
+2023,08,Emilia-Romagna,M,19.0
+2023,09,Toscana,M,12.5
+2023,10,Umbria,M,20.3
+2023,11,Marche,M,35.4
+2023,12,Lazio,M,15.1
+2023,13,Abruzzo,M,23.9
+2023,14,Molise,M,20.9
+2023,15,Campania,M,4.6
+2023,16,Puglia,M,8.3
+2023,17,Basilicata,M,5.3
+2023,18,Calabria,M,7.9
+2023,19,Sicilia,M,5.4
+2023,20,Sardegna,M,12.2
+2023,21,Provincia autonoma di Bolzano,M,91.1
+2023,22,Provincia autonoma di Trento,M,45.1
+2023,IT,Italia,M,18.6
+2023,01,Piemonte,F,10.9
+2023,02,Valle d'Aosta,F,27.1
+2023,03,Lombardia,F,9.8
+2023,05,Veneto,F,10.5
+2023,06,Friuli-Venezia Giulia,F,4.7
+2023,07,Liguria,F,15.5
+2023,08,Emilia-Romagna,F,7.2
+2023,09,Toscana,F,6.2
+2023,10,Umbria,F,9.5
+2023,11,Marche,F,14.6
+2023,12,Lazio,F,6.5
+2023,13,Abruzzo,F,7.6
+2023,14,Molise,F,4.1
+2023,15,Campania,F,1.0
+2023,16,Puglia,F,2.7
+2023,17,Basilicata,F,1.8
+2023,18,Calabria,F,2.3
+2023,19,Sicilia,F,1.0
+2023,20,Sardegna,F,3.5
+2023,21,Provincia autonoma di Bolzano,F,40.3
+2023,22,Provincia autonoma di Trento,F,17.1
+2023,IT,Italia,F,7.2
+2024,01,Piemonte,T,25.8
+2024,02,Valle d'Aosta,T,28.5
+2024,03,Lombardia,T,15.6
+2024,05,Veneto,T,19.9
+2024,06,Friuli-Venezia Giulia,T,14.5
+2024,07,Liguria,T,27.2
+2024,08,Emilia-Romagna,T,14.5
+2024,09,Toscana,T,8.2
+2024,10,Umbria,T,14.5
+2024,11,Marche,T,24.2
+2024,12,Lazio,T,9.1
+2024,13,Abruzzo,T,14.3
+2024,14,Molise,T,10.4
+2024,15,Campania,T,2.2
+2024,16,Puglia,T,7.0
+2024,17,Basilicata,T,5.1
+2024,18,Calabria,T,4.6
+2024,19,Sicilia,T,2.5
+2024,20,Sardegna,T,8.4
+2024,21,Provincia autonoma di Bolzano,T,56.4
+2024,22,Provincia autonoma di Trento,T,35.7
+2024,IT,Italia,T,13.0
+2024,01,Piemonte,M,37.9
+2024,02,Valle d'Aosta,M,48.1
+2024,03,Lombardia,M,21.8
+2024,05,Veneto,M,28.1
+2024,06,Friuli-Venezia Giulia,M,22.1
+2024,07,Liguria,M,36.8
+2024,08,Emilia-Romagna,M,20.8
+2024,09,Toscana,M,10.6
+2024,10,Umbria,M,23.7
+2024,11,Marche,M,35.1
+2024,12,Lazio,M,13.3
+2024,13,Abruzzo,M,21.5
+2024,14,Molise,M,17.5
+2024,15,Campania,M,3.6
+2024,16,Puglia,M,10.8
+2024,17,Basilicata,M,7.2
+2024,18,Calabria,M,7.8
+2024,19,Sicilia,M,4.1
+2024,20,Sardegna,M,13.5
+2024,21,Provincia autonoma di Bolzano,M,80.4
+2024,22,Provincia autonoma di Trento,M,55.6
+2024,IT,Italia,M,18.8
+2024,01,Piemonte,F,14.4
+2024,02,Valle d'Aosta,F,9.6
+2024,03,Lombardia,F,9.7
+2024,05,Veneto,F,12.0
+2024,06,Friuli-Venezia Giulia,F,7.2
+2024,07,Liguria,F,18.1
+2024,08,Emilia-Romagna,F,8.5
+2024,09,Toscana,F,6.0
+2024,10,Umbria,F,5.9
+2024,11,Marche,F,13.6
+2024,12,Lazio,F,5.1
+2024,13,Abruzzo,F,7.4
+2024,14,Molise,F,3.4
+2024,15,Campania,F,1.0
+2024,16,Puglia,F,3.4
+2024,17,Basilicata,F,3.0
+2024,18,Calabria,F,1.5
+2024,19,Sicilia,F,1.0
+2024,20,Sardegna,F,3.5
+2024,21,Provincia autonoma di Bolzano,F,32.8
+2024,22,Provincia autonoma di Trento,F,16.3
+2024,IT,Italia,F,7.4

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<!-- Analytics counts only the live site, as on the other pages -->
+<script>if (location.hostname !== "jacopoottaviani.com") window["ga-disable-G-8NHK2YNN9T"] = true;</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8NHK2YNN9T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8NHK2YNN9T');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'alcol in Italia: la mappa dei dati ufficiali</title>
+<meta name="description" content="La mappa dell'alcolismo in Italia con i dati ufficiali Istat: morti per dipendenza da alcol provincia per provincia, ricoveri e consumo a rischio per regione.">
+<meta name="author" content="Jacopo Ottaviani">
+<link rel="canonical" href="https://jacopoottaviani.com/alcol/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="L'alcol in Italia">
+<meta property="og:description" content="Morti per dipendenza o abuso di alcol in ogni provincia, ricoveri e consumo a rischio in ogni regione: i dati ufficiali Istat su una mappa.">
+<meta property="og:url" content="https://jacopoottaviani.com/alcol/">
+<meta property="og:site_name" content="Jacopo Ottaviani">
+<meta property="og:locale" content="it_IT">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
+<link rel="stylesheet" href="app.css?v=2026-12-09a">
+</head>
+<body>
+
+<nav class="bar" aria-label="Jacopo Ottaviani">
+  <div class="bar-crumbs">
+    <a class="bar-home" href="https://jacopoottaviani.com/it/" aria-label="JacopoOttaviani.com"><svg class="bar-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg><span>JacopoOttaviani.com</span></a>
+    <span class="bar-sep" aria-hidden="true">›</span>
+    <span class="bar-here" aria-current="page">Alcol</span>
+  </div>
+  <div class="bar-right">
+    <button type="button" class="bar-link" id="fonti-btn" aria-haspopup="dialog" aria-label="Fonti e dati"><span>Fonti e dati</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg></button>
+    <a class="bar-link" href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a>
+    <a class="bar-link" href="https://ko-fi.com/jacopoottaviani" target="_blank" rel="noopener" aria-label="Offrimi un caffè su Ko-fi"><svg class="ico cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8q-1.3-1.5 0-3t0-3M10.5 8q-1.3-1.5 0-3t0-3M13.5 8q-1.3-1.5 0-3t0-3"/><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9M2 21.8h17"/></svg><span>Offrimi un caffè</span></a>
+    <button type="button" class="bar-theme" id="theme-btn" aria-pressed="false" aria-label="Tema scuro" title="Tema scuro"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  </div>
+</nav>
+
+<main class="app">
+  <aside class="side" id="side" aria-labelledby="ttl">
+    <header class="side-head">
+      <p class="kicker">Dati ufficiali Istat</p>
+      <h1 id="ttl">L'alcol in Italia</h1>
+      <p class="lede">Dove si muore per dipendenza dall'alcol, dove si finisce in ospedale, dove si beve troppo: i decessi provincia per provincia, ricoveri e consumi regione per regione, come li pubblica l'Istat.</p>
+    </header>
+
+    <section class="blk" aria-labelledby="h-it">
+      <h2 class="blk-h" id="h-it">L'Italia in quattro numeri</h2>
+      <dl class="facts">
+        <div><dt>morti l'anno per dipendenza o abuso di alcol, in media nel <span data-fact="per"></span></dt><dd data-fact="morti">–</dd></div>
+        <div><dt>ricoveri per disturbi psichici da alcol nel <span data-fact="ric-y"></span></dt><dd data-fact="ricoveri">–</dd></div>
+        <div><dt>delle persone dagli 11 anni in su beve in modo a rischio (<span data-fact="cons-y"></span>)</dt><dd data-fact="rischio">–</dd></div>
+        <div><dt>persone trattate dai servizi per l'alcoldipendenza nel 2024</dt><dd>42.224</dd></div>
+      </dl>
+      <p class="f-note">Fonti: Istat, Health for All e indagine Aspetti della vita quotidiana; l'ultimo numero è del ministero della Salute (<a href="https://www.salute.gov.it/new/sites/default/files/2026-10/Relazione%20Parlamento%20alcol%202025.pdf" target="_blank" rel="noopener">Relazione al Parlamento 2025</a>) e non si confronta con quelli degli anni prima. <button type="button" class="linklike" data-open-fonti>Tutte le fonti</button></p>
+    </section>
+
+    <section class="blk" aria-labelledby="h-f">
+      <h2 class="blk-h" id="h-f">Cosa mostra la mappa</h2>
+      <fieldset class="f-group f-ind">
+        <legend class="sr">Indicatore</legend>
+        <label class="opt"><input type="radio" name="ind" value="morti" checked><span class="dot"></span><span>Morti per dipendenza o abuso di alcol</span><span class="lvl">Province</span></label>
+        <label class="opt"><input type="radio" name="ind" value="ricoveri"><span class="dot"></span><span>Ricoveri per disturbi psichici da alcol</span><span class="lvl">Regioni</span></label>
+        <label class="opt"><input type="radio" name="ind" value="consumo"><span class="dot"></span><span>Consumo a rischio</span><span class="lvl">Regioni</span></label>
+      </fieldset>
+      <div class="f-group" id="g-tipo" hidden>
+        <span class="f-lab" id="l-tipo">Comportamento</span>
+        <div class="seg" role="group" aria-labelledby="l-tipo">
+          <button type="button" data-tipo="rischio" aria-pressed="true">Almeno uno</button>
+          <button type="button" data-tipo="binge" aria-pressed="false">Binge</button>
+          <button type="button" data-tipo="eccedentario" aria-pressed="false">Abituale</button>
+        </div>
+      </div>
+      <div class="f-group">
+        <span class="f-lab" id="l-sesso">Chi</span>
+        <div class="seg" role="group" aria-labelledby="l-sesso">
+          <button type="button" data-sesso="T" aria-pressed="true">Tutti</button>
+          <button type="button" data-sesso="M" aria-pressed="false">Uomini</button>
+          <button type="button" data-sesso="F" aria-pressed="false">Donne</button>
+        </div>
+      </div>
+      <div class="f-group" id="g-anno" hidden>
+        <label class="f-lab" for="anno">Anno</label>
+        <div class="years">
+          <button type="button" class="play" id="play" aria-pressed="false" aria-label="Fai scorrere gli anni"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z"/></svg></button>
+          <input type="range" id="anno" min="2010" max="2024" step="1" value="2024">
+          <output for="anno" id="anno-out">2024</output>
+        </div>
+      </div>
+      <p class="f-note" id="f-note"></p>
+    </section>
+
+    <section class="blk" aria-labelledby="h-leg">
+      <h2 class="sr" id="h-leg">Legenda</h2>
+      <p class="what" id="what"></p>
+      <div class="legend" aria-hidden="true">
+        <div class="lg-steps"><i style="background:var(--r1)"></i><i style="background:var(--r2)"></i><i style="background:var(--r3)"></i><i style="background:var(--r4)"></i><i style="background:var(--r5)"></i></div>
+        <div class="lg-ticks" id="lg-ticks"></div>
+      </div>
+      <p class="lg-legend sr" id="lg-text"></p>
+      <p class="src" id="src"></p>
+    </section>
+
+    <section class="blk card" id="card" aria-live="polite" aria-labelledby="c-place"></section>
+
+    <section class="blk" aria-labelledby="h-rank">
+      <h2 class="blk-h" id="h-rank">Classifica <small id="rank-sub"></small></h2>
+      <div class="chart" id="ch-rank"></div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-serie">
+      <h2 class="blk-h" id="h-serie">Morti in Italia, anno per anno</h2>
+      <div class="chart" id="ch-morti"></div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-ric">
+      <h2 class="blk-h" id="h-ric">Ricoveri in Italia, anno per anno</h2>
+      <div class="chart" id="ch-ricoveri"></div>
+    </section>
+
+    <section class="blk" aria-labelledby="h-eta">
+      <h2 class="blk-h" id="h-eta">Chi beve a rischio, per età</h2>
+      <div class="chart" id="ch-eta"></div>
+    </section>
+
+    <div class="help">
+      <p>Passa sulla mappa per leggere i valori, tocca una provincia o una regione per i suoi numeri; toccala di nuovo, o usa «Torna all'Italia», per tornare ai numeri nazionali.</p>
+      <p>Perché non ci sono i comuni? <button type="button" class="linklike" data-open-fonti>Lo spiego in «Fonti e dati»</button>.</p>
+    </div>
+  </aside>
+  <div class="mapwrap">
+    <div id="map" role="region" aria-label="Mappa"></div>
+    <p class="map-error" id="map-error" hidden>La mappa non si è caricata. I dati restano scaricabili da «Fonti e dati», in alto.</p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <a class="home" href="https://jacopoottaviani.com/it/">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>
+    <span>JacopoOttaviani.com</span>
+  </a>
+  <a href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+    <span>LinkedIn</span>
+  </a>
+  <a href="https://ko-fi.com/jacopoottaviani" target="_blank" rel="noopener">
+    <svg class="ico cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8q-1.3-1.5 0-3t0-3M10.5 8q-1.3-1.5 0-3t0-3M13.5 8q-1.3-1.5 0-3t0-3"/><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9M2 21.8h17"/></svg>
+    <span>Offrimi un caffè</span>
+  </a>
+  <p class="note">Dati Istat (Health for All, giugno 2026; Aspetti della vita quotidiana 2025) e ministero della Salute. Mappa di base © OpenFreeMap, © i contributori di OpenStreetMap. <a href="#fonti" data-open-fonti>Fonti e dati</a></p>
+</footer>
+
+<dialog class="fonti" id="fonti" aria-labelledby="fonti-ttl">
+  <div class="fonti-in">
+    <header>
+      <h2 id="fonti-ttl">Fonti e dati</h2>
+      <button type="button" class="x-close" id="fonti-close" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+
+    <section>
+      <h3>Cosa vuol dire «alcolismo» in questa mappa</h3>
+      <p>Non esiste un censimento delle persone dipendenti dall'alcol. Le statistiche ufficiali ne misurano gli effetti da tre lati, e la mappa li mostra tutti e tre: chi ne muore, chi finisce in ospedale, quanti bevono in un modo che l'Istat e il ministero della Salute considerano a rischio. Sono tutti dati dell'Istat, tranne il numero delle persone trattate dai servizi, che è del ministero della Salute.</p>
+    </section>
+
+    <section>
+      <h3>Morti per dipendenza o abuso di alcol, per provincia</h3>
+      <p>Sono i decessi la cui causa iniziale è un disturbo psichico dovuto all'alcol (dipendenza o abuso) o la degenerazione del sistema nervoso dovuta all'alcol: i codici ICD-10 F10.0-F10.2 e G31.2, come li definisce l'Istat. Non comprendono le altre morti legate all'alcol, come quelle per cirrosi alcolica, tumori o incidenti stradali: sono quindi una parte, la più diretta, del danno.</p>
+      <p>Fonte: Istat, <a href="https://www.istat.it/sistema-informativo-6/health-for-all-italia/" target="_blank" rel="noopener">Health for All - Italia</a>, versione di giugno 2026 (<a href="https://www.istat.it/wp-content/uploads/2026/04/HFA_giugno.zip">HFA_giugno.zip</a>), indicatori 5660-5662 (tassi di mortalità per residenza) e 5666-5667 (decessi). L'ultimo anno disponibile è il 2023.</p>
+      <p>Come sono calcolati i numeri della mappa:</p>
+      <ul>
+        <li>L'Istat dà, per ogni provincia e anno, il tasso di mortalità per provincia di residenza, arrotondato a due decimali, e il numero dei decessi per luogo in cui sono avvenuti. La mappa conta i residenti: i loro decessi sono ricostruiti dai tassi, cercando i numeri interi di morti, uomini e donne, che danno i tre tassi pubblicati. Quasi sempre i tassi ammettono un solo numero. In poche province grandi ne ammettono più d'uno, e la mappa sceglie il più vicino al conteggio per luogo del decesso; in cinque anni i morti possono essere <span data-fact="ambigue">pochi di più o di meno</span>, e la scheda della provincia dà l'intervallo. In ogni provincia e anno, il numero ricostruito differisce al massimo di tre decessi da quello per luogo del decesso.</li>
+        <li>In una provincia muoiono per queste cause poche persone l'anno: in metà delle province, <span data-fact="mediana">pochi</span> o meno in cinque anni. Per questo la mappa somma i cinque anni dal 2019 al 2023 e li divide per la popolazione degli stessi anni: il risultato è il numero di morti all'anno ogni milione di abitanti. Dove i morti sono pochi, un solo decesso in più o in meno cambia molto il valore: la scheda di ogni provincia dice quanti sono.</li>
+        <li>Il tasso è grezzo, non standardizzato per età: per questo indicatore l'Istat non pubblica il tasso standardizzato. Le differenze tra province possono dipendere anche dall'età dei residenti.</li>
+        <li>Sud Sardegna: l'Istat dà le province sarde di Sassari, Nuoro, Oristano e Cagliari ma non quella del Sud Sardegna, che qui è la Sardegna meno le altre quattro. Bolzano e Trento sono le due province autonome.</li>
+        <li>Il grafico «Morti in Italia, anno per anno» e il primo dei quattro numeri contano invece i decessi avvenuti in Italia per queste cause, come li pubblica l'Istat: dal 2019 al 2023 sono <span data-fact="morti-luogo"></span>, contro <span data-fact="morti-res"></span> morti di residenti ricostruiti per la mappa.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Ricoveri per disturbi psichici da alcol, per regione</h3>
+      <p>Sono le dimissioni dagli ospedali, ricoveri ordinari e day hospital, per disturbi psichici legati all'abuso di alcol, ogni 100.000 abitanti della regione di residenza, dal 2010 al 2024. Si contano i ricoveri, non le persone: chi è ricoverato due volte conta due volte. Il tasso è grezzo, come per i decessi; Bolzano e Trento sono separate.</p>
+      <p>Fonte: Istat, <a href="https://www.istat.it/sistema-informativo-6/health-for-all-italia/" target="_blank" rel="noopener">Health for All - Italia</a>, giugno 2026, su dati delle schede di dimissione ospedaliera del ministero della Salute: indicatori 5630-5632 (tassi per residenza, per 10.000 abitanti, che la mappa moltiplica per dieci) e 5636-5637 (dimissioni, per il grafico dell'Italia).</p>
+    </section>
+
+    <section>
+      <h3>Consumo a rischio, per regione</h3>
+      <p>Sono le persone dagli 11 anni in su che bevono in almeno uno di due modi a rischio, ogni 100 persone della stessa regione, nel 2025:</p>
+      <ul>
+        <li><strong>abituale eccedentario</strong>: più di due unità alcoliche al giorno per gli uomini, più di una per le donne e per chi ha 65 anni o più, qualsiasi bevanda alcolica nell'anno per chi ha meno di 18 anni;</li>
+        <li><strong>binge drinking</strong>: sei o più bicchieri di bevande alcoliche in un'unica occasione.</li>
+      </ul>
+      <p>Fonte: Istat, <a href="https://www.istat.it/comunicato-stampa/fattori-di-rischio-per-la-salute-peso-sedentarieta-fumo-e-alcol-anno-2025/" target="_blank" rel="noopener">Fattori di rischio per la salute: peso, sedentarietà, fumo e alcol, anno 2025</a>, <a href="https://www.istat.it/wp-content/uploads/2026/04/tavole_allegate_Fumo_Alcol_Eccesso-di-peso_Sedentarieta2025.xls">tavole allegate</a> 12 (età e sesso), 13 (regioni) e 13a (regioni, tassi standardizzati). I dati vengono dall'indagine campionaria «Aspetti della vita quotidiana»: sono stime su un campione, con il loro margine d'errore. Le tavole regionali non li dividono tra uomini e donne. La mappa usa le percentuali grezze, le sole pubblicate per tutti e tre i comportamenti; la scheda di ogni regione dà anche il tasso standardizzato per età.</p>
+    </section>
+
+    <section>
+      <h3>Persone trattate dai servizi</h3>
+      <p>Il ministero della Salute conta le persone trattate dai servizi per l'alcoldipendenza: 42.224 nel 2024, di cui il 74,5% uomini (<a href="https://www.salute.gov.it/new/sites/default/files/2026-10/Relazione%20Parlamento%20alcol%202025.pdf" target="_blank" rel="noopener">Relazione del ministro della Salute al Parlamento</a> sugli interventi realizzati ai sensi della legge 125/2001, 2025, p. 105). Comprendono anche chi si rivolge ai servizi senza una presa in carico formale. Il dato viene dal Sistema informativo nazionale dipendenze (SIND); la Relazione dell'anno prima contava invece 64.856 persone prese in carico nel 2023 nei 442 servizi rilevati dal ministero (<a href="https://www.epicentro.iss.it/alcol/pdf/RELAZIONE%20ALCOL%20AL%20PARLAMENTO%202024.pdf" target="_blank" rel="noopener">Relazione 2024</a>, p. 82). Fonti e definizioni sono diverse: i due numeri non vanno confrontati. La mappa non li usa per regione: contano chi arriva ai servizi, e quindi dipendono anche da quanti servizi ci sono e da quanti mandano i dati.</p>
+    </section>
+
+    <section>
+      <h3>Perché non ci sono dati più fini</h3>
+      <p>Nel database Health for All dell'Istat, i decessi per dipendenza o abuso di alcol sono l'unico indicatore sull'alcol disponibile per provincia; ricoveri e consumi si fermano alla regione. Non ho trovato dati ufficiali pubblicati per comune; per i decessi, comunque, i numeri sarebbero troppo piccoli per un confronto. Le stime del consumo a rischio per azienda sanitaria (ASL) della sorveglianza PASSI dell'Istituto superiore di sanità non sono pubblicate in forma aperta.</p>
+    </section>
+
+    <section>
+      <h3>Confini e mappa di base</h3>
+      <p>Confini Istat di province e regioni, rielaborati da <a href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noopener">openpolis/geojson-italy</a> (CC BY 4.0) e semplificati: le 107 province in vigore fino al 2024, quelle dei dati. Mappa di base © <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">i contributori di OpenStreetMap</a>.</p>
+    </section>
+
+    <section>
+      <h3>Dati e codice</h3>
+      <div class="downloads">
+        <a href="data/morti_province.csv" download>Morti per provincia, CSV</a>
+        <a href="data/morti_italia_anni.csv" download>Morti in Italia per anno, CSV</a>
+        <a href="data/ricoveri_regioni.csv" download>Ricoveri per regione, CSV</a>
+        <a href="data/consumo_regioni_2025.csv" download>Consumo a rischio per regione, CSV</a>
+        <a href="data/dati.json" download>Tutti i dati, JSON</a>
+      </div>
+      <p>Lo script che scarica i file dell'Istat, li legge e controlla i numeri è nella cartella <a href="pipeline/build_data.py">pipeline</a>: <a href="pipeline/build_data.py">build_data.py</a>, con <a href="pipeline/hfa_read.py">hfa_read.py</a> per il formato di Health for All. Per segnalare un errore, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
+    </section>
+
+    <section class="author">
+      <h3><svg class="author-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>L'autore</h3>
+      <p>Jacopo Ottaviani è un giornalista dei dati e informatico. I suoi lavori sono usciti, tra gli altri, su The Guardian, Der Spiegel ed El País. Scrive di AI e giornalismo per il Reuters Institute. <a href="https://jacopoottaviani.com/it/">jacopoottaviani.com</a></p>
+    </section>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
+<script src="app.js?v=2026-12-09a"></script>
+</body>
+</html>
