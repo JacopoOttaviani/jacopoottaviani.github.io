@@ -58,7 +58,7 @@
   let D, A, AN, map, aslGeo, regGeo, ready = false;   // D: the PNE (Aree view); A: Agenas's Portale Statistico, the year shown (Regioni view); AN: its years
   const AY = {};   // each year's Agenas file, once loaded
   // REG: A's regions; AOSP: A's hospitals that received patients from other regions; IN_OSP: PNE hospital code → the named flows that reach it
-  const AREA = {}, OSP = {}, REGN = {}, REG = {}, AOSP = {}, IN_OSP = {};
+  const AREA = {}, OSP = {}, REGN = {}, REG = {}, AOSP = {}, IN_OSP = {}, REGBB = {};   // REGBB: each region's bounding box
   const Q = new URLSearchParams(location.search);
   const state = { view: Q.get("vista") === "aree" ? "aree" : "reg", rmode: "out", mode: "out", group: true, sel: null, anno: null };
 
@@ -127,7 +127,11 @@
     ]);
   }).then(([d, asl, reg, ag]) => {
     D = d; aslGeo = asl; regGeo = reg;
-    reg.features.forEach((f) => (REGN[f.properties.k] = f.properties.nome));
+    reg.features.forEach((f) => {
+      REGN[f.properties.k] = f.properties.nome;
+      const xy = f.geometry.coordinates.flat(f.geometry.type === "MultiPolygon" ? 2 : 1);
+      REGBB[f.properties.k] = [[Math.min(...xy.map((p) => p[0])), Math.min(...xy.map((p) => p[1]))], [Math.max(...xy.map((p) => p[0])), Math.max(...xy.map((p) => p[1]))]];
+    });
     REGN.OPBG = "Ospedale Pediatrico Bambino Gesù";   // a destination of its own in Agenas's report, not a region
     useYear(ag);
     D.aree.forEach((a) => (AREA[a.k] = a));
@@ -245,6 +249,8 @@
     $("#rank").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pickBtn(b); });
     $("#rank-prov").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pickBtn(b); });
     $("#reset").addEventListener("click", () => select(null));
+    regMenu();
+    $("#regsel").addEventListener("change", (e) => (e.target.value ? select({ t: "reg", k: e.target.value }) : select(null)));
     $("#group").addEventListener("click", () => {
       state.group = !state.group;
       $("#group").setAttribute("aria-pressed", String(state.group));
@@ -255,6 +261,17 @@
     card();
   }
 
+  // the menu of the regions on the map, alphabetical; a region with no stays in the year cannot be picked
+  function regMenu() {
+    const ok = (k) => REG[k] && (REG[k].res || REG[k].tot);
+    $("#regsel").innerHTML = `<option value="">Tutte le regioni</option>` + regGeo.features.map((f) => f.properties)
+      .sort((a, b) => a.nome.localeCompare(b.nome, "it")).map((p) => `<option value="${esc(p.k)}"${ok(p.k) ? "" : " disabled"}>${esc(p.nome)}</option>`).join("");
+    $("#regsel").value = state.sel && state.sel.t === "reg" ? state.sel.k : "";
+  }
+  // a region picked: framed on its own (Jacopo, 2026-12-10: "zooma su quella regione per far vedere chi entra e chi esce"),
+  // never closer than a whole small region with its neighbours
+  const fitRegion = (k, duration) => map.fitBounds(REGBB[k], { padding: pad(), maxZoom: 7, ...(duration === undefined ? {} : { duration }) });
+
   // the home framing again when nothing is picked: the legend may have changed height
   const refit = () => { if (map && ready && !state.sel) map.fitBounds(ITALY, { padding: homePad(), duration: 300 }); };
   function setView(v) {
@@ -263,6 +280,7 @@
     $("#seg-reg").hidden = v !== "reg";
     $("#seg").hidden = v !== "aree";
     $("#group").hidden = v !== "reg";
+    $("#regpick").hidden = v !== "reg";
     $("#years").hidden = v !== "reg";
     head(); url();
     rank(); legend(); refresh();
@@ -288,13 +306,15 @@
     loadYear(y).then((ag) => {
       if (wanted !== y) return;   // another year was clicked meanwhile
       useYear(ag);
-      if (state.sel && state.sel.t === "reg" && !REG[state.sel.k]) state.sel = null;   // a region with no stays that year
-      head(); how(); url(); rank(); card(); legend();
+      const drop = state.sel && state.sel.t === "reg" && !REG[state.sel.k];
+      if (drop) state.sel = null;   // a region with no stays that year
+      head(); how(); url(); rank(); regMenu(); card(); legend();
       if (!map || !ready) return;
       $("#tip").hidden = true;
       map.getSource("reg").setData(regGeo);
       map.getSource("rflows").setData(rflowsFC()); map.getSource("rnodes").setData(rnodesFC()); map.getSource("rcirc").setData(rcircFC());
       refresh();
+      if (drop) refit();
     });
   }
 
@@ -378,7 +398,7 @@
       ${regList(L, I.out)}
       <h3 class="ch">Gli ospedali che ne accolgono di più</h3>
       ${ospList(H, I.out, true)}
-      <p class="hint">${OUT ? "I cerchi sulla mappa sono i ricoveri fuori regione dei residenti di ogni regione" : "I cerchi sulla mappa sono i ricoveri di pazienti venuti da altre regioni negli ospedali di ogni regione"}; le linee ${state.group ? "li portano alla provincia dell'ospedale" : "li portano a ogni ospedale"}. Tocca una regione per vedere quanti restano, quanti vanno fuori e dove.</p>`;
+      <p class="hint">${OUT ? "I cerchi sulla mappa sono i ricoveri fuori regione dei residenti di ogni regione" : "I cerchi sulla mappa sono i ricoveri di pazienti venuti da altre regioni negli ospedali di ogni regione"}; le linee ${state.group ? "li portano alla provincia dell'ospedale" : "li portano a ogni ospedale"}. Tocca una regione o sceglila nel menu sulla mappa: la mappa la ingrandisce, con chi va fuori e chi arriva.</p>`;
   }
 
   function cardReg(r) {
@@ -438,6 +458,7 @@
     $("#card").innerHTML = !s ? (state.view === "reg" ? cardItaliaReg() : cardItaliaAree())
       : s.t === "reg" ? cardReg(REG[s.k]) : s.t === "area" ? cardArea(AREA[s.k]) : cardOsp(OSP[s.c]);
     $("#reset").hidden = !s;
+    $("#regsel").value = s && s.t === "reg" ? s.k : "";
   }
 
   function spark(o) {
@@ -498,6 +519,8 @@
   const fillColor = (c, prop = "p", nd = "nd") => ["case", ["==", ["get", nd], 1], c.nd,
     ["step", ["get", prop], c.q[0], BREAKS[0], c.q[1], BREAKS[1], c.q[2], BREAKS[2], c.q[3], BREAKS[3], c.q[4]]];
   const regProp = () => (state.rmode === "out" ? "po" : "pa");
+  const rflowColor = (c, k) => (k ? ["case", ["==", ["get", "g"], k], c.out, c.inn] : c.out);   // leaving the region picked, reaching it
+  const selReg = () => (state.sel && state.sel.t === "reg" ? state.sel.k : "");
   const regNd = () => (state.rmode === "out" ? "ndo" : "nda");
   // hospitals sized by their stays (areas view); the ends of the arcs in the regions view, where the circles are the regions'
   const OSP_R = ["interpolate", ["linear"], ["zoom"], 4, ["interpolate", ["linear"], ["sqrt", ["get", "vol"]], 0, 2, 10, 3.5, 30, 7, 52, 11], 9, ["interpolate", ["linear"], ["sqrt", ["get", "vol"]], 0, 3, 10, 6, 30, 12, 52, 18]];
@@ -587,14 +610,14 @@
       if (narrow()) document.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
     });
     let lastW = innerWidth;   // refit only when the width changes: on phones scrolling resizes the height (the address bar)
-    window.addEventListener("resize", () => { if (innerWidth === lastW && narrow()) return; lastW = innerWidth; if (!state.sel || state.sel.t === "reg") map.fitBounds(ITALY, { padding: homePad(), duration: 0 }); });
+    window.addEventListener("resize", () => { if (innerWidth === lastW && narrow()) return; lastW = innerWidth; if (state.sel && state.sel.t === "reg") fitRegion(state.sel.k, 0); else if (!state.sel) map.fitBounds(ITALY, { padding: homePad(), duration: 0 }); });
   }
 
   function pad() {
     const lg = $("#legend");
     const lw = lg && !narrow() ? lg.offsetWidth + 24 : 0;
-    const sel = !!state.sel;   // with a selection the "Tutta Italia" button sits top left
-    return narrow() ? { top: sel ? 56 : 20, bottom: 86, left: 16, right: 52 } : { top: sel ? 60 : 40, bottom: 40, left: 40 + lw, right: 60 };
+    const tl = $(".map-tl").offsetHeight + 20;   // the controls top left: the regions' menu, "Tutta Italia", «Raggruppa»
+    return narrow() ? { top: Math.max(tl, 20), bottom: 86, left: 16, right: 52 } : { top: Math.max(tl + 8, 40), bottom: 40, left: 40 + lw, right: 60 };
   }
 
   // Italy as large as it fits: a small margin, unless land near the legend's corner would fall under it; then the
@@ -606,7 +629,7 @@
     // what sits on the map: the legend (bottom left), the buttons top left, the zoom buttons top right
     const rect = (e) => { const r = e.getBoundingClientRect(); return { l: r.left - er.left - 6, t: r.top - er.top - 6, r: r.right - er.left + 6, b: r.bottom - er.top + 6 }; };
     const lg = rect($("#legend"));
-    const tops = [...document.querySelectorAll(".map-tl button, .maplibregl-ctrl-top-right .maplibregl-ctrl")].filter((e) => e.offsetParent).map(rect);
+    const tops = [...document.querySelectorAll(".map-tl button, .map-tl .regpick, .maplibregl-ctrl-top-right .maplibregl-ctrl")].filter((e) => e.offsetParent).map(rect);
     const merc = (lon, lat, ws) => [((lon + 180) / 360) * ws, ((1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2) * ws];
     const cam = (p) => map.cameraForBounds(ITALY, { padding: p });
     const under = (p) => {   // which boxes cover land with this padding
@@ -634,20 +657,23 @@
 
   function legend() {
     const f = (x) => String(x).replace(".", ","), B = BREAKS;
+    const K = state.view === "reg" ? selReg() : "";
     const c = colors(), lab = [`< ${f(B[0])}`, `${f(B[0])}–${f(B[1])}`, `${f(B[1])}–${f(B[2])}`, `${f(B[2])}–${f(B[3])}`, `≥ ${f(B[3])}`], R = state.view === "reg", OUT = state.rmode === "out";
     // grey: no stays to colour (rare operations), with its key only when the map shows some
     const nd = R ? regGeo.features.some((f) => f.properties[regNd()] === 1) : aslGeo.features.some((f) => f.properties.nd === 1);
     const ndKey = nd ? `<div><span class="sw" style="background:${c.nd}"></span>${R && !OUT ? "nessun ricovero negli ospedali" : "nessun ricovero di residenti"}</div>` : "";
     const title = (R && !OUT ? "Ricoveri di pazienti venuti da altre regioni, % dei ricoveri della regione" : "Ricoveri dei residenti in un'altra regione, %") + `, ${R ? A.meta.anno : D.meta.anno}`;
     const keysReg = `<div class="keys"><div><span class="circ"></span><span class="long">${OUT ? "ricoveri fuori regione dei residenti" : "ricoveri di pazienti venuti da altre regioni"}</span><span class="short">${OUT ? "chi va fuori" : "chi arriva"}</span></div>
-      <div><span class="ln out"></span><span class="long">${state.group ? "dalla regione alla provincia dell'ospedale" : "dalla regione all'ospedale"}</span><span class="short">${state.group ? "verso la provincia" : "verso l'ospedale"}</span></div>
-      <div><span class="dot sm"></span>${state.group ? "provincia di arrivo" : "ospedale"}</div>${ndKey}</div>`;
+      ${K ? `<div><span class="ln out"></span><span class="long">chi va fuori ${esc(daReg(K))}</span><span class="short">va fuori</span></div>
+      <div><span class="ln in"></span><span class="long">chi arriva ${esc(inReg(K))}</span><span class="short">arriva</span></div>`
+      : `<div><span class="ln out"></span><span class="long">${state.group ? "dalla regione alla provincia dell'ospedale" : "dalla regione all'ospedale"}</span><span class="short">${state.group ? "verso la provincia" : "verso l'ospedale"}</span></div>`}
+      <div class="k-dot"><span class="dot sm"></span>${state.group ? "provincia di arrivo" : "ospedale"}</div>${ndKey}</div>`;
     $("#legend").innerHTML = `<h3>${title}</h3>
       <div class="ramp">${c.q.map((q) => `<i style="background:${q}"></i>`).join("")}</div>
       <div class="ramp-l">${lab.map((l) => `<span>${l}</span>`).join("")}</div>
       ${R ? keysReg : `<div class="keys"><div><span class="ln out"></span><span class="long">verso un ospedale di un'altra regione</span><span class="short">altra regione</span></div>
       <div><span class="ln in"></span><span class="long">verso un ospedale della regione</span><span class="short">stessa regione</span></div>
-      <div><span class="dot"></span>ospedale, grande quanto i ricoveri ${D.meta.anno}</div>${ndKey}</div>`}`;
+      <div class="k-dot"><span class="dot"></span>ospedale, grande quanto i ricoveri ${D.meta.anno}</div>${ndKey}</div>`}`;
   }
 
   function refresh() {
@@ -659,14 +685,16 @@
       map.setPaintProperty("reg-fill", "fill-color", fillColor(colors(), regProp(), regNd()));
       map.setPaintProperty("reg-fill", "fill-opacity", k ? ["case", ["==", ["get", "k"], k], 0.95, 0.45] : 0.92);
       map.setFilter("reg-sel", ["==", ["get", "k"], k]);
-      // «Chi va fuori»: the flows leaving the region picked; «Chi arriva»: those reaching it. The circles: the region's own
-      const OUT = state.rmode === "out", touch = ["==", ["get", OUT ? "g" : "dr"], k];
+      // a region picked: the flows leaving it and those reaching it, both whatever the switch says («Chi va fuori» or
+      // «Chi arriva» still colours the regions); the circle: the region's own, of the switch
+      const touch = ["any", ["==", ["get", "g"], k], ["==", ["get", "dr"], k]];
       ["rcirc", "rcirc-lab"].forEach((id) => map.setFilter(id, ["all", ["==", ["get", "m"], state.rmode], k ? ["==", ["get", "k"], k] : true]));
       ["rflow-case", "rflow", "rflow-hit"].forEach((id) => map.setFilter(id, k ? touch : null));
+      map.setPaintProperty("rflow", "line-color", rflowColor(colors(), k));
       // with nothing picked every flow is drawn, hundreds of them: the small ones fade, none is cut
-      map.setPaintProperty("rflow", "line-opacity", k ? 1 : FADE);
+      map.setPaintProperty("rflow", "line-opacity", k ? ["case", ["==", ["get", "g"], k], 1, 0.8] : FADE);
       map.setPaintProperty("rflow-case", "line-opacity", k ? 0.85 : ["*", 0.6, FADE]);
-      const nodes = k ? [...new Set(rArr().filter(([g, s]) => (OUT ? g : rEnd(s).reg) === k).map(([, s]) => s))] : null;
+      const nodes = k ? [...new Set(rArr().filter(([g, s]) => g === k || rEnd(s).reg === k).map(([, s]) => s))] : null;
       map.setFilter("rnode", nodes ? ["in", ["get", "s"], ["literal", nodes]] : null);
       return;
     }
@@ -699,14 +727,16 @@
     if (changed) setView(v);
     card(); refresh(); markRank();
     if (!map) return;
-    if (!s) { map.fitBounds(ITALY, { padding: homePad() }); return; }
-    // the card is what changed: bring it into view in the sidebar (desktop) or the page (phones, regions only)
-    if (!narrow() || s.t === "reg") {
+    if (!s) { legend(); map.fitBounds(ITALY, { padding: homePad() }); return; }
+    legend();
+    // the card is what changed: bring it into view in the sidebar (desktop); on phones the map, which zooms
+    if (!narrow()) {
       const cr = $("#card").getBoundingClientRect(), box = narrow() ? { top: 0, bottom: innerHeight } : $("#side").getBoundingClientRect();
       if (cr.top < box.top || cr.top > box.bottom - 120) $("#card").scrollIntoView({ block: "start", behavior: "smooth" });
     }
-    if (s.t === "reg") {   // the regions keep the whole of Italy in view, back to it when coming from an area or hospital
-      if (changed) map.fitBounds(ITALY, { padding: homePad() });
+    if (s.t === "reg") {
+      fitRegion(s.k);
+      if (narrow()) document.querySelector(".mapwrap").scrollIntoView({ block: "start", behavior: "smooth" });
       return;
     }
     // frame the curves themselves, which bulge beyond their two ends
@@ -759,7 +789,7 @@
           : r && r.tot ? `${nm}${ric(r.attivi)} di pazienti venuti da fuori, ${pf(pctArr(r))}% dei ricoveri` : `${nm}nessun ricovero negli ospedali della regione nel ${A.meta.anno}`;
         setHover("reg", p.k);
       } else if (id === "rnode") {
-        const P = rEnd(p.s), k = state.sel && state.sel.t === "reg" && state.rmode === "out" ? state.sel.k : null;
+        const P = rEnd(p.s), k = selReg() && P.reg !== selReg() ? selReg() : null;
         const n = k ? rArr().filter(([g, s]) => g === k && s === p.s).reduce((t, f) => t + f[2], 0) : p.n;
         const nm = state.group ? `<b>${esc(P.nome)}</b>${p.s === "OPBG" ? " (a parte nel report)" : " (provincia)"}` : `<b>${esc(P.nome)}</b><br>${esc(P.comune)} (${P.sigla})`;
         h = `${nm}<br>${N(n)} ${n === 1 ? "ricovero" : "ricoveri"} di pazienti ${k ? esc(daReg(k)) : "da altre regioni"} nel ${A.meta.anno}`; setHover(null);
@@ -780,8 +810,11 @@
       if (!f) return select(null);
       const p = f.properties, id = f.layer.id;
       if (id === "reg-fill") { if (REG[p.k] && (REG[p.k].res || REG[p.k].tot)) select({ t: "reg", k: p.k }); }
-      else if (id === "rnode") select({ t: "reg", k: p.dr });
-      else if (id === "rflow-hit") select({ t: "reg", k: state.rmode === "out" ? p.g : p.dr });   // the region the mode is about
+      else if (id === "rnode") { if (REG[p.dr]) select({ t: "reg", k: p.dr }); }
+      else if (id === "rflow-hit") {   // the region the switch is about; with a region picked, the arc's other end
+        const k = selReg() ? (p.g === selReg() ? p.dr : p.g) : state.rmode === "out" ? p.g : p.dr;
+        if (REG[k]) select({ t: "reg", k });
+      }
       else if (id === "osp") select({ t: "osp", c: p.c });
       else if (AREA[p.k]) select({ t: "area", k: p.k });
     });
@@ -795,7 +828,7 @@
     map.setPaintProperty("water", "fill-color", c.water);
     map.setPaintProperty("border", "line-color", c.border);
     map.setPaintProperty("rflow-case", "line-color", c.paper);
-    map.setPaintProperty("rflow", "line-color", c.out);
+    map.setPaintProperty("rflow", "line-color", rflowColor(c, selReg()));
     map.setPaintProperty("rnode", "circle-color", c.paper);
     map.setPaintProperty("rcirc", "circle-color", c.paper);
     map.setPaintProperty("rcirc", "circle-stroke-color", c.ink);
