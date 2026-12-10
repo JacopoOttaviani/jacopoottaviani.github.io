@@ -125,8 +125,18 @@ button, select, input { font: inherit; color: inherit; }
 .facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding-top: 8px; border-top: 2px solid var(--ink); }
 .facts dd { font: 700 27px/1 var(--head); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 .facts dt { font: 400 12px/1.35 var(--sans); color: var(--ink-2); }
-/* the link to the cost page, under the four figures */
-.cost-link { margin: 0; padding-top: 12px; padding-bottom: 12px; }
+/* what alcohol costs: a block of the sidebar, or on wide screens a column right of the map (app.js moves it) */
+.app.costs-col { grid-template-columns: 392px minmax(0, 1fr) 300px; }
+.app > .costs { min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-left: 2px solid var(--ink); border-bottom: 0; background: var(--paper); }
+.app > .costs .facts { grid-template-columns: 1fr; }
+.costs .c-place { margin-top: 10px; font: 700 21px/1.15 var(--serif); }
+.costs .c-sub { margin-top: 2px; font: 400 12.5px/1.4 var(--sans); color: var(--ink-2); }
+.costs-tie { margin-top: 10px; padding-left: 10px; border-left: 3px solid var(--wine); font: 400 13.5px/1.45 var(--serif); color: var(--ink); }
+.costs-h3 { margin-top: 16px; font: 700 11px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.costs .facts { margin-top: 8px; }
+.facts .f-src { display: block; margin-top: 3px; font-size: 11px; color: var(--ink-3); }
+/* the link to the cost page, at the foot of the block */
+.cost-link { margin: 0; padding-top: 14px; }
 .cost-link a { display: block; font: 600 15px/1.35 var(--serif); color: var(--ink); text-decoration: underline; text-decoration-color: var(--wine); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .cost-link a:hover, .cost-link a:focus-visible { text-decoration-thickness: 3px; }
 .linklike { border: 0; background: none; padding: 0; font: inherit; color: var(--ink); text-decoration: underline; text-decoration-color: var(--wine); text-underline-offset: 2px; cursor: pointer; }
