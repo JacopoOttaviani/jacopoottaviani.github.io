@@ -7,22 +7,24 @@
   src: url("../ecomostri/fonts/source-serif-4-latin.woff2") format("woff2");
 }
 
-/* "Vinaccia": cream paper, near-black ink, the wine-lees purple of the ramp.
-   --r1…--r5 the sequential ramp (higher is worse), one hue (OKLCH h 350), checked with the dataviz validator
-   (--ordinal) against --paper-2, the land and sea of the base map: light end 2.13:1 in both modes.
+/* "Inchiostro" (chosen 2026-12-10 over the first palette, "Vinaccia"): near-white paper, blue-black ink, cobalt.
+   --wine keeps its name: it is the accent (kicker, link underlines, the cost page's dots), now cobalt.
+   --r1…--r5 the sequential ramp (higher is worse), one hue (OKLCH h 262), the same lightness steps as before
+   (light 0.72→0.32, dark 0.45→0.85), checked with the dataviz validator (--ordinal) against --paper-2, the land
+   of the base map: light end 2.07:1 in light mode, 2.21:1 in dark.
    --cmp the reference line of the charts (Italia): a neutral ink, never a ramp step.
    --sm / --sf men and women in the national charts, a categorical pair checked with the validator in both modes
-   (light #9E4573 / #B7791F, dark #C2588F / #C68A2E: all checks pass on --paper). */
+   (light #335AA6 / #C5772C, dark #5286D3 / #D28937: all checks pass on --paper). */
 :root {
   color-scheme: light;
-  --ink: #1F1A1C; --ink-2: #4A4245; --ink-3: #6B6165;
-  --paper: #F7F3EC; --paper-2: #EFE9DF; --rule: #DDD4C8;
-  --wine: #7A2B56;
-  --r1: #C992AB; --r2: #B7698F; --r3: #9E4573; --r4: #7A2B56; --r5: #56173A;
-  --cmp: #6B6165;
-  --sm: #9E4573; --sf: #B7791F;
-  --nodata: #D3CABF;
-  --edge: #F7F3EC;
+  --ink: #181B20; --ink-2: #44484F; --ink-3: #676C74;
+  --paper: #F6F4F0; --paper-2: #ECEAE4; --rule: #D6D4CD;
+  --wine: #234993;
+  --r1: #8FA5CE; --r2: #6586C3; --r3: #3F66B0; --r4: #234993; --r5: #102E6A;
+  --cmp: #676C74;
+  --sm: #335AA6; --sf: #C5772C;
+  --nodata: #CCCAC4;
+  --edge: #F6F4F0;
   --brand: #C8102E;
   --focus: #2F6BE0;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -32,27 +34,27 @@
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
-    --ink: #F1EAE6; --ink-2: #C9BEBF; --ink-3: #9A8F92;
-    --paper: #18141A; --paper-2: #211C1E; --rule: #3A3235;
-    --wine: #DE94B7;
-    --r1: #7D3B5D; --r2: #A84E7C; --r3: #C96B9A; --r4: #DE94B7; --r5: #F2BCD4;
-    --cmp: #9A8F92;
-    --sm: #C2588F; --sf: #C68A2E;
-    --nodata: #4A4245;
-    --edge: #18141A;
+    --ink: #E7EBF2; --ink-2: #BFC4CD; --ink-3: #9498A1;
+    --paper: #12151A; --paper-2: #1B1E22; --rule: #32363C;
+    --wine: #8BAEEE;
+    --r1: #2E5297; --r2: #466FBD; --r3: #668ED8; --r4: #8BAEEE; --r5: #B7CFF9;
+    --cmp: #9498A1;
+    --sm: #5286D3; --sf: #D28937;
+    --nodata: #44484E;
+    --edge: #12151A;
     --brand: #E0394F; --focus: #7FA6F0;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #F1EAE6; --ink-2: #C9BEBF; --ink-3: #9A8F92;
-  --paper: #18141A; --paper-2: #211C1E; --rule: #3A3235;
-  --wine: #DE94B7;
-  --r1: #7D3B5D; --r2: #A84E7C; --r3: #C96B9A; --r4: #DE94B7; --r5: #F2BCD4;
-  --cmp: #9A8F92;
-  --sm: #C2588F; --sf: #C68A2E;
-  --nodata: #4A4245;
-  --edge: #18141A;
+  --ink: #E7EBF2; --ink-2: #BFC4CD; --ink-3: #9498A1;
+  --paper: #12151A; --paper-2: #1B1E22; --rule: #32363C;
+  --wine: #8BAEEE;
+  --r1: #2E5297; --r2: #466FBD; --r3: #668ED8; --r4: #8BAEEE; --r5: #B7CFF9;
+  --cmp: #9498A1;
+  --sm: #5286D3; --sf: #D28937;
+  --nodata: #44484E;
+  --edge: #12151A;
   --brand: #E0394F; --focus: #7FA6F0;
 }
 
@@ -310,7 +312,7 @@ fieldset.f-ind, .f-ind fieldset { border: 0; min-width: 0; }
 
 /* ── sources dialog ── */
 .fonti { margin: auto; width: min(780px, calc(100% - 28px)); max-height: calc(100% - 40px); padding: 0; border: 1px solid var(--ink); border-top: 5px solid var(--wine); background: var(--paper); color: var(--ink); }
-.fonti::backdrop { background: rgba(18, 14, 16, .45); }
+.fonti::backdrop { background: rgba(18, 21, 26, .45); }
 .fonti-in { padding: 18px 22px 22px; }
 .fonti header { position: relative; }
 .fonti h2 { font: 700 26px/1.1 var(--serif); padding-right: 40px; }

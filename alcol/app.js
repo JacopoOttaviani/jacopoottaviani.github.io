@@ -39,7 +39,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-10c";
+  const V = "2026-12-10e";
   const EN = document.documentElement.lang === "en", LOC = EN ? "en" : "it";
   const tr = (it, en) => (EN ? en : it);
   const $ = (id) => document.getElementById(id);
@@ -635,19 +635,19 @@
   // OpenFreeMap (OpenStreetMap data, no key): positron in light mode, dark in dark mode, with no labels and the
   // land in the page's --paper-2, the surface the ramp was checked against (app.css)
   const LIGHT = {
-    background: { "background-color": "#EFE9DF" }, road_area_pier: { "fill-color": "#EFE9DF" }, road_pier: { "line-color": "#EFE9DF" },
-    water: { "fill-color": "#E4DDD0" }, waterway: { "line-color": "#DCD3C4" }, building: { "fill-color": "#E8E1D5" },
-    highway_path: { "line-color": "#E6DFD2" }, highway_minor: { "line-color": "#E2DACC" },
-    boundary_2: { "line-color": "#C9BFAD" }, boundary_disputed: { "line-color": "#C9BFAD" }
+    background: { "background-color": "#ECEAE4" }, road_area_pier: { "fill-color": "#ECEAE4" }, road_pier: { "line-color": "#ECEAE4" },
+    water: { "fill-color": "#E1DED6" }, waterway: { "line-color": "#D7D4CB" }, building: { "fill-color": "#E4E2DB" },
+    highway_path: { "line-color": "#E3E0D8" }, highway_minor: { "line-color": "#DEDBD3" },
+    boundary_2: { "line-color": "#C4C0B6" }, boundary_disputed: { "line-color": "#C4C0B6" }
   };
   const DARK = {
-    background: { "background-color": "#211C1E" }, road_area_pier: { "fill-color": "#211C1E" }, road_pier: { "line-color": "#211C1E" },
-    water: { "fill-color": "#18141A" }, waterway: { "line-color": "#18141A" }, building: { "fill-color": "#1C1719", "fill-outline-color": "#2A2427" },
-    highway_path: { "line-color": "#2A2427" }, highway_minor: { "line-color": "#262022" }, highway_major_inner: { "line-color": "#262022" },
-    highway_major_subtle: { "line-color": "#2E282B" }, highway_motorway_subtle: { "line-color": "#262022" },
-    railway: { "line-color": "#2E282B" }, railway_minor: { "line-color": "#2E282B" }, railway_transit: { "line-color": "#2E282B" },
-    railway_dashline: { "line-color": "#211C1E" }, railway_minor_dashline: { "line-color": "#211C1E" }, railway_transit_dashline: { "line-color": "#211C1E" },
-    "boundary_country_z0-4": { "line-color": "#433A3E" }, "boundary_country_z5-": { "line-color": "#433A3E" }
+    background: { "background-color": "#1B1E22" }, road_area_pier: { "fill-color": "#1B1E22" }, road_pier: { "line-color": "#1B1E22" },
+    water: { "fill-color": "#12151A" }, waterway: { "line-color": "#12151A" }, building: { "fill-color": "#16191D", "fill-outline-color": "#23262B" },
+    highway_path: { "line-color": "#23262B" }, highway_minor: { "line-color": "#1F2227" }, highway_major_inner: { "line-color": "#1F2227" },
+    highway_major_subtle: { "line-color": "#272A2F" }, highway_motorway_subtle: { "line-color": "#1F2227" },
+    railway: { "line-color": "#272A2F" }, railway_minor: { "line-color": "#272A2F" }, railway_transit: { "line-color": "#272A2F" },
+    railway_dashline: { "line-color": "#1B1E22" }, railway_minor_dashline: { "line-color": "#1B1E22" }, railway_transit_dashline: { "line-color": "#1B1E22" },
+    "boundary_country_z0-4": { "line-color": "#383E45" }, "boundary_country_z5-": { "line-color": "#383E45" }
   };
   function tidy(style, dark) {
     const out = [];
@@ -658,7 +658,7 @@
       if (/^(park|landcover_|landuse_|boundary_3$|boundary_state$)/.test(l.id)) continue;
       const T = dark ? DARK : LIGHT;
       if (T[l.id]) l.paint = { ...l.paint, ...T[l.id] };
-      else if (/casing/.test(l.id) && l.type === "line") l.paint = { ...l.paint, "line-color": dark ? "#2E282B" : "#E2DACC" };
+      else if (/casing/.test(l.id) && l.type === "line") l.paint = { ...l.paint, "line-color": dark ? "#272A2F" : "#DEDBD3" };
       out.push(l);
     }
     style.layers = out;
