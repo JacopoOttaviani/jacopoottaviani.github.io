@@ -31,7 +31,7 @@
 "129",
 "741"
 ],
-"nota": "Somma i ricoveri di 23 interventi: 16 per tumore (seno, colon, retto, prostata, rene, tiroide, cervello, utero, fegato, vescica, stomaco, ovaio, pancreas, cavo orale, esofago e colecisti), 6 su ossa e articolazioni (protesi d'anca, di ginocchio e di spalla, artroscopia del ginocchio, artrodesi vertebrale, interventi per frattura di tibia e perone) e la sostituzione della valvola aortica. Restano fuori la laparoscopia per tumore al colon e al retto e la prostatectomia radicale e robotica, perché quei ricoveri sono già contati nel tumore al colon, al retto e alla prostata; le fratture del collo del femore, perché chi viene operato con una protesi è già tra le protesi d'anca: nei protocolli del PNE gli interventi per frattura comprendono gli stessi codici di protesi; il tumore al polmone e alla laringe, che non hanno la vista Regioni. Si contano ricoveri, e un ricovero che rientra in due definizioni conta due volte: per esempio un intervento per tumore all'ovaio con isterectomia, che secondo i protocolli del PNE è anche tra quelli per tumore all'utero.",
+"nota": "Somma i ricoveri di 23 interventi: 16 per tumore (seno, colon, retto, prostata, rene, tiroide, cervello, utero, fegato, vescica, stomaco, ovaio, pancreas, cavo orale, esofago e colecisti), 6 su ossa e articolazioni (protesi d'anca, di ginocchio e di spalla, artroscopia del ginocchio, artrodesi vertebrale e interventi per frattura di tibia e perone) e la sostituzione della valvola aortica. Restano fuori la laparoscopia per colon e retto e la prostatectomia radicale e robotica, già contate negli interventi per quei tumori; le fratture del collo del femore, che in parte sono già tra le protesi d'anca; polmone e laringe, che non hanno la vista Regioni. Un ricovero che rientra in due definizioni conta due volte, per esempio un intervento per tumore all'ovaio con isterectomia, che è anche tra quelli per tumore all'utero.",
 "aree": false,
 "regioni": true,
 "senza_aree": "la vista Aree e ospedali c'è solo per i singoli interventi: il PNE nomina in ogni area solo gli ospedali sopra una soglia, intervento per intervento, e quelle linee non si possono sommare",
@@ -77,7 +77,7 @@
 "105",
 "108"
 ],
-"nota": "Somma i ricoveri di 16 interventi per tumore: seno, colon, retto, prostata, rene, tiroide, cervello, utero, fegato, vescica, stomaco, ovaio, pancreas, cavo orale, esofago e colecisti. Restano fuori la laparoscopia per tumore al colon e al retto e la prostatectomia radicale e robotica, perché quei ricoveri sono già contati nel tumore al colon, al retto e alla prostata; il tumore al polmone e alla laringe, che non hanno la vista Regioni. Si contano ricoveri, e un ricovero che rientra in due definizioni conta due volte: per esempio un intervento per tumore all'ovaio con isterectomia, che secondo i protocolli del PNE è anche tra quelli per tumore all'utero.",
+"nota": "Somma i ricoveri di 16 interventi per tumore: seno, colon, retto, prostata, rene, tiroide, cervello, utero, fegato, vescica, stomaco, ovaio, pancreas, cavo orale, esofago e colecisti. Restano fuori la laparoscopia per colon e retto e la prostatectomia radicale e robotica, già contate negli interventi per quei tumori; polmone e laringe, che non hanno la vista Regioni. Un ricovero che rientra in due definizioni conta due volte, per esempio un intervento per tumore all'ovaio con isterectomia, che è anche tra quelli per tumore all'utero.",
 "aree": false,
 "regioni": true,
 "senza_aree": "la vista Aree e ospedali c'è solo per i singoli interventi: il PNE nomina in ogni area solo gli ospedali sopra una soglia, intervento per intervento, e quelle linee non si possono sommare",
@@ -113,7 +113,7 @@
 "166",
 "129"
 ],
-"nota": "Somma i ricoveri di 6 interventi: protesi d'anca, di ginocchio e di spalla, artroscopia del ginocchio, artrodesi vertebrale e interventi per frattura di tibia e perone. Restano fuori le fratture del collo del femore, perché chi viene operato con una protesi è già tra le protesi d'anca: nei protocolli del PNE gli interventi per frattura comprendono gli stessi codici di protesi. Si contano ricoveri, e un ricovero che rientra in due definizioni conta due volte.",
+"nota": "Somma i ricoveri di 6 interventi: protesi d'anca, di ginocchio e di spalla, artroscopia del ginocchio, artrodesi vertebrale e interventi per frattura di tibia e perone. Restano fuori le fratture del collo del femore, che in parte sono già tra le protesi d'anca.",
 "aree": false,
 "regioni": true,
 "senza_aree": "la vista Aree e ospedali c'è solo per i singoli interventi: il PNE nomina in ogni area solo gli ospedali sopra una soglia, intervento per intervento, e quelle linee non si possono sommare",
