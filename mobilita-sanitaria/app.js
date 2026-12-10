@@ -8,7 +8,7 @@
    from those files. */
 (() => {
   "use strict";
-  const V = "2026-12-10k";   // data files only
+  const V = "2026-12-10l";   // data files only
   let IND = "107", E = null, IX = [];   // the intervention shown (its key: the PNE indicator code, or a name) and the menu
   const ITALY = [[6.6, 36.6], [18.6, 47.1]];
   // land near the edges of Italy's box, where the legend and the buttons sit (Sardinia's south and west, Sicily's
