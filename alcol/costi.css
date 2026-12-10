@@ -7,6 +7,16 @@ body.read { height: auto; overflow: visible; display: block; }
 @media (max-width: 1100px) { .bar .bar-up { font-size: 15px; } }
 @media (max-width: 420px) { .read .bar-here, .read .bar-sep-2 { display: none; } }
 
+/* the opening photo: a full-width band under the menu bar, its credit under it on the right */
+.costi-foto { margin: 0; }
+.costi-foto img { display: block; width: 100%; height: clamp(170px, 30vw, 420px); object-fit: cover; object-position: 50% 45%; background: var(--paper-2); }
+.costi-foto figcaption { padding: 5px 24px 0; text-align: right; font: 400 11.5px/1.4 var(--sans); color: var(--ink-3); }
+.costi-foto figcaption a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 2px; }
+.costi-foto figcaption a:hover, .costi-foto figcaption a:focus-visible { color: var(--ink); text-decoration-color: var(--wine); }
+:root[data-theme="dark"] .costi-foto img { filter: brightness(.82); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .costi-foto img { filter: brightness(.82); } }
+@media (max-width: 720px) { .costi-foto figcaption { padding: 4px 16px 0; } }
+
 .page { max-width: 820px; margin: 0 auto; padding: 0 24px 72px; }
 .page-head { padding: 34px 0 6px; }
 .page-head .kicker { margin-bottom: 10px; }
@@ -18,6 +28,19 @@ body.read { height: auto; overflow: visible; display: block; }
 .toc a { text-decoration: none; }
 .toc a:hover, .toc a:focus-visible { text-decoration: underline; text-decoration-color: var(--wine); text-underline-offset: 3px; }
 .toc b { font-weight: 600; color: var(--ink-3); }
+
+/* "Serve aiuto?": what to do, for a reader who has a problem with alcohol (Ministry of Health pages), under the contents */
+.aiuto { margin-top: 26px; padding: 18px 20px 14px; scroll-margin-top: 64px; background: var(--paper-2); border-left: 4px solid var(--wine); }
+.page .aiuto h2 { margin-top: 0; font: 700 24px/1.15 var(--serif); }
+.aiuto-lede { margin-top: 6px; font: 400 17px/1.5 var(--serif); }
+.aiuto-steps { list-style: none; counter-reset: step; display: grid; gap: 10px; margin-top: 14px; }
+.aiuto-steps li { position: relative; padding-left: 36px; font: 400 15px/1.5 var(--sans); counter-increment: step; }
+.aiuto-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 600 13px/24px var(--head); text-align: center; }
+.aiuto-steps b { font-weight: 700; }
+.aiuto-tel { white-space: nowrap; color: var(--ink); text-decoration-color: var(--wine); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.aiuto-tel:hover, .aiuto-tel:focus-visible { text-decoration-thickness: 3px; }
+.aiuto .note { margin-top: 14px; }
+.aiuto .note a { color: var(--ink); text-decoration-color: var(--wine); text-underline-offset: 2px; }
 
 .part { margin-top: 52px; padding-top: 10px; border-top: 2px solid var(--ink); font: 700 12px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--wine); }
 .page h2 { margin-top: 44px; font: 700 28px/1.15 var(--serif); letter-spacing: -.005em; scroll-margin-top: 64px; }
