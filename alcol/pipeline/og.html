@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Immagini di condivisione, L'alcol in Italia</title>
+<!-- The link-preview cards (WhatsApp, Slack, social) of the four alcol pages, 1200x630, photographed by og_image.mjs:
+     ?p=mappa|costi&l=it|en. The map card draws the provinces from data/province.geojson with the map's own classes
+     (quintiles of the 107 provinces, deaths from alcohol dependence or abuse per million, 2019-2023, everyone) and ramp. -->
+<link rel="stylesheet" href="../app.css">
+<style>
+  html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
+  body { display: block; background: var(--paper); color: var(--ink); }
+  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; border-top: 10px solid var(--wine); box-sizing: border-box; }
+  .kick { font: 700 19px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--wine); }
+  .ttl { margin: 14px 0 0; font: 700 70px/1.02 var(--serif); letter-spacing: -.012em; }
+  .sub { margin: 20px 0 0; font: 400 27px/1.38 var(--serif); color: var(--ink-2); }
+  .sign { position: absolute; left: 64px; bottom: 36px; display: flex; align-items: center; gap: 12px; font: 600 25px/1 var(--head); }
+  .sign svg { width: 34px; height: 34px; }
+  .sign b { font-weight: 500; color: var(--ink-3); }
+  /* map card */
+  .m-text { position: absolute; left: 64px; top: 58px; width: 560px; }
+  .key { margin-top: 30px; font: 400 18px/1.35 var(--sans); color: var(--ink-2); }
+  .key .sw { display: flex; gap: 3px; margin-top: 10px; }
+  .key .sw i { display: block; width: 74px; height: 16px; }
+  .key .lab { display: flex; margin-top: 6px; font: 500 16px/1 var(--sans); color: var(--ink-2); }
+  .key .lab span { width: 77px; }
+  #it { position: absolute; right: 20px; top: 8px; width: 560px; height: 600px; }
+  #it path { stroke: var(--paper); stroke-width: .7; stroke-linejoin: round; }
+  /* cost card */
+  .foto { position: absolute; inset: 0; }
+  .foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; filter: url(#duo-l);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.82) 30%, rgba(0,0,0,.32) 58%, transparent 86%); mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.82) 30%, rgba(0,0,0,.32) 58%, transparent 86%); }
+  .c-text { position: absolute; left: 64px; right: 64px; top: 300px; }
+  .c-text .kick, .c-text .ttl { text-shadow: 0 0 22px var(--paper), 0 0 4px var(--paper); }
+  .c-text .ttl { font-size: 76px; }
+  .credit { position: absolute; right: 64px; bottom: 40px; font: 400 15px/1 var(--sans); color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search), P = q.get("p") || "mappa", EN = q.get("l") === "en";
+  const t = (it, en) => (EN ? en : it);
+  const MARK = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>';
+  const SIGN = `<div class="sign">${MARK}<span>JacopoOttaviani.com<b>/alcol</b></span></div>`;
+  const root = document.getElementById("root");
+  if (P === "costi") {
+    root.innerHTML = `<div class="card"><div class="foto"><img src="../img/costi-scaffale-1600.jpg" alt=""><svg class="duo" width="0" height="0" aria-hidden="true" focusable="false"><filter id="duo-l" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".094 .137 .965"/><feFuncG type="table" tableValues=".106 .286 .957"/><feFuncB type="table" tableValues=".125 .576 .941"/></feComponentTransfer></filter><filter id="duo-d" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues=".071 .275 .749"/><feFuncG type="table" tableValues=".082 .435 .769"/><feFuncB type="table" tableValues=".102 .741 .804"/></feComponentTransfer></filter></svg></div>
+      <div class="c-text"><p class="kick">${t("Italia ed Europa · dati ufficiali", "Italy and Europe · official data")}</p>
+      <h1 class="ttl">${t("Quanto costa l'alcol,<br>in vite e in euro", "What alcohol costs,<br>in lives and in euros")}</h1></div>
+      ${SIGN}<p class="credit">${t("Foto", "Photo")}: Wilfredo Rodríguez, CC0</p></div>`;
+    await root.querySelector("img").decode();
+  } else {
+    const [D, G] = await Promise.all([fetch("../data/dati.json").then((r) => r.json()), fetch("../data/province.geojson").then((r) => r.json())]);
+    const V = Object.fromEntries(Object.entries(D.morti.province.T["2019-2023"]).map(([k, o]) => [k, o.v]));
+    // the map's breaks (app.js): quintiles of the 107 values, one decimal under 10
+    const quant = (a, p) => { const s = [...a].sort((x, y) => x - y), i = (s.length - 1) * p, lo = Math.floor(i); return s[lo] + (s[Math.ceil(i)] - s[lo]) * (i - lo); };
+    const nice = (v) => (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10);
+    const all = Object.values(V).filter((v) => v != null), b = [0.2, 0.4, 0.6, 0.8].map((p) => nice(quant(all, p)));
+    const cls = (v) => b.filter((x) => v >= x).length;
+    const f = (v) => { const x = v >= 10 ? String(Math.round(v)) : v.toFixed(1); return EN ? x : x.replace(".", ","); };
+    const lab = [Math.min(...all), ...b, Math.max(...all)].map((v) => f(nice(v)));
+    root.innerHTML = `<div class="card"><div class="m-text"><p class="kick">${t("Dati ufficiali Istat e Agenas", "Official Istat and Agenas data")}</p>
+      <h1 class="ttl">${t("L'alcol in Italia e in Europa", "Alcohol in Italy and Europe")}</h1>
+      <p class="sub">${t("Dove si muore per dipendenza dall'alcol, dove si finisce in ospedale, dove si beve troppo.", "Where people die of alcohol dependence, where they end up in hospital, where they drink too much.")}</p>
+      <div class="key">${t("Morti per dipendenza o abuso di alcol, ogni milione di abitanti l'anno, per provincia, 2019–2023", "Deaths from alcohol dependence or abuse, per million people a year, by province, 2019–2023")}
+      <div class="sw">${[1, 2, 3, 4, 5].map((i) => `<i style="background:var(--r${i})"></i>`).join("")}</div>
+      <div class="lab">${lab.slice(0, 5).map((v) => `<span>${v}</span>`).join("")}<span style="width:auto">${lab[5]}</span></div></div></div>
+      <svg id="it" viewBox="0 0 560 600"></svg>${SIGN}</div>`;
+    // plate carrée squeezed by cos(42°), fitted into the box
+    const K = Math.cos((42 * Math.PI) / 180);
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    const rings = (g) => (g.type === "Polygon" ? g.coordinates : g.coordinates.flat());
+    G.features.forEach((ft) => rings(ft.geometry).forEach((r) => r.forEach(([lo, la]) => { x0 = Math.min(x0, lo * K); x1 = Math.max(x1, lo * K); y0 = Math.min(y0, -la); y1 = Math.max(y1, -la); })));
+    const s = Math.min(540 / (x1 - x0), 584 / (y1 - y0)), ox = (560 - (x1 - x0) * s) / 2, oy = (600 - (y1 - y0) * s) / 2;
+    const pt = ([lo, la]) => `${(ox + (lo * K - x0) * s).toFixed(1)},${(oy + (-la - y0) * s).toFixed(1)}`;
+    document.getElementById("it").innerHTML = G.features.map((ft) => {
+      const v = V[ft.properties.k], fill = v == null ? "var(--paper-2)" : `var(--r${cls(v) + 1})`;
+      return `<path fill="${fill}" d="${rings(ft.geometry).map((r) => "M" + r.map(pt).join("L") + "Z").join("")}"/>`;
+    }).join("");
+  }
+  await document.fonts.ready;
+  document.body.dataset.ready = "1";
+})();
+</script>
+</body>
+</html>
