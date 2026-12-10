@@ -1,4 +1,4 @@
-/* Mobilità sanitaria, prototipo (2026-12-10): for each operation of Agenas's mobility report (menu from
+/* Mobilità sanitaria (2026-12-10): for each operation of Agenas's mobility report (menu from
    data/interventi.json, written by pipeline/build_tutti.py; ?int=<k>, breast cancer by default), how many are treated
    in their own region and how many elsewhere, where they go, and from each area of residence to the hospitals. Two
    Agenas sources: the Regioni view reads data/regioni_agenas_<k>_<anno>.json, one file per year from the list in
@@ -146,7 +146,7 @@
     BREAKS = E.classi || BREAKS;   // the colour classes of this operation, the same in every year (build_tutti.py)
     const tit = E.titolo || "Dove ci si opera";
     $("#ttl").textContent = tit;
-    document.title = `${E.nome}: ${tit.toLowerCase()}, chi resta nella propria regione e chi va fuori (prototipo)`;
+    document.title = `${E.nome}: ${tit.toLowerCase()}, chi resta nella propria regione e chi va fuori`;
     sidebar();
     initMap();
   });
@@ -207,7 +207,7 @@
     // the report keeps the Bambino Gesù out of the regions, and so does the page (data file: bambino_gesu, code OPBG)
     if (R && bg) out.push(`<p>Come nel report, l'Ospedale Pediatrico Bambino Gesù (Roma e Palidoro) è a parte, fuori dalle regioni: chi ci arriva da un'altra regione è fuori dalla propria, ma non conta tra gli arrivi del Lazio; i residenti nel Lazio che ci si curano contano tra i ricoveri nella propria regione. Nel ${ya} ${bg.attivi === 1 ? "c'è" : "ci sono"} ${ric(bg.attivi)} di pazienti venuti da altre regioni${bg.altro ? `, e ${ric(bg.altro)} di pazienti senza una regione di residenza italiana` : ""}. Sulla mappa è un punto di arrivo a sé, a Roma, con le sue linee e, con «Chi arriva», il suo cerchio, che a mappa intera si sovrappone a quello del Lazio.</p>`);
     if (AR) out.push(`<p><b>Aree e ospedali, ${y}.</b> Le aree sono quelle del PNE: aziende sanitarie e, in ${andList(provRegs.map(esc))}, province. Non sempre coincidono con le province e non si possono ricomporre in province. Il PNE indica per nome solo gli ospedali principali di ogni area e raggruppa gli altri in voci senza nome. Il protocollo non dice con quale regola; nei dati ogni ospedale nominato ha almeno ${il(soglia)} dei ricoveri dei residenti dell'area, e la regola è già nei dati che Agenas pubblica: per i ricoveri sotto soglia c'è solo un totale. Le linee portano ${ric(I.nominati)} su ${N(I.res)} (${pf((100 * I.nominati) / I.res)}%), ma solo ${N(I.out_nominati)} dei ${N(I.out)} fuori regione (${pf((100 * I.out_nominati) / I.out)}%): i viaggi fuori regione si disperdono su molti ospedali, ciascuno sotto soglia, e restano in gran parte senza nome.${R ? " Per vederli tutti c'è la vista Regioni." : ""}${vuote ? ` In ${vuote === 1 ? "un'area" : `${N(vuote)} aree`} non ci sono ricoveri di residenti nel ${y}: sulla mappa ${vuote === 1 ? "è" : "sono"} in grigio.` : ""}</p>`, `<p>Sulla mappa delle aree ci sono solo i ${N(I.ospedali_nei_flussi)} ospedali che compaiono tra le destinazioni principali di almeno un'area; nel ${y} hanno operato in tutto ${N(I.ospedali)} ospedali. Sono collocati al centro del loro Comune (confini Istat). Dove nello stesso Comune ce n'è più d'uno, sono disposti attorno al centro: la posizione è indicativa.</p>`);
-    out.push(`<p>Paesi e mare intorno all'Italia: OpenFreeMap, dati OpenStreetMap. La foto in cima alla barra laterale è la sede dell'azienda sanitaria locale ad Avezzano, già villa Corbi, di Marica Massaro (<a href="https://commons.wikimedia.org/wiki/File:Sede_azienda_sanitaria_Avezzano.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-SA 4.0</a>), ritagliata.</p>`, `<p>Prototipo: dati e testi da verificare prima di pubblicare.</p>`);
+    out.push(`<p>Paesi e mare intorno all'Italia: OpenFreeMap, dati OpenStreetMap. La foto in cima alla barra laterale è la sede dell'azienda sanitaria locale ad Avezzano, già villa Corbi, di Marica Massaro (<a href="https://commons.wikimedia.org/wiki/File:Sede_azienda_sanitaria_Avezzano.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-SA 4.0</a>), ritagliata.</p>`);
     $("#how").innerHTML = out.join("");
   }
 
