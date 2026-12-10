@@ -52,9 +52,9 @@
 <main class="app">
   <aside class="side" id="side" aria-labelledby="ttl">
     <header class="side-head">
-      <p class="kicker" id="kicker">Dati ufficiali Istat</p>
+      <p class="kicker" id="kicker">Dati ufficiali Istat e Agenas</p>
       <h1 id="ttl">L'alcol in Italia</h1>
-      <p class="lede" id="lede">Dove si muore per dipendenza dall'alcol, dove si finisce in ospedale, dove si beve troppo: i decessi provincia per provincia, ricoveri e consumi regione per regione, come li pubblica l'Istat.</p>
+      <p class="lede" id="lede">Dove si muore per dipendenza dall'alcol, dove si finisce in ospedale, dove si beve troppo: i decessi provincia per provincia, ricoveri e consumi regione per regione, come li pubblica l'Istat, e i ricoveri per cirrosi alcolica azienda sanitaria per azienda sanitaria, dall'Agenas.</p>
     </header>
 
     <section class="blk" aria-labelledby="h-it" data-area="it">
@@ -87,6 +87,7 @@
         <legend class="sr">Indicatore</legend>
         <label class="opt"><input type="radio" name="ind" value="morti" checked><span class="dot"></span><span>Morti per dipendenza o abuso di alcol</span><span class="lvl">Province</span></label>
         <label class="opt"><input type="radio" name="ind" value="ricoveri"><span class="dot"></span><span>Ricoveri per disturbi psichici da alcol</span><span class="lvl">Regioni</span></label>
+        <label class="opt"><input type="radio" name="ind" value="cirrosi"><span class="dot"></span><span>Ricoveri per cirrosi epatica alcolica</span><span class="lvl">ASL</span></label>
         <label class="opt"><input type="radio" name="ind" value="consumo"><span class="dot"></span><span>Consumo a rischio</span><span class="lvl">Regioni</span></label>
       </fieldset>
       <fieldset class="f-group f-ind" data-area="eu" hidden>
@@ -197,7 +198,7 @@
     <svg class="ico cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8q-1.3-1.5 0-3t0-3M10.5 8q-1.3-1.5 0-3t0-3M13.5 8q-1.3-1.5 0-3t0-3"/><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9M2 21.8h17"/></svg>
     <span>Offrimi un caffè</span>
   </a>
-  <p class="note">Dati Istat (Health for All, giugno 2026; Aspetti della vita quotidiana 2025), ministero della Salute, Eurostat e OMS. Confini europei © EuroGeographics per i confini amministrativi. Mappa di base © OpenFreeMap, © i contributori di OpenStreetMap. <a href="#fonti" data-open-fonti>Fonti e dati</a></p>
+  <p class="note">Dati Istat (Health for All, giugno 2026; Aspetti della vita quotidiana 2025), Agenas (Programma Nazionale Esiti 2026), ministero della Salute, Eurostat e OMS. Confini europei © EuroGeographics per i confini amministrativi. Mappa di base © OpenFreeMap, © i contributori di OpenStreetMap. <a href="#fonti" data-open-fonti>Fonti e dati</a></p>
 </footer>
 
 <dialog class="fonti" id="fonti" aria-labelledby="fonti-ttl">
@@ -209,7 +210,7 @@
 
     <section>
       <h3>Cosa vuol dire «alcolismo» in questa mappa</h3>
-      <p>Non esiste un censimento delle persone dipendenti dall'alcol. Le statistiche ufficiali ne misurano gli effetti da tre lati, e la mappa li mostra tutti e tre: chi ne muore, chi finisce in ospedale, quanti bevono in un modo che l'Istat e il ministero della Salute considerano a rischio. Sono tutti dati dell'Istat, tranne il numero delle persone trattate dai servizi, che è del ministero della Salute.</p>
+      <p>Non esiste un censimento delle persone dipendenti dall'alcol. Le statistiche ufficiali ne misurano gli effetti da tre lati, e la mappa li mostra tutti e tre: chi ne muore, chi finisce in ospedale, quanti bevono in un modo che l'Istat e il ministero della Salute considerano a rischio. Sono dati dell'Istat, tranne i ricoveri per cirrosi epatica alcolica, che sono dell'Agenas, e il numero delle persone trattate dai servizi, che è del ministero della Salute.</p>
       <p>La vista «Europa» usa invece i dati di Eurostat e le stime dell'Organizzazione mondiale della sanità (OMS). Definizioni, codici e calcoli sono diversi da quelli dell'Istat: i numeri delle due viste non vanno confrontati tra loro.</p>
     </section>
 
@@ -234,6 +235,21 @@
     </section>
 
     <section>
+      <h3>Ricoveri per cirrosi epatica alcolica, per area sanitaria</h3>
+      <p>Sono i ricoveri ordinari di residenti in Italia dai 35 anni in su con diagnosi principale di cirrosi epatica alcolica (codice ICD-9-CM 571.2), oppure di ascite (789.5) con la cirrosi alcolica tra le diagnosi secondarie, esclusi i trasferiti da un'altra struttura: ogni 100.000 residenti di 35 anni e più dell'area, anno per anno dal <span data-fact="a-y0">2017</span> al <span data-fact="a-y">2025</span>. Si contano i ricoveri, non le persone.</p>
+      <p>Fonte: Agenas, <a href="https://pne.agenas.it/ospedaliera/indicatori/709" target="_blank" rel="noopener">Programma Nazionale Esiti</a> (PNE), edizione 2026, indicatore 709 «Ospedalizzazioni per cirrosi epatica alcol-correlata», con il suo <a href="https://pne.agenas.it/assets/documentation/protocolli/pro_709.pdf" target="_blank" rel="noopener">protocollo</a>.</p>
+      <ul>
+        <li>Le 119 aree sono quelle del PNE: quasi tutte aziende sanitarie (ASL, ATS in Lombardia, ULSS in Veneto), ma in Toscana, Marche, Molise e Friuli Venezia Giulia sono le province, e in Sardegna le otto vecchie province, con Olbia-Tempio, Ogliastra, Medio Campidano e Carbonia-Iglesias.</li>
+        <li>Il tasso è aggiustato da Agenas per età (sei classi, dai 35-44 anni agli 85 e più) e per genere: il protocollo spiega che il tasso grezzo non è adatto a confrontare territori o periodi diversi. Agenas lo dà per 1.000 residenti; la mappa lo moltiplica per cento (0,19 per 1.000 sono 19 per 100.000).</li>
+        <li>Dove i ricoveri sono pochi il valore è incerto: la scheda e l'etichetta di ogni area danno l'intervallo di confidenza al 95% calcolato da Agenas.</li>
+        <li>Per l'Italia Agenas dà solo il tasso grezzo, ed è con quello che confronta le aree: è la linea tratteggiata della classifica e la linea dell'Italia nel grafico della scheda.</li>
+        <li>La mappa usa la serie anno per anno del PNE. Nella tabella dei risultati del 2025, sullo stesso sito, il tasso di <span data-fact="a-diff">44</span> aree differisce di 0,01 per 1.000, cioè di 1 ogni 100.000.</li>
+        <li>Per area, Agenas non divide questi ricoveri tra uomini e donne. Non vanno confrontati con i ricoveri per malattia alcolica del fegato della vista «Europa», che usano un'altra classificazione delle malattie e altri criteri.</li>
+        <li>I dati di Agenas non sono tra i file da scaricare: si leggono, area per area, sul sito del PNE.</li>
+      </ul>
+    </section>
+
+    <section>
       <h3>Consumo a rischio, per regione</h3>
       <p>Sono le persone dagli 11 anni in su che bevono in almeno uno di due modi a rischio, ogni 100 persone della stessa regione, nel 2025:</p>
       <ul>
@@ -250,7 +266,7 @@
 
     <section>
       <h3>Europa: ricoveri per malattia alcolica del fegato</h3>
-      <p>Sono i ricoveri ordinari (le dimissioni dei pazienti ricoverati, senza i day hospital) per malattia alcolica del fegato, il codice ICD-10 K70, ogni 100.000 abitanti della regione di residenza, dal <span data-fact="e-ric-y0">2022</span> al <span data-fact="e-ric-y">2024</span>: la tabella regionale di Eurostat parte dal <span data-fact="e-ric-y0">2022</span>. Si contano i ricoveri, non le persone. È una malattia dovuta tutta all'alcol, e Eurostat la dà per più paesi dei ricoveri per disturbi psichici da alcol, la misura della vista «Italia»: per quelli mancano, tra gli altri, la Germania, la Danimarca e i Paesi Bassi. Eurostat non dà un valore per l'Unione europea: la linea della classifica e la scheda di partenza sono l'Italia.</p>
+      <p>Sono i ricoveri ordinari (le dimissioni dei pazienti ricoverati, senza i day hospital) per malattia alcolica del fegato, il codice ICD-10 K70, ogni 100.000 abitanti della regione di residenza, dal <span data-fact="e-ric-y0">2022</span> al <span data-fact="e-ric-y">2024</span>: la tabella regionale di Eurostat parte dal <span data-fact="e-ric-y0">2022</span>. Si contano i ricoveri, non le persone. È una malattia dovuta tutta all'alcol, e Eurostat la dà per più paesi dei ricoveri per disturbi psichici da alcol, una delle misure della vista «Italia»: per quelli mancano, tra gli altri, la Germania, la Danimarca e i Paesi Bassi. Eurostat non dà un valore per l'Unione europea: la linea della classifica e la scheda di partenza sono l'Italia.</p>
       <p>Fonte: Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_rinpat2_reg/default/table" target="_blank" rel="noopener">hlth_rinpat2_reg</a> (ogni 100.000 abitanti) e <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_rinpat1_reg/default/table" target="_blank" rel="noopener">hlth_rinpat1_reg</a> (numero), per regione NUTS 2 di residenza; hlth_rinpat2 e hlth_rinpat1 per i valori nazionali. <a href="https://ec.europa.eu/eurostat/cache/metadata/en/hlth_hosd_esms.htm" target="_blank" rel="noopener">Note metodologiche</a>.</p>
     </section>
 
@@ -274,13 +290,13 @@
 
     <section>
       <h3>Perché non ci sono dati più fini</h3>
-      <p>Nel database Health for All dell'Istat, i decessi per dipendenza o abuso di alcol sono l'unico indicatore sull'alcol disponibile per provincia; ricoveri e consumi si fermano alla regione. Non ho trovato dati ufficiali pubblicati per comune; per i decessi, comunque, i numeri sarebbero troppo piccoli per un confronto. Le stime del consumo a rischio per azienda sanitaria (ASL) della sorveglianza PASSI dell'Istituto superiore di sanità non sono pubblicate in forma aperta.</p>
+      <p>Nel database Health for All dell'Istat, i decessi per dipendenza o abuso di alcol sono l'unico indicatore sull'alcol disponibile per provincia; ricoveri e consumi si fermano alla regione. Per i ricoveri, l'unico dato nazionale più fine della regione che ho trovato è quello del Programma Nazionale Esiti di Agenas sulla cirrosi alcolica, per azienda sanitaria. Non ho trovato dati ufficiali pubblicati per comune; per i decessi, comunque, i numeri sarebbero troppo piccoli per un confronto. Le stime del consumo a rischio per azienda sanitaria (ASL) della sorveglianza PASSI dell'Istituto superiore di sanità non sono pubblicate in forma aperta.</p>
       <p>Per l'Europa, la regione NUTS 2 è il livello più fine delle tabelle Eurostat sull'alcol: in Italia sono le 19 regioni e le province autonome di Bolzano e Trento. Nessuna tabella arriva alle province.</p>
     </section>
 
     <section>
       <h3>Confini e mappa di base</h3>
-      <p>Confini Istat di province e regioni, rielaborati da <a href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noopener">openpolis/geojson-italy</a> (CC BY 4.0) e semplificati: le 107 province in vigore fino al 2024, quelle dei dati. Regioni europee: Eurostat, <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics" target="_blank" rel="noopener">GISCO</a>, NUTS 2024 al livello 2, scala 1:20 milioni, semplificate; © EuroGeographics per i confini amministrativi. Mappa di base © <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">i contributori di OpenStreetMap</a>.</p>
+      <p>Confini Istat di province e regioni, rielaborati da <a href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noopener">openpolis/geojson-italy</a> (CC BY 4.0) e semplificati: le 107 province in vigore fino al 2024, quelle dei dati. Aree sanitarie: i confini che Agenas usa per le mappe del PNE, semplificati. Regioni europee: Eurostat, <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics" target="_blank" rel="noopener">GISCO</a>, NUTS 2024 al livello 2, scala 1:20 milioni, semplificate; © EuroGeographics per i confini amministrativi. Mappa di base © <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">i contributori di OpenStreetMap</a>.</p>
     </section>
 
     <section>
@@ -296,7 +312,7 @@
         <a href="../data/europa_consumo_oms_paesi.csv" download>Europa: litri a testa per paese (OMS), CSV</a>
         <a href="../data/europa.json" download>Europa, tutti i dati, JSON</a>
       </div>
-      <p>Lo script che scarica i file dell'Istat, li legge e controlla i numeri è nella cartella <a href="../pipeline/build_data.py">pipeline</a>: <a href="../pipeline/build_data.py">build_data.py</a>, con <a href="../pipeline/hfa_read.py">hfa_read.py</a> per il formato di Health for All; quello dei dati europei è <a href="../pipeline/build_europe.py">build_europe.py</a>. Per segnalare un errore, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
+      <p>Lo script che scarica i file dell'Istat, li legge e controlla i numeri è nella cartella <a href="../pipeline/build_data.py">pipeline</a>: <a href="../pipeline/build_data.py">build_data.py</a>, con <a href="../pipeline/hfa_read.py">hfa_read.py</a> per il formato di Health for All; quello dei dati europei è <a href="../pipeline/build_europe.py">build_europe.py</a>, quello dei dati di Agenas <a href="../pipeline/build_agenas.py">build_agenas.py</a>. Per segnalare un errore, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
     </section>
 
     <section class="author">
@@ -307,6 +323,6 @@
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="../app.js?v=2026-12-09d"></script>
+<script src="../app.js?v=2026-12-10a"></script>
 </body>
 </html>
