@@ -39,7 +39,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-10a";
+  const V = "2026-12-10b";
   const EN = document.documentElement.lang === "en", LOC = EN ? "en" : "it";
   const tr = (it, en) => (EN ? en : it);
   const $ = (id) => document.getElementById(id);
@@ -856,8 +856,8 @@
   const TXT = {
     it: { kicker: $("kicker").textContent, ttl: $("ttl").textContent, lede: $("lede").textContent },
     eu: { kicker: tr("Dati ufficiali Eurostat e OMS", "Official data from Eurostat and WHO"), ttl: tr("L'alcol in Europa", "Alcohol in Europe"),
-      lede: tr("Dove si finisce in ospedale per la malattia alcolica del fegato, dove si muore per disturbi psichici da alcol come la dipendenza: le regioni d'Europa a confronto con i dati Eurostat, e quanto si beve in ogni paese secondo le stime dell'Organizzazione mondiale della sanità.",
-        "Where people end up in hospital with alcoholic liver disease, where they die of mental disorders due to alcohol such as dependence: Europe's regions compared with Eurostat's data, and how much each country drinks according to the World Health Organization's estimates.") }
+      lede: tr("Ricoveri per malattia alcolica del fegato e morti per disturbi psichici da alcol nelle regioni d'Europa, e quanto si beve in ogni paese.",
+        "Hospital stays for alcoholic liver disease and deaths from mental disorders due to alcohol in Europe's regions, and how much each country drinks.") }
   };
   const areaBtns = document.querySelectorAll("[data-area-btn]");
   const VIEW = EN ? ["view", "europe"] : ["vista", "europa"];

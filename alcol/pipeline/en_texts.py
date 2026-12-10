@@ -27,8 +27,8 @@ MAP = [
     # the sidebar
     ('<p class="kicker" id="kicker">Dati ufficiali Istat e Agenas</p>', '<p class="kicker" id="kicker">Official Istat and Agenas data</p>'),
     ("<h1 id=\"ttl\">L'alcol in Italia</h1>", '<h1 id="ttl">Alcohol in Italy</h1>'),
-    ("Dove si muore per dipendenza dall'alcol, dove si finisce in ospedale, dove si beve troppo: i decessi provincia per provincia, ricoveri e consumi regione per regione, come li pubblica l'Istat, e i ricoveri per cirrosi alcolica azienda sanitaria per azienda sanitaria, dall'Agenas.",
-     "Where people die of alcohol dependence, where they end up in hospital, where they drink too much: deaths province by province, hospital stays and drinking region by region, as Istat, Italy's statistics office, publishes them, and hospital stays for alcoholic cirrhosis by local health authority, from Agenas, Italy's national agency for regional health services."),
+    ("Dove si muore per dipendenza dall'alcol, dove si finisce in ospedale, dove si beve troppo: province, aziende sanitarie e regioni.",
+     "Where people die of alcohol dependence, where they end up in hospital, where they drink too much: provinces, health authorities, regions."),
     ("<h2 class=\"blk-h\" id=\"h-it\">L'Italia in quattro numeri</h2>", '<h2 class="blk-h" id="h-it">Italy in four figures</h2>'),
     ('<dt>morti l\'anno per dipendenza o abuso di alcol, in media nel <span data-fact="per"></span></dt>', '<dt>deaths a year from alcohol dependence or abuse, on average in <span data-fact="per"></span></dt>'),
     ('<dt>ricoveri per disturbi psichici da alcol nel <span data-fact="ric-y"></span></dt>', '<dt>hospital stays for mental disorders due to alcohol in <span data-fact="ric-y"></span></dt>'),
