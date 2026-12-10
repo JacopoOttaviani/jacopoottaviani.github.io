@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Dove ci si opera: chi resta nella propria regione e chi va fuori (prototipo)</title>
+<meta name="description" content="Prototipo: per gli interventi del report di Agenas sulla mobilità (tumori, ossa e articolazioni), quanti si operano nella propria regione e quanti fuori, dove arrivano e in quali ospedali, con i dati di Agenas (Portale Statistico e Programma Nazionale Esiti).">
+<link rel="icon" type="image/svg+xml" href="../alcol/icon.svg">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
+<link rel="stylesheet" href="app.css?v=2026-12-10r">
+</head>
+<body>
+
+<nav class="bar" aria-label="Jacopo Ottaviani">
+  <div class="bar-crumbs">
+    <a class="bar-home" href="https://jacopoottaviani.com/it/" aria-label="JacopoOttaviani.com"><svg class="bar-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg><span>JacopoOttaviani.com</span></a>
+    <span class="bar-sep" aria-hidden="true">›</span>
+    <span class="bar-here" aria-current="page">Mobilità sanitaria</span>
+    <span class="bar-tag">prototipo</span>
+  </div>
+  <div class="bar-right">
+    <a class="bar-link" href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a>
+    <button type="button" class="bar-theme" id="theme-btn" aria-pressed="false" aria-label="Tema scuro" title="Tema scuro"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  </div>
+</nav>
+
+<main class="app">
+  <aside class="side" id="side" aria-labelledby="ttl">
+    <figure class="side-foto" aria-hidden="true"><img src="img/asl-avezzano-900.jpg" alt="" width="900" height="450" decoding="async"></figure>
+    <header class="side-head">
+      <p class="kicker" id="kicker">Agenas</p>
+      <h1 id="ttl">Dove ci si opera</h1>
+      <label class="pick"><span class="vh">Intervento</span><select id="int"></select></label>
+      <p class="lede" id="lede"></p>
+    </header>
+
+    <section class="figs" id="figs" aria-label="I numeri in Italia"></section>
+
+    <div class="tabs" role="tablist" aria-label="Vista" id="tabs">
+      <button type="button" role="tab" aria-selected="true" data-view="reg">Regioni</button>
+      <button type="button" role="tab" aria-selected="false" data-view="aree">Aree e ospedali</button>
+    </div>
+
+    <div class="seg" role="radiogroup" aria-label="Cosa mostra la mappa delle regioni" id="seg-reg">
+      <button type="button" role="radio" aria-checked="true" data-rmode="out">Chi va fuori</button>
+      <button type="button" role="radio" aria-checked="false" data-rmode="arr">Chi arriva</button>
+    </div>
+
+    <div class="seg yr" role="radiogroup" aria-label="Anno" id="years"></div>
+
+    <div class="seg" role="radiogroup" aria-label="Flussi sulla mappa" id="seg" hidden>
+      <button type="button" role="radio" aria-checked="true" data-mode="out">Fuori regione</button>
+      <button type="button" role="radio" aria-checked="false" data-mode="all">Tutti i flussi</button>
+    </div>
+
+    <section class="card" id="card" aria-live="polite"></section>
+
+    <section class="blk" aria-labelledby="h-rank">
+      <h2 id="h-rank"></h2>
+      <p class="note" id="rank-note"></p>
+      <ol class="rank" id="rank"></ol>
+    </section>
+
+    <section class="blk" id="blk-prov" aria-labelledby="h-rank-prov" hidden>
+      <h2 id="h-rank-prov">Da quali province si va di più fuori</h2>
+      <p class="note" id="rank-prov-note"></p>
+      <ol class="rank" id="rank-prov"></ol>
+    </section>
+
+    <details class="blk how">
+      <summary>Come leggere questi dati</summary>
+      <div id="how"></div>
+    </details>
+  </aside>
+
+  <section class="mapwrap" aria-label="Mappa">
+    <div id="map"></div>
+    <div class="legend" id="legend" aria-hidden="true"></div>
+    <div class="map-tl">
+      <button type="button" class="reset" id="reset" hidden>Tutta Italia</button>
+      <button type="button" class="tog" id="group" aria-pressed="true" hidden>Raggruppa i flussi</button>
+    </div>
+    <div class="tip" id="tip" role="tooltip" hidden></div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
+<script src="app.js?v=2026-12-10zl"></script>
+</body>
+</html>

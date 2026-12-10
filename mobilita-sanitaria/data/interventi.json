@@ -1,0 +1,961 @@
+[
+{
+"k": "tutti",
+"sezione": "Tutti insieme",
+"nome": "Tutti gli interventi",
+"frase": "per uno dei 23 interventi sommati",
+"agenas": "",
+"pne": "",
+"somma": [
+"107",
+"104",
+"120",
+"109",
+"110",
+"219",
+"227",
+"220",
+"106",
+"111",
+"102",
+"150",
+"103",
+"cavo-orale",
+"105",
+"108",
+"124",
+"135",
+"136",
+"114",
+"166",
+"129",
+"741"
+],
+"nota": "Somma i ricoveri di 23 interventi: 16 per tumore (seno, colon, retto, prostata, rene, tiroide, cervello, utero, fegato, vescica, stomaco, ovaio, pancreas, cavo orale, esofago e colecisti), 6 su ossa e articolazioni (protesi d'anca, di ginocchio e di spalla, artroscopia del ginocchio, artrodesi vertebrale, interventi per frattura di tibia e perone) e la sostituzione della valvola aortica. Restano fuori la laparoscopia per tumore al colon e al retto e la prostatectomia radicale e robotica, perché quei ricoveri sono già contati nel tumore al colon, al retto e alla prostata; le fratture del collo del femore, perché chi viene operato con una protesi è già tra le protesi d'anca: nei protocolli del PNE gli interventi per frattura comprendono gli stessi codici di protesi; il tumore al polmone e alla laringe, che non hanno la vista Regioni. Si contano ricoveri, e un ricovero che rientra in due definizioni conta due volte: per esempio un intervento per tumore all'ovaio con isterectomia, che secondo i protocolli del PNE è anche tra quelli per tumore all'utero.",
+"aree": false,
+"regioni": true,
+"senza_aree": "la vista Aree e ospedali c'è solo per i singoli interventi: il PNE nomina in ogni area solo gli ospedali sopra una soglia, intervento per intervento, e quelle linee non si possono sommare",
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": false,
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "tumori",
+"sezione": "Tutti insieme",
+"nome": "Tumori, tutti insieme",
+"frase": "per un intervento chirurgico per tumore",
+"agenas": "",
+"pne": "",
+"somma": [
+"107",
+"104",
+"120",
+"109",
+"110",
+"219",
+"227",
+"220",
+"106",
+"111",
+"102",
+"150",
+"103",
+"cavo-orale",
+"105",
+"108"
+],
+"nota": "Somma i ricoveri di 16 interventi per tumore: seno, colon, retto, prostata, rene, tiroide, cervello, utero, fegato, vescica, stomaco, ovaio, pancreas, cavo orale, esofago e colecisti. Restano fuori la laparoscopia per tumore al colon e al retto e la prostatectomia radicale e robotica, perché quei ricoveri sono già contati nel tumore al colon, al retto e alla prostata; il tumore al polmone e alla laringe, che non hanno la vista Regioni. Si contano ricoveri, e un ricovero che rientra in due definizioni conta due volte: per esempio un intervento per tumore all'ovaio con isterectomia, che secondo i protocolli del PNE è anche tra quelli per tumore all'utero.",
+"aree": false,
+"regioni": true,
+"senza_aree": "la vista Aree e ospedali c'è solo per i singoli interventi: il PNE nomina in ogni area solo gli ospedali sopra una soglia, intervento per intervento, e quelle linee non si possono sommare",
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": false,
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "ossa",
+"sezione": "Tutti insieme",
+"nome": "Ossa e articolazioni, tutti insieme",
+"frase": "per un intervento su ossa e articolazioni",
+"agenas": "",
+"pne": "",
+"somma": [
+"124",
+"135",
+"136",
+"114",
+"166",
+"129"
+],
+"nota": "Somma i ricoveri di 6 interventi: protesi d'anca, di ginocchio e di spalla, artroscopia del ginocchio, artrodesi vertebrale e interventi per frattura di tibia e perone. Restano fuori le fratture del collo del femore, perché chi viene operato con una protesi è già tra le protesi d'anca: nei protocolli del PNE gli interventi per frattura comprendono gli stessi codici di protesi. Si contano ricoveri, e un ricovero che rientra in due definizioni conta due volte.",
+"aree": false,
+"regioni": true,
+"senza_aree": "la vista Aree e ospedali c'è solo per i singoli interventi: il PNE nomina in ogni area solo gli ospedali sopra una soglia, intervento per intervento, e quelle linee non si possono sommare",
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": false,
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "107",
+"sezione": "Tumori",
+"nome": "Tumore al seno",
+"frase": "per un intervento chirurgico per tumore al seno",
+"agenas": "Intervento chirurgico per TM mammella: volume di ricoveri",
+"pne": "Intervento chirurgico per TM mammella: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+3,
+6,
+12,
+25
+]
+},
+{
+"k": "101",
+"sezione": "Tumori",
+"nome": "Tumore al polmone",
+"frase": "per un intervento chirurgico per tumore al polmone",
+"agenas": "Intervento chirurgico per TM polmone: volume di ricoveri",
+"pne": "Intervento chirurgico per TM polmone: volume di ricoveri",
+"aree": true,
+"regioni": false,
+"senza_regioni": "l'indicatore conta, ospedale per ospedale, circa il doppio dei ricoveri del PNE (2024: 29.418 contro 14.606)",
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "104",
+"sezione": "Tumori",
+"nome": "Tumore al colon",
+"frase": "per un intervento chirurgico per tumore al colon",
+"agenas": "Intervento chirurgico per TM colon: volume di ricoveri",
+"pne": "Intervento chirurgico isolato per TM colon: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+3,
+6,
+12,
+25
+]
+},
+{
+"k": "colon-lap",
+"sezione": "Tumori",
+"nome": "Tumore al colon, in laparoscopia",
+"frase": "per un intervento in laparoscopia per tumore al colon",
+"agenas": "Intervento chirurgico per TM colon: interventi in laparoscopia",
+"pne": "",
+"aree": false,
+"regioni": true,
+"senza_aree": "nessun indicatore del PNE conta gli stessi ricoveri",
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": false,
+"classi": [
+3,
+6,
+12,
+25
+]
+},
+{
+"k": "120",
+"sezione": "Tumori",
+"nome": "Tumore al retto",
+"frase": "per un intervento chirurgico per tumore al retto",
+"agenas": "Intervento chirurgico per TM retto: volume di ricoveri",
+"pne": "Intervento chirurgico isolato per TM retto: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+3,
+6,
+12,
+25
+]
+},
+{
+"k": "retto-lap",
+"sezione": "Tumori",
+"nome": "Tumore al retto, in laparoscopia",
+"frase": "per un intervento in laparoscopia per tumore al retto",
+"agenas": "Intervento chirurgico per TM retto: interventi in laparoscopia",
+"pne": "",
+"aree": false,
+"regioni": true,
+"senza_aree": "nessun indicatore del PNE conta gli stessi ricoveri",
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": false,
+"classi": [
+3,
+6,
+12,
+25
+]
+},
+{
+"k": "109",
+"sezione": "Tumori",
+"nome": "Tumore alla prostata",
+"frase": "per un intervento chirurgico per tumore alla prostata",
+"agenas": "Intervento chirurgico per TM prostata: volume di ricoveri",
+"pne": "Intervento chirurgico per TM prostata: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "134",
+"sezione": "Tumori",
+"nome": "Tumore alla prostata, prostatectomia radicale",
+"frase": "per una prostatectomia radicale per tumore alla prostata",
+"agenas": "Intervento chirurgico per TM prostata: volume di ricoveri per",
+"pne": "Intervento chirurgico per TM prostata: volume di ricoveri per prostatectomia radicale",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "110",
+"sezione": "Tumori",
+"nome": "Tumore al rene",
+"frase": "per un intervento chirurgico per tumore al rene",
+"agenas": "Intervento chirurgico per TM rene: volume di ricoveri",
+"pne": "Intervento chirurgico per TM rene: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "219",
+"sezione": "Tumori",
+"nome": "Tumore alla tiroide",
+"frase": "per un intervento chirurgico per tumore alla tiroide",
+"agenas": "Intervento chirurgico per TM tiroide: volume di ricoveri",
+"pne": "Intervento chirurgico per TM tiroide: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "227",
+"sezione": "Tumori",
+"nome": "Tumore cerebrale, craniotomie",
+"frase": "per una craniotomia per tumore cerebrale",
+"agenas": "Intervento chirurgico per T cerebrale: volume di craniotomie",
+"pne": "Intervento chirurgico per tumore cerebrale: volume di craniotomie",
+"nota": "L'indicatore conta le craniotomie, e il suo nome dice «tumore», non «tumore maligno» come gli altri.",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "220",
+"sezione": "Tumori",
+"nome": "Tumore all'utero",
+"frase": "per un intervento chirurgico per tumore all'utero",
+"agenas": "Intervento chirurgico per TM utero: volume di ricoveri",
+"pne": "Intervento di isterectomia per tumore maligno: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "400",
+"sezione": "Tumori",
+"nome": "Tumore alla laringe, chirurgia aperta",
+"frase": "per un intervento a cielo aperto per tumore alla laringe",
+"agenas": "Intervento chirurgico per TM laringe (open): volume di ricover",
+"pne": "Intervento chirurgico per TM laringe (open): volume di ricoveri",
+"aree": true,
+"regioni": false,
+"senza_regioni": "l'indicatore conta, in ogni ospedale, esattamente il doppio dei ricoveri del PNE (2024: 6.606 contro 3.303)",
+"anno_aree": "2025",
+"classi": [
+3,
+6,
+12,
+25
+]
+},
+{
+"k": "106",
+"sezione": "Tumori",
+"nome": "Tumore al fegato",
+"frase": "per un intervento chirurgico per tumore al fegato",
+"agenas": "Intervento chirurgico per TM fegato: volume di ricoveri",
+"pne": "Intervento chirurgico per TM fegato: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "111",
+"sezione": "Tumori",
+"nome": "Tumore alla vescica",
+"frase": "per un intervento chirurgico per tumore alla vescica",
+"agenas": "Intervento chirurgico per TM vescica: volume di ricoveri",
+"pne": "Intervento chirurgico per TM vescica: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "102",
+"sezione": "Tumori",
+"nome": "Tumore allo stomaco",
+"frase": "per un intervento chirurgico per tumore allo stomaco",
+"agenas": "Intervento chirurgico per TM stomaco: volume di ricoveri",
+"pne": "Intervento chirurgico per TM stomaco: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "150",
+"sezione": "Tumori",
+"nome": "Tumore all'ovaio",
+"frase": "per un intervento chirurgico per tumore all'ovaio",
+"agenas": "Intervento chirurgico per TM ovaio: volume di ricoveri",
+"pne": "Intervento chirurgico per TM ovaio: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "103",
+"sezione": "Tumori",
+"nome": "Tumore al pancreas",
+"frase": "per un intervento chirurgico per tumore al pancreas",
+"agenas": "Intervento chirurgico per TM pancreas: volume di ricoveri",
+"pne": "Intervento chirurgico per TM pancreas: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "cavo-orale",
+"sezione": "Tumori",
+"nome": "Tumore del cavo orale",
+"frase": "per un intervento chirurgico per tumore del cavo orale",
+"agenas": "Intervento chirurgico per TM cavo orale: volume di ricoveri",
+"pne": "",
+"aree": false,
+"regioni": true,
+"senza_aree": "nessun indicatore del PNE conta gli stessi ricoveri",
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": false,
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "105",
+"sezione": "Tumori",
+"nome": "Tumore all'esofago",
+"frase": "per un intervento chirurgico per tumore all'esofago",
+"agenas": "Intervento chirurgico per TM esofago: volume di ricoveri",
+"pne": "Intervento chirurgico per TM esofago: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "108",
+"sezione": "Tumori",
+"nome": "Tumore alla colecisti",
+"frase": "per un intervento chirurgico per tumore alla colecisti",
+"agenas": "Intervento chirurgico per TM colecisti: volume di ricoveri",
+"pne": "Intervento chirurgico per TM colecisti: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "124",
+"sezione": "Ossa e articolazioni",
+"nome": "Protesi d'anca",
+"frase": "per una protesi d'anca",
+"agenas": "Intervento di protesi di anca: volume di ricoveri",
+"pne": "Intervento di protesi di anca: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "135",
+"sezione": "Ossa e articolazioni",
+"nome": "Protesi di ginocchio",
+"frase": "per una protesi di ginocchio",
+"agenas": "Intervento di protesi di ginocchio: volume di ricoveri",
+"pne": "Intervento di protesi di ginocchio: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "136",
+"sezione": "Ossa e articolazioni",
+"nome": "Protesi di spalla",
+"frase": "per una protesi di spalla",
+"agenas": "Intervento di protesi di spalla: volume di ricoveri",
+"pne": "Intervento di protesi di spalla: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "114",
+"sezione": "Ossa e articolazioni",
+"nome": "Artroscopia del ginocchio",
+"frase": "per un'artroscopia del ginocchio",
+"agenas": "Artroscopia di ginocchio: volume di ricoveri",
+"pne": "Artroscopia di ginocchio: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "166",
+"sezione": "Ossa e articolazioni",
+"nome": "Artrodesi vertebrale",
+"frase": "per un'artrodesi vertebrale",
+"agenas": "Artodesi vertebrale: volume di interventi",
+"pne": "Artodesi vertebrale: volume di interventi",
+"nota": "Il nome dell'indicatore dice «volume di interventi»: qui, come per gli altri, i numeri sono detti ricoveri.",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "128",
+"sezione": "Ossa e articolazioni",
+"nome": "Frattura del collo del femore, tutti i ricoveri",
+"frase": "per frattura del collo del femore",
+"agenas": "Frattura del collo del femore: volume di ricoveri",
+"pne": "Frattura del collo del femore: volume di ricoveri",
+"nota": "Gli interventi per frattura del collo del femore sono un indicatore a parte.",
+"titolo": "Dove ci si cura",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+1.5,
+3,
+6,
+12
+]
+},
+{
+"k": "81",
+"sezione": "Ossa e articolazioni",
+"nome": "Frattura del collo del femore, interventi",
+"frase": "per un intervento per frattura del collo del femore",
+"agenas": "Interventi per frattura del collo del femore: volume di ricoveri",
+"pne": "Interventi per frattura del collo del femore: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+1.5,
+3,
+6,
+12
+]
+},
+{
+"k": "129",
+"sezione": "Ossa e articolazioni",
+"nome": "Frattura di tibia e perone",
+"frase": "per frattura di tibia e perone",
+"agenas": "Frattura della Tibia e Perone: volume di ricoveri",
+"pne": "Frattura della tibia e perone: volume di ricoveri",
+"titolo": "Dove ci si cura",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+3,
+6,
+12,
+25
+]
+},
+{
+"k": "741",
+"sezione": "In sperimentazione",
+"nome": "Sostituzione della valvola aortica",
+"frase": "per una sostituzione della valvola aortica",
+"agenas": "Intervento di sostituzione di valvola aortica: volume totale di ricoveri",
+"pne": "Intervento di sostituzione di valvola aortica: volume totale di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+},
+{
+"k": "731",
+"sezione": "In sperimentazione",
+"nome": "Tumore alla prostata, prostatectomia robotica",
+"frase": "per una prostatectomia radicale robotica per tumore alla prostata",
+"agenas": "Intervento di prostatectomia radicale con tecnica robotica per TM della prostata: volume di ricoveri",
+"pne": "Intervento di prostatectomia radicale con tecnica robotica per TM della prostata: volume di ricoveri",
+"aree": true,
+"regioni": true,
+"anni": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024"
+],
+"pne_ok": true,
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
+}
+]
