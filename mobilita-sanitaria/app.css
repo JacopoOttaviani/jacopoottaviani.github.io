@@ -70,7 +70,6 @@ button { font: inherit; color: inherit; }
 .bar-crumbs { display: flex; align-items: center; min-width: 0; }
 .bar-sep { padding: 0 6px 0 3px; font-size: 21px; line-height: 1; color: var(--ink-3); }
 .bar-here { padding: 7px 0; font-size: 19px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
-.bar-tag { margin-left: 10px; padding: 3px 6px 4px; border: 1px solid var(--ink-3); color: var(--ink-2); font: 600 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
 .bar-mark { width: 30px; height: 30px; flex: none; }
 .bar-right { display: flex; align-items: center; gap: 6px; }
 .bar .ico { width: 17px; height: 17px; flex: none; }   /* the LinkedIn link, as on the alcol pages */
@@ -89,7 +88,6 @@ button { font: inherit; color: inherit; }
   .bar-here { font-size: 15px; }
 }
 @media (max-width: 600px) { .bar-home span { display: none; } }
-@media (max-width: 380px) { .bar-tag { display: none; } }
 
 /* ── layout ── */
 .app { display: grid; grid-template-columns: 400px minmax(0, 1fr); min-height: 0; }
