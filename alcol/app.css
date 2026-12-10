@@ -103,8 +103,20 @@ button, select, input { font: inherit; color: inherit; }
   .bar-here { font-size: 15px; }
 }
 @media (max-width: 860px) { .bar a.bar-link span { display: none; } }
-@media (max-width: 600px) { .bar-home span { display: none; } }
+@media (max-width: 660px) { .bar-home span { display: none; } }
 @media (max-width: 420px) { #fonti-btn span { display: none; } }
+/* «Serve aiuto?» / «Need help?»: the call to action first in the bar's right end, on the four alcol pages; aiuto.js opens #aiuto.
+   Filled with the accent; "Aiuto" / "Help" from 700px down */
+.bar .bar-aiuto { margin-right: 4px; background: var(--wine); color: var(--paper); font-weight: 600; }
+.bar .bar-aiuto:hover, .bar .bar-aiuto:focus-visible { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--wine); }
+.bar-aiuto .short { display: none; }
+@media (max-width: 700px) { .bar-aiuto .full { display: none; } .bar-aiuto .short { display: inline; } .bar .bar-aiuto { margin-right: 0; } }
+/* with the help button the right end needs room sooner: the links lose their words at 1240px, LinkedIn and Ko-fi leave the bar
+   at 800px and the sources at 500px (all three are in the footer); at 340px the gaps tighten */
+@media (max-width: 1240px) { .bar a.bar-link span { display: none; } }
+@media (max-width: 800px) { .bar-right .bar-link[href*="linkedin.com"], .bar-right .bar-link[href*="ko-fi.com"] { display: none; } }
+@media (max-width: 500px) { .bar-right #fonti-btn, .bar-right .bar-link[href="#fonti"] { display: none; } }
+@media (max-width: 340px) { .bar-right { gap: 2px; } .bar-lang { margin-left: 0; } }
 
 /* ── the app: the sidebar at the left, the map filling the rest ── */
 .app { display: grid; grid-template-columns: 392px minmax(0, 1fr); min-height: 0; }
@@ -344,3 +356,14 @@ fieldset.f-ind, .f-ind fieldset { border: 0; min-width: 0; }
   .site-foot .note { text-align: left; flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* the «Serve aiuto?» dialog: the sources dialog's frame (.fonti), five numbered steps (Ministry of Health and ISS pages) */
+.aiuto-dlg { width: min(640px, calc(100% - 28px)); }
+.aiuto-dlg .aiuto-lede { margin-top: 8px; font: 400 17px/1.5 var(--serif); color: var(--ink); }
+.aiuto-steps { list-style: none; counter-reset: step; display: grid; gap: 10px; margin-top: 14px; }
+.aiuto-dlg .aiuto-steps li { position: relative; margin: 0; padding-left: 36px; font: 400 15px/1.5 var(--sans); color: var(--ink); counter-increment: step; }
+.aiuto-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 600 13px/24px var(--head); text-align: center; }
+.aiuto-steps b { font-weight: 700; }
+.aiuto-dlg .aiuto-tel { white-space: nowrap; color: var(--ink); text-decoration-color: var(--wine); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.aiuto-dlg .aiuto-tel:hover, .aiuto-dlg .aiuto-tel:focus-visible { text-decoration-thickness: 3px; }
+.aiuto-dlg .aiuto-src { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--rule); font: 400 13px/1.5 var(--sans); color: var(--ink-2); }

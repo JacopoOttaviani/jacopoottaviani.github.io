@@ -28,7 +28,7 @@
 <link rel="icon" type="image/svg+xml" href="../icon.svg?v=2026-12-10e">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="../app.css?v=2026-12-10e">
+<link rel="stylesheet" href="../app.css?v=2026-12-10f">
 </head>
 <body>
 
@@ -39,6 +39,7 @@
     <span class="bar-here" aria-current="page">Alcohol</span>
   </div>
   <div class="bar-right">
+    <button type="button" class="bar-link bar-aiuto" id="aiuto-btn" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6"/><path d="M6 6l3.4 3.4M14.6 14.6L18 18M18 6l-3.4 3.4M9.4 14.6L6 18"/></g></svg><span class="full">Need help?</span><span class="short">Help</span></button>
     <button type="button" class="bar-link" id="fonti-btn" aria-haspopup="dialog" aria-label="Sources and data"><span>Sources and data</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg></button>
     <a class="bar-link" href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a>
     <a class="bar-link" href="https://ko-fi.com/jacopoottaviani" target="_blank" rel="noopener" aria-label="Buy me a coffee on Ko-fi"><svg class="ico cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8q-1.3-1.5 0-3t0-3M10.5 8q-1.3-1.5 0-3t0-3M13.5 8q-1.3-1.5 0-3t0-3"/><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9M2 21.8h17"/></svg><span>Buy me a coffee</span></a>
@@ -322,6 +323,25 @@
   </div>
 </dialog>
 
+<dialog class="fonti aiuto-dlg" id="aiuto" aria-labelledby="aiuto-ttl">
+  <div class="fonti-in">
+    <header>
+      <h2 id="aiuto-ttl">Need help?</h2>
+      <button type="button" class="x-close" id="aiuto-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <p class="aiuto-lede">If you think you drink too much, or think so of someone close to you, this is what you can do.</p>
+    <ol class="aiuto-steps">
+      <li><b>In Italy, call the <span lang="it">Telefono Verde Alcol</span>, <a class="aiuto-tel" href="tel:+39800632000">800 632000</a>.</b> It is run by the Istituto Superiore di Sanità, Italy's national health institute, free and anonymous, Monday to Friday from 10:00 to 16:00: it listens and points you to the public services and support groups near you.</li>
+      <li><b>Talk to your family doctor or to your local health authority.</b> In Italy, the doctor can help you or refer you to the addiction services (<span lang="it">SerD</span>) or alcohol services near you, where doctors, psychologists, social workers, educators and nurses support people who want to stop.</li>
+      <li><b>If you drink heavily every day, do not stop suddenly on your own.</b> Sudden withdrawal can bring tremors, agitation, hallucinations and seizures: do it with a doctor.</li>
+      <li><b>Look for a mutual-aid group,</b> such as Alcoholics Anonymous or, in Italy, the <span lang="it">Club alcologici territoriali</span>. For family and friends there is Al-Anon, for teenagers Alateen.</li>
+      <li><b>In an emergency call 112,</b> the emergency number in every EU country (in Italy also 118).</li>
+    </ol>
+    <p class="aiuto-src">Sources: Italian Ministry of Health, pages on the <a href="https://www.salute.gov.it/new/it/tema/alcol/telefono-verde-alcol-800-632000/" hreflang="it"><span lang="it">Telefono Verde Alcol</span></a>, on <a href="https://www.salute.gov.it/new/it/tema/alcol/dipendenza-alcolica/" hreflang="it">alcohol dependence</a>, on <a href="https://www.salute.gov.it/new/it/tema/alcol/associazioni-auto-mutuo-aiuto/" hreflang="it">mutual-aid associations</a> (in Italian) and on the <a href="https://www.salute.gov.it/new/en/tema/112-118-e-pronto-soccorso/single-european-emergency-number-call-112/">emergency number 112</a>; Istituto Superiore di Sanità, <a href="https://www.iss.it/documents/20126/10609977/Manuale_informativo_Utenti_Famiglie_Caregiver_LGC0029_dic2025.pdf/79d6745b-e9fa-1748-97b0-de026c2d3fa6?t=1766066342453" hreflang="it">handbook for patients and families</a> of the guidelines on alcohol use disorder (2025, in Italian).</p>
+  </div>
+</dialog>
+
+<script src="../aiuto.js?v=2026-12-10f"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
 <script src="../app.js?v=2026-12-10e"></script>
 </body>
