@@ -127,10 +127,10 @@ button, select, input { font: inherit; color: inherit; }
 
 .side-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--rule); }
 /* the sidebar's mini header: the cost page's photo of a bar shelf in duotone (#duo-l / #duo-d, the SVG in the figure),
-   fading into the paper; the header starts on the fade's tail */
+   at 60% at most and fading into the paper (2026-12-10: "sfumala un po' di più, distrae"); the header starts on the fade's tail */
 .side-foto { position: relative; height: 132px; margin: 0; overflow: hidden; }
 .side-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; filter: url(#duo-l);
-  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 100%); mask-image: linear-gradient(to bottom, #000 20%, transparent 100%); }
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.6) 0%, rgba(0,0,0,.28) 45%, transparent 88%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.6) 0%, rgba(0,0,0,.28) 45%, transparent 88%); }
 .side-foto .duo { position: absolute; width: 0; height: 0; overflow: hidden; }
 :root[data-theme="dark"] .side-foto img { filter: url(#duo-d); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .side-foto img { filter: url(#duo-d); } }

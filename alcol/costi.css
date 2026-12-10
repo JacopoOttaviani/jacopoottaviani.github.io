@@ -9,15 +9,20 @@ body.read { height: auto; overflow: visible; display: block; }
 
 /* the opening photo: a full-width band under the menu bar, its credit under it on the right; in duotone "Inchiostro",
    its light mapped to the page's ink, cobalt and paper by the SVG filters #duo-l / #duo-d in the figure (dark: dark paper, blue, grey) */
-.costi-foto { position: relative; margin: 0; }
+/* the opening photo fades into the paper, and the page's kicker and title sit over its faded lower half
+   (2026-12-10: "il titolo in sovrimpressione all'immagine header e sfuma un po' di più"); the credit moves to a tag in the top right */
+.costi-foto { position: relative; margin: 0 0 calc(-1 * clamp(84px, 14vw, 196px)); }
+.costi-foto + .page { position: relative; }
+.costi-foto + .page .page-head .kicker, .costi-foto + .page .page-head h1 { text-shadow: 0 0 14px var(--paper), 0 0 3px var(--paper); }
 .costi-foto .duo { position: absolute; width: 0; height: 0; overflow: hidden; }
-.costi-foto img { display: block; width: 100%; height: clamp(170px, 30vw, 420px); object-fit: cover; object-position: 50% 45%; background: var(--paper-2); filter: url(#duo-l); }
-.costi-foto figcaption { padding: 5px 24px 0; text-align: right; font: 400 11.5px/1.4 var(--sans); color: var(--ink-3); }
+.costi-foto img { display: block; width: 100%; height: clamp(170px, 30vw, 420px); object-fit: cover; object-position: 50% 45%; filter: url(#duo-l);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 28%, rgba(0,0,0,.3) 60%, transparent 92%); mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.8) 28%, rgba(0,0,0,.3) 60%, transparent 92%); }
+.costi-foto figcaption { position: absolute; top: 10px; right: 12px; padding: 2px 7px; background: color-mix(in srgb, var(--paper) 86%, transparent); font: 400 11.5px/1.4 var(--sans); color: var(--ink-2); }
 .costi-foto figcaption a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 2px; }
 .costi-foto figcaption a:hover, .costi-foto figcaption a:focus-visible { color: var(--ink); text-decoration-color: var(--wine); }
 :root[data-theme="dark"] .costi-foto img { filter: url(#duo-d); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .costi-foto img { filter: url(#duo-d); } }
-@media (max-width: 720px) { .costi-foto figcaption { padding: 4px 16px 0; } }
+@media (max-width: 720px) { .costi-foto figcaption { top: 8px; right: 8px; font-size: 10.5px; } }
 
 .page { max-width: 820px; margin: 0 auto; padding: 0 24px 72px; }
 .page-head { padding: 34px 0 6px; }
