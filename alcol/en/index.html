@@ -52,9 +52,9 @@
 <main class="app">
   <aside class="side" id="side" aria-labelledby="ttl">
     <header class="side-head">
-      <p class="kicker" id="kicker">Official Istat data</p>
+      <p class="kicker" id="kicker">Official Istat and Agenas data</p>
       <h1 id="ttl">Alcohol in Italy</h1>
-      <p class="lede" id="lede">Where people die of alcohol dependence, where they end up in hospital, where they drink too much: deaths province by province, hospital stays and drinking region by region, as Istat, Italy's statistics office, publishes them.</p>
+      <p class="lede" id="lede">Where people die of alcohol dependence, where they end up in hospital, where they drink too much: deaths province by province, hospital stays and drinking region by region, as Istat, Italy's statistics office, publishes them, and hospital stays for alcoholic cirrhosis by local health authority, from Agenas, Italy's national agency for regional health services.</p>
     </header>
 
     <section class="blk" aria-labelledby="h-it" data-area="it">
@@ -87,6 +87,7 @@
         <legend class="sr">Indicator</legend>
         <label class="opt"><input type="radio" name="ind" value="morti" checked><span class="dot"></span><span>Deaths from alcohol dependence or abuse</span><span class="lvl">Provinces</span></label>
         <label class="opt"><input type="radio" name="ind" value="ricoveri"><span class="dot"></span><span>Hospital stays for mental disorders due to alcohol</span><span class="lvl">Regions</span></label>
+        <label class="opt"><input type="radio" name="ind" value="cirrosi"><span class="dot"></span><span>Hospital stays for alcoholic cirrhosis</span><span class="lvl">Health areas</span></label>
         <label class="opt"><input type="radio" name="ind" value="consumo"><span class="dot"></span><span>Risky drinking</span><span class="lvl">Regions</span></label>
       </fieldset>
       <fieldset class="f-group f-ind" data-area="eu" hidden>
@@ -197,7 +198,7 @@
     <svg class="ico cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8q-1.3-1.5 0-3t0-3M10.5 8q-1.3-1.5 0-3t0-3M13.5 8q-1.3-1.5 0-3t0-3"/><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9M2 21.8h17"/></svg>
     <span>Buy me a coffee</span>
   </a>
-  <p class="note">Data from Istat (Health for All, June 2026; <i lang="it">Aspetti della vita quotidiana</i> 2025), the Ministry of Health, Eurostat and WHO. European boundaries © EuroGeographics for the administrative boundaries. Basemap © OpenFreeMap, © OpenStreetMap contributors. <a href="#fonti" data-open-fonti>Sources and data</a></p>
+  <p class="note">Data from Istat (Health for All, June 2026; <i lang="it">Aspetti della vita quotidiana</i> 2025), Agenas (National Outcomes Programme 2026), the Ministry of Health, Eurostat and WHO. European boundaries © EuroGeographics for the administrative boundaries. Basemap © OpenFreeMap, © OpenStreetMap contributors. <a href="#fonti" data-open-fonti>Sources and data</a></p>
 </footer>
 
 <dialog class="fonti" id="fonti" aria-labelledby="fonti-ttl">
@@ -209,7 +210,7 @@
 
     <section>
       <h3>What “alcoholism” means on this map</h3>
-      <p>There is no census of people dependent on alcohol. Official statistics measure its effects from three sides, and the map shows all three: who dies of it, who ends up in hospital, how many drink in a way that Istat and the Ministry of Health consider risky. They are all Istat data, except the number of people treated by the services, which is the Ministry of Health's.</p>
+      <p>There is no census of people dependent on alcohol. Official statistics measure its effects from three sides, and the map shows all three: who dies of it, who ends up in hospital, how many drink in a way that Istat and the Ministry of Health consider risky. They are Istat data, except the hospital stays for alcoholic cirrhosis, which are Agenas's, and the number of people treated by the services, which is the Ministry of Health's.</p>
       <p>The “Europe” view uses Eurostat's data and the estimates of the World Health Organization (WHO) instead. Definitions, codes and methods differ from Istat's: the figures of the two views must not be compared with each other.</p>
     </section>
 
@@ -234,6 +235,21 @@
     </section>
 
     <section>
+      <h3>Hospital stays for alcoholic cirrhosis, by health area</h3>
+      <p>These are the in-patient stays of residents of Italy aged 35 and over with a principal diagnosis of alcoholic cirrhosis of the liver (ICD-9-CM code 571.2), or of ascites (789.5) with alcoholic cirrhosis among the secondary diagnoses, leaving out patients transferred from another facility: per 100,000 residents of the area aged 35 and over, year by year from <span data-fact="a-y0">2017</span> to <span data-fact="a-y">2025</span>. Stays are counted, not people.</p>
+      <p>Source: Agenas, Italy's national agency for regional health services, <a href="https://pne.agenas.it/ospedaliera/indicatori/709" target="_blank" rel="noopener">Programma Nazionale Esiti</a> (PNE, the National Outcomes Programme), 2026 edition, indicator 709 <span lang="it">«Ospedalizzazioni per cirrosi epatica alcol-correlata»</span>, with its <a href="https://pne.agenas.it/assets/documentation/protocolli/pro_709.pdf" target="_blank" rel="noopener">protocol</a>.</p>
+      <ul>
+        <li>The 119 areas are the PNE's: mostly local health authorities (ASL; ATS in Lombardy, ULSS in Veneto), but in Tuscany, Marche, Molise and Friuli-Venezia Giulia they are the provinces, and in Sardinia the eight old provinces, with Olbia-Tempio, Ogliastra, Medio Campidano and Carbonia-Iglesias.</li>
+        <li>Agenas adjusts the rate for age (six classes, from 35-44 to 85 and over) and sex: its protocol explains that the crude rate is not fit to compare different areas or periods. Agenas gives it per 1,000 residents; the map multiplies it by a hundred (0.19 per 1,000 is 19 per 100,000).</li>
+        <li>Where stays are few the value is uncertain: the card and the label of each area give the 95% confidence interval computed by Agenas.</li>
+        <li>For Italy Agenas gives only the crude rate, and that is what it compares the areas with: it is the dashed line of the ranking and Italy's line in the card's chart.</li>
+        <li>The map uses the PNE's year-by-year series. In the 2025 results table, on the same site, the rate of <span data-fact="a-diff">44</span> areas differs by 0.01 per 1,000, that is by 1 per 100,000.</li>
+        <li>By area, Agenas does not split these stays between men and women. They must not be compared with the hospital stays for alcoholic liver disease in the “Europe” view, which use another classification of diseases and other criteria.</li>
+        <li>Agenas's data are not among the files to download: they can be read, area by area, on the PNE site.</li>
+      </ul>
+    </section>
+
+    <section>
       <h3>Risky drinking, by region</h3>
       <p>These are the people aged 11 and over who drink in at least one of two risky ways, per 100 people of the same region, in 2025:</p>
       <ul>
@@ -250,7 +266,7 @@
 
     <section>
       <h3>Europe: hospital stays for alcoholic liver disease</h3>
-      <p>These are in-patient stays (discharges of in-patients, without day cases) for alcoholic liver disease, ICD-10 code K70, per 100,000 people of the region of residence, from <span data-fact="e-ric-y0">2022</span> to <span data-fact="e-ric-y">2024</span>: Eurostat's regional table starts in <span data-fact="e-ric-y0">2022</span>. Stays are counted, not people. It is a disease wholly due to alcohol, and Eurostat gives it for more countries than stays for mental disorders due to alcohol, the measure of the “Italy” view: those lack, among others, Germany, Denmark and the Netherlands. Eurostat gives no value for the European Union: the ranking's line and the opening card are Italy.</p>
+      <p>These are in-patient stays (discharges of in-patients, without day cases) for alcoholic liver disease, ICD-10 code K70, per 100,000 people of the region of residence, from <span data-fact="e-ric-y0">2022</span> to <span data-fact="e-ric-y">2024</span>: Eurostat's regional table starts in <span data-fact="e-ric-y0">2022</span>. Stays are counted, not people. It is a disease wholly due to alcohol, and Eurostat gives it for more countries than stays for mental disorders due to alcohol, one of the measures of the “Italy” view: those lack, among others, Germany, Denmark and the Netherlands. Eurostat gives no value for the European Union: the ranking's line and the opening card are Italy.</p>
       <p>Source: Eurostat, <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_rinpat2_reg/default/table" target="_blank" rel="noopener">hlth_rinpat2_reg</a> (per 100,000 people) and <a href="https://ec.europa.eu/eurostat/databrowser/view/hlth_rinpat1_reg/default/table" target="_blank" rel="noopener">hlth_rinpat1_reg</a> (number), by NUTS 2 region of residence; hlth_rinpat2 and hlth_rinpat1 for the national values. <a href="https://ec.europa.eu/eurostat/cache/metadata/en/hlth_hosd_esms.htm" target="_blank" rel="noopener">Methodological notes</a>.</p>
     </section>
 
@@ -274,13 +290,13 @@
 
     <section>
       <h3>Why there are no finer data</h3>
-      <p>In Istat's Health for All database, deaths from alcohol dependence or abuse are the only alcohol indicator available by province; hospital stays and drinking stop at the region. I found no official data published by municipality; for deaths, anyway, the numbers would be too small to compare. The estimates of risky drinking by local health authority (ASL) from the PASSI surveillance of the Istituto superiore di sanità, Italy's national health institute, are not published as open data.</p>
+      <p>In Istat's Health for All database, deaths from alcohol dependence or abuse are the only alcohol indicator available by province; hospital stays and drinking stop at the region. For hospital stays, the only national data finer than the region that I found are those of Agenas's National Outcomes Programme on alcoholic cirrhosis, by health authority. I found no official data published by municipality; for deaths, anyway, the numbers would be too small to compare. The estimates of risky drinking by local health authority (ASL) from the PASSI surveillance of the Istituto superiore di sanità, Italy's national health institute, are not published as open data.</p>
       <p>For Europe, the NUTS 2 region is the finest level of Eurostat's tables on alcohol: in Italy they are the 19 regions and the autonomous provinces of Bolzano and Trento. No table goes down to the provinces.</p>
     </section>
 
     <section>
       <h3>Boundaries and basemap</h3>
-      <p>Istat boundaries of provinces and regions, reworked from <a href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noopener">openpolis/geojson-italy</a> (CC BY 4.0) and simplified: the 107 provinces in force until 2024, those of the data. European regions: Eurostat, <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics" target="_blank" rel="noopener">GISCO</a>, NUTS 2024 at level 2, scale 1:20 million, simplified; © EuroGeographics for the administrative boundaries. Basemap © <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+      <p>Istat boundaries of provinces and regions, reworked from <a href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noopener">openpolis/geojson-italy</a> (CC BY 4.0) and simplified: the 107 provinces in force until 2024, those of the data. Health areas: the boundaries Agenas uses for the PNE's maps, simplified. European regions: Eurostat, <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics" target="_blank" rel="noopener">GISCO</a>, NUTS 2024 at level 2, scale 1:20 million, simplified; © EuroGeographics for the administrative boundaries. Basemap © <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
     </section>
 
     <section>
@@ -296,7 +312,7 @@
         <a href="../data/europa_consumo_oms_paesi.csv" download>Europe: litres per head by country (WHO), CSV</a>
         <a href="../data/europa.json" download>Europe, all the data, JSON</a>
       </div>
-      <p>The script that downloads Istat's files, reads them and checks the figures is in the <a href="../pipeline/build_data.py">pipeline</a> folder: <a href="../pipeline/build_data.py">build_data.py</a>, with <a href="../pipeline/hfa_read.py">hfa_read.py</a> for the Health for All format; the one for the European data is <a href="../pipeline/build_europe.py">build_europe.py</a>. The data files keep the Italian column names. To report an error, contact me on <a href="https://jacopoottaviani.com/#contact">jacopoottaviani.com</a>.</p>
+      <p>The script that downloads Istat's files, reads them and checks the figures is in the <a href="../pipeline/build_data.py">pipeline</a> folder: <a href="../pipeline/build_data.py">build_data.py</a>, with <a href="../pipeline/hfa_read.py">hfa_read.py</a> for the Health for All format; the one for the European data is <a href="../pipeline/build_europe.py">build_europe.py</a>, the one for Agenas's data <a href="../pipeline/build_agenas.py">build_agenas.py</a>. The data files keep the Italian column names. To report an error, contact me on <a href="https://jacopoottaviani.com/#contact">jacopoottaviani.com</a>.</p>
     </section>
 
     <section class="author">
@@ -307,6 +323,6 @@
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="../app.js?v=2026-12-09d"></script>
+<script src="../app.js?v=2026-12-10a"></script>
 </body>
 </html>
