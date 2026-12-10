@@ -39,7 +39,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-10d";
+  const V = "2026-12-10c";
   const EN = document.documentElement.lang === "en", LOC = EN ? "en" : "it";
   const tr = (it, en) => (EN ? en : it);
   const $ = (id) => document.getElementById(id);
@@ -65,20 +65,6 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const BASE = new URL(".", document.currentScript.src);   // /alcol/: the data sit beside app.js, whatever the page's folder
   const get = (u) => fetch(new URL(u, BASE) + "?v=" + V).then((r) => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
-
-  // what alcohol costs (the panel beside the map): placed before anything is awaited, so it does not jump on load; its
-  // data, data/costi.json (the figures of the cost page, it/costi/), are read at once and drawn once the map is set up
-  const wideQ = matchMedia("(min-width: 1280px)"), appEl = document.querySelector(".app"), costsEl = $("costs");
-  function placeCosts() {
-    const wide = wideQ.matches;
-    if (wide && costsEl.parentNode !== appEl) appEl.appendChild(costsEl);
-    if (!wide && costsEl.parentNode === appEl) $("side").insertBefore(costsEl, $("card").nextElementSibling);
-    appEl.classList.toggle("costs-col", wide);
-  }
-  placeCosts();
-  wideQ.addEventListener("change", placeCosts);
-  const costiP = get("data/costi.json");
-  let C = null;
 
   let D, GP, GR;
   try { [D, GP, GR] = await Promise.all([get("data/dati.json"), get("data/province.geojson"), get("data/regioni.geojson")]); }
@@ -777,40 +763,34 @@
   // Europe on a wide screen: the frame is centred on the map and moved right only as far as the legend (bottom left), the
   // switch (top left) and the zoom buttons (top right) need to clear every region inside Europe's box. The corners of the
   // box are mostly sea, so keeping a whole legend's width free on the left pushed Europe to the right and showed Greenland.
-  // Null when it cannot be done, even a little further out: boxPad's framing is used then.
+  // Null when it cannot be done at the zoom that fits the box: boxPad's framing is used then.
   const euHome = () => {
     if (!GE || matchMedia("(max-width: 860px)").matches) return null;
     const box = map.getContainer(), W = box.clientWidth, H = box.clientHeight, n = 20;
-    const cam = map.cameraForBounds(EUROPE, { padding: n }), alt = map.cameraForBounds(EUROPE, { padding: homePad() });
+    const cam = map.cameraForBounds(EUROPE, { padding: n });
     if (!cam) return null;
     const s = 512 * 2 ** cam.zoom, ctr = maplibregl.LngLat.convert(cam.center);
     const X = (lon) => ((lon + 180) / 360) * s, Y = (lat) => ((1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2) * s;
-    const cx = X(ctr.lng), cy = Y(ctr.lat), pts = [];
+    const x0 = X(ctr.lng) - W / 2, y0 = Y(ctr.lat) - H / 2;
+    const lg = $("legend"), tl = $("map-tl"), nav = box.querySelector(".maplibregl-ctrl-top-right");
+    const lgT = lg.offsetTop - 12, lgR = lg.offsetLeft + lg.offsetWidth + 12, tlB = tl.offsetTop + tl.offsetHeight + 8, tlR = tl.offsetLeft + tl.offsetWidth + 12;
+    const navB = nav ? nav.offsetTop + nav.offsetHeight + 8 : 0, navL = nav ? nav.offsetLeft - 8 : W;
     const [[w, so], [e, no]] = EUROPE;
+    let need = 0, room = Infinity;
     for (const f of GE.features) {
       const b = f.properties.bbox;
       if (b[2] < w || b[0] > e || b[3] < so || b[1] > no) continue;
       const g = f.geometry;
-      for (const poly of g.type === "Polygon" ? [g.coordinates] : g.coordinates) for (const [lon, lat] of poly[0])
-        if (lon >= w && lon <= e && lat >= so && lat <= no) pts.push(X(lon) - cx, Y(lat) - cy);
-    }
-    const lg = $("legend"), tl = $("map-tl"), nav = box.querySelector(".maplibregl-ctrl-top-right");
-    const lgT = lg.offsetTop - 12, lgR = lg.offsetLeft + lg.offsetWidth + 12, tlB = tl.offsetTop + tl.offsetHeight + 8, tlR = tl.offsetLeft + tl.offsetWidth + 12;
-    const navB = nav ? nav.offsetTop + nav.offsetHeight + 8 : 0, navL = nav ? nav.offsetLeft - 8 : W;
-    // at the zoom that fits the box or, when the boxes leave no room there (a narrower map), a little further out: never as
-    // far out as boxPad's framing, which is used then
-    const fMin = alt ? 2 ** (alt.zoom - cam.zoom) : 1;
-    for (let f = 1; f >= fMin; f -= 0.01) {
-      let need = 0, room = Infinity;
-      for (let i = 0; i < pts.length; i += 2) {
-        const x = W / 2 + f * pts[i], y = H / 2 + f * pts[i + 1];
+      for (const poly of g.type === "Polygon" ? [g.coordinates] : g.coordinates) for (const [lon, lat] of poly[0]) {
+        if (lon < w || lon > e || lat < so || lat > no) continue;
+        const x = X(lon) - x0, y = Y(lat) - y0;
         if (y > lgT) need = Math.max(need, lgR - x);
         if (y < tlB) need = Math.max(need, tlR - x);
         room = Math.min(room, W - n - x, y < navB ? navL - x : Infinity);
       }
-      if (need <= room) return { center: [((cx - need / f) / s) * 360 - 180, ctr.lat], zoom: cam.zoom + Math.log2(f) };
     }
-    return null;
+    if (need > room) return null;
+    return { center: [((X(ctr.lng) - need) / s) * 360 - 180, ctr.lat], zoom: cam.zoom };
   };
   const goHome = (duration) => {
     const c = isEU() ? euHome() : null;
@@ -886,69 +866,13 @@
   }
 
   /* ── state changes ── */
-  /* ── what alcohol costs, beside the map: the cost page's figures for the country on the map (Italy in the Italy view; in
-     Europe the country of the region picked, or the EU), with a line tying them to the map shown. On wide screens it is a
-     column right of the map, otherwise a block of the sidebar after the card: the HTML has it in the sidebar ── */
-  costiP.then((d) => { C = d; costs(); }).catch((e) => console.error(e));
-  function costs() {
-    if (!C) return;
-    const I = Object.fromEntries(Object.entries(C.italia).map(([k, o]) => [k, o.v])), Y = (k) => C.italia[k].anno.replace("-", "–");
-    const P = C.oms.paesi, O = C.ocse, Q = Object.fromEntries(C.quote.map((q) => [q.k, q])), wy = C.oms.anno;
-    const eu = area() === "eu", picked = eu && state.sel && E && E.regioni[state.sel] ? E.regioni[state.sel].paese : null;
-    const c = eu ? (picked && P[picked] ? picked : null) : "IT"; // WHO and OECD figures are there for the EU's 27 countries
-    const item = (v, t, s) => `<div><dt>${t}<span class="f-src">${s}</span></dt><dd>${v}</dd></div>`;
-    const round = (v) => fInt(v >= 1000 ? Math.round(v / 100) * 100 : Math.round(v / 10) * 10);
-    const minus = (v) => `−${f1(v)}%`;
-    const OCSE = tr("OCSE, simulazione 2020-2050", "OECD, simulation 2020–2050");
-    const spesa = tr("della spesa sanitaria va a curare malattie e infortuni dovuti al bere troppo", "of health spending goes on treating diseases and injuries caused by drinking too much");
-    const pil = tr("di Pil, in media dal 2020 al 2050, per malattie e minore produttività", "of GDP, on average from 2020 to 2050, through illness and lower productivity");
-    let place, sub, lives, money, note = "";
-    if (c) {
-      const p = P[c], nP = Object.keys(P).length, rank = 1 + Object.values(P).filter((o) => o.tasso > p.tasso).length;
-      place = c === "IT" ? IT_NAME : esc(cName(c));
-      sub = eu ? tr("Il paese della regione scelta", "The country of the region picked") : tr("Cifre per tutto il paese", "Figures for the whole country");
-      lives = item(round(p.morti), tr(`morti dovuti all'alcol nel ${wy}, il ${f1(p.quota)}% di tutti i decessi (tra ${f1(p.quota_lo)} e ${f1(p.quota_hi)}%)`, `deaths caused by alcohol in ${wy}, ${f1(p.quota)}% of all deaths (between ${f1(p.quota_lo)} and ${f1(p.quota_hi)}%)`), tr("Stima dell'OMS, arrotondata", "WHO estimate, rounded"))
-        + item(f1(p.tasso), tr(`morti ogni 100.000 abitanti, a parità di età: ${ord(rank, true)} su ${nP} paesi dell'Ue, dal più alto`, `deaths per 100,000 people, age-standardised: ${ord(rank)} of the EU's ${nP} countries, from the highest`), tr(`OMS, ${wy}`, `WHO, ${wy}`));
-      if (c === "IT") lives += item(fInt(I.morti_solo_alcol), tr("morti per malattie dovute solo all'alcol, contati sui certificati di morte", "deaths from diseases caused only by alcohol, counted on death certificates"), tr(`ISS su dati Istat, ${Y("morti_solo_alcol")}`, `ISS on Istat data, ${Y("morti_solo_alcol")}`));
-      money = item(`${f1(O.spesa[c])}%`, `${spesa} ${tr(`(Ue ${f1(O.spesa.UE)}%)`, `(EU ${f1(O.spesa.UE)}%)`)}`, OCSE)
-        + (O.pil[c] != null ? item(minus(O.pil[c]), `${pil} ${tr(`(Ue ${minus(O.pil.UE)})`, `(EU ${minus(O.pil.UE)})`)}`, OCSE) : "");
-      if (c === "IT") money += item(tr(`${fInt(I.ocse_tasse)} €`, `€${fInt(I.ocse_tasse)}`), tr("di tasse in più a testa ogni anno servirebbero per tenere fermo il rapporto tra debito e Pil", "more in taxes per person every year would keep the ratio of debt to GDP steady"), OCSE);
-      if (O.pil[c] == null) note = tr("L'OCSE non dà l'effetto sul Pil per questo paese.", "The OECD gives no effect on GDP for this country.");
-    } else {
-      place = tr("Unione europea", "European Union"); sub = tr("27 paesi", "27 countries");
-      // a region outside the EU: the cost page has WHO and OECD figures for the 27 only
-      if (picked) sub += tr(`. Paese della regione scelta: ${esc(cName(picked))}, senza stime nella pagina dei costi`, `. Country of the region picked: ${esc(cName(picked))}, with no estimates on the cost page`);
-      lives = item(fInt(Math.round(C.oms.ue27_somma_morti / 1000) * 1000), tr(`morti dovuti all'alcol nel ${wy} nei 27 paesi`, `deaths caused by alcohol in ${wy} in the 27 countries`), tr("Somma delle stime dell'OMS per paese, arrotondata", "Sum of WHO's country estimates, rounded"));
-      money = item(`${f1(O.spesa.UE)}%`, `${spesa}, ${tr("in media", "on average")}`, OCSE) + item(minus(O.pil.UE), pil, OCSE);
-    }
-    // a line that ties the figures to the map on screen
-    const ey = C.eurostat.anno, tie = {
-      morti: tr(`Sulla mappa ci sono i morti per dipendenza o abuso di alcol, in media ${fInt(I.morti_dipendenza)} l'anno nel ${Y("morti_dipendenza")}: la misura più stretta. L'OMS conta anche la parte dovuta all'alcol di altre malattie e degli incidenti.`,
-        `The map shows deaths from alcohol dependence or abuse, ${fInt(I.morti_dipendenza)} a year on average in ${Y("morti_dipendenza")}: the narrowest measure. WHO also counts the share of other diseases and of accidents caused by alcohol.`),
-      ricoveri: tr(`Sulla mappa ci sono i ricoveri per disturbi psichici da alcol, contati dall'Istat. Il ministero della Salute conta ${fInt(I.ricoveri)} ricoveri con almeno una diagnosi dovuta solo all'alcol nel ${Y("ricoveri")}.`,
-        `The map shows hospital stays for mental disorders due to alcohol, as Istat counts them. The Ministry of Health counts ${fInt(I.ricoveri)} stays with at least one diagnosis caused only by alcohol in ${Y("ricoveri")}.`),
-      cirrosi: tr(`Sulla mappa ci sono i ricoveri per cirrosi alcolica. Secondo l'OMS, in Italia il ${fInt(Q.cirrosi.v)}% dei morti per cirrosi è dovuto all'alcol (tra il ${f1(Q.cirrosi.lo)} e il ${f1(Q.cirrosi.hi)}%, ${wy}).`,
-        `The map shows hospital stays for alcoholic cirrhosis. In WHO's estimate, ${fInt(Q.cirrosi.v)}% of deaths from cirrhosis in Italy are caused by alcohol (between ${f1(Q.cirrosi.lo)} and ${f1(Q.cirrosi.hi)}%, ${wy}).`),
-      consumo: tr("Sulla mappa c'è il consumo a rischio misurato dall'Istat. Le stime dell'OCSE qui sotto usano un'altra soglia: più di un bicchiere al giorno, o di uno e mezzo se uomo.",
-        "The map shows risky drinking as Istat measures it. The OECD estimates below use another threshold: more than one drink a day, or one and a half for men."),
-      e_ric: tr("Sulla mappa ci sono i ricoveri per malattia alcolica del fegato, regione per regione (Eurostat). Qui sotto, i morti e i costi che l'OMS e l'OCSE stimano paese per paese.",
-        "The map shows hospital stays for alcoholic liver disease, region by region (Eurostat). Below, the deaths and costs that WHO and the OECD estimate country by country."),
-      e_morti: tr(`Sulla mappa ci sono i morti per disturbi psichici da alcol: nell'Ue ${fInt(C.eurostat.morti_ue)} l'anno, in media nel ${ey - 2}–${ey} (Eurostat). L'OMS conta anche le altre malattie e gli incidenti dovuti all'alcol.`,
-        `The map shows deaths from mental disorders due to alcohol: ${fInt(C.eurostat.morti_ue)} a year in the EU, on average in ${ey - 2}–${ey} (Eurostat). WHO also counts the other diseases and the accidents caused by alcohol.`)
-    }[state.ind];
-    $("costi-body").innerHTML = `<p class="c-place">${place}</p><p class="c-sub">${sub}</p>${tie ? `<p class="costs-tie">${tie}</p>` : ""}
-      <h3 class="costs-h3">${tr("Le vite", "Lives")}</h3><dl class="facts">${lives}</dl>
-      <h3 class="costs-h3">${tr("Gli euro", "Euros")}</h3><p class="f-note">${tr("Simulazione dell'OCSE: il danno del bere più di un bicchiere al giorno, o di uno e mezzo se uomo.", "OECD simulation: the harm of drinking more than one drink a day, or one and a half for men.")}</p><dl class="facts">${money}</dl>
-      ${note ? `<p class="f-note">${note}</p>` : ""}`;
-  }
-
   function pick(k, fly) {
     state.sel = k;
     if (fly) { if (popup) popup.remove(); flyTo(k); }
-    paintMap(); card(); rankChart(); costs();
+    paintMap(); card(); rankChart();
   }
   function update() {
-    controls(); legend(); paintMap(); card(); rankChart(); costs();
+    controls(); legend(); paintMap(); card(); rankChart();
     if (isEU()) euCharts();
   }
 
