@@ -28,7 +28,7 @@
 <link rel="icon" type="image/svg+xml" href="../icon.svg?v=2026-12-10e">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="../app.css?v=2026-12-10e">
+<link rel="stylesheet" href="../app.css?v=2026-12-10f">
 </head>
 <body>
 
@@ -39,6 +39,7 @@
     <span class="bar-here" aria-current="page">Alcol</span>
   </div>
   <div class="bar-right">
+    <button type="button" class="bar-link bar-aiuto" id="aiuto-btn" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6"/><path d="M6 6l3.4 3.4M14.6 14.6L18 18M18 6l-3.4 3.4M9.4 14.6L6 18"/></g></svg><span class="full">Serve aiuto?</span><span class="short">Aiuto</span></button>
     <button type="button" class="bar-link" id="fonti-btn" aria-haspopup="dialog" aria-label="Fonti e dati"><span>Fonti e dati</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg></button>
     <a class="bar-link" href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a>
     <a class="bar-link" href="https://ko-fi.com/jacopoottaviani" target="_blank" rel="noopener" aria-label="Offrimi un caffè su Ko-fi"><svg class="ico cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8q-1.3-1.5 0-3t0-3M10.5 8q-1.3-1.5 0-3t0-3M13.5 8q-1.3-1.5 0-3t0-3"/><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9M2 21.8h17"/></svg><span>Offrimi un caffè</span></a>
@@ -322,6 +323,25 @@
   </div>
 </dialog>
 
+<dialog class="fonti aiuto-dlg" id="aiuto" aria-labelledby="aiuto-ttl">
+  <div class="fonti-in">
+    <header>
+      <h2 id="aiuto-ttl">Serve aiuto?</h2>
+      <button type="button" class="x-close" id="aiuto-close" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <p class="aiuto-lede">Se pensi di bere troppo, o lo pensi di una persona che ti è vicina, ecco cosa puoi fare.</p>
+    <ol class="aiuto-steps">
+      <li><b>Chiama il Telefono Verde Alcol, <a class="aiuto-tel" href="tel:+39800632000">800 632000</a>.</b> È un servizio dell'Istituto superiore di sanità, gratuito e anonimo, attivo dal lunedì al venerdì dalle 10 alle 16: ascolta e indica i servizi pubblici e i gruppi di aiuto della tua zona.</li>
+      <li><b>Parlane con il tuo medico di famiglia o con la tua azienda sanitaria.</b> Il medico può aiutarti o indirizzarti ai Servizi per le dipendenze (SerD) o di alcologia della tua zona, dove medici, psicologi, assistenti sociali, educatori e infermieri seguono chi vuole smettere.</li>
+      <li><b>Se bevi molto ogni giorno, non smettere di colpo da solo.</b> L'astinenza improvvisa può dare tremori, agitazione, allucinazioni e convulsioni: fallo con un medico.</li>
+      <li><b>Cerca un gruppo di auto-mutuo aiuto,</b> come gli Alcolisti Anonimi o i Club alcologici territoriali. Per familiari e amici c'è Al-Anon, per i ragazzi Alateen.</li>
+      <li><b>In un'emergenza chiama il 112</b> o il 118.</li>
+    </ol>
+    <p class="aiuto-src">Fonti: Ministero della Salute, pagine sul <a href="https://www.salute.gov.it/new/it/tema/alcol/telefono-verde-alcol-800-632000/">Telefono Verde Alcol</a>, sulla <a href="https://www.salute.gov.it/new/it/tema/alcol/dipendenza-alcolica/">dipendenza alcolica</a>, sulle <a href="https://www.salute.gov.it/new/it/tema/alcol/associazioni-auto-mutuo-aiuto/">associazioni di auto mutuo aiuto</a> e sul <a href="https://www.salute.gov.it/new/it/tema/112-118-e-pronto-soccorso/il-numero-di-emergenza-unico-europeo-nue-112/">numero di emergenza 112</a>; Istituto superiore di sanità, <a href="https://www.iss.it/documents/20126/10609977/Manuale_informativo_Utenti_Famiglie_Caregiver_LGC0029_dic2025.pdf/79d6745b-e9fa-1748-97b0-de026c2d3fa6?t=1766066342453">manuale per pazienti e familiari</a> delle linee guida sul disturbo da uso di alcol (2025).</p>
+  </div>
+</dialog>
+
+<script src="../aiuto.js?v=2026-12-10f"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
 <script src="../app.js?v=2026-12-10e"></script>
 </body>
