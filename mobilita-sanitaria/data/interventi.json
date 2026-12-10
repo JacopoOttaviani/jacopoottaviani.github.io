@@ -957,5 +957,25 @@
 25,
 50
 ]
+},
+{
+"k": "164",
+"sezione": "Trapianti",
+"nome": "Trapianto di midollo osseo",
+"frase": "per un trapianto di midollo osseo o di cellule staminali del sangue",
+"agenas": "",
+"pne": "Trapianti di midollo osseo: volume di ricoveri",
+"nota": "Secondo il protocollo del PNE l'indicatore conta i trapianti di midollo osseo e di cellule staminali del sangue senza condizioni sulla diagnosi: per qualsiasi malattia, leucemie comprese, senza distinguerle.",
+"titolo": "Dove ci si cura",
+"aree": true,
+"regioni": false,
+"senza_regioni": "il report di Agenas sulla mobilità, da cui vengono gli anni dal 2018 al 2024 degli altri interventi, non ha i trapianti",
+"anno_aree": "2025",
+"classi": [
+6,
+12,
+25,
+50
+]
 }
 ]

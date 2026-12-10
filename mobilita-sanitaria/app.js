@@ -8,7 +8,7 @@
    from those files. */
 (() => {
   "use strict";
-  const V = "2026-12-10l";   // data files only
+  const V = "2026-12-10m";   // data files only
   let IND = "107", E = null, IX = [];   // the intervention shown (its key: the PNE indicator code, or a name) and the menu
   const ITALY = [[6.6, 36.6], [18.6, 47.1]];
   // land near the edges of Italy's box, where the legend and the buttons sit (Sardinia's south and west, Sicily's
@@ -210,7 +210,7 @@
     const out = [];
     if (R && AR) out.push(`<p><b>Due fonti${P && !P.diversi && !P.solo_a && !P.solo_p ? ", gli stessi ricoveri" : ""}.</b> La vista Regioni usa ${fonteA}. La vista Aree e ospedali usa ${fonteP}. Il PNE usa le schede di dimissione ospedaliera (SDO).${conf} Letti il ${dmy(A.meta.letto)}.</p>`);
     else if (R) out.push(`<p><b>Fonte.</b> La pagina usa ${fonteA}. ${E.somma ? esc(E.senza_aree[0].toUpperCase() + E.senza_aree.slice(1)) : "Nessun indicatore del Programma Nazionale Esiti (PNE) conta gli stessi ricoveri ospedale per ospedale: per questo intervento non c'è la vista Aree e ospedali"}. Letti il ${dmy(A.meta.letto)}.</p>`);
-    else out.push(`<p><b>Fonte.</b> La pagina usa ${fonteP}. Il PNE usa le schede di dimissione ospedaliera (SDO). Per questo intervento non c'è la vista Regioni${E.senza_regioni ? `: nel Portale Statistico di Agenas ${esc(E.senza_regioni)}, e quei numeri non sono usati` : ""}. Letti il ${dmy(D.meta.letto)}.</p>`);
+    else out.push(`<p><b>Fonte.</b> La pagina usa ${fonteP}. Il PNE usa le schede di dimissione ospedaliera (SDO). Per questo intervento non c'è la vista Regioni${!E.senza_regioni ? "" : E.agenas ? `: nel Portale Statistico di Agenas ${esc(E.senza_regioni)}, e quei numeri non sono usati` : `: ${esc(E.senza_regioni)}`}. Letti il ${dmy(D.meta.letto)}.</p>`);
     if (IND === "107") out.push(`<p>Secondo il protocollo del PNE, i numeri sono tutti i ricoveri, in regime ordinario o in day hospital, dimessi nell'anno da strutture italiane, con una diagnosi di tumore maligno della mammella e un intervento di quadrantectomia o mastectomia. Si contano ricoveri, non pazienti: chi ha avuto due ricoveri nell'anno conta due volte. I ricoveri all'estero non ci sono.</p>`);
     else if (AR) out.push(`<p>Le regole con cui si contano i ricoveri (diagnosi, interventi, esclusioni) sono nel <a href="${D.meta.protocollo}" target="_blank" rel="noopener">protocollo del PNE</a>: questa pagina non le riassume.</p>`);
     if (E.nota) out.push(`<p>${esc(E.nota)}</p>`);
