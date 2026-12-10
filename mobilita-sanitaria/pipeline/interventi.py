@@ -47,6 +47,12 @@ INTERVENTI = [
     # Indicatori in Sperimentazione
     {"k": "741", "sezione": "Indicatori in Sperimentazione", "agenas": "Intervento di sostituzione di valvola aortica: volume totale di ricoveri", "nome": "Sostituzione della valvola aortica", "frase": "per una sostituzione della valvola aortica"},
     {"k": "731", "sezione": "Indicatori in Sperimentazione", "agenas": "Intervento di prostatectomia radicale con tecnica robotica per TM della prostata: volume di ricoveri", "nome": "Tumore alla prostata, prostatectomia robotica", "frase": "per una prostatectomia radicale robotica per tumore alla prostata"},
+    # Not in Agenas's report: the PNE only (Jacopo, 2026-12-10, after "sulle leucemie c'è dati?": no indicator counts
+    # leukemias; the nearest is bone marrow transplants, any diagnosis, protocol pro_164.pdf, procedures 41.00–41.09)
+    {"k": "164", "titolo": "Dove ci si cura", "sezione": "Trapianti", "agenas": "", "nome": "Trapianto di midollo osseo",
+     "frase": "per un trapianto di midollo osseo o di cellule staminali del sangue",
+     "regioni": False, "perche": "il report di Agenas sulla mobilità, da cui vengono gli anni dal 2018 al 2024 degli altri interventi, non ha i trapianti",
+     "nota": "Secondo il protocollo del PNE l'indicatore conta i trapianti di midollo osseo e di cellule staminali del sangue senza condizioni sulla diagnosi: per qualsiasi malattia, leucemie comprese, senza distinguerle."},
 ]
 # Together: sums of the interventions above (Jacopo, 2026-12-10: "la possibilità di vedere tutto insieme, e poi anche
 # aggregati i flussi per categoria"). Only the Regioni view: Agenas's flows are complete, while the PNE names in each area
@@ -87,7 +93,7 @@ for I in INSIEME:
     I.update({"pne": None, "agenas": "", "perche_aree": SENZA_AREE})
 INTERVENTI = INSIEME + INTERVENTI   # first in the menu; build_tutti.py builds them after their members
 
-SEZIONI = {"Insieme": "Tutti insieme", "Oncologia": "Tumori", "Muscolo Scheletrico": "Ossa e articolazioni", "Indicatori in Sperimentazione": "In sperimentazione"}
+SEZIONI = {"Insieme": "Tutti insieme", "Oncologia": "Tumori", "Muscolo Scheletrico": "Ossa e articolazioni", "Indicatori in Sperimentazione": "In sperimentazione", "Trapianti": "Trapianti"}
 BY_K = {i["k"]: i for i in INTERVENTI}
 
 
