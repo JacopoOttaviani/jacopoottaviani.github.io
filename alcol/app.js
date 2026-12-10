@@ -39,7 +39,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-10b";
+  const V = "2026-12-10c";
   const EN = document.documentElement.lang === "en", LOC = EN ? "en" : "it";
   const tr = (it, en) => (EN ? en : it);
   const $ = (id) => document.getElementById(id);
@@ -632,7 +632,7 @@
   const area = () => (isEU() ? "eu" : "it");
   const homeB = () => AREA[area()].b;
 
-  // OpenFreeMap (OpenStreetMap data, no key): positron in light mode, dark in dark mode, with only place names and the
+  // OpenFreeMap (OpenStreetMap data, no key): positron in light mode, dark in dark mode, with no labels and the
   // land in the page's --paper-2, the surface the ramp was checked against (app.css)
   const LIGHT = {
     background: { "background-color": "#EFE9DF" }, road_area_pier: { "fill-color": "#EFE9DF" }, road_pier: { "line-color": "#EFE9DF" },
@@ -650,23 +650,11 @@
     "boundary_country_z0-4": { "line-color": "#433A3E" }, "boundary_country_z5-": { "line-color": "#433A3E" }
   };
   function tidy(style, dark) {
-    const name = ["coalesce", ["get", EN ? "name:en" : "name:it"], ["get", "name"]];
     const out = [];
     for (const l of style.layers) {
-      if (l.type === "symbol") {
-        if (l["source-layer"] !== "place" || /country|state|continent/.test(l.id)) continue;
-        const { "icon-image": _i, "icon-size": _s, "icon-optional": _o, "icon-allow-overlap": _a, ...layout } = l.layout;
-        l.layout = { ...layout, "text-field": name, "text-anchor": "center", "text-offset": [0, 0] };
-        l.paint = { ...l.paint, "text-color": dark ? "#E6DDD8" : "#2A2326", "text-halo-color": dark ? "#18141A" : "#F7F3EC", "text-halo-width": 1.6, "text-halo-blur": 0.3 };
-        if (/city/.test(l.id)) {
-          out.push({ ...l, id: l.id + "-big", minzoom: 3.5, maxzoom: 7, filter: ["all", l.filter, ["<=", ["get", "rank"], 5]] });
-          l.minzoom = 7;
-        } else if (/town/.test(l.id)) l.minzoom = 9;
-        else if (/village/.test(l.id)) l.minzoom = 11;
-        else l.minzoom = 13;
-        out.push(l);
-        continue;
-      }
+      // no labels at all, not even the names of cities: they crowded the map (Jacopo, 2026-12-10); the data layers,
+      // added before the first label layer, now simply go on top
+      if (l.type === "symbol") continue;
       if (/^(park|landcover_|landuse_|boundary_3$|boundary_state$)/.test(l.id)) continue;
       const T = dark ? DARK : LIGHT;
       if (T[l.id]) l.paint = { ...l.paint, ...T[l.id] };
@@ -772,11 +760,47 @@
     return c[z.indexOf(Math.max(...z))];
   };
   const homePad = () => boxPad(homeB(), 20);
+  // Europe on a wide screen: the frame is centred on the map and moved right only as far as the legend (bottom left), the
+  // switch (top left) and the zoom buttons (top right) need to clear every region inside Europe's box. The corners of the
+  // box are mostly sea, so keeping a whole legend's width free on the left pushed Europe to the right and showed Greenland.
+  // Null when it cannot be done at the zoom that fits the box: boxPad's framing is used then.
+  const euHome = () => {
+    if (!GE || matchMedia("(max-width: 860px)").matches) return null;
+    const box = map.getContainer(), W = box.clientWidth, H = box.clientHeight, n = 20;
+    const cam = map.cameraForBounds(EUROPE, { padding: n });
+    if (!cam) return null;
+    const s = 512 * 2 ** cam.zoom, ctr = maplibregl.LngLat.convert(cam.center);
+    const X = (lon) => ((lon + 180) / 360) * s, Y = (lat) => ((1 - Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) / Math.PI) / 2) * s;
+    const x0 = X(ctr.lng) - W / 2, y0 = Y(ctr.lat) - H / 2;
+    const lg = $("legend"), tl = $("map-tl"), nav = box.querySelector(".maplibregl-ctrl-top-right");
+    const lgT = lg.offsetTop - 12, lgR = lg.offsetLeft + lg.offsetWidth + 12, tlB = tl.offsetTop + tl.offsetHeight + 8, tlR = tl.offsetLeft + tl.offsetWidth + 12;
+    const navB = nav ? nav.offsetTop + nav.offsetHeight + 8 : 0, navL = nav ? nav.offsetLeft - 8 : W;
+    const [[w, so], [e, no]] = EUROPE;
+    let need = 0, room = Infinity;
+    for (const f of GE.features) {
+      const b = f.properties.bbox;
+      if (b[2] < w || b[0] > e || b[3] < so || b[1] > no) continue;
+      const g = f.geometry;
+      for (const poly of g.type === "Polygon" ? [g.coordinates] : g.coordinates) for (const [lon, lat] of poly[0]) {
+        if (lon < w || lon > e || lat < so || lat > no) continue;
+        const x = X(lon) - x0, y = Y(lat) - y0;
+        if (y > lgT) need = Math.max(need, lgR - x);
+        if (y < tlB) need = Math.max(need, tlR - x);
+        room = Math.min(room, W - n - x, y < navB ? navL - x : Infinity);
+      }
+    }
+    if (need > room) return null;
+    return { center: [((X(ctr.lng) - need) / s) * 360 - 180, ctr.lat], zoom: cam.zoom };
+  };
+  const goHome = (duration) => {
+    const c = isEU() ? euHome() : null;
+    if (c) map.easeTo({ ...c, duration }); else map.fitBounds(homeB(), { padding: homePad(), duration });
+  };
   let atHome = true; // the view is still the framing of all Italy (or Europe), not moved by hand or to an area
   function flyTo(k) {
     if (!map) return;
     atHome = !k;
-    if (!k) { map.fitBounds(homeB(), { padding: homePad(), duration: reduce.matches ? 0 : 700 }); return; }
+    if (!k) { goHome(reduce.matches ? 0 : 700); return; }
     const b = bboxOf(k), bb = [[b[0], b[1]], [b[2], b[3]]];
     // the European boundaries are drawn at 1:20 million: closer than zoom 6.5 their edges look coarse
     map.fitBounds(bb, { padding: boxPad(bb, pad()), maxZoom: isEU() ? 6.5 : 8.5, duration: reduce.matches ? 0 : 700 });
@@ -794,11 +818,11 @@
   if (map) {
     map.touchZoomRotate.disableRotation();
     // frame Italy around the legend now, so the view does not jump when the tiles arrive; again on load, once the layout is final
-    map.fitBounds(homeB(), { padding: homePad(), duration: 0 });
-    map.once("load", () => { if (atHome && !state.sel) map.fitBounds(homeB(), { padding: homePad(), duration: 0 }); });
+    goHome(0);
+    map.once("load", () => { if (atHome && !state.sel) goHome(0); });
     map.on("movestart", (e) => { if (e.originalEvent) atHome = false; });
     // when the map or the legend changes size (another indicator has a longer title), the area is framed again, unless the reader has moved the map
-    const refit = () => { if (atHome && !state.sel) map.fitBounds(homeB(), { padding: homePad(), duration: 0 }); };
+    const refit = () => { if (atHome && !state.sel) goHome(0); };
     new ResizeObserver(() => { map.resize(); refit(); }).observe($("map"));
     new ResizeObserver(refit).observe($("legend"));
     new ResizeObserver(refit).observe($("map-tl"));
@@ -806,7 +830,7 @@
     map.addControl({
       onAdd() {
         const c = document.createElement("div"); c.className = "maplibregl-ctrl maplibregl-ctrl-group ctl-reset";
-        c.innerHTML = `<button type="button" title="${esc(AREA.it.home)}" aria-label="${esc(AREA.it.back)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.4"/></svg></button>`;
+        c.innerHTML = `<button type="button" title="${esc(AREA.it.home)}" aria-label="${esc(AREA.it.back)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.05-4.95L4.5 9.5"/><path d="M4.5 4.5v5h5"/></svg></button>`;
         c.querySelector("button").addEventListener("click", () => flyTo(null)); return c;
       }, onRemove() {}
     }, "top-right");
