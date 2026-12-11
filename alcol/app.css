@@ -295,6 +295,16 @@ fieldset.f-ind, .f-ind fieldset { border: 0; min-width: 0; }
 .area-sw button { padding: 8px 14px; font-size: 13.5px; }
 .map-level { padding: 6px 9px; background: var(--paper); border: 1px solid var(--ink); font: 600 12px/1.2 var(--head); letter-spacing: .03em; pointer-events: none; }
 
+/* the notes on the map, the highest and the lowest area (app.js, annPlace): small type with a paper halo and a thin
+   arrow, as Datawrapper and the FT annotate; under the tooltip and the boxes, and never in the way of the pointer */
+.ann { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ann text { font: 400 12.5px/1 var(--sans); fill: var(--ink-2); paint-order: stroke; stroke: var(--paper); stroke-width: 3.5px; stroke-linejoin: round; }
+.ann .ann-k { font-weight: 700; fill: var(--ink); }
+.ann path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ann .ann-halo { stroke: var(--paper); stroke-width: 3.6; opacity: .85; }
+.ann .ann-line { stroke: var(--ink); stroke-width: 1.15; }
+@media (max-width: 860px) { .ann text { font-size: 11.5px; } }
+
 /* the legend sits on the map at every width, so it stays in view; on phones it keeps the title, unit and scale */
 .map-legend { position: absolute; z-index: 2; left: 12px; bottom: 12px; width: 290px; padding: 10px 12px 8px; background: var(--paper); border: 1px solid var(--ink); }
 .map-legend .what { font-size: 13.5px; }
