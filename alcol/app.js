@@ -806,6 +806,143 @@
     map.fitBounds(bb, { padding: boxPad(bb, pad()), maxZoom: isEU() ? 6.5 : 8.5, duration: reduce.matches ? 0 : 700 });
   }
 
+  /* ── notes on the map (2026-12-11): the area with the highest value and the one with the lowest, each with its name, its
+     value and an arrow, in the manner of Datawrapper's and the FT's annotations. A label goes where it covers the fewest
+     areas of the map (the sea first) and stays clear of the legend, the switch, the buttons and the other label. A value
+     shared by two or more areas (the women's deaths: a fifth of the provinces had none) gets no note. ── */
+  const NS = "http://www.w3.org/2000/svg";
+  let annSvg = null, ann = [], annDirty = true;
+  const geoOf = () => ({ prov: GP, reg: GR, asl: GA, nuts: GE })[level()];
+  const fillOf = () => ({ prov: "prov-fill", reg: "reg-fill", asl: "asl-fill", nuts: "eu-fill" })[level()];
+  // a point well inside an area, for the arrow's tip: on its largest polygon, the grid point farthest from the edges (a coarse polylabel)
+  const LP = {};
+  function labelPoint(f) {
+    const id = level() + ":" + f.properties.k;
+    if (LP[id]) return LP[id];
+    const g = f.geometry, polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+    const areaOf = (r) => Math.abs(r.reduce((s, [x, y], i) => { const [x2, y2] = r[(i + 1) % r.length]; return s + x * y2 - x2 * y; }, 0));
+    const poly = polys.reduce((a, p) => (areaOf(p[0]) > areaOf(a[0]) ? p : a));
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [x, y] of poly[0]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    const k = Math.cos((((y0 + y1) / 2) * Math.PI) / 180);
+    const inside = (x, y) => poly.reduce((c, r) => {
+      let o = false;
+      for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) o = !o; }
+      return c !== o;
+    }, false);
+    const dist = (x, y) => {
+      let m = Infinity;
+      for (const r of poly) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+        const [ax, ay] = r[j], [bx, by] = r[i], dx = (bx - ax) * k, dy = by - ay, px = (x - ax) * k, py = y - ay;
+        const t = Math.max(0, Math.min(1, (px * dx + py * dy) / (dx * dx + dy * dy || 1)));
+        m = Math.min(m, Math.hypot(px - t * dx, py - t * dy));
+      }
+      return m;
+    };
+    let best = null, bd = -1;
+    for (let pass = 0; pass < 2; pass++) {
+      const n = 14, sx = (x1 - x0) / n, sy = (y1 - y0) / n;
+      for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
+        const x = x0 + i * sx, y = y0 + j * sy;
+        if (!inside(x, y)) continue;
+        const d = dist(x, y);
+        if (d > bd) { bd = d; best = [x, y]; }
+      }
+      if (!best) break;
+      [x0, x1, y0, y1] = [best[0] - sx, best[0] + sx, best[1] - sy, best[1] + sy];
+    }
+    return (LP[id] = best || [(x0 + x1) / 2, (y0 + y1) / 2]);
+  }
+  // a note has room for the whole name: the ranking's short names cut European regions and health areas at 15 and 23 letters
+  const annName = (k) => {
+    if (level() === "nuts") return `${E.regioni[k].nome.split("/")[0].replace(/^Provincia Autonoma di /, "").trim()} (${E.regioni[k].paese})`;
+    if (level() === "asl") { const c = A.aree[k].corto; return EN ? PROV_EN[c] || c : c; }
+    return shortOf(k);
+  };
+  function extremes() {
+    const vals = Object.entries(values()).filter(([, v]) => v != null);
+    if (vals.length < 3) return [];
+    const out = [];
+    for (const hi of [true, false]) {
+      const v = (hi ? Math.max : Math.min)(...vals.map((e) => e[1])), ks = vals.filter((e) => e[1] === v);
+      if (ks.length === 1) out.push({ k: ks[0][0], v, hi });
+    }
+    return out;
+  }
+  // the labels' places, once the map has drawn the current view (on "idle")
+  function annPlace() {
+    annDirty = false;
+    if (!annSvg) {
+      annSvg = document.createElementNS(NS, "svg");
+      annSvg.setAttribute("class", "ann"); annSvg.setAttribute("aria-hidden", "true");
+      map.getCanvasContainer().appendChild(annSvg);   // under the tooltip, which MapLibre appends after it
+    }
+    annSvg.innerHTML = ""; ann = [];
+    const G = geoOf(), lyr = fillOf();
+    if (!G || !map.getLayer(lyr)) return;
+    const box = map.getContainer(), W = box.clientWidth, H = box.clientHeight, mr = box.getBoundingClientRect();
+    const rel = (el) => { if (!el || !el.offsetWidth) return null; const r = el.getBoundingClientRect(); return [r.left - mr.left - 8, r.top - mr.top - 8, r.right - mr.left + 8, r.bottom - mr.top + 8]; };
+    const taken = [$("legend"), $("map-tl"), box.querySelector(".maplibregl-ctrl-top-right"), box.querySelector(".maplibregl-ctrl-bottom-right")].map(rel).filter(Boolean);
+    const D = matchMedia("(max-width: 860px)").matches ? 24 : 32;
+    for (const e of extremes()) {
+      const f = G.features.find((x) => x.properties.k === e.k);
+      if (!f) continue;
+      const ll = labelPoint(f), p = map.project(ll);
+      if (p.x < 0 || p.y < 0 || p.x > W || p.y > H) continue;
+      const g = document.createElementNS(NS, "g"), t = document.createElementNS(NS, "text");
+      // two lines on a wide map; one short line on a phone's, where Italy is small
+      if (W < 560) t.innerHTML = `<tspan class="ann-k" x="0">${esc(annName(e.k))}</tspan><tspan> · ${e.hi ? "max" : "min"} ${esc(fv(e.v))}</tspan>`;
+      else t.innerHTML = `<tspan class="ann-k" x="0">${esc(annName(e.k))}</tspan><tspan x="0" dy="1.3em">${esc(e.hi ? tr("valore più alto", "highest") : tr("valore più basso", "lowest"))}: ${esc(fv(e.v))}</tspan>`;
+      const arrow = document.createElementNS(NS, "g");
+      arrow.innerHTML = '<path class="ann-halo"/><path class="ann-line"/>';
+      g.append(arrow, t); annSvg.appendChild(g);
+      const bb = t.getBBox(), w = Math.ceil(bb.width), h = Math.ceil(bb.height);
+      t.setAttribute("transform", `translate(0,${-bb.y})`);
+      // beside the area first, then diagonally, then above or below; close first, then farther out, to reach the sea
+      const C = [1, 2, 3.2].flatMap((m, i) => { const d = D * m, q = i * 0.45; return [[d, -h / 2, "start", q], [-d - w, -h / 2, "end", q],
+        [d * 0.75, -h - d * 0.55, "start", q + 0.6], [-d * 0.75 - w, -h - d * 0.55, "end", q + 0.6], [d * 0.75, d * 0.55, "start", q + 0.6],
+        [-d * 0.75 - w, d * 0.55, "end", q + 0.6], [-w / 2, -h - d, "middle", q + 1], [-w / 2, d, "middle", q + 1]]; });
+      let best = null, bs = Infinity;
+      for (const [dx, dy, an, pen] of C) {
+        const r = [p.x + dx, p.y + dy, p.x + dx + w, p.y + dy + h];
+        let s = pen;
+        if (r[0] < 6 || r[1] < 6 || r[2] > W - 6 || r[3] > H - 6) s += 1000;
+        for (const u of taken) if (r[0] < u[2] && r[2] > u[0] && r[1] < u[3] && r[3] > u[1]) s += 500;
+        for (let a = 0; a <= 3; a++) for (let b = 0; b <= 2; b++) {
+          const q = [r[0] + (w * a) / 3, r[1] + (h * b) / 2];
+          if (q[0] >= 0 && q[1] >= 0 && q[0] <= W && q[1] <= H && map.queryRenderedFeatures(q, { layers: [lyr] }).length) s += 1;
+        }
+        if (s < bs) { bs = s; best = { dx, dy, an }; }
+      }
+      t.setAttribute("text-anchor", best.an);
+      t.querySelectorAll("tspan[x]").forEach((s) => s.setAttribute("x", best.an === "end" ? w : best.an === "middle" ? w / 2 : 0));
+      taken.push([p.x + best.dx - 6, p.y + best.dy - 6, p.x + best.dx + w + 6, p.y + best.dy + h + 6], [p.x - 6, p.y - 6, p.x + 6, p.y + 6]);
+      ann.push({ g, ll, w, h, ...best, paths: arrow.querySelectorAll("path") });
+    }
+    annDraw();
+  }
+  // the labels and arrows follow the map on every frame while it moves; a label whose area leaves the view goes with it
+  function annDraw() {
+    if (!annSvg) return;
+    const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
+    for (const a of ann) {
+      const p = map.project(a.ll), show = p.x >= 0 && p.y >= 0 && p.x <= W && p.y <= H;
+      a.g.style.display = show ? "" : "none";
+      if (!show) continue;
+      const lx = p.x + a.dx, ly = p.y + a.dy;
+      a.g.setAttribute("transform", `translate(${lx.toFixed(1)},${ly.toFixed(1)})`);
+      // from the label's nearest edge to just short of the point, slightly bent, with an open head
+      const sx = Math.min(Math.max(p.x, lx), lx + a.w) - lx, sy = Math.min(Math.max(p.y, ly), ly + a.h) - ly;
+      const tx = p.x - lx, ty = p.y - ly, L = Math.hypot(tx - sx, ty - sy) || 1, ux = (tx - sx) / L, uy = (ty - sy) / L;
+      const x0 = sx + ux * 4, y0 = sy + uy * 4, x1 = tx - ux * 2, y1 = ty - uy * 2;
+      const bend = (a.dx > 0 ? 1 : -1) * 0.22 * L, cx = (x0 + x1) / 2 - uy * bend, cy = (y0 + y1) / 2 + ux * bend;
+      const hx = x1 - cx, hy = y1 - cy, hl = Math.hypot(hx, hy) || 1, ax = hx / hl, ay = hy / hl, A = 5.5, c = Math.cos(0.5), s = Math.sin(0.5);
+      const h1 = [x1 - A * (ax * c - ay * s), y1 - A * (ay * c + ax * s)], h2 = [x1 - A * (ax * c + ay * s), y1 - A * (ay * c - ax * s)];
+      const d = `M${x0.toFixed(1)},${y0.toFixed(1)}Q${cx.toFixed(1)},${cy.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}M${h1[0].toFixed(1)},${h1[1].toFixed(1)}L${x1.toFixed(1)},${y1.toFixed(1)}L${h2[0].toFixed(1)},${h2[1].toFixed(1)}`;
+      a.paths.forEach((el) => el.setAttribute("d", d));
+    }
+  }
+
   if (window.maplibregl) {
     try {
       map = new maplibregl.Map({
@@ -848,6 +985,11 @@
     sys.addEventListener("change", restyle);
     new MutationObserver(restyle).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     map.on("style.load", addLayers);
+    // the notes: placed again once the map has drawn a new view, moved with it in between
+    map.on("move", annDraw);
+    map.on("moveend", () => { annDirty = true; });
+    map.on("resize", () => { annDirty = true; });
+    map.on("idle", () => { if (annDirty) annPlace(); });
 
     const fills = ["prov-fill", "reg-fill", "eu-fill", "asl-fill"];
     const keyAt = (e) => { const f = map.queryRenderedFeatures(e.point, { layers: fills.filter((l) => map.getLayer(l)) })[0]; return f ? f.properties.k : null; };
@@ -873,6 +1015,7 @@
   }
   function update() {
     controls(); legend(); paintMap(); card(); rankChart();
+    if (map) { annDirty = true; map.triggerRepaint(); }
     if (isEU()) euCharts();
   }
 
