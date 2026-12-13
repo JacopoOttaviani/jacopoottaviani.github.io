@@ -56,7 +56,7 @@
   ul.querySelectorAll(":scope > li:not(.page-item):not(.lang-item):not(.accent-item):not(.nav-icon-item):not(.burger-item):not([hidden]) > a").forEach(function (a) {
     var link = el("a", "", anim(el("li", "", sections)));
     link.href = a.getAttribute("href");
-    el("span", "sm-label", link).textContent = a.textContent.trim();
+    el("span", "sm-label", link).textContent = a.dataset.label || a.textContent.trim();  // the bar's button may carry its plain section name
   });
   if (!sections.children.length) sections.remove();
 
