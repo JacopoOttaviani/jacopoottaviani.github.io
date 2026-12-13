@@ -3,7 +3,7 @@
    social links, Ko-fi and the page links leave it (accent.css forces the dots and Ko-fi in with !important, so this file is loaded after it and
    answers in kind). The burger opens a sheet under the bar: the page's sections,
    the links to the site's other pages, a strip with the language switch, the accent colours and the
-   social links, and Ko-fi. menu.js builds it from the bar's own links, so it speaks
+   social links with Ko-fi's small cup, and the call to action, Contact me (Contattami). menu.js builds it from the bar's own links, so it speaks
    the page's language, and it takes the page's own ground: the paper on Home, the board on Teaching and Coaching.
    Above 720px it also styles the bar's one menu, Training (Formazione in Italian), whose panel opens Workshops (Corsi) and
    Coaching; menu.js opens it. Each page's own nav rules give its button the bar's colour, stamp and tighter spacing. */
@@ -95,7 +95,7 @@ html.sm-lock, html.sm-lock body { overflow: hidden; }
 .sm-sub { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 30px; }
 
 /* the foot: one strip, between two hairlines, with the language switch on the left, the accent colours in the middle
-   and the social links on the right; then Ko-fi */
+   and the social links on the right, Ko-fi's cup last among them; then the call to action */
 .sm-foot { margin-top: auto; padding-top: 40px; display: flex; flex-direction: column; gap: 26px; }
 .sm-strip {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0;
@@ -117,24 +117,35 @@ html.sm-lock, html.sm-lock body { overflow: hidden; }
 .sm-social svg { width: 20px; height: 20px; display: block; fill: currentColor; transition: fill .25s ease; }
 .sm-social a:hover svg, .sm-social a:active svg, .sm-social a:focus-visible svg { fill: var(--orange); }
 .sm-social a:focus-visible { outline: 2px solid var(--sm-line); outline-offset: -4px; }
+/* Ko-fi: the bar's cup, drawn in strokes (the page's .kofi rules colour it), its body level with the glyphs and the steam
+   rising above them, as in the bar */
+.sm-social a.kofi svg, .sm-social a.kofi:hover svg, .sm-social a.kofi:active svg, .sm-social a.kofi:focus-visible svg { fill: none; }
+.sm-social a.kofi svg { width: 30px; height: 30px; margin: -9px -3px -1px; overflow: visible; }
 @media (max-width: 360px) {  /* the narrowest phones: the strip closes up so it stays one row */
   .sm-inner { padding-left: 20px; padding-right: 20px; }
   .sm-dots { gap: 11px; }
   .sm-dots button { width: 20px; height: 20px; }
   .sm-social a { width: 32px; }
+  .sm-social a.kofi svg { width: 28px; height: 28px; margin: -8px -2px -1px; }
   .sm-social { margin-right: -6px; }
   .site-menu .sm-lang a { padding: 6px 4px; }
 }
+@media (max-width: 340px) {  /* 320px phones: four icons need a little less room each */
+  .sm-strip { gap: 8px; }
+  .sm-social a { width: 28px; }
+}
 
-.sm-kofi {
-  display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 18px;
+/* the call to action: a solid tile in the bar's stamp (ink on the paper, chalk on the board) with the accent's hard shadow */
+.sm-cta {
+  display: flex; align-items: center; justify-content: center; gap: 12px; padding: 15px 18px;
+  background: var(--sm-line); color: var(--sm-ground);
   border: 2px solid var(--sm-line); box-shadow: 4px 4px 0 var(--orange);
   font-family: var(--bar, "Jost", sans-serif); font-weight: 500; font-size: 15px; letter-spacing: .14em;
-  text-transform: uppercase; text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent;
+  text-transform: uppercase; text-decoration: none; -webkit-tap-highlight-color: transparent;
 }
-.sm-kofi svg { width: 30px; height: 30px; margin: -9px 0 -3px; overflow: visible; fill: none; }
-.sm-kofi:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--orange); }
-.sm-kofi:focus-visible { outline: 2px solid var(--sm-line); outline-offset: 4px; }
+.sm-cta svg { width: 20px; height: 20px; display: block; flex-shrink: 0; fill: currentColor; }
+.sm-cta:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--orange); }
+.sm-cta:focus-visible { outline: 2px solid var(--sm-line); outline-offset: 4px; }
 
 /* ---------- the bar's Training menu (Formazione) ----------
    A page link that is a button: a small triangle after the word turns over when it opens. The panel hangs from the bar's
@@ -188,5 +199,5 @@ nav .drop a:hover, nav .drop a:focus-visible { background: var(--chalk, var(--in
 @media (prefers-reduced-motion: reduce) {
   .burger span, .site-menu, .site-menu.open, .site-menu .sm-anim, .site-menu.open .sm-anim { transition: none; }
   .site-menu, .site-menu .sm-anim { transform: none; }
-  .sm-kofi:active { transform: none; }
+  .sm-cta:active { transform: none; }
 }

@@ -1,5 +1,6 @@
 /* The phone menu: a burger at the end of the bar opens a sheet under it with the page's sections, the links to the
-   site's other pages, a strip with the language switch, the accent colours and the social links, and Ko-fi (menu.css shows the burger
+   site's other pages, a strip with the language switch, the accent colours and the social links (Ko-fi's cup last among them),
+   and the call to action, Contact me (Contattami), which opens the page's own email (menu.css shows the burger
    and the sheet only at 720px and below, where the bar keeps only the logo and the burger).
    Everything in the sheet is read from the bar itself, so a label changed in the nav changes here too, in either language.
    Loaded after accent.js (both deferred, in that order), whose dots it drives: a dot in the sheet clicks the bar's own.
@@ -126,10 +127,24 @@
       dots[next].focus();
     });
   }
-  var socialSrc = nav.querySelectorAll("li.nav-icon-item a.nav-icon:not(.kofi)");
+  // the social links, and Ko-fi last among them as the bar's small cup: its tip goes (the link's label names it) and its
+  // clip path is renamed so the copy does not point into the hidden original
+  var socialSrc = nav.querySelectorAll("li.nav-icon-item a.nav-icon");
   if (socialSrc.length) {
     var social = el("div", "sm-social", strip);
-    socialSrc.forEach(function (a) { social.appendChild(a.cloneNode(true)); });
+    socialSrc.forEach(function (a) {
+      var copy = a.cloneNode(true);
+      if (copy.classList.contains("kofi")) {
+        var tip = copy.querySelector(".kofi-tip");
+        if (tip) tip.remove();
+        copy.querySelectorAll("[id]").forEach(function (n) {
+          var id = n.id;
+          n.id = id + "-menu";
+          copy.querySelectorAll('[clip-path="url(#' + id + ')"]').forEach(function (u) { u.setAttribute("clip-path", "url(#" + id + "-menu)"); });
+        });
+      }
+      social.appendChild(copy);
+    });
   }
   if (!strip.children.length) strip.remove();
   function pick(i) {
@@ -144,25 +159,14 @@
     });
   }
 
-  // Ko-fi: the bar's cup, its clip path renamed so the copy does not point into the hidden original
-  var kofi = nav.querySelector("a.kofi");
-  if (kofi) {
-    var tile = anim(el("a", "sm-kofi kofi", foot));
-    tile.href = kofi.getAttribute("href");
-    tile.target = "_blank";
-    tile.rel = "noopener";
-    var cup = kofi.querySelector("svg");
-    if (cup) {
-      cup = cup.cloneNode(true);
-      cup.querySelectorAll("[id]").forEach(function (n) {
-        var id = n.id;
-        n.id = id + "-menu";
-        cup.querySelectorAll('[clip-path="url(#' + id + ')"]').forEach(function (u) { u.setAttribute("clip-path", "url(#" + id + "-menu)"); });
-      });
-      tile.appendChild(cup);
-    }
-    var tip = kofi.querySelector(".kofi-tip");
-    el("span", "", tile).textContent = (tip ? tip.textContent : kofi.getAttribute("aria-label") || "Ko-fi").trim();
+  // the call to action, last: Contact me (Contattami). It opens the page's own email, so the subject line still says
+  // which page it came from (Hello Jacopo on Home, Workshop enquiry on Teaching, Coaching session on Coaching)
+  var mail = document.querySelector('a[href^="mailto:"]');
+  if (mail) {
+    var cta = anim(el("a", "sm-cta", foot));
+    cta.href = mail.getAttribute("href");
+    cta.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
+    el("span", "", cta).textContent = /^it\b/i.test(root.lang) ? "Contattami" : "Contact me";
   }
   if (!foot.children.length) foot.remove();
 
