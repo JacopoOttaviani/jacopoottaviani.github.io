@@ -7,31 +7,38 @@
    the page's language, and it takes the page's own ground: the paper on Home, the board on Teaching and Coaching.
    Above 720px it also styles the bar's one menu, Training (Formazione in Italian), whose panel opens Workshops (Corsi) and
    Coaching; menu.js opens it. Each page's own nav rules give its button the bar's colour, stamp and tighter spacing.
-   Above 720px, too, the bar's call to action, Reach out (Contattami), sits beside the logo (its rules come first below). */
+   Above 720px, too, it draws the bar's call to action, last on the right (its rules come first below). */
 
-/* ---------- Reach out (Contattami): the bar's call to action, beside the logo, above 720px ----------
-   A plain link to the page's footer (#end, #fine in Italian), so the page scrolls smoothly all the way down, to the
-   closing section's email button (Say hi on Home, Book me on Teaching and Coaching) even on short screens. It is not in the bar's list, so the sheet does not copy it: on phones the sheet
-   ends with its own call to action. Drawn as that one is, small: a solid tile in the bar's line colour (ink on Home,
-   chalk on the board) with the accent's hard shadow. Hover presses it into its shadow, with no easing, as the bar's
-   stamp snaps. margin-right: auto keeps it by the logo in a bar that spreads its children apart; each page's
-   breakpoints count its width. */
-nav .reach {
-  flex-shrink: 0; margin: 0 auto 0 24px; padding: 5px 11px 4px;
+/* ---------- the bar's call to action, last on the right, above 720px ----------
+   Say hi (Contattami) on Home, Book me (Prenota) on Teaching and Coaching: the section link that leads to the page's email
+   button, drawn as a button, small, as the sheet's call to action is: a solid tile in the bar's line colour (ink on Home,
+   chalk on the board) with the accent's hard shadow. Hover presses it into its shadow, with no easing, as the bar's stamp
+   snaps. It links to the page's footer (#end, #fine in Italian), so the page scrolls all the way down to the email button,
+   even on short screens. The pages hide their section links on tablets; this one is forced in at every width above 720px,
+   as accent.css forces the dots. On phones the sheet lists it among the sections (under data-label, when the button says
+   something else) and ends with its own call to action. Its height comes from line-height, not vertical padding: accent.js
+   folds the dots when a bar link is taller than 1.5 lines. The selectors outweigh each page's stamp rule. */
+@media (min-width: 721px) { nav ul li.cta-item { display: flex !important; } }
+nav ul > li.cta-item:not(.nav-icon-item):not(.lang-item) > a.cta {
+  padding: 3px 12px; margin: 0; line-height: 20px; white-space: nowrap;
   background: var(--chalk, var(--ink)); color: var(--board, var(--paper));
   box-shadow: 3px 3px 0 var(--orange);
-  font-family: var(--bar, "Jost", sans-serif); font-weight: 500; font-size: 13.5px; line-height: 1.3; letter-spacing: .12em;
-  text-transform: uppercase; text-decoration: none; white-space: nowrap;
 }
-nav .reach:hover, nav .reach:focus-visible { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--orange); }
-nav .reach:focus-visible { outline: 2px solid var(--chalk, var(--ink)); outline-offset: 4px; }
-@media (min-width: 721px) { nav .reach + ul { margin-left: 20px; } }  /* never closer than this: a tighter row folds the dots instead */
+nav ul > li.cta-item:not(.nav-icon-item):not(.lang-item) > a.cta:hover,
+nav ul > li.cta-item:not(.nav-icon-item):not(.lang-item) > a.cta:focus-visible {
+  background: var(--chalk, var(--ink)); color: var(--board, var(--paper));
+  transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--orange);
+}
+nav ul a.cta:focus-visible { outline: 2px solid var(--chalk, var(--ink)); outline-offset: 4px; }
+/* with the button at every width the tablet rows run long: the links never come closer to the logo than this (the pages
+   drop this margin on tablets); a tighter row folds the dots instead (accent.js) */
+@media (min-width: 721px) { nav .logo + ul { margin-left: 20px; } }
 
 nav ul li.burger-item { display: none; }
 .site-menu { display: none; }
 
 @media (max-width: 720px) {
-  nav .reach { display: none; }
+  nav ul li.cta-item,
   nav ul li.page-item,
   nav ul li.lang-item,
   nav ul li.accent-item,
