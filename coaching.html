@@ -241,8 +241,8 @@
 <link rel="preload" href="/assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/accent.css?v=2026-10-31">
 <script>try{document.documentElement.setAttribute("data-accent",localStorage.getItem("accent")||"coral")}catch(e){document.documentElement.setAttribute("data-accent","coral")}</script>
-<script src="/assets/accent.js?v=2026-10-31" defer></script>
-<link rel="stylesheet" href="/assets/menu.css?v=2026-12-13">
+<script src="/assets/accent.js?v=2026-12-13" defer></script>
+<link rel="stylesheet" href="/assets/menu.css?v=2026-12-13d">
 <script src="/assets/menu.js?v=2026-12-13" defer></script>
 <style>
 :root {
@@ -386,23 +386,31 @@ nav ul a.nav-icon.kofi:hover svg { fill: none; }
    the home page, the gaps and letter-spacing tighten, then the "/ coaching" tag goes (~1137px), then the section links
    leave the bar (~1042px), leaving Home and the Training menu until the burger takes over at 720px. Each breakpoint sits
    at least ~27px above its row, room for a classic scrollbar. These are Teaching's breakpoints (rows measured
-   2026-12-08, with the Training menu) */
+   2026-12-08, with the Training menu). Since Reach out joined the bar beside the logo (2026-12-13) every row is
+   ~135px longer (~1418, ~1260, ~1165px; ~804px with Home and the icons only) and the breakpoints moved up to match;
+   below 835px Home and the social icons make way for it */
 nav ul { margin-left: 20px; }  /* the links keep clear of the logo; the accent dots fold rather than close this up */
 nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the social icons sit as a cluster, 12px apart, not at the bar's gap */
-@media (max-width: 1325px) {
+@media (max-width: 1450px) {
   nav ul { --gap: 14px; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -6px; }
   nav ul li:not(.nav-icon-item):not(.lang-item) a, nav ul .drop-toggle { letter-spacing: .08em; }
 }
-@media (max-width: 1165px) {  /* below this the "/ coaching" tag makes way for the links */
+@media (max-width: 1290px) {  /* below this the "/ coaching" tag makes way for the links */
   nav .logo .sub { display: none; }
 }
-@media (max-width: 1075px) {
+@media (max-width: 1200px) {
   nav ul { --gap: 18px; margin-left: 0; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -8px; }
   nav ul li:not(.page-item):not(.lang-item):not(.nav-icon-item) { display: none; }
   nav ul li.page-item::before { display: none; }  /* the section links are gone: nothing left to set the page links apart from */
   nav .logo .sub { display: none; }
+}
+@media (max-width: 835px) {  /* iPads held upright: Reach out takes the room of Home (the logo goes home too) and of LinkedIn,
+   Instagram and X (the footer links LinkedIn), as on phones; the Training menu and Ko-fi stay */
+  nav ul li.page-item:not(.drop-item) { display: none; }
+  nav ul li.nav-icon-item:not(:has(.kofi)) { display: none; }
+  nav ul li.nav-icon-item + li.nav-icon-item { margin-left: 0; }
 }
 @media (max-width: 720px) {  /* phones: the language switch, the dots, the icons and the page links move into the burger's sheet (menu.css) */
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: 0; }
@@ -758,6 +766,7 @@ footer a:hover { color: var(--orange); }
   <span class="load-bar" id="load-bar" aria-hidden="true"></span>
   <script>(function(){var b=document.getElementById('load-bar');function done(){b.classList.add('done');setTimeout(function(){b.classList.add('gone');},450);}requestAnimationFrame(function(){requestAnimationFrame(function(){b.style.width='75%';});});if(document.readyState==='complete')done();else window.addEventListener('load',done);})();</script>
   <a class="logo" href="/"><svg class="moka" width="21.4" height="26.4" viewBox="8.5 2.5 47 58" aria-hidden="true"><g class="steam"><circle cx="23" cy="16.2" r="2.2"/><circle cx="27" cy="16.2" r="1.8"/><circle cx="31" cy="16.2" r="1.4"/></g><path class="cap" fill="#FF7A29" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15Z"/><path fill="#FF7A29" d="M18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg><b>jacopo<span>.</span>ottaviani</b><span class="sub">/ coaching</span></a>
+  <a class="reach" href="#end">Reach out</a>
   <ul>
     <li><a href="#topics">Topics</a></li>
     <li><a href="#how">How it works</a></li>
@@ -985,7 +994,7 @@ footer a:hover { color: var(--orange); }
   <p class="also">Training a team, a newsroom or a class? <a class="textlink" href="/teaching">Workshops and masterclasses are on Teaching →</a></p>
 </section>
 
-<footer>
+<footer id="end">
   <svg class="mark" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path fill="#FF7A29" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg>© <span id="year"></span> Jacopo Ottaviani · Made with data, code &amp; espresso · <a href="/">jacopoottaviani.com</a> · <a href="/teaching">Teaching</a> · <a href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">LinkedIn</a>
 </footer>
 

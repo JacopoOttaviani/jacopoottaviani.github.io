@@ -6,12 +6,32 @@
    social links with Ko-fi's small cup, and the call to action, Contact me (Contattami). menu.js builds it from the bar's own links, so it speaks
    the page's language, and it takes the page's own ground: the paper on Home, the board on Teaching and Coaching.
    Above 720px it also styles the bar's one menu, Training (Formazione in Italian), whose panel opens Workshops (Corsi) and
-   Coaching; menu.js opens it. Each page's own nav rules give its button the bar's colour, stamp and tighter spacing. */
+   Coaching; menu.js opens it. Each page's own nav rules give its button the bar's colour, stamp and tighter spacing.
+   Above 720px, too, the bar's call to action, Reach out (Contattami), sits beside the logo (its rules come first below). */
+
+/* ---------- Reach out (Contattami): the bar's call to action, beside the logo, above 720px ----------
+   A plain link to the page's footer (#end, #fine in Italian), so the page scrolls smoothly all the way down, to the
+   closing section's email button (Say hi on Home, Book me on Teaching and Coaching) even on short screens. It is not in the bar's list, so the sheet does not copy it: on phones the sheet
+   ends with its own call to action. Drawn as that one is, small: a solid tile in the bar's line colour (ink on Home,
+   chalk on the board) with the accent's hard shadow. Hover presses it into its shadow, with no easing, as the bar's
+   stamp snaps. margin-right: auto keeps it by the logo in a bar that spreads its children apart; each page's
+   breakpoints count its width. */
+nav .reach {
+  flex-shrink: 0; margin: 0 auto 0 24px; padding: 5px 11px 4px;
+  background: var(--chalk, var(--ink)); color: var(--board, var(--paper));
+  box-shadow: 3px 3px 0 var(--orange);
+  font-family: var(--bar, "Jost", sans-serif); font-weight: 500; font-size: 13.5px; line-height: 1.3; letter-spacing: .12em;
+  text-transform: uppercase; text-decoration: none; white-space: nowrap;
+}
+nav .reach:hover, nav .reach:focus-visible { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--orange); }
+nav .reach:focus-visible { outline: 2px solid var(--chalk, var(--ink)); outline-offset: 4px; }
+@media (min-width: 721px) { nav .reach + ul { margin-left: 20px; } }  /* never closer than this: a tighter row folds the dots instead */
 
 nav ul li.burger-item { display: none; }
 .site-menu { display: none; }
 
 @media (max-width: 720px) {
+  nav .reach { display: none; }
   nav ul li.page-item,
   nav ul li.lang-item,
   nav ul li.accent-item,

@@ -143,7 +143,13 @@
     }
     return false;
   }
-  function crowded() { return nav.scrollWidth > nav.clientWidth + 1 || wraps(); }
+  // a row only a few pixels too long spills into the bar's side padding, which scrollWidth counts as room, and labels
+  // that cannot wrap (the page links, the icons) never show it by wrapping: so the list's right edge is checked too
+  function spills() {
+    var end = nav.getBoundingClientRect().right - (parseFloat(getComputedStyle(nav).paddingRight) || 0);
+    return li.parentNode.getBoundingClientRect().right > end + 1;
+  }
+  function crowded() { return nav.scrollWidth > nav.clientWidth + 1 || spills() || wraps(); }
   var CLEAR = 7;  // px between the dot and its neighbours when the bar is tight (its ring takes 4.2 of them)
   function fit() {
     pending = 0;
