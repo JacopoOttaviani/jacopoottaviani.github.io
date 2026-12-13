@@ -887,22 +887,50 @@
     for (const e of extremes()) {
       const f = G.features.find((x) => x.properties.k === e.k);
       if (!f) continue;
-      const ll = labelPoint(f), p = map.project(ll);
-      if (p.x < 0 || p.y < 0 || p.x > W || p.y > H) continue;
+      const ll = labelPoint(f), hb = homeB();
+      let p = map.project(ll), fixed = null;
+      if (p.x < 0 || p.y < 0 || p.x > W || p.y > H) {
+        // an area beyond the home frame (Mayotte has Europe's lowest liver stays, 2024): while the map is at home, its note
+        // sits at the map's edge, the arrow pointing the way to it; any other area out of view gets no note
+        const away = ll[0] < hb[0][0] || ll[0] > hb[1][0] || ll[1] < hb[0][1] || ll[1] > hb[1][1];
+        if (!away || !atHome) continue;
+        const cx = W / 2, cy = H / 2, m = 16, dx = p.x - cx, dy = p.y - cy;
+        const len = Math.hypot(dx, dy) || 1, hit = (x, y) => taken.some((u) => x > u[0] && x < u[2] && y > u[1] && y < u[3]);
+        let k = Math.min(dx ? ((dx > 0 ? W - m : m) - cx) / dx : Infinity, dy ? ((dy > 0 ? H - m : m) - cy) / dy : Infinity);
+        // the tip comes back along the same line until it clears the legend, the attribution and the buttons
+        while (k > 0.05 && hit(cx + dx * k, cy + dy * k)) k -= 4 / len;
+        p = fixed = { x: cx + dx * k, y: cy + dy * k, ux: dx / len, uy: dy / len };
+      }
       const g = document.createElementNS(NS, "g"), t = document.createElementNS(NS, "text");
+      const off = fixed ? tr(", fuori dalla mappa", ", off the map") : "";
       // two lines on a wide map; one short line on a phone's, where Italy is small
-      if (W < 560) t.innerHTML = `<tspan class="ann-k" x="0">${esc(annName(e.k))}</tspan><tspan> · ${e.hi ? "max" : "min"} ${esc(fv(e.v))}</tspan>`;
-      else t.innerHTML = `<tspan class="ann-k" x="0">${esc(annName(e.k))}</tspan><tspan x="0" dy="1.3em">${esc(e.hi ? tr("valore più alto", "highest") : tr("valore più basso", "lowest"))}: ${esc(fv(e.v))}</tspan>`;
+      if (W < 560) t.innerHTML = `<tspan class="ann-k" x="0">${esc(annName(e.k))}</tspan><tspan> · ${e.hi ? "max" : "min"} ${esc(fv(e.v))}${fixed ? tr(", fuori mappa", ", off the map") : ""}</tspan>`;
+      else t.innerHTML = `<tspan class="ann-k" x="0">${esc(annName(e.k))}</tspan><tspan x="0" dy="1.3em">${esc(e.hi ? tr("valore più alto", "highest") : tr("valore più basso", "lowest"))}: ${esc(fv(e.v))}${off}</tspan>`;
       const arrow = document.createElementNS(NS, "g");
       arrow.innerHTML = '<path class="ann-halo"/><path class="ann-line"/>';
       g.append(arrow, t); annSvg.appendChild(g);
       const bb = t.getBBox(), w = Math.ceil(bb.width), h = Math.ceil(bb.height);
       t.setAttribute("transform", `translate(0,${-bb.y})`);
+      let best = null, bs = Infinity;
+      if (fixed) {
+        // at the edge: a straight arrow pointing the way to the area, 40 px long or longer if the label needs room, the
+        // label at its inner end, inside the map and clear of the boxes
+        for (let L = 40; L <= 240 && !best; L += 10) {
+          const sx = fixed.x - fixed.ux * L, sy = fixed.y - fixed.uy * L;
+          let bx, by, an;
+          if (Math.abs(fixed.uy) >= Math.abs(fixed.ux)) { bx = sx - w / 2; by = fixed.uy > 0 ? sy - h - 5 : sy + 5; an = "middle"; }
+          else { by = sy - h / 2; bx = fixed.ux > 0 ? sx - w - 5 : sx + 5; an = fixed.ux > 0 ? "end" : "start"; }
+          bx = Math.max(6, Math.min(W - 6 - w, bx)); by = Math.max(6, Math.min(H - 6 - h, by));
+          const r = [bx, by, bx + w, by + h];
+          if (L < 240 && taken.some((u) => r[0] < u[2] && r[2] > u[0] && r[1] < u[3] && r[3] > u[1])) continue;
+          Object.assign(fixed, { sx, sy });
+          best = { dx: bx - fixed.x, dy: by - fixed.y, an };
+        }
+      }
       // beside the area first, then diagonally, then above or below; close first, then farther out, to reach the sea
-      const C = [1, 2, 3.2].flatMap((m, i) => { const d = D * m, q = i * 0.45; return [[d, -h / 2, "start", q], [-d - w, -h / 2, "end", q],
+      const C = fixed ? [] : [1, 2, 3.2].flatMap((m, i) => { const d = D * m, q = i * 0.45; return [[d, -h / 2, "start", q], [-d - w, -h / 2, "end", q],
         [d * 0.75, -h - d * 0.55, "start", q + 0.6], [-d * 0.75 - w, -h - d * 0.55, "end", q + 0.6], [d * 0.75, d * 0.55, "start", q + 0.6],
         [-d * 0.75 - w, d * 0.55, "end", q + 0.6], [-w / 2, -h - d, "middle", q + 1], [-w / 2, d, "middle", q + 1]]; });
-      let best = null, bs = Infinity;
       for (const [dx, dy, an, pen] of C) {
         const r = [p.x + dx, p.y + dy, p.x + dx + w, p.y + dy + h];
         let s = pen;
@@ -917,7 +945,7 @@
       t.setAttribute("text-anchor", best.an);
       t.querySelectorAll("tspan[x]").forEach((s) => s.setAttribute("x", best.an === "end" ? w : best.an === "middle" ? w / 2 : 0));
       taken.push([p.x + best.dx - 6, p.y + best.dy - 6, p.x + best.dx + w + 6, p.y + best.dy + h + 6], [p.x - 6, p.y - 6, p.x + 6, p.y + 6]);
-      ann.push({ g, ll, w, h, ...best, paths: arrow.querySelectorAll("path") });
+      ann.push({ g, ll, fixed, w, h, ...best, paths: arrow.querySelectorAll("path") });
     }
     annDraw();
   }
@@ -926,16 +954,16 @@
     if (!annSvg) return;
     const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
     for (const a of ann) {
-      const p = map.project(a.ll), show = p.x >= 0 && p.y >= 0 && p.x <= W && p.y <= H;
+      const p = a.fixed || map.project(a.ll), show = a.fixed ? atHome : p.x >= 0 && p.y >= 0 && p.x <= W && p.y <= H;
       a.g.style.display = show ? "" : "none";
       if (!show) continue;
       const lx = p.x + a.dx, ly = p.y + a.dy;
       a.g.setAttribute("transform", `translate(${lx.toFixed(1)},${ly.toFixed(1)})`);
-      // from the label's nearest edge to just short of the point, slightly bent, with an open head
-      const sx = Math.min(Math.max(p.x, lx), lx + a.w) - lx, sy = Math.min(Math.max(p.y, ly), ly + a.h) - ly;
+      // from the label's nearest edge to just short of the point, slightly bent, with an open head; at the edge, straight
+      const sx = a.fixed ? a.fixed.sx - lx : Math.min(Math.max(p.x, lx), lx + a.w) - lx, sy = a.fixed ? a.fixed.sy - ly : Math.min(Math.max(p.y, ly), ly + a.h) - ly;
       const tx = p.x - lx, ty = p.y - ly, L = Math.hypot(tx - sx, ty - sy) || 1, ux = (tx - sx) / L, uy = (ty - sy) / L;
-      const x0 = sx + ux * 4, y0 = sy + uy * 4, x1 = tx - ux * 2, y1 = ty - uy * 2;
-      const bend = (a.dx > 0 ? 1 : -1) * 0.22 * L, cx = (x0 + x1) / 2 - uy * bend, cy = (y0 + y1) / 2 + ux * bend;
+      const x0 = sx + ux * (a.fixed ? 0 : 4), y0 = sy + uy * (a.fixed ? 0 : 4), x1 = tx - ux * 2, y1 = ty - uy * 2;
+      const bend = a.fixed ? 0 : (a.dx > 0 ? 1 : -1) * 0.22 * L, cx = (x0 + x1) / 2 - uy * bend, cy = (y0 + y1) / 2 + ux * bend;
       const hx = x1 - cx, hy = y1 - cy, hl = Math.hypot(hx, hy) || 1, ax = hx / hl, ay = hy / hl, A = 5.5, c = Math.cos(0.5), s = Math.sin(0.5);
       const h1 = [x1 - A * (ax * c - ay * s), y1 - A * (ay * c + ax * s)], h2 = [x1 - A * (ax * c + ay * s), y1 - A * (ay * c - ax * s)];
       const d = `M${x0.toFixed(1)},${y0.toFixed(1)}Q${cx.toFixed(1)},${cy.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}M${h1[0].toFixed(1)},${h1[1].toFixed(1)}L${x1.toFixed(1)},${y1.toFixed(1)}L${h2[0].toFixed(1)},${h2[1].toFixed(1)}`;
@@ -958,6 +986,9 @@
     goHome(0);
     map.once("load", () => { if (atHome && !state.sel) goHome(0); });
     map.on("movestart", (e) => { if (e.originalEvent) atHome = false; });
+    // MapLibre 4.7 starts a wheel or double-click zoom with no originalEvent: those count as the reader's moves too
+    map.on("wheel", () => { atHome = false; });
+    map.on("dblclick", () => { atHome = false; });
     // when the map or the legend changes size (another indicator has a longer title), the area is framed again, unless the reader has moved the map
     const refit = () => { if (atHome && !state.sel) goHome(0); };
     new ResizeObserver(() => { map.resize(); refit(); }).observe($("map"));
