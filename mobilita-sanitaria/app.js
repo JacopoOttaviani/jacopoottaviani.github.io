@@ -1,5 +1,5 @@
 /* Mobilità sanitaria (2026-12-10): for each operation of Agenas's mobility report (menu from
-   data/interventi.json, written by pipeline/build_tutti.py; ?int=<k>, breast cancer by default), how many are treated
+   data/interventi.json, written by pipeline/build_tutti.py; ?int=<k>, all operations together by default since 2026-12-13), how many are treated
    in their own region and how many elsewhere, where they go, and from each area of residence to the hospitals. Two
    Agenas sources: the Regioni view reads data/regioni_agenas_<k>_<anno>.json, one file per year from the list in
    data/regioni_agenas_<k>_anni.json (Portale Statistico, 2018–2024, complete region → region flows, written by
@@ -9,7 +9,9 @@
 (() => {
   "use strict";
   const V = "2026-12-10m";   // data files only
-  let IND = "107", E = null, IX = [];   // the intervention shown (its key: the PNE indicator code, or a name) and the menu
+  // the page opens on all the operations together (Jacopo, 2026-12-13: "tutti gli interventi deve essere la view di default")
+  const DEF = "tutti";
+  let IND = DEF, E = null, IX = [];   // the intervention shown (its key: the PNE indicator code, or a name) and the menu
   const ITALY = [[6.6, 36.6], [18.6, 47.1]];
   // land near the edges of Italy's box, where the legend and the buttons sit (Sardinia's south and west, Sicily's
   // corners, Pantelleria, Calabria's tip; the Alps from Mont Blanc to Tarvisio; Friuli, Trieste, Gargano, Salento): the home
@@ -61,7 +63,9 @@
   const AREA = {}, OSP = {}, REGN = {}, REG = {}, AOSP = {}, IN_OSP = {}, REGBB = {}, ARR = {};   // ARR: each region's point of arrival
   let RR = [], RS = 1;   // RR: the flows region → region, «Raggruppa i flussi» on; RS: see rfade   // REGBB: each region's bounding box
   const Q = new URLSearchParams(location.search);
-  const state = { view: Q.get("vista") === "aree" ? "aree" : "reg", rmode: "out", mode: "out", group: true, sel: null, anno: null };
+  // flows: the lines on the map, shown or hidden by «Mostra flussi / Nascondi flussi» (Jacopo, 2026-12-13); hidden when the page
+  // opens (the same day: «Nascosti all'apertura»), shown when the address says «?flussi=1»
+  const state = { view: Q.get("vista") === "aree" ? "aree" : "reg", rmode: "out", mode: "out", group: true, sel: null, anno: null, flows: Q.get("flussi") === "1" };
 
   const isDark = () => {
     const t = document.documentElement.getAttribute("data-theme");
@@ -127,7 +131,9 @@
   const EMPTY_A = { regioni: [], ospedali: [], rp: [], rh: [], arrivo: {}, province: {}, italia: {}, meta: { anno: null } };
   fetch(`data/interventi.json?v=${V}`).then((r) => r.json()).then((ix) => {
     IX = ix;
-    E = ix.find((x) => x.k === Q.get("int")) || ix.find((x) => x.k === "107") || ix[0];
+    // an address with no intervention opens all of them; but «?vista=aree», from before, meant breast cancer's areas, which
+    // the sum of all operations does not have
+    E = ix.find((x) => x.k === Q.get("int")) || ix.find((x) => x.k === (Q.get("vista") === "aree" ? "107" : DEF)) || ix[0];
     IND = E.k;
     if (!E.regioni) state.view = "aree"; else if (!E.aree) state.view = "reg";
     return Promise.all([
@@ -214,13 +220,13 @@
     if (IND === "107") out.push(`<p>Secondo il protocollo del PNE, i numeri sono tutti i ricoveri, in regime ordinario o in day hospital, dimessi nell'anno da strutture italiane, con una diagnosi di tumore maligno della mammella e un intervento di quadrantectomia o mastectomia. Si contano ricoveri, non pazienti: chi ha avuto due ricoveri nell'anno conta due volte. I ricoveri all'estero non ci sono.</p>`);
     else if (AR) out.push(`<p>Le regole con cui si contano i ricoveri (diagnosi, interventi, esclusioni) sono nel <a href="${D.meta.protocollo}" target="_blank" rel="noopener">protocollo del PNE</a>: questa pagina non le riassume.</p>`);
     if (E.nota) out.push(`<p>${esc(E.nota)}</p>`);
-    if (R) out.push(`<p><b>Regioni, ${ya}.</b> La pagina di Agenas mostra solo percentuali: i numeri della mappa vengono dai dati su cui il report le calcola${IND === "107" ? `; per il ${AN.ultimo}, controllati sulla pagina, con gli stessi filtri ne riproducono esattamente le percentuali` : ""}. Qui però ci sono tutti i ricoveri${AR ? ", come nel PNE" : ""}, mentre la pagina di Agenas, se non si cambia il filtro «Tipo spesa», conta solo quelli a carico del servizio sanitario regionale, ${N(AI.out_ssr)} dei ${ric(AI.out)} fuori regione: per questo le sue percentuali possono essere un po' diverse da quelle di qui.${AI.out_mob && AI.out_mob.Apparente ? ` Il report divide inoltre i ricoveri fuori regione in mobilità «effettiva», ${N(AI.out_mob.Effettiva || 0)}, e «apparente», ${N(AI.out_mob.Apparente)}, senza spiegare la differenza; qui ci sono tutti e due.` : ""}</p>`, `<p>Questi numeri sono completi: non ci sono soglie, compaiono anche gli ospedali con un solo ricovero di pazienti venuti da fuori, e partenze e arrivi coincidono, ${N(AI.out)}. Negli ospedali ci sono anche ${ric(AI.altro)} di pazienti che nei dati non hanno una regione di residenza italiana: contano nei ricoveri della regione dell'ospedale, non tra gli arrivi.</p>`, `<p>Le linee vanno dal centro di ogni regione alla regione dell'ospedale, nel punto medio dei suoi arrivi pesato sui ricoveri; con «Raggruppa i flussi» spento, a ogni ospedale. Con «Chi va fuori» i cerchi sono i ricoveri fuori regione dei residenti, al centro della regione; con «Chi arriva» i ricoveri di pazienti venuti da altre regioni, nel punto medio dei loro arrivi.</p>`, `<p>Gli ospedali sono nelle coordinate del report di Agenas, con nome, Comune e provincia dell'anagrafe del PNE${posti.length ? `; ${andList(posti.map((o) => esc(o.nome)))}, senza coordinate nel report, è al centro del suo Comune` : ""}.${fuori.length ? ` Nel ${ya} ${fuori.length === 1 ? "un ospedale che ha accolto pazienti da fuori non è" : `${fuori.length} ospedali che hanno accolto pazienti da fuori non sono`} nell'anagrafe attuale del PNE (${andList(fuori.map((o) => esc(o.nome)))}): ${fuori.length === 1 ? "ha" : "hanno"} il nome del report, e Comune e provincia sono quelli in cui cadono le coordinate (confini Istat).` : ""} Le province di residenza vengono dal Comune di residenza; per alcuni residenti di Roma il report, al posto del Comune, ha il codice dell'azienda sanitaria (Roma 1, 2 e 3), e qui sono nella provincia di Roma.${senza.length ? ` ${andList(senza.map((r) => `${N(r.senza_comune)} ${inReg(r.k)}`))} sono i ricoveri di residenti operati nella propria regione senza Comune di residenza: contano solo nel totale della regione.` : ""}</p>`);
+    if (R) out.push(`<p><b>Regioni, ${ya}.</b> La pagina di Agenas mostra solo percentuali: i numeri della mappa vengono dai dati su cui il report le calcola${IND === "107" ? `; per il ${AN.ultimo}, controllati sulla pagina, con gli stessi filtri ne riproducono esattamente le percentuali` : ""}. Qui però ci sono tutti i ricoveri${AR ? ", come nel PNE" : ""}, mentre la pagina di Agenas, se non si cambia il filtro «Tipo spesa», conta solo quelli a carico del servizio sanitario regionale, ${N(AI.out_ssr)} dei ${ric(AI.out)} fuori regione: per questo le sue percentuali possono essere un po' diverse da quelle di qui.${AI.out_mob && AI.out_mob.Apparente ? ` Il report divide inoltre i ricoveri fuori regione in mobilità «effettiva», ${N(AI.out_mob.Effettiva || 0)}, e «apparente», ${N(AI.out_mob.Apparente)}, senza spiegare la differenza; qui ci sono tutti e due.` : ""}</p>`, `<p>Questi numeri sono completi: non ci sono soglie, compaiono anche gli ospedali con un solo ricovero di pazienti venuti da fuori, e partenze e arrivi coincidono, ${N(AI.out)}. Negli ospedali ci sono anche ${ric(AI.altro)} di pazienti che nei dati non hanno una regione di residenza italiana: contano nei ricoveri della regione dell'ospedale, non tra gli arrivi.</p>`, `<p>Le linee vanno dal centro di ogni regione alla regione dell'ospedale, nel punto medio dei suoi arrivi pesato sui ricoveri; con «Raggruppa i flussi» spento, a ogni ospedale. A mappa intera ogni linea ha il colore di chi va fuori dove parte e quello di chi arriva dove arriva; scelta una regione, ha il colore di chi va fuori se la lascia e quello di chi arriva se ci arriva. Gli anelli, al centro di ogni regione, mettono insieme i ricoveri fuori regione dei residenti e quelli di pazienti venuti da altre regioni: il numero è la somma, e l'area dell'anello cresce con la somma.</p>`, `<p>Gli ospedali sono nelle coordinate del report di Agenas, con nome, Comune e provincia dell'anagrafe del PNE${posti.length ? `; ${andList(posti.map((o) => esc(o.nome)))}, senza coordinate nel report, è al centro del suo Comune` : ""}.${fuori.length ? ` Nel ${ya} ${fuori.length === 1 ? "un ospedale che ha accolto pazienti da fuori non è" : `${fuori.length} ospedali che hanno accolto pazienti da fuori non sono`} nell'anagrafe attuale del PNE (${andList(fuori.map((o) => esc(o.nome)))}): ${fuori.length === 1 ? "ha" : "hanno"} il nome del report, e Comune e provincia sono quelli in cui cadono le coordinate (confini Istat).` : ""} Le province di residenza vengono dal Comune di residenza; per alcuni residenti di Roma il report, al posto del Comune, ha il codice dell'azienda sanitaria (Roma 1, 2 e 3), e qui sono nella provincia di Roma.${senza.length ? ` ${andList(senza.map((r) => `${N(r.senza_comune)} ${inReg(r.k)}`))} sono i ricoveri di residenti operati nella propria regione senza Comune di residenza: contano solo nel totale della regione.` : ""}</p>`);
     if (R && (noRes.length || noOsp.length)) out.push(`<p>${noRes.length ? `Nel ${ya} non ci sono ricoveri di residenti ${andList(noRes.map(inReg))}: con «Chi va fuori» ${noRes.length === 1 ? "è" : "sono"} in grigio. ` : ""}${noOsp.length ? `Nel ${ya} nessun ospedale ${andList(noOsp.map(inReg))} ha ricoveri per ${E.somma ? "questi interventi" : "questo intervento"}: con «Chi arriva» ${noOsp.length === 1 ? "è" : "sono"} in grigio.` : ""}</p>`);
     if (R && senzaF.length) out.push(`<p>Fra i ricoveri fuori regione del ${ya}, ${andList(senzaF.map((r) => `${N(r.senza_comune_fuori)} di residenti ${inReg(r.k)}`))} non ${senzaF.length === 1 && senzaF[0].senza_comune_fuori === 1 ? "ha" : "hanno"} il Comune di residenza: ${senzaF.length === 1 && senzaF[0].senza_comune_fuori === 1 ? "conta" : "contano"} nei numeri della regione, non in quelli di una provincia.</p>`);
     // the report keeps the Bambino Gesù out of the regions, and so does the page (data file: bambino_gesu, code OPBG)
-    if (R && bg) out.push(`<p>Come nel report, l'Ospedale Pediatrico Bambino Gesù (Roma e Palidoro) è a parte, fuori dalle regioni: chi ci arriva da un'altra regione è fuori dalla propria, ma non conta tra gli arrivi del Lazio; i residenti nel Lazio che ci si curano contano tra i ricoveri nella propria regione. Nel ${ya} ${bg.attivi === 1 ? "c'è" : "ci sono"} ${ric(bg.attivi)} di pazienti venuti da altre regioni${bg.altro ? `, e ${ric(bg.altro)} di pazienti senza una regione di residenza italiana` : ""}. Sulla mappa è un punto di arrivo a sé, a Roma, con le sue linee e, con «Chi arriva», il suo cerchio, che a mappa intera si sovrappone a quello del Lazio.</p>`);
-    if (AR) out.push(`<p><b>Aree e ospedali, ${y}.</b> Le aree sono quelle del PNE: aziende sanitarie e, in ${andList(provRegs.map(esc))}, province. Non sempre coincidono con le province e non si possono ricomporre in province. Il PNE indica per nome solo gli ospedali principali di ogni area e raggruppa gli altri in voci senza nome. Il protocollo non dice con quale regola; nei dati ogni ospedale nominato ha almeno ${il(soglia)} dei ricoveri dei residenti dell'area, e la regola è già nei dati che Agenas pubblica: per i ricoveri sotto soglia c'è solo un totale. Le linee portano ${ric(I.nominati)} su ${N(I.res)} (${pf((100 * I.nominati) / I.res)}%), ma solo ${N(I.out_nominati)} dei ${N(I.out)} fuori regione (${pf((100 * I.out_nominati) / I.out)}%): i viaggi fuori regione si disperdono su molti ospedali, ciascuno sotto soglia, e restano in gran parte senza nome.${R ? " Per vederli tutti c'è la vista Regioni." : ""}${vuote ? ` In ${vuote === 1 ? "un'area" : `${N(vuote)} aree`} non ci sono ricoveri di residenti nel ${y}: sulla mappa ${vuote === 1 ? "è" : "sono"} in grigio.` : ""}</p>`, `<p>Sulla mappa delle aree ci sono solo i ${N(I.ospedali_nei_flussi)} ospedali che compaiono tra le destinazioni principali di almeno un'area; nel ${y} hanno operato in tutto ${N(I.ospedali)} ospedali. Sono collocati al centro del loro Comune (confini Istat). Dove nello stesso Comune ce n'è più d'uno, sono disposti attorno al centro: la posizione è indicativa.</p>`);
-    out.push(`<p>Paesi e mare intorno all'Italia: OpenFreeMap, dati OpenStreetMap. La foto in cima alla barra laterale è la sede dell'azienda sanitaria locale ad Avezzano, già villa Corbi, di Marica Massaro (<a href="https://commons.wikimedia.org/wiki/File:Sede_azienda_sanitaria_Avezzano.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-SA 4.0</a>), ritagliata.</p>`);
+    if (R && bg) out.push(`<p>Come nel report, l'Ospedale Pediatrico Bambino Gesù (Roma e Palidoro) è a parte, fuori dalle regioni: chi ci arriva da un'altra regione è fuori dalla propria, ma non conta tra gli arrivi del Lazio; i residenti nel Lazio che ci si curano contano tra i ricoveri nella propria regione. Nel ${ya} ${bg.attivi === 1 ? "c'è" : "ci sono"} ${ric(bg.attivi)} di pazienti venuti da altre regioni${bg.altro ? `, e ${ric(bg.altro)} di pazienti senza una regione di residenza italiana` : ""}. Sulla mappa è un punto di arrivo a sé, a Roma, con le sue linee e il suo anello, fatto solo di arrivi, accanto a quello del Lazio.</p>`);
+    if (AR) out.push(`<p><b>Aree e ospedali, ${y}.</b> Le aree sono quelle del PNE: aziende sanitarie e, in ${andList(provRegs.map(esc))}, province. Non sempre coincidono con le province e non si possono ricomporre in province. Il PNE indica per nome solo gli ospedali principali di ogni area e raggruppa gli altri in voci senza nome. Il protocollo non dice con quale regola; nei dati ogni ospedale nominato ha almeno ${il(soglia)} dei ricoveri dei residenti dell'area, e la regola è già nei dati che Agenas pubblica: per i ricoveri sotto soglia c'è solo un totale. Le linee portano ${ric(I.nominati)} su ${N(I.res)} (${pf((100 * I.nominati) / I.res)}%), ma solo ${N(I.out_nominati)} dei ${N(I.out)} fuori regione (${pf((100 * I.out_nominati) / I.out)}%): i viaggi fuori regione si disperdono su molti ospedali, ciascuno sotto soglia, e restano in gran parte senza nome.${R ? " Per vederli tutti c'è la vista Regioni." : ""}${vuote ? ` In ${vuote === 1 ? "un'area" : `${N(vuote)} aree`} non ci sono ricoveri di residenti nel ${y}: sulla mappa ${vuote === 1 ? "è" : "sono"} in grigio.` : ""}</p>`, `<p>Sulla mappa delle aree ci sono solo i ${N(I.ospedali_nei_flussi)} ospedali che compaiono tra le destinazioni principali di almeno un'area; nel ${y} hanno operato in tutto ${N(I.ospedali)} ospedali. Sono collocati al centro del loro Comune (confini Istat). Dove nello stesso Comune ce n'è più d'uno, sono disposti attorno al centro: la posizione è indicativa. Le linee fuori regione hanno il colore di chi va fuori dove partono e quello di chi arriva dove arrivano; scelto un ospedale, quelle che arrivano da altre regioni hanno il colore di chi arriva.</p>`);
+    out.push(`<p>Paesi e mare intorno all'Italia: OpenFreeMap, dati OpenStreetMap.</p>`);
     $("#how").innerHTML = out.join("");
   }
 
@@ -230,14 +236,19 @@
     $("#int").innerHTML = [...new Set(IX.map((x) => x.sezione))].map((g) => `<optgroup label="${esc(g)}">${IX.filter((x) => x.sezione === g)
       .map((x) => `<option value="${esc(x.k)}"${x.k === IND ? " selected" : ""}>${esc(x.nome)}</option>`).join("")}</optgroup>`).join("");
     $("#int").addEventListener("change", (e) => { const q = query(e.target.value); location.href = location.pathname + (q ? "?" + q : ""); });
-    $("#tabs [data-view=reg]").hidden = !E.regioni;
-    $("#tabs [data-view=aree]").hidden = !E.aree;
+    // a view the intervention does not have: in sight, out of reach, and why on the pointer («Come leggere» says more)
+    [["reg", E.regioni], ["aree", E.aree]].forEach(([v, ok]) => {
+      const b = $(`#tabs [data-view=${v}]`);
+      if (ok) return;
+      b.setAttribute("aria-disabled", "true");
+      b.title = "Per questo intervento non c'è: lo spiega «Come leggere questi dati»";
+    });
     // the years of the Regioni view; the files of the others are fetched when the pointer first reaches the row
     $("#years").innerHTML = AN.anni.map((y) => `<button type="button" role="radio" aria-checked="${y === state.anno}" data-y="${y}">${y}</button>`).join("");
     $("#years").addEventListener("click", (e) => { const b = e.target.closest("button[data-y]"); if (b) setYear(b.dataset.y); });
     $("#years").addEventListener("pointerenter", () => AN.anni.forEach(loadYear), { once: true });
     $("#tabs").addEventListener("click", (e) => {
-      const b = e.target.closest("button[data-view]"); if (!b || b.dataset.view === state.view) return;
+      const b = e.target.closest("button[data-view]"); if (!b || b.dataset.view === state.view || b.getAttribute("aria-disabled") === "true") return;
       setView(b.dataset.view); select(null);
     });
     $("#seg-reg").addEventListener("click", (e) => {
@@ -250,7 +261,7 @@
       const b = e.target.closest("button[data-mode]"); if (!b) return;
       state.mode = b.dataset.mode;
       $("#seg").querySelectorAll("button").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
-      if (state.sel) select(null); else refresh();
+      if (state.sel) select(null); else { legend(); refresh(); }
     });
     const pickBtn = (b) => {
       if (b.classList.contains("x")) select(null);
@@ -270,6 +281,16 @@
       if (map && ready) { map.getSource("rflows").setData(rflowsFC()); map.getSource("rnodes").setData(rnodesFC()); }
       card(); legend(); refresh(); refit();
     });
+    // the lines on and off, in both views (Jacopo, 2026-12-13: "serve poi un tasto sulla mappa che dice mostra/nascondi flussi");
+    // the regions' rings and the hospitals stay
+    $("#flows").addEventListener("click", () => {
+      state.flows = !state.flows;
+      $("#flows").textContent = state.flows ? "Nascondi flussi" : "Mostra flussi";
+      $("#group").hidden = state.view !== "reg" || !state.flows;
+      $("#tip").hidden = true;
+      url(); card(); legend(); refresh(); refit();
+    });
+    $("#flows").textContent = state.flows ? "Nascondi flussi" : "Mostra flussi";
     setView(state.view);
     card();
   }
@@ -292,16 +313,18 @@
     document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
     $("#seg-reg").hidden = v !== "reg";
     $("#seg").hidden = v !== "aree";
-    $("#group").hidden = v !== "reg";
+    $("#group").hidden = v !== "reg" || !state.flows;
     $("#regpick").hidden = v !== "reg";
     $("#years").hidden = v !== "reg";
     head(); url();
     rank(); legend(); refresh();
   }
-  // the address keeps the intervention (but breast cancer), the view and, in the Regioni view, a year other than the latest
+  // the address keeps the intervention (but the default, all of them), the view, the lines when shown and, in the Regioni view,
+  // a year other than the latest: another intervention opens with the lines as they were
   function query(int = IND) {
     const q = new URLSearchParams();
-    if (int !== "107") q.set("int", int);
+    if (int !== DEF) q.set("int", int);
+    if (state.flows) q.set("flussi", "1");
     if (state.view === "aree") q.set("vista", "aree");
     else if (state.anno && state.anno !== AN.ultimo) q.set("anno", state.anno);
     return q.toString();
@@ -325,7 +348,7 @@
       if (!map || !ready) return;
       $("#tip").hidden = true;
       map.getSource("reg").setData(regGeo);
-      map.getSource("rflows").setData(rflowsFC()); map.getSource("rnodes").setData(rnodesFC()); map.getSource("rcirc").setData(rcircFC());
+      map.getSource("rflows").setData(rflowsFC()); map.getSource("rnodes").setData(rnodesFC()); setDonuts();
       refresh();
       if (drop) refit();
     });
@@ -358,6 +381,7 @@
     $("#h-rank").textContent = title;
     $("#rank-note").textContent = note;
     $("#rank").innerHTML = rows.join("");
+    $("#rank").classList.toggle("arr", state.view === "reg" && state.rmode === "arr");   // arrivals: the colour of who arrives
     // the provinces of residence, in the regions view, «Chi va fuori»
     const P = state.view === "reg" && state.rmode === "out";
     $("#blk-prov").hidden = !P;
@@ -385,33 +409,33 @@
   const li = (nm, v, w, cls = "") => `<li class="${cls}"><span class="nm">${nm}</span><span class="v">${v}</span><span class="bar-mini"><i style="width:${Math.min(100, 100 * w)}%"></i></span></li>`;
   const regBtn = (k) => (E.regioni && REG[k] ? `<button type="button" data-r="${k}">${esc(REGN[k])}</button>` : esc(REGN[k] || ""));
 
-  // a list of [region, n] pairs, the first eight and the rest in one row
-  function regList(pairs, of) {
+  // a list of [region, n] pairs, the first eight and the rest in one row; cls: the bars in the colour of who goes out
+  // (is-out) or of who arrives (is-arr)
+  function regList(pairs, of, cls = "is-out") {
     const top = pairs.slice(0, 8), rest = pairs.slice(8), restN = rest.reduce((t, [, n]) => t + n, 0), max = (pairs[0] || [0, 1])[1];
-    return `<ul class="dest">${top.map(([g, n]) => li(regBtn(g), `${N(n)}<small>${pf((100 * n) / of)}%</small>`, n / max, "is-out")).join("")}
-      ${rest.length ? li(rest.some(([g]) => g === "OPBG") ? `Altre ${rest.length - 1} ${rest.length === 2 ? "regione" : "regioni"} e il Bambino Gesù` : `Altre ${rest.length} regioni`, `${N(restN)}<small>${pf((100 * restN) / of)}%</small>`, restN / max, "rest is-out") : ""}</ul>`;
+    return `<ul class="dest">${top.map(([g, n]) => li(regBtn(g), `${N(n)}<small>${pf((100 * n) / of)}%</small>`, n / max, cls)).join("")}
+      ${rest.length ? li(rest.some(([g]) => g === "OPBG") ? `Altre ${rest.length - 1} ${rest.length === 2 ? "regione" : "regioni"} e il Bambino Gesù` : `Altre ${rest.length} regioni`, `${N(restN)}<small>${pf((100 * restN) / of)}%</small>`, restN / max, "rest " + cls) : ""}</ul>`;
   }
   // hospitals of the Agenas file, [code, n] pairs
-  function ospList(pairs, of, tag) {
-    const max = (pairs[0] || [0, 1])[1];
+  function ospList(pairs, of, tag, cls = "is-out") {
+    const max = (pairs[0] || [0, 1])[1], tc = cls === "is-arr" ? "tagout tagarr" : "tagout";
     return `<ul class="dest">${pairs.map(([c, n]) => { const o = AOSP[c];
-      return li(`${esc(o.nome)}<small>${esc(o.comune)} (${o.sigla})${tag ? ` <span class="tagout">${o.reg === "OPBG" ? "fuori dalle regioni" : esc(REGN[o.reg])}</span>` : ""}</small>`, `${N(n)}<small>${pf((100 * n) / of)}%</small>`, n / max, "is-out"); }).join("")}</ul>`;
+      return li(`${esc(o.nome)}<small>${esc(o.comune)} (${o.sigla})${tag ? ` <span class="${tc}">${o.reg === "OPBG" ? "fuori dalle regioni" : esc(REGN[o.reg])}</span>` : ""}</small>`, `${N(n)}<small>${pf((100 * n) / of)}%</small>`, n / max, cls); }).join("")}</ul>`;
   }
 
   function cardItaliaReg() {
     const I = A.italia, y = A.meta.anno;
     const L = [...A.regioni, ...(A.bambino_gesu ? [A.bambino_gesu] : [])].sort((a, b) => b.attivi - a.attivi).map((r) => [r.k, r.attivi]);
     const H = A.ospedali.slice(0, 5).map((o) => [o.c, o.n]);
-    const OUT = state.rmode === "out";
     return `<h2>Italia</h2><p class="sub">Ricoveri ${esc(E.frase)}, ${y}</p>
       <p class="big"><b>${N(I.res)}</b> ${I.res === 1 ? "ricovero" : "ricoveri"} di residenti, <b>${N(I.out)}</b> in un ospedale di un'altra regione.</p>
       ${split(I.in, I.out)}
       <h3 class="ch">Dove arrivano</h3>
       <p class="hint">Ricoveri di pazienti venuti da un'altra regione, per regione dell'ospedale${A.bambino_gesu ? " (il Bambino Gesù a parte, come nel report)" : ""}, e la loro quota sui ${ric(I.out)} fuori regione.</p>
-      ${regList(L, I.out)}
+      ${regList(L, I.out, "is-arr")}
       <h3 class="ch">Gli ospedali che ne accolgono di più</h3>
-      ${ospList(H, I.out, true)}
-      <p class="hint">${OUT ? "I cerchi sulla mappa sono i ricoveri fuori regione dei residenti di ogni regione" : "I cerchi sulla mappa sono i ricoveri di pazienti venuti da altre regioni negli ospedali di ogni regione"}; le linee ${state.group ? "li portano alla regione dell'ospedale" : "li portano a ogni ospedale"}. Tocca una regione o sceglila nel menu sulla mappa: la mappa la ingrandisce, con chi va fuori e chi arriva.</p>`;
+      ${ospList(H, I.out, true, "is-arr")}
+      <p class="hint">Sulla mappa ogni regione ha un anello: i ricoveri dei residenti <span class="ko">che vanno fuori</span> e quelli di pazienti <span class="ka">che arrivano</span> da altre regioni; al centro la somma. ${state.flows ? "Le linee" : "«Mostra flussi», sulla mappa, accende le linee:"} ${state.group ? "vanno alla regione dell'ospedale" : "vanno a ogni ospedale"}, nel colore di chi va fuori dove partono e in quello di chi arriva dove arrivano. Tocca una regione o sceglila nel menu sulla mappa: la mappa la ingrandisce, con chi va fuori e chi arriva.</p>`;
   }
 
   function cardReg(r) {
@@ -428,7 +452,7 @@
       ${A.rh.filter(([g]) => g === r.k).length > 5 ? `<p class="hint">I primi cinque di ${A.rh.filter(([g]) => g === r.k).length}: con «Raggruppa i flussi» spento la mappa li mostra tutti.</p>` : ""}` : ""}
       <h3 class="ch">Chi arriva</h3>
       <p class="big"><b>${N(r.attivi)}</b> ${r.attivi === 1 ? "ricovero" : "ricoveri"} di pazienti venuti da altre regioni, ${il(pf(pctArr(r)) + "%")} dei ${ric(r.tot)} negli ospedali della regione.</p>
-      ${r.attivi ? `${regList(r.orig, r.attivi)}<h3 class="ch">In quali ospedali</h3>${ospList(hosIn, r.attivi, false)}` : ""}
+      ${r.attivi ? `${regList(r.orig, r.attivi, "is-arr")}<h3 class="ch">In quali ospedali</h3>${ospList(hosIn, r.attivi, false, "is-arr")}` : ""}
       ${r.altro ? `<p class="hint">Tra i ${ric(r.tot)} della regione ce ne sono anche ${N(r.altro)} di pazienti che nei dati non hanno una regione di residenza italiana.</p>` : ""}
       ${provs.length > 1 ? `<h3 class="ch">Le province della regione</h3>
       <ul class="dest">${provs.map((p) => li(`${esc(p.nome)}<small>${N(p.out)} su ${N(p.res)} fuori regione</small>`, pf(pq(p)) + "%", pq(p) / maxP, "is-out")).join("")}</ul>
@@ -440,7 +464,7 @@
     return `<h2>Italia</h2><p class="sub">Ricoveri ${esc(E.frase)}, ${y}, per residenza</p>
       <p class="big"><b>${N(I.res)}</b> ${I.res === 1 ? "ricovero" : "ricoveri"} di residenti, <b>${N(I.out)}</b> in un ospedale di un'altra regione.</p>
       ${split(I.in, I.out)}
-      <p class="hint">Le linee arancioni sono i ricoveri fuori regione per cui il PNE indica l'ospedale: ${N(I.out_nominati)} su ${N(I.out)}. Gli altri risultano solo come «altri ospedali fuori regione».</p>
+      <p class="hint">${state.flows ? "Le linee colorate sono i" : "«Mostra flussi», sulla mappa, accende le linee colorate dei"} ricoveri fuori regione per cui il PNE indica l'ospedale, ${N(I.out_nominati)} su ${N(I.out)}: nel colore di <span class="ko">chi va fuori</span> dove partono, in quello di <span class="ka">chi arriva</span> dove arrivano. Gli altri risultano solo come «altri ospedali fuori regione».</p>
       <p class="hint">Tocca un'area per vedere dove si operano i suoi residenti, un ospedale per vedere da dove arrivano.</p>`;
   }
 
@@ -462,7 +486,7 @@
     const tot = from.reduce((t, r) => t + r.n, 0), max = Math.max(...from.map((r) => r.n));
     return `<button type="button" class="x" aria-label="Chiudi">×</button><h2>${esc(o.nome)}</h2><p class="sub">${esc(o.comune)} (${o.sigla}), ${regBtn(o.reg)} · ${esc(tipo(o.tipo))}</p>
       <p class="big"><b>${N(o.vol)}</b> ${o.vol === 1 ? "ricovero" : "ricoveri"} nel ${y}</p>${spark(o)}
-      <ul class="dest">${from.map((r) => { const a = AREA[r.k]; return li(`<button type="button" data-k="${r.k}">${esc(a.nome)}</button><small>${esc(REGN[a.reg] || "")}${r.out ? ` <span class="tagout">da fuori regione</span>` : ""}</small>`, `${N(r.n)}<small>${pf((100 * r.n) / a.res)}% dell'area</small>`, r.n / max, r.out ? "is-out" : ""); }).join("")}</ul>
+      <ul class="dest">${from.map((r) => { const a = AREA[r.k]; return li(`<button type="button" data-k="${r.k}">${esc(a.nome)}</button><small>${esc(REGN[a.reg] || "")}${r.out ? ` <span class="tagout tagarr">da fuori regione</span>` : ""}</small>`, `${N(r.n)}<small>${pf((100 * r.n) / a.res)}% dell'area</small>`, r.n / max, r.out ? "is-arr" : ""); }).join("")}</ul>
       <p class="hint">Sono le aree in cui questo ospedale è tra le destinazioni principali indicate dal PNE: ${N(tot)} dei ${ric(o.vol)}. Gli altri vengono da aree in cui non è tra le prime.</p>`;
   }
 
@@ -505,43 +529,91 @@
   }
   const rnodesFC = () => fc((state.group ? Object.entries(ARR) : A.ospedali.map((o) => [o.c, o])).map(([s, p]) =>
     ({ type: "Feature", properties: { s, dr: p.reg, n: p.n }, geometry: { type: "Point", coordinates: [p.lon, p.lat] } })));
-  // one circle per region: in «Chi va fuori» all its residents' stays elsewhere, where the arcs start; in «Chi arriva» all
-  // the stays of patients from other regions, where the arcs that reach it land (the stay-weighted mean of its provinces
-  // of arrival)
-  function rcircFC() {
-    const out = [];
-    A.regioni.forEach((r) => {
-      const arr = ARR[r.k] ? [ARR[r.k].lon, ARR[r.k].lat] : [r.lon, r.lat];
-      if (r.out) out.push({ type: "Feature", properties: { k: r.k, m: "out", n: r.out, t: N(r.out) }, geometry: { type: "Point", coordinates: [r.lon, r.lat] } });
-      if (r.attivi) out.push({ type: "Feature", properties: { k: r.k, m: "arr", n: r.attivi, t: N(r.attivi) }, geometry: { type: "Point", coordinates: arr } });
-    });
-    const bg = A.bambino_gesu, P = A.arrivo.OPBG;   // the Bambino Gesù's arrivals, at its own point of arrival
-    if (bg && bg.attivi && P) out.push({ type: "Feature", properties: { k: "OPBG", m: "arr", n: bg.attivi, t: N(bg.attivi) }, geometry: { type: "Point", coordinates: [P.lon, P.lat] } });
+  // one ring per region (Jacopo, 2026-12-13: "i cerchi coi numeri sulle regioni sarebbero meglio come donut", option A):
+  // its residents' stays in other regions and the stays of patients from other regions in its hospitals, in the colours
+  // of the lines, at its centre where the lines start; the number is the sum, and the ring's area grows with it. The
+  // Bambino Gesù, arrivals only, at its own point of arrival. The rings are images drawn here, one per share of the
+  // ring that goes out (in thousandths), and a symbol layer places them: MapLibre keeps the numbers from colliding.
+  const DH = 64, DR0 = 62, DRO = 60, DRI = 38;   // css px in the image: its half size, the ring with its paper edge, the ring's outer and inner radii
+  // the radius on screen, as donSize() draws it: linear in the zoom from 3 to 7 (0.5 at zoom 4, where the circles were), held beyond;
+  // phones show Italy below zoom 4, where the rings shrink with it
+  const donR = (n, z) => Math.sqrt(n / RS) * Math.min(1.1, Math.max(0.3, 0.3 + (z - 3) * 0.2));
+  const sq = () => ["sqrt", ["/", ["get", "n"], RS]];
+  const donSize = () => ["interpolate", ["linear"], ["zoom"], 3, ["*", 0.3 / DR0, sq()], 7, ["*", 1.1 / DR0, sq()]];
+  const donOff = () => ["interpolate", ["linear"], ["zoom"], 3, ["+", 0.15, ["*", 0.3 / 11.5, sq()]], 7, ["+", 0.15, ["*", 1.1 / 11.5, sq()]]];   // a number under its ring, in ems
+  function drawDon(fo, c) {   // fo: the share of the ring that goes out, clockwise from the top; the rest arrives
+    const pr = 2, S = 2 * DH * pr, cv = document.createElement("canvas");
+    cv.width = cv.height = S;
+    const g = cv.getContext("2d"), T = -Math.PI / 2, M = T + 2 * Math.PI * fo, F = T + 2 * Math.PI;
+    g.scale(pr, pr);
+    const ring = (r0, r1, a0, a1) => { g.beginPath(); g.arc(DH, DH, r1, a0, a1); g.arc(DH, DH, r0, a1, a0, true); g.closePath(); };
+    g.fillStyle = c.paper; ring(DRO, DR0, 0, 2 * Math.PI); g.fill();   // a paper edge between the ring and the map
+    g.globalAlpha = 0.94; g.beginPath(); g.arc(DH, DH, DRI, 0, 2 * Math.PI); g.fill(); g.globalAlpha = 1;   // under the number, hiding the lines that start there
+    if (fo > 0) { ring(DRI, DRO, T, fo >= 1 ? F : M); g.fillStyle = c.out; g.fill(); }
+    if (fo < 1) { ring(DRI, DRO, fo <= 0 ? T : M, F); g.fillStyle = c.arr; g.fill(); }
+    // a paper gap between the two, unless it would swallow a thin slice
+    if (fo > 0 && fo < 1 && Math.min(fo, 1 - fo) * 2 * Math.PI * DRO > 8) {
+      g.strokeStyle = c.paper; g.lineWidth = 3;
+      [T, M].forEach((a) => { g.beginPath(); g.moveTo(DH + (DRI - 1) * Math.cos(a), DH + (DRI - 1) * Math.sin(a)); g.lineTo(DH + (DRO + 1) * Math.cos(a), DH + (DRO + 1) * Math.sin(a)); g.stroke(); });
+    }
+    return g.getImageData(0, 0, S, S);
+  }
+  const DON = new Set();   // the shares drawn so far, redrawn when the theme changes
+  function donImg(f) {
+    const id = "don-" + f;
+    if (!map.hasImage(id)) { map.addImage(id, drawDon(f / 1000, colors()), { pixelRatio: 2 }); DON.add(f); }
+    return id;
+  }
+  // the number sits in the ring's hole when it fits at this zoom, under the ring when not (recomputed at each zoom's end)
+  const textW = (t) => t.replace(/\./g, "").length * 6.7 + (t.split(".").length - 1) * 3.2;
+  function rdonFC() {
+    const z = map.getZoom(), out = [];
+    const add = (k, o, a, xy) => {
+      const n = o + a, t = N(n);
+      if (n) out.push({ type: "Feature", properties: { k, n, o, a, t, img: donImg(Math.round((1000 * o) / n)), in: (2 * DRI) / DR0 * donR(n, z) >= textW(t) + 4 ? 1 : 0 }, geometry: { type: "Point", coordinates: xy } });
+    };
+    A.regioni.forEach((r) => add(r.k, r.out, r.attivi, [r.lon, r.lat]));
+    const bg = A.bambino_gesu, P = A.arrivo.OPBG;
+    if (bg && P) add("OPBG", 0, bg.attivi, [P.lon, P.lat]);
     return fc(out);
   }
+  const setDonuts = () => { if (map && ready) map.getSource("rdon").setData(rdonFC()); };
   const ospFC = () => fc(D.ospedali.map((o) => ({ type: "Feature", properties: { c: o.c, vol: o.vol }, geometry: { type: "Point", coordinates: [o.x, o.y] } })));
   const width = (extra) => ["interpolate", ["linear"], ["zoom"],
     4, ["+", extra, ["interpolate", ["linear"], ["get", "n"], 1, 0.7, 30, 1.6, 100, 3, 400, 6.5]],
     9, ["+", extra * 1.3, ["interpolate", ["linear"], ["get", "n"], 1, 1.2, 30, 2.8, 100, 5, 400, 10]]];
 
   function colors() {
-    return { bg: css("--paper-2"), water: css("--water"), border: css("--border"), edge: css("--edge"), ink: css("--ink"), paper: css("--paper"), out: css("--out"), inn: css("--in"),
+    return { bg: css("--paper-2"), water: css("--water"), border: css("--border"), edge: css("--edge"), ink: css("--ink"), paper: css("--paper"), out: css("--out"), arr: css("--arr"), inn: css("--in"),
       q: ["--q1", "--q2", "--q3", "--q4", "--q5"].map(css), nd: css("--nd") };
   }
+  // the lines with nothing picked: each one leaves a region and reaches another, so it starts in the colour of who goes
+  // out and ends in the colour of who arrives (Jacopo, 2026-12-13: "i flussi devono essere divisi per flussi in entrata e
+  // flussi in uscita e avere due colori diversi")
+  const grad = (c) => ["interpolate", ["linear"], ["line-progress"], 0, c.out, 0.15, c.out, 0.85, c.arr, 1, c.arr];
+  // the PNE's lines with something picked: an area's out of region go out, a hospital's from other regions arrive; the
+  // others stay in the region, in ink
+  const flowColor = (c) => ["case", ["==", ["get", "out"], 1], state.sel && state.sel.t === "osp" ? c.arr : c.out, c.inn];
   const fillColor = (c, prop = "p", nd = "nd") => ["case", ["==", ["get", nd], 1], c.nd,
     ["step", ["get", prop], c.q[0], BREAKS[0], c.q[1], BREAKS[1], c.q[2], BREAKS[2], c.q[3], BREAKS[3], c.q[4]]];
   const regProp = () => (state.rmode === "out" ? "po" : "pa");
-  const rflowColor = (c, k) => (k ? ["case", ["==", ["get", "g"], k], c.out, c.inn] : c.out);   // leaving the region picked, reaching it
+  const rflowColor = (c, k) => (k ? ["case", ["==", ["get", "g"], k], c.out, c.arr] : c.out);   // leaving the region picked, reaching it
   const selReg = () => (state.sel && state.sel.t === "reg" ? state.sel.k : "");
   const regNd = () => (state.rmode === "out" ? "ndo" : "nda");
   // hospitals sized by their stays (areas view); the ends of the arcs in the regions view, where the circles are the regions'
   const OSP_R = ["interpolate", ["linear"], ["zoom"], 4, ["interpolate", ["linear"], ["sqrt", ["get", "vol"]], 0, 2, 10, 3.5, 30, 7, 52, 11], 9, ["interpolate", ["linear"], ["sqrt", ["get", "vol"]], 0, 3, 10, 6, 30, 12, 52, 18]];
   const DOT_R = ["interpolate", ["linear"], ["zoom"], 4, 2.5, 9, 5];
-  const RC_R = ["interpolate", ["linear"], ["zoom"], 4, ["*", 0.5, ["sqrt", ["get", "n"]]], 7, ["*", 1.1, ["sqrt", ["get", "n"]]]];   // area ∝ stays
-  const AREE_L = ["asl-fill", "asl-line", "asl-hover", "asl-sel"], FLOW_L = ["flow-case", "flow", "flow-hit", "osp"];
-  const REG_L = ["reg-fill", "reg-hover", "reg-sel", "rcirc", "rcirc-lab"], RFLOW_L = ["rflow-case", "rflow", "rflow-hit", "rnode"];
+  const AREE_L = ["asl-fill", "asl-line", "asl-hover", "asl-sel"], FLOW_L = ["flow-case", "flow", "flow-g", "flow-hit", "osp"];
+  const REG_L = ["reg-fill", "reg-hover", "reg-sel", "rdon", "rdon-lab", "rdon-lab-b"], RFLOW_L = ["rflow-case", "rflow", "rflow-g", "rflow-hit", "rnode"];
+  const LINES = ["flow-case", "flow", "flow-g", "flow-hit", "rflow-case", "rflow", "rflow-g", "rflow-hit", "rnode"];   // what «Nascondi flussi» hides
   function shown(id) {   // which layers each view draws: the PNE's in Aree, Agenas's in Regioni
-    const R = state.view === "reg";
+    const R = state.view === "reg", s = state.sel;
+    if (!state.flows && LINES.includes(id)) return false;
+    // nothing picked: the lines in two colours, from who goes out to who arrives; something picked: one colour each
+    if (id === "rflow") return R && !!s;
+    if (id === "rflow-g") return R && !s;
+    if (id === "flow") return !R && (!!s || state.mode === "all");   // with nothing picked, only the lines inside a region
+    if (id === "flow-g") return !R && !s;
     if (AREE_L.includes(id) || FLOW_L.includes(id)) return !R;
     if (REG_L.includes(id) || RFLOW_L.includes(id)) return R;
     return true;
@@ -568,11 +640,11 @@
           omt: { type: "vector", url: "https://tiles.openfreemap.org/planet" },   // the rest of the continent: sea and borders only
           asl: { type: "geojson", data: aslGeo, promoteId: "k" },
           reg: { type: "geojson", data: regGeo, promoteId: "k" },
-          flows: { type: "geojson", data: flowsFC() },
+          flows: { type: "geojson", data: flowsFC(), lineMetrics: true },   // lineMetrics: the two-colour lines (line-gradient)
           osp: { type: "geojson", data: ospFC(), promoteId: "c" },
-          rflows: { type: "geojson", data: rflowsFC() },
+          rflows: { type: "geojson", data: rflowsFC(), lineMetrics: true },
           rnodes: { type: "geojson", data: rnodesFC() },
-          rcirc: { type: "geojson", data: rcircFC() },
+          rdon: { type: "geojson", data: fc([]) },   // filled once the map can take the rings' images (onReady)
         },
         layers: [
           { id: "bg", type: "background", paint: { "background-color": c.bg } },
@@ -588,24 +660,29 @@
           { id: "asl-sel", type: "line", source: "asl", filter: ["==", ["get", "k"], ""], paint: { "line-color": c.ink, "line-width": 2.6 } },
           { id: "reg-hover", type: "line", source: "reg", paint: { "line-color": c.ink, "line-width": hoverW(1.8) } },
           { id: "reg-sel", type: "line", source: "reg", filter: ["==", ["get", "k"], ""], paint: { "line-color": c.ink, "line-width": 3 } },
-          { id: "rcirc", type: "circle", source: "rcirc", layout: { "circle-sort-key": ["-", 0, ["get", "n"]] }, filter: ["==", ["get", "m"], state.rmode],
-            paint: { "circle-color": c.paper, "circle-opacity": 0.82, "circle-stroke-color": c.ink, "circle-stroke-width": 1.5,
-              "circle-radius": RC_R } },
           { id: "flow-case", type: "line", source: "flows", layout: { "line-cap": "round", "line-join": "round", "line-sort-key": ["get", "n"] }, paint: { "line-color": c.paper, "line-width": width(2), "line-opacity": 0.85 } },
-          { id: "flow", type: "line", source: "flows", layout: { "line-cap": "round", "line-join": "round", "line-sort-key": ["get", "n"] }, paint: { "line-color": ["case", ["==", ["get", "out"], 1], c.out, c.inn], "line-width": width(0), "line-opacity": ["case", ["==", ["get", "out"], 1], 1, 0.8] } },
+          { id: "flow", type: "line", source: "flows", layout: { "line-cap": "round", "line-join": "round", "line-sort-key": ["get", "n"] }, paint: { "line-color": flowColor(c), "line-width": width(0), "line-opacity": ["case", ["==", ["get", "out"], 1], 1, 0.8] } },
+          { id: "flow-g", type: "line", source: "flows", filter: ["==", ["get", "out"], 1], layout: { "line-cap": "round", "line-join": "round", "line-sort-key": ["get", "n"] }, paint: { "line-gradient": grad(c), "line-width": width(0) } },
           { id: "flow-hit", type: "line", source: "flows", paint: { "line-color": "#000", "line-opacity": 0, "line-width": 12 } },
           { id: "rflow-case", type: "line", source: "rflows", layout: { "line-cap": "round", "line-join": "round", "line-sort-key": ["get", "n"] }, paint: { "line-color": c.paper, "line-width": rwidth(2), "line-opacity": 0.85 } },
           { id: "rflow", type: "line", source: "rflows", layout: { "line-cap": "round", "line-join": "round", "line-sort-key": ["get", "n"] }, paint: { "line-color": c.out, "line-width": rwidth(0) } },
+          { id: "rflow-g", type: "line", source: "rflows", layout: { "line-cap": "round", "line-join": "round", "line-sort-key": ["get", "n"] }, paint: { "line-gradient": grad(c), "line-width": rwidth(0), "line-opacity": rfade() } },
           { id: "rflow-hit", type: "line", source: "rflows", paint: { "line-color": "#000", "line-opacity": 0, "line-width": 8 } },
           { id: "osp", type: "circle", source: "osp", layout: { "circle-sort-key": ["-", 0, ["get", "vol"]] },
             paint: { "circle-color": c.paper, "circle-stroke-color": c.ink, "circle-stroke-width": 1.3, "circle-radius": OSP_R } },
           { id: "rnode", type: "circle", source: "rnodes", layout: { "circle-sort-key": ["-", 0, ["get", "n"]] },
             paint: { "circle-color": c.paper, "circle-stroke-color": c.ink, "circle-stroke-width": 1.5,
               "circle-radius": DOT_R } },
-          // the count of each circle, in it (or under it, when the circle is too small for the number)
-          { id: "rcirc-lab", type: "symbol", source: "rcirc", filter: ["==", ["get", "m"], state.rmode],
+          // the regions' rings, over the lines that start under them, the larger ones first; their numbers, in the hole
+          // or under the ring (those under a ring give way to each other)
+          { id: "rdon", type: "symbol", source: "rdon",
+            layout: { "icon-image": ["get", "img"], "icon-size": donSize(), "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["-", 0, ["get", "n"]] } },
+          { id: "rdon-lab", type: "symbol", source: "rdon", filter: ["==", ["get", "in"], 1],
+            layout: { "text-field": ["get", "t"], "text-font": ["Noto Sans Bold"], "text-size": 11.5, "text-allow-overlap": true, "symbol-sort-key": ["-", 0, ["get", "n"]] },
+            paint: { "text-color": c.ink, "text-halo-color": c.paper, "text-halo-width": 1.2 } },
+          { id: "rdon-lab-b", type: "symbol", source: "rdon", filter: ["==", ["get", "in"], 0],
             layout: { "text-field": ["get", "t"], "text-font": ["Noto Sans Bold"], "text-size": 11.5, "symbol-sort-key": ["-", 0, ["get", "n"]],
-              "text-variable-anchor": ["center", "top"], "text-radial-offset": 0, "text-padding": 1 },
+              "text-variable-anchor": ["top"], "text-radial-offset": donOff(), "text-padding": 1 },
             paint: { "text-color": c.ink, "text-halo-color": c.paper, "text-halo-width": 1.6 } },
         ].map((l) => ({ ...l, layout: { ...(l.layout || {}), visibility: shown(l.id) ? "visible" : "none" } })),
       },
@@ -617,9 +694,10 @@
       if (ready) return;
       ready = true;
       // «Raggruppa» or the year may have changed while loading
-      map.getSource("reg").setData(regGeo); map.getSource("rcirc").setData(rcircFC());
+      map.getSource("reg").setData(regGeo);
       map.getSource("rflows").setData(rflowsFC()); map.getSource("rnodes").setData(rnodesFC());
-      repaint(); refresh(); hover();   // repaint: the theme may have changed while the map was loading
+      repaint(); setDonuts(); refresh(); hover();   // repaint: the theme may have changed while the map was loading
+      map.on("zoomend", setDonuts);   // whether each number fits in its ring
     };
     map.on("style.load", onReady);
     map.on("load", () => {
@@ -681,17 +759,25 @@
     const nd = R ? regGeo.features.some((f) => f.properties[regNd()] === 1) : aslGeo.features.some((f) => f.properties.nd === 1);
     const ndKey = nd ? `<div><span class="sw" style="background:${c.nd}"></span>${R && !OUT ? "nessun ricovero negli ospedali" : "nessun ricovero di residenti"}</div>` : "";
     const title = (R && !OUT ? "Ricoveri di pazienti venuti da altre regioni, % dei ricoveri della regione" : "Ricoveri dei residenti in un'altra regione, %") + `, ${R ? A.meta.anno : D.meta.anno}`;
-    const keysReg = `<div class="keys"><div><span class="circ"></span><span class="long">${OUT ? "ricoveri fuori regione dei residenti" : "ricoveri di pazienti venuti da altre regioni"}</span><span class="short">${OUT ? "chi va fuori" : "chi arriva"}</span></div>
-      ${K ? `<div><span class="ln out"></span><span class="long">chi va fuori ${esc(daReg(K))}</span><span class="short">va fuori</span></div>
-      <div><span class="ln in"></span><span class="long">chi arriva ${esc(inReg(K))}</span><span class="short">arriva</span></div>`
-      : `<div><span class="ln out"></span><span class="long">${state.group ? "dalla regione alla regione dell'ospedale" : "dalla regione all'ospedale"}</span><span class="short">${state.group ? "verso la regione" : "verso l'ospedale"}</span></div>`}
-      <div class="k-dot"><span class="dot sm"></span>${state.group ? "punto di arrivo della regione" : "ospedale"}</div>${ndKey}</div>`;
+    // the two colours, in both views: who goes out and who arrives (lines while they are shown, squares when not); with
+    // nothing picked a line has both, one at each end
+    const F = state.flows, s = state.sel, sw = (k) => `<span class="${F ? "ln" : "sw"} ${k}"></span>`;
+    const row = (k, long, short) => `<div>${k}<span class="long">${long}</span><span class="short">${short}</span></div>`;
+    const keysReg = `<div class="keys">
+      ${K ? row(sw("out"), `chi va fuori ${esc(daReg(K))}`, "va fuori") + row(sw("arr"), `chi arriva ${esc(inReg(K))}`, "arriva")
+      : row(sw("out"), F ? "chi va fuori, dove la linea parte" : "chi va fuori", "va fuori") + row(sw("arr"), F ? "chi arriva, dove la linea arriva" : "chi arriva", "arriva")}
+      ${row(`<span class="don"></span>`, `${K ? "la regione" : "ogni regione"}: i due insieme, al centro la somma`, "i due, somma")}
+      ${F ? `<div class="k-dot"><span class="dot sm"></span>${state.group ? "punto di arrivo della regione" : "ospedale"}</div>` : ""}${ndKey}</div>`;
+    const keysAree = `<div class="keys">
+      ${!F ? "" : !s ? row(sw("out"), "fuori regione, dove la linea parte", "va fuori") + row(sw("arr"), "fuori regione, dove la linea arriva", "arriva")
+        + (state.mode === "all" ? row(sw("in"), "verso un ospedale della regione", "stessa regione") : "")
+      : s.t === "osp" ? row(sw("arr"), "arriva da un'altra regione", "altra regione") + row(sw("in"), "dalla stessa regione", "stessa regione")
+      : row(sw("out"), "verso un ospedale di un'altra regione", "altra regione") + row(sw("in"), "verso un ospedale della regione", "stessa regione")}
+      <div class="k-dot"><span class="dot"></span>ospedale, grande quanto i ricoveri ${D.meta.anno}</div>${ndKey}</div>`;
     $("#legend").innerHTML = `<h3>${title}</h3>
       <div class="ramp">${c.q.map((q) => `<i style="background:${q}"></i>`).join("")}</div>
       <div class="ramp-l">${lab.map((l) => `<span>${l}</span>`).join("")}</div>
-      ${R ? keysReg : `<div class="keys"><div><span class="ln out"></span><span class="long">verso un ospedale di un'altra regione</span><span class="short">altra regione</span></div>
-      <div><span class="ln in"></span><span class="long">verso un ospedale della regione</span><span class="short">stessa regione</span></div>
-      <div class="k-dot"><span class="dot"></span>ospedale, grande quanto i ricoveri ${D.meta.anno}</div>${ndKey}</div>`}`;
+      ${R ? keysReg : keysAree}`;
   }
 
   function refresh() {
@@ -706,13 +792,19 @@
       // a region picked: the flows leaving it and those reaching it, both whatever the switch says («Chi va fuori» or
       // «Chi arriva» still colours the regions); the circle: the region's own, of the switch
       const touch = ["any", ["==", ["get", "g"], k], ["==", ["get", "dr"], k]];
-      ["rcirc", "rcirc-lab"].forEach((id) => map.setFilter(id, ["all", ["==", ["get", "m"], state.rmode], k ? ["==", ["get", "k"], k] : true]));
+      // the rings: all of them, or the region picked's own
+      const kf = k ? ["==", ["get", "k"], k] : true;
+      map.setFilter("rdon", k ? kf : null);
+      map.setFilter("rdon-lab", ["all", ["==", ["get", "in"], 1], kf]);
+      map.setFilter("rdon-lab-b", ["all", ["==", ["get", "in"], 0], kf]);
+      map.setLayoutProperty("rdon", "icon-size", donSize());   // RS follows the year
+      map.setLayoutProperty("rdon-lab-b", "text-radial-offset", donOff());
       ["rflow-case", "rflow", "rflow-hit"].forEach((id) => map.setFilter(id, k ? touch : null));
       map.setPaintProperty("rflow", "line-color", rflowColor(colors(), k));
-      // with nothing picked every flow is drawn, hundreds of them: the small ones fade, none is cut
-      map.setPaintProperty("rflow", "line-opacity", k ? ["case", ["==", ["get", "g"], k], 1, 0.8] : rfade());
+      // with nothing picked every flow is drawn, hundreds of them, in two colours (rflow-g): the small ones fade, none is cut
+      map.setPaintProperty("rflow-g", "line-opacity", rfade());
       map.setPaintProperty("rflow-case", "line-opacity", k ? 0.85 : ["*", 0.6, rfade()]);
-      map.setPaintProperty("rflow", "line-width", rwidth(0));
+      ["rflow", "rflow-g"].forEach((id) => map.setPaintProperty(id, "line-width", rwidth(0)));
       map.setPaintProperty("rflow-case", "line-width", rwidth(2));
       const nodes = k ? [...new Set(rArr().filter(([g, s]) => g === k || rEnd(s).reg === k).map(([, s]) => s))] : null;
       map.setFilter("rnode", nodes ? ["in", ["get", "s"], ["literal", nodes]] : null);
@@ -730,7 +822,10 @@
       filter = ["==", ["get", "out"], 1];
       keep = [...new Set(D.aree.flatMap((a) => a.f.filter((f) => f[2]).map((f) => f[0])))];
     }
-    ["flow-case", "flow", "flow-hit"].forEach((id) => map.setFilter(id, filter));
+    ["flow-case", "flow-hit"].forEach((id) => map.setFilter(id, filter));
+    // with nothing picked the lines out of region are in two colours (flow-g), and «flow» keeps those inside a region
+    map.setFilter("flow", s ? filter : ["==", ["get", "out"], 0]);
+    map.setPaintProperty("flow", "line-color", flowColor(colors()));
     const op = keep ? ["case", ["in", ["get", "c"], ["literal", keep]], 1, 0.28] : 1;
     map.setPaintProperty("osp", "circle-opacity", op);
     map.setPaintProperty("osp", "circle-stroke-opacity", op);
@@ -807,6 +902,8 @@
         // grey regions: no residents' stays, or no stays in the region's hospitals, in the year
         h = OUT ? (r && r.res ? `${nm}${pf(pctOut(r))}% in un'altra regione (${N(r.out)} su ${N(r.res)})` : `${nm}nessun ricovero di residenti nel ${A.meta.anno}`)
           : r && r.tot ? `${nm}${ric(r.attivi)} di pazienti venuti da fuori, ${pf(pctArr(r))}% dei ricoveri` : `${nm}nessun ricovero negli ospedali della regione nel ${A.meta.anno}`;
+        // what its ring adds up
+        if (r && r.out + r.attivi) h += `<br><span class="tk o"></span>${N(r.out)} ${r.out === 1 ? "va" : "vanno"} fuori <span class="tk a"></span>${N(r.attivi)} ${r.attivi === 1 ? "arriva" : "arrivano"}`;
         setHover("reg", p.k);
       } else if (id === "rnode") {
         const P = rEnd(p.s), k = selReg() && P.reg !== selReg() ? selReg() : null;
@@ -849,18 +946,17 @@
     map.setPaintProperty("border", "line-color", c.border);
     map.setPaintProperty("rflow-case", "line-color", c.paper);
     map.setPaintProperty("rflow", "line-color", rflowColor(c, selReg()));
+    ["rflow-g", "flow-g"].forEach((id) => map.setPaintProperty(id, "line-gradient", grad(c)));
     map.setPaintProperty("rnode", "circle-color", c.paper);
-    map.setPaintProperty("rcirc", "circle-color", c.paper);
-    map.setPaintProperty("rcirc", "circle-stroke-color", c.ink);
-    map.setPaintProperty("rcirc-lab", "text-color", c.ink);
-    map.setPaintProperty("rcirc-lab", "text-halo-color", c.paper);
+    DON.forEach((f) => map.updateImage("don-" + f, drawDon(f / 1000, c)));   // the rings, in this theme's colours
+    ["rdon-lab", "rdon-lab-b"].forEach((id) => { map.setPaintProperty(id, "text-color", c.ink); map.setPaintProperty(id, "text-halo-color", c.paper); });
     map.setPaintProperty("rnode", "circle-stroke-color", c.ink);
     map.setPaintProperty("asl-fill", "fill-color", fillColor(c, "p", "nd"));
     map.setPaintProperty("reg-fill", "fill-color", fillColor(c, regProp(), regNd()));
     ["asl-line", "reg-line"].forEach((id) => map.setPaintProperty(id, "line-color", c.edge));
     ["asl-hover", "asl-sel", "reg-hover", "reg-sel"].forEach((id) => map.setPaintProperty(id, "line-color", c.ink));
     map.setPaintProperty("flow-case", "line-color", c.paper);
-    map.setPaintProperty("flow", "line-color", ["case", ["==", ["get", "out"], 1], c.out, c.inn]);
+    map.setPaintProperty("flow", "line-color", flowColor(c));
     map.setPaintProperty("osp", "circle-color", c.paper);
     map.setPaintProperty("osp", "circle-stroke-color", c.ink);
     legend();

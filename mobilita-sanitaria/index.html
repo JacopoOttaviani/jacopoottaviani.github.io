@@ -13,17 +13,17 @@
 <meta property="og:url" content="https://jacopoottaviani.com/mobilita-sanitaria/">
 <meta property="og:site_name" content="Jacopo Ottaviani">
 <meta property="og:locale" content="it_IT">
-<meta property="og:image" content="https://jacopoottaviani.com/mobilita-sanitaria/og-image.jpg?v=2026-12-10b">
+<meta property="og:image" content="https://jacopoottaviani.com/mobilita-sanitaria/og-image.jpg?v=2026-12-13b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="La carta dell'Italia con le linee dei ricoveri per tumore al seno fuori regione, dalla regione di residenza alla provincia dell'ospedale, accanto al titolo «Dove ci si opera».">
+<meta property="og:image:alt" content="La carta dell'Italia con le linee dei ricoveri fuori regione per tutti gli interventi, arancioni dove partono e magenta dove arrivano, e per ogni regione un anello con chi va fuori e chi arriva, accanto al titolo «Dove ci si opera».">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://jacopoottaviani.com/mobilita-sanitaria/og-image.jpg?v=2026-12-10b">
+<meta name="twitter:image" content="https://jacopoottaviani.com/mobilita-sanitaria/og-image.jpg?v=2026-12-13b">
 <link rel="icon" type="image/svg+xml" href="../alcol/icon.svg">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="app.css?v=2026-12-10u">
+<link rel="stylesheet" href="app.css?v=2026-12-13f">
 </head>
 <body>
 
@@ -41,20 +41,18 @@
 
 <main class="app">
   <aside class="side" id="side" aria-labelledby="ttl">
-    <figure class="side-foto" aria-hidden="true"><img src="img/asl-avezzano-900.jpg" alt="" width="900" height="450" decoding="async"></figure>
     <header class="side-head">
       <p class="kicker" id="kicker">Agenas</p>
       <h1 id="ttl">Dove ci si opera</h1>
       <label class="pick"><span class="vh">Intervento</span><select id="int"></select></label>
+      <div class="tabs" role="tablist" aria-label="Vista" id="tabs">
+        <button type="button" role="tab" aria-selected="true" data-view="reg">Regioni</button>
+        <button type="button" role="tab" aria-selected="false" data-view="aree">Aree e ospedali</button>
+      </div>
       <p class="lede" id="lede"></p>
     </header>
 
     <section class="figs" id="figs" aria-label="I numeri in Italia"></section>
-
-    <div class="tabs" role="tablist" aria-label="Vista" id="tabs">
-      <button type="button" role="tab" aria-selected="true" data-view="reg">Regioni</button>
-      <button type="button" role="tab" aria-selected="false" data-view="aree">Aree e ospedali</button>
-    </div>
 
     <div class="seg" role="radiogroup" aria-label="Cosa mostra la mappa delle regioni" id="seg-reg">
       <button type="button" role="radio" aria-checked="true" data-rmode="out">Chi va fuori</button>
@@ -95,12 +93,13 @@
       <label class="regpick" id="regpick" hidden><span class="vh">Regione</span><select id="regsel"></select></label>
       <button type="button" class="reset" id="reset" hidden>Tutta Italia</button>
       <button type="button" class="tog" id="group" aria-pressed="true" hidden>Raggruppa i flussi</button>
+      <button type="button" class="act" id="flows">Mostra flussi</button>
     </div>
     <div class="tip" id="tip" role="tooltip" hidden></div>
   </section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="app.js?v=2026-12-10zs"></script>
+<script src="app.js?v=2026-12-13f"></script>
 </body>
 </html>
