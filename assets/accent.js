@@ -1,4 +1,4 @@
-/* Accent colour picker in the menu bar: Kandinsky's three Bauhaus colours (coral as the red, yellow, cobalt), coral the default,
+/* Accent colour picker in the menu bar: Kandinsky's three Bauhaus colours (coral as the red, yellow, cobalt) and Stölzl's magenta, coral the default,
    the choice remembered in localStorage. The drawings and the CSS tokens are still authored in orange, which is no longer
    in the row, so every accent, the default included, is applied as a pick.
    The <head> one-liner has already set <html data-accent> before the first paint; this builds the dots,
@@ -10,7 +10,9 @@
     // coral: PANTONE 16-1546 Living Coral, at its usual sRGB conversion
     { id: "coral",  c: "#FF6F61", t: "#FFDAD7", s1: "#E06255", s2: "#C2544A", x1: "#D45C51", x2: "#F2B5AF", en: "Coral",  it: "Corallo" },
     { id: "yellow", c: "#E8A317", t: "#F7E0B2", s1: "#CC8F14", s2: "#B07C11", x1: "#C18713", x2: "#E8CB8F", en: "Yellow", it: "Giallo" },
-    { id: "cobalt", c: "#2F6BE0", t: "#D8E3F9", s1: "#295EC5", s2: "#2451AA", x1: "#2759BA", x2: "#99B3E5", en: "Cobalt", it: "Cobalto" }
+    { id: "cobalt", c: "#2F6BE0", t: "#D8E3F9", s1: "#295EC5", s2: "#2451AA", x1: "#2759BA", x2: "#99B3E5", en: "Cobalt", it: "Cobalto" },
+    // magenta: Gunta Stölzl's, from the Bauhaus weaving workshop (the 2026-10-31 runner-up row), added 2026-12-14
+    { id: "magenta", c: "#C2378A", t: "#F4DBEA", s1: "#AB3079", s2: "#932A69", x1: "#A12E73", x2: "#D89DC0", en: "Magenta", it: "Magenta" }
   ];
   var root = document.documentElement;
   var lang = root.lang === "it" ? "it" : "en";
@@ -115,7 +117,7 @@
     dots[i].focus();
   });
 
-  /* ---------- folded: one dot that opens the three in a box hanging from the bar ---------- */
+  /* ---------- folded: one dot that opens the four in a box hanging from the bar ---------- */
   function open() {
     menu.style.top = (nav.getBoundingClientRect().bottom - li.getBoundingClientRect().top - 2) + "px";
     pick.classList.add("open");
