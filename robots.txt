@@ -1,4 +1,7 @@
 User-agent: *
+# The Cormoran dossiers (/dossier-airbnb/, /dossier-social-housing/, /dossier-data-centres/
+# and any later /dossier-*/) are published on thecormoran.com: keep these copies out of search engines.
+Disallow: /dossier-
 Allow: /
 
 Sitemap: https://jacopoottaviani.com/sitemap.xml
