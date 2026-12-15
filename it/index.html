@@ -290,18 +290,31 @@ nav ul a.nav-icon.kofi:hover svg { fill: none; }
    menu leave the bar as on phones. Since Formazione and Coaching became the one Formazione menu (2026-12-08) the rows are
    ~1282px and ~1116px; the breakpoints were kept. Each breakpoint sits at least ~27px above its row, room for a classic scrollbar.
    Since Contatti became the button Contattami at the bar's right end, shown at every width (2026-12-13), the rows are
-   ~1318px and ~1151px (~635px on tablets); the breakpoints still hold */
+   ~1318px and ~1151px (~635px on tablets); the breakpoints still hold. The Newsletter link (2026-12-14) makes them ~1454px
+   and ~1267px, so the breakpoints moved from 1415 / 1230 to 1485 / 1295, and below 1295 the social icons make way first
+   (row ~1192px), so the section links stay down to 1220. Since the Newsletter link became the button Iscriviti beside
+   Contattami (2026-12-15), shown at every width as Contattami is, the tablet row is ~744px: from 780px down the social
+   icons make way (Ko-fi stays), so it holds at 721 with a classic scrollbar */
 nav ul { margin-left: 20px; }  /* the links keep clear of the logo; the accent dots fold rather than close this up */
 nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the social icons sit as a cluster, 12px apart, not at the bar's gap */
-@media (max-width: 1415px) {
+@media (max-width: 1485px) {
   nav ul { --gap: 14px; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -6px; }
   nav ul li:not(.nav-icon-item):not(.lang-item) a, nav ul .drop-toggle { letter-spacing: .08em; }
 }
-@media (max-width: 1230px) {
+@media (min-width: 1221px) and (max-width: 1295px) {  /* small laptops: LinkedIn, Instagram and X make way so the section
+   links stay (the footer links LinkedIn and Instagram, the phone sheet all three); Ko-fi stays */
+  nav ul li.nav-icon-item:not(:has(.kofi)) { display: none; }
+  nav ul li.nav-icon-item + li.nav-icon-item { margin-left: 0; }
+}
+@media (max-width: 1220px) {
   nav ul { --gap: 18px; margin-left: 0; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -8px; }
   nav ul li:not(.nav-icon-item):not(.lang-item) { display: none; }
+}
+@media (min-width: 721px) and (max-width: 780px) {  /* the narrowest tablets: LinkedIn, Instagram and X make way, as on small laptops */
+  nav ul li.nav-icon-item:not(:has(.kofi)) { display: none; }
+  nav ul li.nav-icon-item + li.nav-icon-item { margin-left: 0; }
 }
 @media (max-width: 720px) {  /* phones: the language switch, the dots, the icons and the page links move into the burger's sheet (menu.css) */
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: 0; }
@@ -693,6 +706,83 @@ h2 .accent { color: var(--orange); }
   .pub-arrow { display: none; }
 }
 
+/* ---------- 05 / newsletter: Mokapot Diplomacy, the sign-up at the centre ----------
+   A band in a wash of the accent's tint between two ink rules, edge to edge while the section keeps its 1200px column:
+   a border-image pushed out 100vmax on both sides paints it, and like a shadow it never widens the page (pseudo-elements
+   stretched that far gave phones a sideways scroll). The watercolour Moka turns on the left, as the first issue brews;
+   name, promise and the email field on the right. The form posts to Substack in a new tab, the same request Substack's
+   own embed sends without JavaScript */
+.nl {
+  scroll-margin-top: 40px;
+  border-image: linear-gradient(var(--ink) 0 2px, color-mix(in srgb, var(--peach) 42%, #FBFAF6) 2px calc(100% - 2px), var(--ink) calc(100% - 2px)) fill 0 / 0 / 0 100vmax;
+  margin-top: 40px; margin-bottom: 40px; padding-top: 72px; padding-bottom: 80px;
+}
+.nl-grid { display: grid; grid-template-columns: minmax(260px, 400px) 1fr; gap: 56px; align-items: center; }
+.nl-art { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.nl-pot { position: relative; width: 100%; max-width: 380px; }
+.nl-moka { display: block; width: 100%; aspect-ratio: 1; }
+/* the badge: a stamp slapped on the pot, tilted, in the bar's ink tile with the accent's hard shadow; a dot pulses beside
+   "Starting soon" like an on-air light. It is a link to the email field (the script focuses it); hover presses it flat, no easing */
+.nl-badge {
+  position: absolute; top: 9%; right: 0; z-index: 1;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  padding: 10px 14px 9px; background: color-mix(in srgb, var(--ink) 72%, transparent); color: var(--paper); text-decoration: none;  /* the tile lets the watercolour through; the type and the shadow stay solid */
+  font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .1em; line-height: 1.2; text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--orange); transform: rotate(7deg);
+}
+.nl-badge b { display: flex; align-items: center; gap: 8px; font-size: 14px; letter-spacing: .08em; }
+.nl-badge b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex-shrink: 0; animation: nl-onair 1.6s ease-in-out infinite; }
+.nl-badge span { margin-left: 16px; color: var(--peach); border-bottom: 2px solid var(--orange); }
+.nl-badge:hover, .nl-badge:focus-visible { transform: rotate(3deg) translate(2px, 2px); box-shadow: 2px 2px 0 var(--orange); outline: none; }
+.nl-badge:focus-visible { outline: 2px dashed var(--ink); outline-offset: 4px; }
+@keyframes nl-onair { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.75); } }
+.nl-art figcaption { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; color: #3a3d4a; }
+.nl-art figcaption::after { content: "…"; }
+.nl-art figcaption.done::after { content: none; }
+.nl h2 { margin-bottom: 16px; line-height: 1.12; }  /* on phones the name breaks onto two lines */
+.nl-lede { max-width: 54ch; font-size: 17.5px; color: #3a3d4a; }
+.nl-list { list-style: none; margin-top: 22px; display: grid; gap: 9px; max-width: 58ch; }
+.nl-list li { position: relative; padding-left: 28px; font-size: 16px; color: #3a3d4a; }
+.nl-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 14px; height: 3px; background: var(--orange); }
+.nl-form { margin-top: 34px; max-width: 580px; }
+.nl-form label { display: block; margin-bottom: 10px; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.nl-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.nl-row input {
+  flex: 1 1 250px; min-width: 0; font: inherit; font-size: 17px; line-height: 1.4;
+  padding: 13px 16px; border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink);
+  box-shadow: 5px 5px 0 #fff;
+  transition: box-shadow .15s ease;
+}
+.nl-row input::placeholder { color: #8a8d99; }
+.nl-row input:focus { outline: none; box-shadow: 5px 5px 0 var(--orange); }
+.nl-row .btn { flex: none; cursor: pointer; font-size: 15px; box-shadow: 5px 5px 0 #fff; }  /* on the wash the buttons' peach shadow would vanish: white, as the field's */
+.nl-note { margin-top: 16px; font-family: var(--mono); font-size: 12.5px; color: #5c5f6b; }
+.nl-done { margin-top: 10px; font-family: var(--mono); font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.nl-done:empty { display: none; }
+@media (max-width: 860px) {
+  .nl-grid { grid-template-columns: 1fr; gap: 28px; }
+  .nl-pot { max-width: 240px; }
+  .nl-badge { right: -22%; font-size: 11px; padding: 8px 11px 7px; }
+  .nl-badge b { font-size: 12.5px; }
+  .nl-art { order: -1; }
+}
+@media (max-width: 480px) {
+  .nl { padding-top: 56px; padding-bottom: 64px; }
+  .nl-row .btn { flex: 1 1 100%; justify-content: center; }
+}
+
+/* the newsletter's call to action, in the accent colour (2026-12-15): the bar's Subscribe (Iscriviti) beside Say hi, and its twin
+   beside the email button at the bottom. Where Say hi is an ink tile with the accent's shadow, this one is the accent with an ink
+   shadow, so the two read as a pair. Its label is paper on cobalt and magenta, ink on coral and yellow, the pairs that pass
+   contrast (4.7:1 and better). Both lead to the email field of 05 / Newsletter (the script scrolls to it and focuses it) */
+:root { --on-accent: var(--paper); }
+:root[data-accent="coral"], :root[data-accent="yellow"] { --on-accent: var(--ink); }
+nav ul > li.cta-item.nl-item:not(.nav-icon-item):not(.lang-item) > a.cta { background: var(--orange); color: var(--on-accent); box-shadow: 3px 3px 0 var(--ink); }
+nav ul > li.cta-item.nl-item:not(.nav-icon-item):not(.lang-item) > a.cta:hover,
+nav ul > li.cta-item.nl-item:not(.nav-icon-item):not(.lang-item) > a.cta:focus-visible { background: var(--orange); color: var(--on-accent); box-shadow: 1px 1px 0 var(--ink); }
+nav ul li.nl-item + li.cta-item { margin-left: calc(14px - var(--gap)); }  /* the two buttons sit as a pair */
+.btn.lit { background: var(--orange); color: var(--on-accent); box-shadow: 5px 5px 0 var(--ink); }
+
 /* ---------- 06 / contact ---------- */
 #contact { text-align: center; padding-bottom: 120px; }
 #contact .section-tag { justify-content: center; }
@@ -766,6 +856,7 @@ footer a:hover { color: var(--orange); }
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="kofi-cup"><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/></clipPath></defs><g class="steam"><path d="M7.5 8q-1.3-1.5 0-3t0-3"/><path d="M10.5 8q-1.3-1.5 0-3t0-3"/><path d="M13.5 8q-1.3-1.5 0-3t0-3"/></g><path class="heart" d="M10.5 7.6c-2.3-1.5-2.9-2.5-2.9-3.4a1.45 1.45 0 0 1 2.9-.4 1.45 1.45 0 0 1 2.9.4c0 .9-.6 1.9-2.9 3.4z"/><path class="cup-bg" d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><g clip-path="url(#kofi-cup)"><g class="coffee"><rect x="3" y="11" width="15" height="10"/><rect class="crema" x="3" y="11" width="15" height="1.1"/></g></g><path class="handle" d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9"/><path class="cup" d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path class="saucer" d="M2 21.8h17"/></svg>
       <span class="kofi-tip" aria-hidden="true">Offrimi un caffè</span>
     </a></li>
+    <li class="cta-item nl-item"><a class="cta nl-go" href="#newsletter" data-label="Newsletter">Iscriviti</a></li>
     <li class="cta-item"><a class="cta" href="#fine" data-label="Contatti">Contattami</a></li>
   </ul>
 </nav>
@@ -1146,8 +1237,43 @@ footer a:hover { color: var(--orange); }
   </div>
 </section>
 
+<section id="newsletter" class="reveal nl">
+  <div class="nl-grid">
+    <figure class="nl-art">
+      <div class="nl-pot">
+        <canvas class="nl-moka" data-moka role="img" aria-label="Una moka disegnata a matita che gira piano mentre l’acquerello la riempie dal basso"></canvas>
+        <a class="nl-badge" href="#nl-email"><b>Si parte presto</b><span>Iscriviti</span></a>
+      </div>
+      <figcaption id="nl-caption">Il primo numero è sul fuoco</figcaption>
+    </figure>
+    <div class="nl-body">
+      <div class="section-tag">05 / Newsletter</div>
+      <h2>Mokapot Diplomacy<span class="accent">.</span></h2>
+      <p class="nl-lede">La mia newsletter su come si fa data journalism con l’AI, con riflessioni e approfondimenti sui temi che amo. Per giornalisti, editor, ricercatori e comunicatori. È scritta in inglese.</p>
+      <ul class="nl-list">
+        <li>Come costruisco inchieste, mappe e atlanti con gli agenti AI, passo dopo passo.</li>
+        <li>Cosa si rompe, e come controllo quello che la macchina mi restituisce.</li>
+        <li>Flussi di lavoro e strumenti da riusare nella tua redazione.</li>
+        <li>L’umanizzazione dei dati: fare in modo che un numero non nasconda mai la vita che rappresenta.</li>
+        <li>Approfondimenti sui temi che amo, dalla geopolitica al design. Indovina un po’: al centro ci sono sempre i dati.</li>
+        <li>Riflessioni sul giornalismo, sulla tecnologia e sulle persone dietro i numeri.</li>
+      </ul>
+      <form class="nl-form" id="nl-form" action="https://mokapotdiplomacy.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+        <label for="nl-email">Ricevila per email</label>
+        <div class="nl-row">
+          <input id="nl-email" type="email" name="email" placeholder="tu@example.com" autocomplete="email" required>
+          <input type="hidden" name="source" value="embed">
+          <button class="btn solid" type="submit">Iscriviti</button>
+        </div>
+        <p class="nl-note">In inglese · la spedisce Substack · ti cancelli quando vuoi</p>
+        <p class="nl-done" id="nl-done" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="reveal">
-  <div class="section-tag">05 / Contatti</div>
+  <div class="section-tag">06 / Contatti</div>
   <img class="moka" src="/assets/mokapot/moka-fuoco.svg" alt="Una moka sul fuoco, con il vapore che esce dal beccuccio" width="240" height="310" loading="lazy">
   <h2>Hai una storia nascosta nei tuoi dati<span class="accent">?</span></h2>
   <p>Sono sempre disponibile per collaborazioni, conferenze, formazione e progetti transfrontalieri ambiziosi. Parliamone.</p>
@@ -1155,6 +1281,10 @@ footer a:hover { color: var(--orange); }
     <a class="btn solid" href="mailto:j.ottaviani@gmail.com?subject=Ciao%20Jacopo">
       <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
       Contattami
+    </a>
+    <a class="btn lit nl-go" href="#newsletter">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+      Iscriviti alla newsletter
     </a>
   </div>
 </section>
@@ -1165,6 +1295,7 @@ footer a:hover { color: var(--orange); }
 
 <script src="/assets/vendor/isotope.pkgd.min.js?v=3.0.6" defer></script>
 <script src="/assets/project-filter.js?v=2026-11-02" defer></script>
+<script src="/assets/moka-loader.js?v=2026-12-14" defer></script>
 <script>
 const _now = new Date().getFullYear();
 document.getElementById('year').textContent = _now;
@@ -1173,6 +1304,26 @@ const revealIO = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealIO.unobserve(e.target); } });
 }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });  /* top edge in view, not a share of the section: Selected projects is taller than eight screens on a phone */
 document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+
+/* ---- newsletter: il modulo va a Substack in una nuova scheda; questa pagina non vede cosa risponde Substack, quindi non
+        conferma nulla: la moka si ferma piena e le righe rimandano alla nuova scheda ---- */
+(function () {
+  const form = document.getElementById('nl-form');
+  if (!form) return;
+  const email = document.getElementById('nl-email');
+  // the badge, and the Subscribe buttons in the bar and at the bottom, take you to the field, ready to type
+  document.querySelectorAll('.nl-badge, .nl-go').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    email.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    email.focus({ preventScroll: true });
+  }));
+  form.addEventListener('submit', () => {
+    document.getElementById('nl-done').textContent = 'Substack si è aperto in una nuova scheda: completa lì l’iscrizione.';
+    const cap = document.getElementById('nl-caption');
+    cap.textContent = 'Ora tocca a Substack.'; cap.classList.add('done');
+    if (window.MokaLoader) MokaLoader.hold(0.7);
+  });
+})();
 
 /* ---- project cards: each one rises into view a beat after the one before it in the same batch ---- */
 const cardIO = new IntersectionObserver(entries => {

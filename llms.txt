@@ -12,7 +12,7 @@ He is a former ICFJ Knight Fellow and trains and mentors journalists and
 communicators worldwide.
 
 ## Pages on this site
-- Home, portfolio, projects and essays: https://jacopoottaviani.com/ (Italian: https://jacopoottaviani.com/it/)
+- Home, portfolio, projects, essays and the newsletter sign-up: https://jacopoottaviani.com/ (Italian: https://jacopoottaviani.com/it/)
 - Teaching, workshops, masterclasses and team training: https://jacopoottaviani.com/teaching (Italian: https://jacopoottaviani.com/it/teaching)
 - Coaching for new graduates: https://jacopoottaviani.com/coaching (Italian: https://jacopoottaviani.com/it/coaching)
 
@@ -29,6 +29,16 @@ communicators worldwide.
   - "From weeks of work to days: How I rebuilt two data journalism projects with AI" (2026)
     https://reutersinstitute.politics.ox.ac.uk/news/weeks-work-days-how-i-rebuilt-two-data-journalism-projects-ai
 - Runs workshops on using AI in data journalism: https://jacopoottaviani.com/teaching
+
+## Newsletter
+Mokapot Diplomacy, his newsletter on doing data journalism with AI, with reflections and
+deep-dives on the topics he loves, written in English: how he builds investigations, maps and
+atlases with AI agents, step by step; what breaks, and how he checks what the machine hands back;
+workflows and tools to reuse in a newsroom; data humanisation, making sure a number never hides
+the life it stands for; deep-dives into the topics he loves, from geopolitics to design,
+always with data at the centre; and reflections on journalism, technology and the people behind
+the numbers. For journalists, editors, researchers and communicators. Published on Substack:
+https://mokapotdiplomacy.substack.com (sign-up on the home page: https://jacopoottaviani.com/#newsletter)
 
 ## Teaching
 Workshops and trainings at companies, NGOs, festivals and universities, in English or Italian,
