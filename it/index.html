@@ -335,15 +335,23 @@ nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the socia
 }
 .hero-art svg, .hero-art img { width: 100%; height: auto; display: block; }
 @media (max-width: 960px) { .hero-art { display: none; } }
+/* three lines at most, as on the English page. "Ti aiuto a trovarla." is a fifth longer than "I find it for you."
+   (8.1 times the font size against 6.7), so the Italian headline is set smaller only where that line would not fit:
+   on phones under ~417px, where it follows the column (the screen less the 64px of padding), 37px at 375px against 42px,
+   and beside the Moka from 961px, 76px against 84px on desktop. In between (417 to 960px) it is the English size.
+   Beside the Moka the column is 0.535 x (screen - 112px) up to 1100px, then screen - 572px up to 628px: the two terms
+   follow it with ~4% to spare, 17px of it for a classic scrollbar, which 100vw counts and the column does not. */
 .hero h1 {
-  font-size: clamp(42px, 7vw, 84px);
+  font-size: min(clamp(42px, 7vw, 84px), calc((100vw - 64px) * 0.119));
   font-weight: 800; line-height: 1.02; letter-spacing: -0.025em;
+}
+@media (min-width: 961px) {
+  .hero h1 { font-size: min(76px, max(calc((100vw - 129px) * 0.0644), calc((100vw - 589px) * 0.1205))); }
 }
 .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
 .hero h1 .line > span { display: inline-block; transform: translateY(110%); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
 .hero h1 .line:nth-child(2) > span { animation-delay: .15s; }
 .hero h1 .line:nth-child(3) > span { animation-delay: .3s; }
-.hero h1 .line:nth-child(4) > span { animation-delay: .45s; }
 @keyframes rise { to { transform: translateY(0); } }
 .hero .mark {
   white-space: nowrap;
@@ -768,8 +776,7 @@ footer a:hover { color: var(--orange); }
       <h1>
         <span class="line"><span>In ogni dato</span></span>
         <span class="line"><span>c'è una storia.</span></span>
-        <span class="line"><span>Ti aiuto</span></span>
-        <span class="line"><span>a <span class="mark">trovarla.</span></span></span>
+        <span class="line"><span>Ti aiuto a <span class="mark">trovarla.</span></span></span>
       </h1>
       <div class="cta-row">
         <a class="btn solid" href="mailto:j.ottaviani@gmail.com?subject=Ciao%20Jacopo">Contattami</a>
