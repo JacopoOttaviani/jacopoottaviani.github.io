@@ -1,5 +1,5 @@
-/* Accent colour: the visitor picks one of four dots in the menu bar (assets/accent.js), Kandinsky's Bauhaus colours and Stölzl's magenta; coral is the default.
-   A one-line script in <head> sets <html data-accent="…"> from localStorage before the first paint, "coral" when nothing is stored.
+/* Accent colour: the visitor picks one of four dots in the menu bar (assets/accent.js), Kandinsky's Bauhaus colours and Stölzl's magenta; cobalt is the default (since 2026-12-15).
+   A one-line script in <head> sets <html data-accent="…"> from localStorage before the first paint, "cobalt" when nothing is stored.
    The pages and drawings are still authored in orange, and every accent replaces it. */
 :root[data-accent="coral"]  { --orange: #FF6F61; --peach: #FFDAD7; }  /* PANTONE 16-1546 Living Coral */
 :root[data-accent="yellow"] { --orange: #E8A317; --peach: #F7E0B2; }
