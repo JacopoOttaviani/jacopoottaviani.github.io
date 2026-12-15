@@ -1,4 +1,4 @@
-/* Accent colour picker in the menu bar: Kandinsky's three Bauhaus colours (coral as the red, yellow, cobalt) and Stölzl's magenta, coral the default,
+/* Accent colour picker in the menu bar: Kandinsky's three Bauhaus colours (coral as the red, yellow, cobalt) and Stölzl's magenta, cobalt the default (since 2026-12-15),
    the choice remembered in localStorage. The drawings and the CSS tokens are still authored in orange, which is no longer
    in the row, so every accent, the default included, is applied as a pick.
    The <head> one-liner has already set <html data-accent> before the first paint; this builds the dots,
@@ -14,6 +14,7 @@
     // magenta: Gunta Stölzl's, from the Bauhaus weaving workshop (the 2026-10-31 runner-up row), added 2026-12-14
     { id: "magenta", c: "#C2378A", t: "#F4DBEA", s1: "#AB3079", s2: "#932A69", x1: "#A12E73", x2: "#D89DC0", en: "Magenta", it: "Magenta" }
   ];
+  var DEFAULT = "cobalt";  // the same id as the fallback in the <head> one-liner
   var root = document.documentElement;
   var lang = root.lang === "it" ? "it" : "en";
   var LABEL = lang === "it" ? "Colore d'accento" : "Accent colour";
@@ -23,12 +24,12 @@
 
   function find(id) {
     for (var i = 0; i < ACCENTS.length; i++) if (ACCENTS[i].id === id) return ACCENTS[i];
-    return ACCENTS[0];  // nothing stored, or a colour that has left the row (orange, red, ochre): coral
+    return id === DEFAULT ? ACCENTS[0] : find(DEFAULT);  // nothing stored, or a colour that has left the row (orange, red, ochre): cobalt
   }
   var stored = root.getAttribute("data-accent");
   var current = find(stored);
   if (current.id !== stored) {
-    try { localStorage.removeItem("accent"); } catch (e) {}  // forget the old colour, so the next visit opens in coral straight away
+    try { localStorage.removeItem("accent"); } catch (e) {}  // forget the old colour, so the next visit opens in cobalt straight away
   }
 
   /* ---------- Moka drawings and project banners: fetch each SVG once, swap its orange family, show it as a blob ---------- */
