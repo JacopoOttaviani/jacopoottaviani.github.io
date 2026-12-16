@@ -32,12 +32,10 @@ communicators worldwide.
 
 ## Newsletter
 Mokapot Diplomacy, his newsletter on doing data journalism with AI, with reflections and
-deep-dives on the topics he loves, written in English: how he builds investigations, maps and
-atlases with AI agents, step by step; what breaks, and how he checks what the machine hands back;
-workflows and tools to reuse in a newsroom; data humanisation, making sure a number never hides
-the life it stands for; deep-dives into the topics he loves, from geopolitics to design,
-always with data at the centre; and reflections on journalism, technology and the people behind
-the numbers. For journalists, editors, researchers and communicators. Published on Substack:
+deep-dives on the topics he loves, written in English: how he builds investigations and maps
+with AI; geopolitics, read through the data; design and the other topics he loves, with data at
+the centre; and reflections on journalism, technology and the world. For journalists, editors,
+researchers and communicators. Published on Substack:
 https://mokapotdiplomacy.substack.com (sign-up on the home page: https://jacopoottaviani.com/#newsletter)
 
 ## Teaching
