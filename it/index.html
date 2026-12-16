@@ -757,6 +757,7 @@ h2 .accent { color: var(--orange); }
 .nl-row input:focus { outline: none; box-shadow: 5px 5px 0 var(--orange); }
 .nl-row .btn { flex: none; cursor: pointer; font-size: 15px; box-shadow: 5px 5px 0 #fff; }  /* on the wash the buttons' peach shadow would vanish: white, as the field's */
 .nl-note { margin-top: 16px; font-family: var(--mono); font-size: 12.5px; color: #5c5f6b; }
+.nl-note span { white-space: nowrap; }  /* the line breaks only between its parts, after a dot, never inside one */
 .nl-done { margin-top: 10px; font-family: var(--mono); font-size: 13.5px; font-weight: 700; color: var(--ink); }
 .nl-done:empty { display: none; }
 @media (max-width: 860px) {
@@ -1263,7 +1264,7 @@ footer a:hover { color: var(--orange); }
           <input type="hidden" name="source" value="embed">
           <button class="btn solid" type="submit">Iscriviti</button>
         </div>
-        <p class="nl-note">In inglese · la spedisce Substack · ti cancelli quando vuoi</p>
+        <p class="nl-note"><span>In media tre numeri l’anno ·</span> <span>in inglese ·</span> <span>la spedisce Substack ·</span> <span>ti cancelli quando vuoi</span></p>
         <p class="nl-done" id="nl-done" role="status"></p>
       </form>
     </div>
