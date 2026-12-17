@@ -35,7 +35,7 @@
 <link rel="icon" type="image/svg+xml" href="../icon.svg?v=2026-12-10e">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="../app.css?v=2026-12-11a">
+<link rel="stylesheet" href="../app.css?v=2026-12-17b">
 </head>
 <body>
 
@@ -82,6 +82,12 @@
         <legend class="sr">Indicator</legend>
         <label class="opt"><input type="radio" name="ind" value="e_ric"><span class="dot"></span><span>Hospital stays for alcoholic liver disease</span><span class="lvl">Regions</span></label>
         <label class="opt"><input type="radio" name="ind" value="e_morti"><span class="dot"></span><span>Deaths from mental disorders due to alcohol</span><span class="lvl">Regions</span></label>
+      </fieldset>
+      <fieldset class="f-group f-ind" data-area="w" hidden>
+        <legend class="sr">Indicator</legend>
+        <label class="opt"><input type="radio" name="ind" value="w_litri"><span class="dot"></span><span>How much people drink: litres of pure alcohol per head</span><span class="lvl">Countries</span></label>
+        <label class="opt"><input type="radio" name="ind" value="w_morti"><span class="dot"></span><span>Deaths due to alcohol</span><span class="lvl">Countries</span></label>
+        <label class="opt"><input type="radio" name="ind" value="w_hed"><span class="dot"></span><span>Heavy episodic drinking</span><span class="lvl">Countries</span></label>
       </fieldset>
       <div class="f-group" id="g-tipo" hidden>
         <span class="f-lab" id="l-tipo">Behaviour</span>
@@ -132,6 +138,17 @@
       <p class="f-note">Sources: Eurostat, statistics on causes of death and hospital stays; World Health Organization (WHO), Global Health Observatory. They cannot be compared with the Istat figures of the map of Italy: definitions and methods differ. <button type="button" class="linklike" data-open-fonti>All sources</button></p>
     </section>
 
+    <section class="blk" aria-labelledby="h-w" data-area="w" hidden>
+      <h2 class="blk-h" id="h-w">The world in four figures</h2>
+      <dl class="facts">
+        <div><dt>litres of pure alcohol per head in the world, aged 15 and over, WHO average for <span data-fact="w-y"></span></dt><dd data-fact="w-mondo">–</dd></div>
+        <div><dt>litres per head in Italy in the same year: <span data-fact="w-it-rank"></span></dt><dd data-fact="w-it">–</dd></div>
+        <div><dt>deaths due to alcohol in the world in 2019, 4.7% of all deaths</dt><dd>2.6 million</dd></div>
+        <div><dt>deaths due to alcohol in Italy in <span data-fact="w-my"></span>, <span data-fact="w-it-quota"></span>% of all deaths</dt><dd data-fact="w-it-morti">–</dd></div>
+      </dl>
+      <p class="f-note">Source: World Health Organization (WHO), Global Health Observatory; the third figure is from <a href="https://www.who.int/news/item/25-06-2024-over-3-million-annual-deaths-due-to-alcohol-and-drug-use-majority-among-men" target="_blank" rel="noopener">WHO's global status report on alcohol and health</a> (2024). They are estimates: they cannot be compared with the Istat and Eurostat figures of the other views. <button type="button" class="linklike" data-open-fonti>All sources</button></p>
+    </section>
+
     <p class="blk cost-link"><a href="costs/">What alcohol costs Italy and Europe, in lives and in euros<span aria-hidden="true"> →</span></a></p>
 
     <section class="blk card" id="card" aria-live="polite" aria-labelledby="c-place"></section>
@@ -166,19 +183,26 @@
       <div class="chart" id="ch-oms"></div>
     </section>
 
+    <section class="blk" aria-labelledby="h-wreg" data-area="w" hidden>
+      <h2 class="blk-h" id="h-wreg">How much people drink in WHO's regions <small id="wreg-sub"></small></h2>
+      <div class="chart" id="ch-wreg"></div>
+    </section>
+
     <div class="help">
       <p data-area="it">Hover over the map to read the values, tap a province or a region for its figures; tap it again, or use “Back to Italy”, to go back to the national figures.</p>
       <p data-area="eu" hidden>Hover over the map to read the values, tap a region for its figures; tap it again, or use “Back to Europe”, to go back to the overall picture. The “Italy” button at the top of the map goes back to the Istat data.</p>
       <p data-area="it">Why are there no municipalities? <button type="button" class="linklike" data-open-fonti>I explain it in “Sources and data”</button>.</p>
       <p data-area="eu" hidden>The overseas regions (such as Réunion or the Canary Islands) are outside the frame but in the ranking: tap them to go there. Regions with no data are grey.</p>
+      <p data-area="w" hidden>Hover over the map to read the values, tap a country for its figures; tap it again, or use “Back to the world”, to go back to the overall picture. The smallest countries show when you zoom in, and all of them are in the ranking. Countries and areas with no data are grey.</p>
     </div>
   </aside>
   <div class="mapwrap">
     <div id="map" role="region" aria-label="Map"></div>
     <div class="map-tl" id="map-tl">
-      <div class="area-sw seg" role="group" aria-label="Map of Italy or of Europe">
+      <div class="area-sw seg" role="group" aria-label="Map of Italy, of Europe or of the world">
         <button type="button" data-area-btn="it" aria-pressed="true">Italy</button>
         <button type="button" data-area-btn="eu" aria-pressed="false">Europe</button>
+        <button type="button" data-area-btn="w" aria-pressed="false">World</button>
       </div>
     </div>
     <section class="map-legend" id="legend" aria-labelledby="h-leg">
@@ -210,7 +234,7 @@
     <svg class="ico cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8q-1.3-1.5 0-3t0-3M10.5 8q-1.3-1.5 0-3t0-3M13.5 8q-1.3-1.5 0-3t0-3"/><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9M2 21.8h17"/></svg>
     <span>Buy me a coffee</span>
   </a>
-  <p class="note">Data from Istat (Health for All, June 2026; <i lang="it">Aspetti della vita quotidiana</i> 2025), Agenas (National Outcomes Programme 2026), the Ministry of Health, Eurostat and WHO. European boundaries © EuroGeographics for the administrative boundaries. Basemap © OpenFreeMap, © OpenStreetMap contributors. <a href="#fonti" data-open-fonti>Sources and data</a></p>
+  <p class="note">Data from Istat (Health for All, June 2026; <i lang="it">Aspetti della vita quotidiana</i> 2025), Agenas (National Outcomes Programme 2026), the Ministry of Health, Eurostat and WHO. European boundaries © EuroGeographics for the administrative boundaries; world boundaries © EuroGeographics, UN-FAO. Basemap © OpenFreeMap, © OpenStreetMap contributors. <a href="#fonti" data-open-fonti>Sources and data</a></p>
 </footer>
 
 <dialog class="fonti" id="fonti" aria-labelledby="fonti-ttl">
@@ -223,7 +247,7 @@
     <section>
       <h3>What “alcoholism” means on this map</h3>
       <p>There is no census of people dependent on alcohol. Official statistics measure its effects from three sides, and the map shows all three: who dies of it, who ends up in hospital, how many drink in a way that Istat and the Ministry of Health consider risky. They are Istat data, except the hospital stays for alcoholic cirrhosis, which are Agenas's, and the number of people treated by the services, which is the Ministry of Health's.</p>
-      <p>The “Europe” view uses Eurostat's data and the estimates of the World Health Organization (WHO) instead. Definitions, codes and methods differ from Istat's: the figures of the two views must not be compared with each other.</p>
+      <p>The “Europe” view uses Eurostat's data and the estimates of the World Health Organization (WHO) instead, the “World” view WHO's estimates only. Definitions, codes and methods differ from Istat's: the figures of the three views must not be compared with each other.</p>
     </section>
 
     <section>
@@ -301,14 +325,40 @@
     </section>
 
     <section>
+      <h3>World: how much people drink</h3>
+      <p>It is the same WHO indicator as on the “Europe” view, for every country: the litres of pure alcohol drunk in a year per head, aged 15 and over, “Alcohol, total per capita (15+) consumption” (SA_0000001688), indicator 3.5.2 of the Sustainable Development Goals. WHO adds up recorded alcohol, the alcohol that shows in production, trade, sales and taxes, and the alcohol that escapes the state's taxes and controls, and adjusts the total for the alcohol drunk by tourists; each year is a three-year average. They are estimates, with their uncertainty range, for men and women together, from <span data-fact="w-y0">2000</span> to <span data-fact="w-y">2023</span>, for <span data-fact="w-n-litri">203</span> countries on the map. <span id="w-copia-s">WHO also publishes a value for <span data-fact="w-copia">2024</span>, the same in every country as in the year before: the map stops at <span data-fact="w-y">2023</span>.</span> The world average and those of WHO's six regions are WHO's own; its regions are not the continents: the European Region reaches Central Asia.</p>
+      <p>Source: WHO, <a href="https://www.who.int/data/gho/data/indicators/indicator-details/GHO/total-(recorded-unrecorded)-alcohol-per-capita-(15-)-consumption" target="_blank" rel="noopener">Global Health Observatory</a>, read from its <a href="https://ghoapi.azureedge.net/api/SA_0000001688" target="_blank" rel="noopener">API</a>.</p>
+    </section>
+
+    <section>
+      <h3>World: deaths due to alcohol</h3>
+      <p>These are the deaths from every cause that WHO attributes to alcohol in <span data-fact="w-my">2019</span>, the latest year of its estimates, from cirrhosis to cancers to road crashes: those that would not have happened without alcohol. The map uses the rate per 100,000 people, age-standardised by WHO to compare younger and older countries; each country's card also gives the number of deaths and their share of all deaths. They are the same figures as on the <a href="costs/">page on the costs</a>: for Italy 17,432 deaths, 2.7% of all deaths. WHO estimates them for <span data-fact="w-n-morti">180</span> countries.</p>
+      <ul>
+        <li>WHO publishes no world rate: the ranking's line and the opening card are Italy. The world total, 2.6 million deaths in 2019, 4.7% of all deaths, is in <a href="https://www.who.int/news/item/25-06-2024-over-3-million-annual-deaths-due-to-alcohol-and-drug-use-majority-among-men" target="_blank" rel="noopener">WHO's news release of 25 June 2024</a> on its global status report on alcohol and health.</li>
+        <li>They cannot be compared with the deaths on the “Italy” and “Europe” views, which count only deaths with alcohol written on the certificate as the cause, and only for some diseases.</li>
+      </ul>
+      <p>Source: WHO, Global Health Observatory, read from the <a href="https://ghoapi.azureedge.net/api/" target="_blank" rel="noopener">API</a>: deaths attributable to alcohol per 100,000 people, age-standardised (SA_0000001832), number (SA_0000001844) and share of all deaths (SA_0000001743).</p>
+    </section>
+
+    <section>
+      <h3>World: heavy episodic drinking</h3>
+      <p>These are the people aged 15 and over who in the past 30 days drank at least 60 grams of pure alcohol on a single occasion, per 100 people of the same age, abstainers included, age-standardised: the indicator “Alcohol, heavy episodic drinking (15+) past 30 days” (SA_0000001739), estimated by WHO for <span data-fact="w-n-hed">187</span> countries. The latest year is <span data-fact="w-hy">2020</span>.</p>
+      <ul>
+        <li>It is not the binge drinking of the “Italy” view: Istat counts people who drank six or more drinks on a single occasion at least once in the year, aged 11 and over. Threshold, period and ages differ, and the two figures must not be compared.</li>
+      </ul>
+      <p>Source: WHO, Global Health Observatory, read from its <a href="https://ghoapi.azureedge.net/api/SA_0000001739" target="_blank" rel="noopener">API</a>, with the definition in its <a href="https://www.who.int/data/gho/indicator-metadata-registry/imr-details/459" target="_blank" rel="noopener">indicator registry</a>.</p>
+    </section>
+
+    <section>
       <h3>Why there are no finer data</h3>
       <p>In Istat's Health for All database, deaths from alcohol dependence or abuse are the only alcohol indicator available by province; hospital stays and drinking stop at the region. For hospital stays, the only national data finer than the region that I found are those of Agenas's National Outcomes Programme on alcoholic cirrhosis, by health authority. I found no official data published by municipality; for deaths, anyway, the numbers would be too small to compare. The estimates of risky drinking by local health authority (ASL) from the PASSI surveillance of the Istituto superiore di sanità, Italy's national health institute, are not published as open data.</p>
       <p>For Europe, the NUTS 2 region is the finest level of Eurostat's tables on alcohol: in Italy they are the 19 regions and the autonomous provinces of Bolzano and Trento. No table goes down to the provinces.</p>
+      <p>For the world, WHO's estimates are by country: it does not give them by region.</p>
     </section>
 
     <section>
       <h3>Boundaries and basemap</h3>
-      <p>Istat boundaries of provinces and regions, reworked from <a href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noopener">openpolis/geojson-italy</a> (CC BY 4.0) and simplified: the 107 provinces in force until 2024, those of the data. Health areas: the boundaries Agenas uses for the PNE's maps, simplified. European regions: Eurostat, <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics" target="_blank" rel="noopener">GISCO</a>, NUTS 2024 at level 2, scale 1:20 million, simplified; © EuroGeographics for the administrative boundaries. Basemap © <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+      <p>Istat boundaries of provinces and regions, reworked from <a href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noopener">openpolis/geojson-italy</a> (CC BY 4.0) and simplified: the 107 provinces in force until 2024, those of the data. Health areas: the boundaries Agenas uses for the PNE's maps, simplified. European regions: Eurostat, <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics" target="_blank" rel="noopener">GISCO</a>, NUTS 2024 at level 2, scale 1:20 million, simplified; © EuroGeographics for the administrative boundaries. World countries: Eurostat, <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units/countries" target="_blank" rel="noopener">GISCO</a>, Countries 2024, scale 1:20 million, simplified, from data © EuroGeographics and UN-FAO, for non-commercial use; Antarctica is not drawn, disputed areas stay grey, and Guadeloupe, French Guiana, Martinique and Réunion, which WHO estimates separately, are part of France. Country names are the browser's. Basemap © <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
       <p>The photo at the top of the sidebar is by Wilfredo Rodríguez, <a href="https://commons.wikimedia.org/wiki/File:Bottles_of_cacha%C3%A7a_and_spirits_on_the_shelves_of_a_bar,_S%C3%A3o_Paulo.jpg" target="_blank" rel="noopener">bottles on the shelves of a bar in São Paulo</a> (CC0, via Wikimedia Commons), in two tones.</p>
     </section>
 
@@ -324,8 +374,10 @@
         <a href="../data/europa_morti_alcol_nuts2.csv" download>Europe: deaths from mental disorders due to alcohol, CSV</a>
         <a href="../data/europa_consumo_oms_paesi.csv" download>Europe: litres per head by country (WHO), CSV</a>
         <a href="../data/europa.json" download>Europe, all the data, JSON</a>
+        <a href="../data/mondo_oms_paesi.csv" download>World: WHO's estimates by country, CSV</a>
+        <a href="../data/mondo.json" download>World, all the data, JSON</a>
       </div>
-      <p>The script that downloads Istat's files, reads them and checks the figures is in the <a href="../pipeline/build_data.py">pipeline</a> folder: <a href="../pipeline/build_data.py">build_data.py</a>, with <a href="../pipeline/hfa_read.py">hfa_read.py</a> for the Health for All format; the one for the European data is <a href="../pipeline/build_europe.py">build_europe.py</a>, the one for Agenas's data <a href="../pipeline/build_agenas.py">build_agenas.py</a>. The data files keep the Italian column names. To report an error, contact me on <a href="https://jacopoottaviani.com/#contact">jacopoottaviani.com</a>.</p>
+      <p>The script that downloads Istat's files, reads them and checks the figures is in the <a href="../pipeline/build_data.py">pipeline</a> folder: <a href="../pipeline/build_data.py">build_data.py</a>, with <a href="../pipeline/hfa_read.py">hfa_read.py</a> for the Health for All format; the one for the European data is <a href="../pipeline/build_europe.py">build_europe.py</a>, the one for the world's data <a href="../pipeline/build_world.py">build_world.py</a>, the one for Agenas's data <a href="../pipeline/build_agenas.py">build_agenas.py</a>. The data files keep the Italian column names. To report an error, contact me on <a href="https://jacopoottaviani.com/#contact">jacopoottaviani.com</a>.</p>
     </section>
 
     <section class="author">
@@ -355,6 +407,6 @@
 
 <script src="../aiuto.js?v=2026-12-10f"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="../app.js?v=2026-12-13a"></script>
+<script src="../app.js?v=2026-12-17c"></script>
 </body>
 </html>
