@@ -294,23 +294,29 @@ nav ul a.nav-icon.kofi:hover svg { fill: none; }
    (2026-12-14) makes them ~1274px and ~1101px, so the breakpoints moved from 1265 / 1095 to 1305 / 1130, and below 1130 the
    social icons make way first (row ~1027px), so the section links stay down to 1055. Since the Newsletter link became the
    button Subscribe beside Say hi (2026-12-15), shown at every width as Say hi is, the rows barely change and the tablet row
-   is ~700px: the breakpoints hold, down to 721 with a classic scrollbar */
+   is ~700px: the breakpoints hold, down to 721 with a classic scrollbar. Since the button reads Newsletter (2026-12-17),
+   ~17px wider than Subscribe, the breakpoints moved by as much, from 1305 / 1130 / 1055 to 1322 / 1147 / 1072, and from
+   750px down the social icons make way on tablets too (Ko-fi stays), as on small laptops */
 nav ul { margin-left: 20px; }  /* the links keep clear of the logo; the accent dots fold rather than close this up */
 nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the social icons sit as a cluster, 12px apart, not at the bar's gap */
-@media (max-width: 1305px) {
+@media (max-width: 1322px) {
   nav ul { --gap: 14px; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -6px; }
   nav ul li:not(.nav-icon-item):not(.lang-item) a, nav ul .drop-toggle { letter-spacing: .08em; }
 }
-@media (min-width: 1056px) and (max-width: 1130px) {  /* small laptops: LinkedIn, Instagram and X make way so the section
+@media (min-width: 1073px) and (max-width: 1147px) {  /* small laptops: LinkedIn, Instagram and X make way so the section
    links stay (the footer links LinkedIn and Instagram, the phone sheet all three); Ko-fi stays */
   nav ul li.nav-icon-item:not(:has(.kofi)) { display: none; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: 0; }
 }
-@media (max-width: 1055px) {
+@media (max-width: 1072px) {
   nav ul { --gap: 18px; margin-left: 0; }
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -8px; }
   nav ul li:not(.nav-icon-item):not(.lang-item) { display: none; }
+}
+@media (min-width: 721px) and (max-width: 750px) {  /* the narrowest tablets: LinkedIn, Instagram and X make way, as on small laptops */
+  nav ul li.nav-icon-item:not(:has(.kofi)) { display: none; }
+  nav ul li.nav-icon-item + li.nav-icon-item { margin-left: 0; }
 }
 @media (max-width: 720px) {  /* phones: the language switch, the dots, the icons and the page links move into the burger's sheet (menu.css) */
   nav ul li.nav-icon-item + li.nav-icon-item { margin-left: 0; }
@@ -759,7 +765,7 @@ h2 .accent { color: var(--orange); }
   .nl-row .btn { flex: 1 1 100%; justify-content: center; }
 }
 
-/* the newsletter's call to action, in the accent colour (2026-12-15): the bar's Subscribe (Iscriviti) beside Say hi, and its twin
+/* the newsletter's call to action, in the accent colour (2026-12-15): the bar's Newsletter button (Subscribe, Iscriviti, until 2026-12-17) beside Say hi, and its twin
    beside the email button at the bottom. Where Say hi is an ink tile with the accent's shadow, this one is the accent with an ink
    shadow, so the two read as a pair. Its label is paper on cobalt and magenta, ink on coral and yellow, the pairs that pass
    contrast (4.7:1 and better). Both lead to the email field of 05 / Newsletter (the script scrolls to it and focuses it) */
@@ -844,7 +850,7 @@ footer a:hover { color: var(--orange); }
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="kofi-cup"><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/></clipPath></defs><g class="steam"><path d="M7.5 8q-1.3-1.5 0-3t0-3"/><path d="M10.5 8q-1.3-1.5 0-3t0-3"/><path d="M13.5 8q-1.3-1.5 0-3t0-3"/></g><path class="heart" d="M10.5 7.6c-2.3-1.5-2.9-2.5-2.9-3.4a1.45 1.45 0 0 1 2.9-.4 1.45 1.45 0 0 1 2.9.4c0 .9-.6 1.9-2.9 3.4z"/><path class="cup-bg" d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><g clip-path="url(#kofi-cup)"><g class="coffee"><rect x="3" y="11" width="15" height="10"/><rect class="crema" x="3" y="11" width="15" height="1.1"/></g></g><path class="handle" d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9"/><path class="cup" d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path class="saucer" d="M2 21.8h17"/></svg>
       <span class="kofi-tip" aria-hidden="true">Buy me a coffee</span>
     </a></li>
-    <li class="cta-item nl-item"><a class="cta nl-go" href="#newsletter" data-label="Newsletter">Subscribe</a></li>
+    <li class="cta-item nl-item"><a class="cta nl-go" href="#newsletter" data-label="Newsletter">Newsletter</a></li>
     <li class="cta-item"><a class="cta" href="#end">Say hi</a></li>
   </ul>
 </nav>
@@ -1297,7 +1303,7 @@ document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
   const form = document.getElementById('nl-form');
   if (!form) return;
   const email = document.getElementById('nl-email');
-  // the badge, and the Subscribe buttons in the bar and at the bottom, take you to the field, ready to type
+  // the badge, the Newsletter button in the bar and the Subscribe button at the bottom take you to the field, ready to type
   document.querySelectorAll('.nl-badge, .nl-go').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     email.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
