@@ -327,6 +327,10 @@ nav ul > li:not(.nav-icon-item):not(.lang-item):not(.accent-item) > a, nav ul .d
 nav ul > li:not(.nav-icon-item):not(.lang-item):not(.accent-item) > a:hover,
 nav ul > li:not(.nav-icon-item):not(.lang-item):not(.accent-item) > a:focus-visible,
 nav ul .drop-toggle:hover, nav ul .drop-toggle:focus-visible, nav ul .drop-toggle[aria-expanded="true"] { background: var(--chalk); color: var(--board); box-shadow: 3px 3px 0 var(--orange); }
+/* the section on screen: as the page scrolls, its link turns the accent, in the bar and in the phone sheet (assets/nav-spy.js
+   marks it, 2026-12-17), lifted a third of the way to the chalk so cobalt and magenta stay legible on the board; colour only,
+   so the measured rows hold, and the stamp still covers it on hover */
+nav ul a[aria-current="location"], :where(.sm-sections a[aria-current="location"]) .sm-label { color: color-mix(in srgb, var(--orange) 70%, var(--chalk)); }
 /* the links to the site's other pages, in peach, after a thin chalk rule centred in the gap that sets them apart
    from the links that only scroll this page */
 nav ul .page-link { color: var(--peach); white-space: nowrap; }
@@ -1154,5 +1158,6 @@ document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
 // the ticket's little flight: with reduced motion the dot stays put at the start of the arc
 if (still.matches) document.querySelectorAll('.flight').forEach(s => s.pauseAnimations());
 </script>
+<script src="/assets/nav-spy.js?v=2026-12-17" defer></script>
 </body>
 </html>
