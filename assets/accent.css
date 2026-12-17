@@ -1,4 +1,4 @@
-/* Accent colour: the visitor picks one of four dots in the menu bar (assets/accent.js), Kandinsky's Bauhaus colours and Stölzl's magenta; cobalt is the default (since 2026-12-15).
+/* Accent colour: the visitor picks one of four colours from the menu bar's colour menu (assets/accent.js), Kandinsky's Bauhaus colours and Stölzl's magenta; cobalt is the default (since 2026-12-15).
    A one-line script in <head> sets <html data-accent="…"> from localStorage before the first paint, "cobalt" when nothing is stored.
    The pages and drawings are still authored in orange, and every accent replaces it. */
 :root[data-accent="coral"]  { --orange: #FF6F61; --peach: #FFDAD7; }  /* PANTONE 16-1546 Living Coral */
@@ -18,36 +18,57 @@
 :root[data-accent] img[src*="assets/projects/"] { visibility: hidden; animation: accent-reveal 0s 2s forwards; }
 @keyframes accent-reveal { to { visibility: visible; } }
 
-/* ---------- the dots ---------- */
-nav ul li.accent-item { display: flex !important; align-items: center; position: relative; }  /* every width, phones included */
+/* ---------- the colour menu (since 2026-12-17; four dots in a row before) ----------
+   A dot in the current colour and a small triangle, which hover as the bar's stamp, as the Training menu does; the panel
+   is the Training panel's (menu.css): it hangs from the bar's bottom rule on the page's own ground (paper on Home, the
+   board on Teaching and Coaching), framed by a 2px rule and the accent's hard shadow, one row per colour, a swatch and its
+   name, the current one underlined in the accent. accent.js opens it and sets where it hangs (--menu-top, --menu-left) and
+   the invisible bridge (--menu-bridge) the pointer crosses to reach it. Closed, it is display:none, so it never counts in the
+   bar's width when accent.js measures whether the row fits; when it does not, .tight drops the triangle. */
+nav ul li.accent-item { display: flex !important; align-items: center; position: relative; }  /* every width above phones (menu.css hides it below 720px) */
 .accent-pick {
-  --pick-line: var(--chalk, var(--ink));   /* chalk on the workshops' dark bar, ink on the home page */
-  --pick-gap: var(--board-deep, #fff);
+  --pick-line: var(--chalk, var(--ink));                 /* chalk on the dark boards, ink on the home page */
+  --pick-ground: var(--board-deep, var(--paper, #fff));  /* the panel's ground */
+  --pick-on: var(--board, var(--paper, #fff));           /* the stamp's text, as on the Training button */
   display: flex; align-items: center;
 }
-.accent-menu { display: flex; align-items: center; gap: 12px; }
-.accent-pick button {
-  width: 15.6px; height: 15.6px; border-radius: 50%; padding: 0; cursor: pointer; position: relative;
-  border: 1.8px solid var(--pick-line); background: var(--c);
-  transition: transform .15s ease, box-shadow .15s ease;
+.accent-toggle {
+  display: flex; align-items: center; gap: 7px; padding: 4px 8px; margin: -4px -8px;
+  background: none; border: 0; border-radius: 0; cursor: pointer; color: var(--pick-line);
+  -webkit-tap-highlight-color: transparent;
 }
-.accent-pick button::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }  /* 27.6px tap area */
-.accent-pick button:hover { transform: scale(1.2); }
-.accent-pick button[aria-checked="true"],
-.accent-pick .accent-toggle[aria-expanded="true"] { box-shadow: 0 0 0 2.4px var(--pick-gap), 0 0 0 4.2px var(--pick-line); }
-.accent-pick button:focus-visible { outline: 2px solid var(--pick-line); outline-offset: 5px; }
-.accent-toggle { display: none; }
-/* folded (accent.js decides, when the bar has no room for the row): the current dot opens a box under the bar */
-.accent-pick.folded .accent-toggle { display: block; }
-.accent-pick.folded .accent-menu {
-  display: none; position: absolute; top: 100%; right: -19px; z-index: 1;
-  padding: 14px 19px; gap: 17px; background: var(--pick-gap);
-  border: 2px solid var(--pick-line); box-shadow: 5px 5px 0 var(--pick-line);
+.accent-toggle:hover, .accent-toggle:focus-visible, .accent-toggle[aria-expanded="true"] {
+  background: var(--pick-line); color: var(--pick-on); box-shadow: 3px 3px 0 var(--orange); outline: none;
 }
-.accent-pick.folded.open .accent-menu { display: flex; }
+.accent-pick.tight .accent-toggle { padding: 4px; margin: -4px; }
+.accent-pick.tight .caret { display: none; }
+.accent-toggle .caret { width: 8px; height: 5px; display: block; flex-shrink: 0; fill: currentColor; transition: transform .2s cubic-bezier(.2,.7,.2,1); }
+.accent-toggle[aria-expanded="true"] .caret { transform: rotate(180deg); }
+/* the dot and the swatches: the colour inside a ring in the text's colour (on the stamp, the bar's ground) */
+.accent-dot, .accent-swatch {
+  display: block; flex-shrink: 0; width: 15.6px; height: 15.6px; box-sizing: border-box; border-radius: 50%;
+  border: 1.8px solid currentColor; background: var(--c);
+}
+.accent-menu {
+  display: none; flex-direction: column; position: absolute; z-index: 1;
+  top: var(--menu-top, calc(100% + 18px)); left: var(--menu-left, -20px);
+  min-width: 170px; padding: 8px 0;
+  background: var(--pick-ground); border: 2px solid var(--pick-line); box-shadow: 4px 4px 0 var(--orange);
+}
+.accent-menu::before { content: ""; position: absolute; left: -2px; right: -2px; bottom: 100%; height: var(--menu-bridge, 20px); }
+.accent-pick.open .accent-menu { display: flex; animation: accent-drop .22s cubic-bezier(.2,.7,.2,1); }
+@keyframes accent-drop { from { opacity: 0; transform: translateY(-6px); } }
+.accent-menu button {  /* the row's height is its line-height, as in the Training panel */
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 0 18px; margin: 0;
+  background: none; border: 0; border-radius: 0; cursor: pointer; text-align: left; white-space: nowrap;
+  font-family: var(--bar, "Jost", sans-serif); font-weight: 500; font-size: 14.5px; letter-spacing: .14em; line-height: 45px;
+  text-transform: uppercase; color: var(--pick-line); -webkit-tap-highlight-color: transparent;
+}
+.accent-menu button[aria-checked="true"] .accent-name { text-decoration: underline 2px var(--orange); text-underline-offset: 6px; }
+.accent-menu button:hover, .accent-menu button:focus-visible { background: var(--pick-line); color: var(--pick-ground); outline: none; }
 @media (prefers-reduced-motion: reduce) {
-  .accent-pick button { transition: none; }
-  .accent-pick button:hover { transform: none; }
+  .accent-pick.open .accent-menu { animation: none; }
+  .accent-toggle .caret { transition: none; }
 }
 
 /* phones: the home page's bar is wider than the screen, so LinkedIn, Instagram and X leave it
