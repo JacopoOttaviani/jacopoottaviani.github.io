@@ -266,4 +266,24 @@
     if (phone.addEventListener) phone.addEventListener("change", shut); else phone.addListener(shut);
     window.addEventListener("pageshow", function (e) { if (e.persisted) shut(); });
   });
+
+  /* ---------- the scroll line: how far down the page you are ----------
+     A rule in the accent under the bar (menu.css) whose length is the share of the page already scrolled: none at the
+     top, full width at the foot. Measured again when the page changes height without scrolling (Home's keyword tabs,
+     images and fonts arriving, a resize). */
+  var line = document.createElement("div");
+  line.className = "scroll-line";
+  line.setAttribute("aria-hidden", "true");
+  nav.insertBefore(line, nav.firstChild);
+  function progress() {
+    var doc = document.documentElement;
+    var room = doc.scrollHeight - doc.clientHeight;
+    var share = room > 0 ? Math.min(1, Math.max(0, (window.scrollY || doc.scrollTop) / room)) : 0;
+    line.style.transform = "scaleX(" + share.toFixed(4) + ")";
+  }
+  window.addEventListener("scroll", progress, { passive: true });
+  window.addEventListener("resize", progress);
+  window.addEventListener("load", progress);
+  if (window.ResizeObserver) new ResizeObserver(progress).observe(document.body);
+  progress();
 })();

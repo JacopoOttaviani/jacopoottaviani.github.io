@@ -228,3 +228,14 @@ nav .drop a:hover, nav .drop a:focus-visible { background: var(--chalk, var(--in
   .site-menu, .site-menu .sm-anim { transform: none; }
   .sm-cta:active { transform: none; }
 }
+
+/* ---------- the scroll line: how far down the page you are ----------
+   A thin rule in the accent hangs right under the bar's bottom rule (ink on Home, chalk on the board) and grows from the
+   left as the page scrolls, full width at the foot of the page. menu.js adds it to the nav and sets its length. It sits
+   outside the bar's box, so the bar keeps its height (the sheet, the Training panel and the folded dots hang from it), and
+   under everything else in the bar, so those panels cover it. Hidden while the phone sheet is open. */
+nav .scroll-line {
+  position: absolute; z-index: -1; left: 0; right: 0; top: calc(100% + 2px); height: 3px;
+  background: var(--orange); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+}
+html.sm-lock nav .scroll-line { visibility: hidden; }
