@@ -379,9 +379,20 @@ nav ul li.nav-icon-item + li.nav-icon-item { margin-left: -14px; }  /* the socia
 }
 @keyframes paint { to { background-size: 100% 38%; } }
 /* under the greeting: the promise (the old headline) in bold, then one line of bio with the links of the old About section */
+/* the promise sits on one line: its size follows the column like the greeting's (the longer sentence, the Italian, is 20.8 times
+   the font size, with ~4% to spare), up to 29px; on phones (below 520px) it breaks after the first sentence, two lines of the same
+   length, the longer half (the English) 12.7 times the font size. Measured with Helvetica Neue (2026-12-17) */
 .hero p.deck {
-  margin-top: 26px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; max-width: 22ch;
+  margin-top: 26px; font-size: min(29px, calc((100vw - 64px) * 0.0462)); font-weight: 800; letter-spacing: -0.015em; line-height: 1.2;
   opacity: 0; animation: fadeUp .8s ease .55s forwards;
+}
+.hero p.deck span { white-space: nowrap; }
+@media (min-width: 961px) {
+  .hero p.deck { font-size: min(29px, max(calc((100vw - 112px) * 0.0247), calc((100vw - 572px) * 0.0462))); }
+}
+@media (max-width: 519px) {
+  .hero p.deck { font-size: min(24px, calc((100vw - 64px) * 0.0758)); }
+  .hero p.deck span { display: block; }
 }
 .hero p.tag {
   margin-top: 18px; font-size: clamp(17px, 1.6vw, 19.5px); max-width: 52ch; color: #3a3d4a;
@@ -869,7 +880,7 @@ footer a:hover { color: var(--orange); }
         <span class="line"><span>Ciao,</span></span>
         <span class="line"><span>sono <span class="mark">Jacopo.</span></span></span>
       </h1>
-      <p class="deck">In ogni dato c'è una storia. Ti aiuto a trovarla.</p>
+      <p class="deck"><span>In ogni dato c'è una storia.</span> <span>Ti aiuto a trovarla.</span></p>
       <p class="tag">Oggi l'AI lavora con me in ogni fase, dallo scraping al codice dietro le mappe. La parte che nessun modello può fare al posto mio: fare in modo che un numero non nasconda mai la vita che rappresenta. Sono Chief Data Officer di <a href="https://codeforafrica.org" target="_blank" rel="noopener">Code for Africa</a>, membro della <a href="https://www.icfj.org/plus" target="_blank" rel="noopener">Plus</a> alliance.</p>
       <div class="cta-row">
         <a class="btn solid" href="mailto:j.ottaviani@gmail.com?subject=Ciao%20Jacopo">Contattami</a>
