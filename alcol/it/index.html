@@ -35,7 +35,7 @@
 <link rel="icon" type="image/svg+xml" href="../icon.svg?v=2026-12-10e">
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
-<link rel="stylesheet" href="../app.css?v=2026-12-11a">
+<link rel="stylesheet" href="../app.css?v=2026-12-17b">
 </head>
 <body>
 
@@ -82,6 +82,12 @@
         <legend class="sr">Indicatore</legend>
         <label class="opt"><input type="radio" name="ind" value="e_ric"><span class="dot"></span><span>Ricoveri per malattia alcolica del fegato</span><span class="lvl">Regioni</span></label>
         <label class="opt"><input type="radio" name="ind" value="e_morti"><span class="dot"></span><span>Morti per disturbi psichici da alcol</span><span class="lvl">Regioni</span></label>
+      </fieldset>
+      <fieldset class="f-group f-ind" data-area="w" hidden>
+        <legend class="sr">Indicatore</legend>
+        <label class="opt"><input type="radio" name="ind" value="w_litri"><span class="dot"></span><span>Quanto si beve: litri di alcol puro a testa</span><span class="lvl">Paesi</span></label>
+        <label class="opt"><input type="radio" name="ind" value="w_morti"><span class="dot"></span><span>Morti dovuti all'alcol</span><span class="lvl">Paesi</span></label>
+        <label class="opt"><input type="radio" name="ind" value="w_hed"><span class="dot"></span><span>Consumo episodico eccessivo</span><span class="lvl">Paesi</span></label>
       </fieldset>
       <div class="f-group" id="g-tipo" hidden>
         <span class="f-lab" id="l-tipo">Comportamento</span>
@@ -132,6 +138,17 @@
       <p class="f-note">Fonti: Eurostat, statistiche sulle cause di morte e sui ricoveri ospedalieri; Organizzazione mondiale della sanità (OMS), Global Health Observatory. Non si confrontano con i numeri Istat della mappa dell'Italia: definizioni e calcoli sono diversi. <button type="button" class="linklike" data-open-fonti>Tutte le fonti</button></p>
     </section>
 
+    <section class="blk" aria-labelledby="h-w" data-area="w" hidden>
+      <h2 class="blk-h" id="h-w">Il mondo in quattro numeri</h2>
+      <dl class="facts">
+        <div><dt>litri di alcol puro a testa nel mondo, dai 15 anni in su, media dell'OMS per il <span data-fact="w-y"></span></dt><dd data-fact="w-mondo">–</dd></div>
+        <div><dt>litri a testa in Italia nello stesso anno: <span data-fact="w-it-rank"></span></dt><dd data-fact="w-it">–</dd></div>
+        <div><dt>morti dovuti all'alcol nel mondo nel 2019, il 4,7% di tutti i decessi</dt><dd>2,6 milioni</dd></div>
+        <div><dt>morti dovuti all'alcol in Italia nel <span data-fact="w-my"></span>, il <span data-fact="w-it-quota"></span>% dei decessi</dt><dd data-fact="w-it-morti">–</dd></div>
+      </dl>
+      <p class="f-note">Fonte: Organizzazione mondiale della sanità (OMS), Global Health Observatory; il terzo numero è del <a href="https://www.who.int/news/item/25-06-2024-over-3-million-annual-deaths-due-to-alcohol-and-drug-use-majority-among-men" target="_blank" rel="noopener">rapporto mondiale dell'OMS su alcol e salute</a> (2024). Sono stime: non si confrontano con i numeri Istat ed Eurostat delle altre viste. <button type="button" class="linklike" data-open-fonti>Tutte le fonti</button></p>
+    </section>
+
     <p class="blk cost-link"><a href="costi/">Quanto costa l'alcol all'Italia e all'Europa, in vite e in euro<span aria-hidden="true"> →</span></a></p>
 
     <section class="blk card" id="card" aria-live="polite" aria-labelledby="c-place"></section>
@@ -166,19 +183,26 @@
       <div class="chart" id="ch-oms"></div>
     </section>
 
+    <section class="blk" aria-labelledby="h-wreg" data-area="w" hidden>
+      <h2 class="blk-h" id="h-wreg">Quanto si beve nelle regioni dell'OMS <small id="wreg-sub"></small></h2>
+      <div class="chart" id="ch-wreg"></div>
+    </section>
+
     <div class="help">
       <p data-area="it">Passa sulla mappa per leggere i valori, tocca una provincia o una regione per i suoi numeri; toccala di nuovo, o usa «Torna all'Italia», per tornare ai numeri nazionali.</p>
       <p data-area="eu" hidden>Passa sulla mappa per leggere i valori, tocca una regione per i suoi numeri; toccala di nuovo, o usa «Torna all'Europa», per tornare al quadro generale. Il pulsante «Italia» in alto sulla mappa riporta ai dati Istat.</p>
       <p data-area="it">Perché non ci sono i comuni? <button type="button" class="linklike" data-open-fonti>Lo spiego in «Fonti e dati»</button>.</p>
       <p data-area="eu" hidden>Le regioni d'oltremare (come la Riunione o le Canarie) sono fuori dall'inquadratura ma nella classifica: toccale per andarci. In grigio le regioni senza dati.</p>
+      <p data-area="w" hidden>Passa sulla mappa per leggere i valori, tocca un paese per i suoi numeri; toccalo di nuovo, o usa «Torna al mondo», per tornare al quadro generale. I paesi più piccoli si vedono avvicinando la mappa, e sono tutti nella classifica. In grigio i paesi e le aree senza dati.</p>
     </div>
   </aside>
   <div class="mapwrap">
     <div id="map" role="region" aria-label="Mappa"></div>
     <div class="map-tl" id="map-tl">
-      <div class="area-sw seg" role="group" aria-label="Mappa dell'Italia o dell'Europa">
+      <div class="area-sw seg" role="group" aria-label="Mappa dell'Italia, dell'Europa o del mondo">
         <button type="button" data-area-btn="it" aria-pressed="true">Italia</button>
         <button type="button" data-area-btn="eu" aria-pressed="false">Europa</button>
+        <button type="button" data-area-btn="w" aria-pressed="false">Mondo</button>
       </div>
     </div>
     <section class="map-legend" id="legend" aria-labelledby="h-leg">
@@ -210,7 +234,7 @@
     <svg class="ico cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8q-1.3-1.5 0-3t0-3M10.5 8q-1.3-1.5 0-3t0-3M13.5 8q-1.3-1.5 0-3t0-3"/><path d="M4 10h13v4a5.5 5.5 0 0 1-5.5 5.5h-2A5.5 5.5 0 0 1 4 14z"/><path d="M17 11.5h1.4a2.7 2.7 0 0 1 0 5.4h-1.9M2 21.8h17"/></svg>
     <span>Offrimi un caffè</span>
   </a>
-  <p class="note">Dati Istat (Health for All, giugno 2026; Aspetti della vita quotidiana 2025), Agenas (Programma Nazionale Esiti 2026), ministero della Salute, Eurostat e OMS. Confini europei © EuroGeographics per i confini amministrativi. Mappa di base © OpenFreeMap, © i contributori di OpenStreetMap. <a href="#fonti" data-open-fonti>Fonti e dati</a></p>
+  <p class="note">Dati Istat (Health for All, giugno 2026; Aspetti della vita quotidiana 2025), Agenas (Programma Nazionale Esiti 2026), ministero della Salute, Eurostat e OMS. Confini europei © EuroGeographics per i confini amministrativi; confini del mondo © EuroGeographics, UN-FAO. Mappa di base © OpenFreeMap, © i contributori di OpenStreetMap. <a href="#fonti" data-open-fonti>Fonti e dati</a></p>
 </footer>
 
 <dialog class="fonti" id="fonti" aria-labelledby="fonti-ttl">
@@ -223,7 +247,7 @@
     <section>
       <h3>Cosa vuol dire «alcolismo» in questa mappa</h3>
       <p>Non esiste un censimento delle persone dipendenti dall'alcol. Le statistiche ufficiali ne misurano gli effetti da tre lati, e la mappa li mostra tutti e tre: chi ne muore, chi finisce in ospedale, quanti bevono in un modo che l'Istat e il ministero della Salute considerano a rischio. Sono dati dell'Istat, tranne i ricoveri per cirrosi epatica alcolica, che sono dell'Agenas, e il numero delle persone trattate dai servizi, che è del ministero della Salute.</p>
-      <p>La vista «Europa» usa invece i dati di Eurostat e le stime dell'Organizzazione mondiale della sanità (OMS). Definizioni, codici e calcoli sono diversi da quelli dell'Istat: i numeri delle due viste non vanno confrontati tra loro.</p>
+      <p>La vista «Europa» usa invece i dati di Eurostat e le stime dell'Organizzazione mondiale della sanità (OMS), la vista «Mondo» solo le stime dell'OMS. Definizioni, codici e calcoli sono diversi da quelli dell'Istat: i numeri delle tre viste non vanno confrontati tra loro.</p>
     </section>
 
     <section>
@@ -301,14 +325,40 @@
     </section>
 
     <section>
+      <h3>Mondo: quanto si beve</h3>
+      <p>È lo stesso indicatore dell'OMS della vista «Europa», per tutti i paesi: i litri di alcol puro bevuti in un anno a testa, dai 15 anni in su, «Alcohol, total per capita (15+) consumption» (SA_0000001688), l'indicatore 3.5.2 degli obiettivi di sviluppo sostenibile. L'OMS somma l'alcol registrato, cioè quello che risulta da produzione, commercio, vendite e tasse, e quello che sfugge alle tasse e ai controlli dello Stato, e corregge il totale per l'alcol bevuto dai turisti; ogni anno è la media di tre. Sono stime, con il loro intervallo di incertezza, per uomini e donne insieme, dal <span data-fact="w-y0">2000</span> al <span data-fact="w-y">2023</span>, per <span data-fact="w-n-litri">203</span> paesi sulla mappa. <span id="w-copia-s">L'OMS pubblica anche un valore per il <span data-fact="w-copia">2024</span>, uguale in ogni paese a quello dell'anno prima: la mappa si ferma al <span data-fact="w-y">2023</span>.</span> La media mondiale e quelle delle sei regioni dell'OMS sono dell'OMS stessa; le sue regioni non sono i continenti: la regione europea arriva all'Asia centrale.</p>
+      <p>Fonte: OMS, <a href="https://www.who.int/data/gho/data/indicators/indicator-details/GHO/total-(recorded-unrecorded)-alcohol-per-capita-(15-)-consumption" target="_blank" rel="noopener">Global Health Observatory</a>, letto dalla sua <a href="https://ghoapi.azureedge.net/api/SA_0000001688" target="_blank" rel="noopener">API</a>.</p>
+    </section>
+
+    <section>
+      <h3>Mondo: morti dovuti all'alcol</h3>
+      <p>Sono i morti per tutte le cause che l'OMS attribuisce all'alcol nel <span data-fact="w-my">2019</span>, l'anno più recente delle sue stime, dalla cirrosi ai tumori agli incidenti stradali: quelli che non ci sarebbero stati senza l'alcol. La mappa usa il tasso ogni 100.000 abitanti a parità di età, standardizzato dall'OMS per confrontare paesi più giovani e più vecchi; la scheda di ogni paese dà anche il numero dei morti e la loro quota su tutti i decessi. Sono gli stessi numeri della <a href="costi/">pagina sui costi</a>: per l'Italia 17.432 morti, il 2,7% dei decessi. L'OMS li stima per <span data-fact="w-n-morti">180</span> paesi.</p>
+      <ul>
+        <li>L'OMS non pubblica un tasso mondiale: la linea della classifica e la scheda di partenza sono l'Italia. Il totale mondiale, 2,6 milioni di morti nel 2019, il 4,7% di tutti i decessi, è nel <a href="https://www.who.int/news/item/25-06-2024-over-3-million-annual-deaths-due-to-alcohol-and-drug-use-majority-among-men" target="_blank" rel="noopener">comunicato dell'OMS del 25 giugno 2024</a> sul suo rapporto mondiale su alcol e salute.</li>
+        <li>Non si confrontano con i morti della vista «Italia» e della vista «Europa», che contano solo i decessi con l'alcol come causa scritta sul certificato, e solo per alcune malattie.</li>
+      </ul>
+      <p>Fonte: OMS, Global Health Observatory, letto dall'<a href="https://ghoapi.azureedge.net/api/" target="_blank" rel="noopener">API</a>: morti attribuibili all'alcol ogni 100.000 abitanti a parità di età (SA_0000001832), numero (SA_0000001844) e quota dei decessi (SA_0000001743).</p>
+    </section>
+
+    <section>
+      <h3>Mondo: consumo episodico eccessivo</h3>
+      <p>Sono le persone dai 15 anni in su che negli ultimi 30 giorni hanno bevuto almeno 60 grammi di alcol puro in una sola occasione, ogni 100 persone della stessa età, astemi compresi, a parità di età: l'indicatore «Alcohol, heavy episodic drinking (15+) past 30 days» (SA_0000001739), stimato dall'OMS per <span data-fact="w-n-hed">187</span> paesi. L'anno più recente è il <span data-fact="w-hy">2020</span>.</p>
+      <ul>
+        <li>Non è il binge drinking della vista «Italia»: l'Istat conta chi ha bevuto sei o più bicchieri in un'unica occasione almeno una volta nell'anno, dagli 11 anni in su. Soglia, periodo ed età sono diversi, e i due numeri non vanno confrontati.</li>
+      </ul>
+      <p>Fonte: OMS, Global Health Observatory, letto dalla sua <a href="https://ghoapi.azureedge.net/api/SA_0000001739" target="_blank" rel="noopener">API</a>, con la definizione del <a href="https://www.who.int/data/gho/indicator-metadata-registry/imr-details/459" target="_blank" rel="noopener">registro degli indicatori</a>.</p>
+    </section>
+
+    <section>
       <h3>Perché non ci sono dati più fini</h3>
       <p>Nel database Health for All dell'Istat, i decessi per dipendenza o abuso di alcol sono l'unico indicatore sull'alcol disponibile per provincia; ricoveri e consumi si fermano alla regione. Per i ricoveri, l'unico dato nazionale più fine della regione che ho trovato è quello del Programma Nazionale Esiti di Agenas sulla cirrosi alcolica, per azienda sanitaria. Non ho trovato dati ufficiali pubblicati per comune; per i decessi, comunque, i numeri sarebbero troppo piccoli per un confronto. Le stime del consumo a rischio per azienda sanitaria (ASL) della sorveglianza PASSI dell'Istituto superiore di sanità non sono pubblicate in forma aperta.</p>
       <p>Per l'Europa, la regione NUTS 2 è il livello più fine delle tabelle Eurostat sull'alcol: in Italia sono le 19 regioni e le province autonome di Bolzano e Trento. Nessuna tabella arriva alle province.</p>
+      <p>Per il mondo, le stime dell'OMS sono per paese: non le dà per regione.</p>
     </section>
 
     <section>
       <h3>Confini e mappa di base</h3>
-      <p>Confini Istat di province e regioni, rielaborati da <a href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noopener">openpolis/geojson-italy</a> (CC BY 4.0) e semplificati: le 107 province in vigore fino al 2024, quelle dei dati. Aree sanitarie: i confini che Agenas usa per le mappe del PNE, semplificati. Regioni europee: Eurostat, <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics" target="_blank" rel="noopener">GISCO</a>, NUTS 2024 al livello 2, scala 1:20 milioni, semplificate; © EuroGeographics per i confini amministrativi. Mappa di base © <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">i contributori di OpenStreetMap</a>.</p>
+      <p>Confini Istat di province e regioni, rielaborati da <a href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noopener">openpolis/geojson-italy</a> (CC BY 4.0) e semplificati: le 107 province in vigore fino al 2024, quelle dei dati. Aree sanitarie: i confini che Agenas usa per le mappe del PNE, semplificati. Regioni europee: Eurostat, <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/territorial-units-statistics" target="_blank" rel="noopener">GISCO</a>, NUTS 2024 al livello 2, scala 1:20 milioni, semplificate; © EuroGeographics per i confini amministrativi. Paesi del mondo: Eurostat, <a href="https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units/countries" target="_blank" rel="noopener">GISCO</a>, Countries 2024, scala 1:20 milioni, semplificati, da dati © EuroGeographics e UN-FAO, per uso non commerciale; l'Antartide non è disegnata, le aree contese restano grigie e Guadalupa, Guyana francese, Martinica e Riunione, che l'OMS stima a parte, sono parte della Francia. I nomi dei paesi sono quelli del browser. Mappa di base © <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>, dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">i contributori di OpenStreetMap</a>.</p>
       <p>La foto in cima alla barra laterale è di Wilfredo Rodríguez, <a href="https://commons.wikimedia.org/wiki/File:Bottles_of_cacha%C3%A7a_and_spirits_on_the_shelves_of_a_bar,_S%C3%A3o_Paulo.jpg" target="_blank" rel="noopener">bottiglie sugli scaffali di un bar a San Paolo</a> (CC0, via Wikimedia Commons), in due toni.</p>
     </section>
 
@@ -324,8 +374,10 @@
         <a href="../data/europa_morti_alcol_nuts2.csv" download>Europa: morti per disturbi psichici da alcol, CSV</a>
         <a href="../data/europa_consumo_oms_paesi.csv" download>Europa: litri a testa per paese (OMS), CSV</a>
         <a href="../data/europa.json" download>Europa, tutti i dati, JSON</a>
+        <a href="../data/mondo_oms_paesi.csv" download>Mondo: le stime dell'OMS per paese, CSV</a>
+        <a href="../data/mondo.json" download>Mondo, tutti i dati, JSON</a>
       </div>
-      <p>Lo script che scarica i file dell'Istat, li legge e controlla i numeri è nella cartella <a href="../pipeline/build_data.py">pipeline</a>: <a href="../pipeline/build_data.py">build_data.py</a>, con <a href="../pipeline/hfa_read.py">hfa_read.py</a> per il formato di Health for All; quello dei dati europei è <a href="../pipeline/build_europe.py">build_europe.py</a>, quello dei dati di Agenas <a href="../pipeline/build_agenas.py">build_agenas.py</a>. Per segnalare un errore, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
+      <p>Lo script che scarica i file dell'Istat, li legge e controlla i numeri è nella cartella <a href="../pipeline/build_data.py">pipeline</a>: <a href="../pipeline/build_data.py">build_data.py</a>, con <a href="../pipeline/hfa_read.py">hfa_read.py</a> per il formato di Health for All; quello dei dati europei è <a href="../pipeline/build_europe.py">build_europe.py</a>, quello dei dati del mondo <a href="../pipeline/build_world.py">build_world.py</a>, quello dei dati di Agenas <a href="../pipeline/build_agenas.py">build_agenas.py</a>. Per segnalare un errore, contattami su <a href="https://jacopoottaviani.com/it/#contact">jacopoottaviani.com</a>.</p>
     </section>
 
     <section class="author">
@@ -355,6 +407,6 @@
 
 <script src="../aiuto.js?v=2026-12-10f"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
-<script src="../app.js?v=2026-12-13a"></script>
+<script src="../app.js?v=2026-12-17c"></script>
 </body>
 </html>

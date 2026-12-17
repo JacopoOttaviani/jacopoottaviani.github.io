@@ -367,6 +367,9 @@ fieldset.f-ind, .f-ind fieldset { border: 0; min-width: 0; }
   .bar { position: sticky; top: 0; }
   .app { display: flex; flex-direction: column; }
   .mapwrap { order: -1; height: 62vh; height: 62svh; min-height: 340px; border-bottom: 2px solid var(--ink); }
+  /* the world: a map box taller than it is wide cannot show it whole (the map will not zoom out past the point where the world
+     fills the box's height), so on phones the box is no taller than the screen is wide */
+  .mapwrap[data-vista="w"] { height: min(62svh, 100vw); min-height: 0; }
   .side { overflow: visible; border-right: 0; }
   .side-head { padding: 14px 16px 12px; }
   .side-foto { height: 100px; }

@@ -3,8 +3,10 @@
    discharges for alcohol-related mental disorders by region (same source) and risky drinking by region (Istat survey, 2025).
    Europa (the switch on the map, ?vista=europa): Eurostat's NUTS 2 regions, hospital stays for alcoholic liver disease and
    deaths from mental disorders due to alcohol, with WHO's estimates of how much each country drinks.
-   Every figure on screen is read from the files in data/, written by pipeline/build_data.py and pipeline/build_europe.py;
-   none is typed here (the one exception is the Ministry of Health's count of people treated, written and cited in index.html).
+   Mondo (?vista=mondo): WHO's estimates by country, litres of pure alcohol per head, deaths due to alcohol and heavy
+   episodic drinking.
+   Every figure on screen is read from the files in data/, written by pipeline/build_data.py, build_europe.py and
+   build_world.py; none is typed here (the one exception is the Ministry of Health's count of people treated, written and cited in index.html).
    Two pages share this file, it/index.html and en/index.html (written by pipeline/make_en_page.py): the page's lang picks the
    words (tr(italian, english)), the number format, the names of regions and countries and the basemap's labels. */
 
@@ -39,7 +41,7 @@
 })();
 
 (async function () {
-  const V = "2026-12-10e";
+  const V = "2026-12-17c";
   const EN = document.documentElement.lang === "en", LOC = EN ? "en" : "it";
   const tr = (it, en) => (EN ? en : it);
   const $ = (id) => document.getElementById(id);
@@ -60,6 +62,21 @@
     IT: "Italy", LI: "Liechtenstein", LT: "Lithuania", LU: "Luxembourg", LV: "Latvia", ME: "Montenegro", MK: "North Macedonia", MT: "Malta", NL: "Netherlands",
     NO: "Norway", PL: "Poland", PT: "Portugal", RO: "Romania", RS: "Serbia", SE: "Sweden", SI: "Slovenia", SK: "Slovakia", XK: "Kosovo" };
   const IT_NAME = tr("Italia", "Italy");
+  // the world's countries: the names the browser gives (Unicode's CLDR) in the page's language, from the two-letter code,
+  // except a few that read oddly in a list ("Congo - Kinshasa", "RAS di Hong Kong"); WHO's English name if the browser has none
+  const DN = (() => { try { return new Intl.DisplayNames([LOC], { type: "region" }); } catch (e) { return null; } })();
+  const NOMI = EN ? { CD: "DR Congo", CG: "Congo", HK: "Hong Kong", MO: "Macao", MM: "Myanmar", PS: "Palestine", PM: "Saint Pierre and Miquelon", TC: "Turks and Caicos Islands" }
+    : { CD: "Rep. Democratica del Congo", CG: "Congo", HK: "Hong Kong", MO: "Macao", MM: "Myanmar", PS: "Palestina" };
+  const wName = (c) => {
+    const p = W.paesi[c];
+    if (!p) return c;
+    let n = NOMI[p.i2];
+    if (!n && DN) try { n = DN.of(p.i2); } catch (e) { n = null; }
+    return n && n !== p.i2 ? n : p.en;
+  };
+  const wShort = (c) => { const n = wName(c); return n.length > 18 ? n.slice(0, 17).trimEnd() + "…" : n; };
+  const REG_OMS = { AFR: "Africa", AMR: tr("Americhe", "Americas"), EMR: tr("Mediterraneo orientale", "Eastern Mediterranean"), EUR: tr("Europa", "Europe"),
+    SEAR: tr("Asia sud-orientale", "South-East Asia"), WPR: tr("Pacifico occidentale", "Western Pacific") };
   const fT = (v) => (Math.round(v * 10) % 10 ? f1(v) : fInt(v));   // an axis tick: 10, not 10,0
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -92,6 +109,33 @@
     fact("oms-copia", E.oms.anni_copia.join(", "));
     $("oms-copia-s").hidden = !E.oms.anni_copia.length;
     fact("oms-it", f1(E.oms.paesi.IT.v));
+    return true;
+  }
+
+  // World: data/mondo.json and data/paesi.geojson, loaded at the first switch to the world (or at once with ?vista=mondo)
+  let W = null, GW = null, CNTRB = {}, W_Y = [], wP = null;
+  const loadW = () => (wP ||= readW().then((ok) => { if (!ok) wP = null; return ok; }));
+  async function readW() {
+    try { [W, GW] = await Promise.all([get("data/mondo.json"), get("data/paesi.geojson")]); }
+    catch (e) { console.error(e); W = GW = null; return false; }
+    CNTRB = Object.fromEntries(GW.features.filter((f) => f.properties.k).map((f) => [f.properties.k, f.properties]));
+    W_Y = W.litri.anni;
+    if (state.wanno == null) state.wanno = W_Y[W_Y.length - 1];
+    const ly = W_Y.length - 1, it = W.litri.paesi.ITA.v[ly], lv = Object.values(W.litri.paesi).map((o) => o.v[ly]).filter((v) => v != null);
+    const r = 1 + lv.filter((v) => v > it).length;
+    fact("w-y", String(W_Y[ly])); fact("w-y0", String(W_Y[0]));
+    fact("w-mondo", f1(W.litri.mondo.v[ly]));
+    fact("w-it", f1(it));
+    fact("w-it-rank", tr(`${ord(r, true)} su ${lv.length} paesi`, `${ord(r)} of ${lv.length} countries`));
+    fact("w-copia", W.litri.anni_copia.join(", "));
+    $("w-copia-s").hidden = !W.litri.anni_copia.length;
+    fact("w-my", String(W.morti.anno));
+    fact("w-it-morti", fInt(W.morti.paesi.ITA.n.T));
+    fact("w-it-quota", f1(W.morti.paesi.ITA.quota.v));
+    fact("w-hy", String(W.hed.anno));
+    fact("w-n-litri", String(lv.length));
+    fact("w-n-morti", String(Object.keys(W.morti.paesi).length));
+    fact("w-n-hed", String(Object.keys(W.hed.paesi).length));
     return true;
   }
 
@@ -138,12 +182,16 @@
         "Habitual excess drinking: more than two units of alcohol a day for men, more than one for women and for people aged 65 and over, any alcoholic drink in the year under 18.") }
   };
 
-  // ind: morti, ricoveri, cirrosi, consumo (Italia) or e_ric, e_morti (Europa); last: the indicator to go back to in each area
-  const state = { ind: "morti", sesso: "T", tipo: "rischio", anno: RLAST, canno: null, eanno: null, sel: null, last: { it: "morti", eu: "e_ric" } };
+  // ind: morti, ricoveri, cirrosi, consumo (Italia), e_ric, e_morti (Europa) or w_litri, w_morti, w_hed (Mondo);
+  // last: the indicator to go back to in each area
+  const state = { ind: "morti", sesso: "T", tipo: "rischio", anno: RLAST, canno: null, eanno: null, wanno: null, sel: null, last: { it: "morti", eu: "e_ric", w: "w_litri" } };
   const isEU = () => state.ind.startsWith("e_");
-  // the risky drinking by region and Agenas's stays are not split by sex
-  const sex = () => (state.ind === "consumo" || state.ind === "cirrosi" ? "T" : state.sesso);
-  const level = () => (isEU() ? "nuts" : state.ind === "morti" ? "prov" : state.ind === "cirrosi" ? "asl" : "reg");
+  const isW = () => state.ind.startsWith("w_");
+  // the risky drinking by region, Agenas's stays and WHO's litres are not split by sex
+  const sex = () => (state.ind === "consumo" || state.ind === "cirrosi" || state.ind === "w_litri" ? "T" : state.sesso);
+  const level = () => (isW() ? "cntr" : isEU() ? "nuts" : state.ind === "morti" ? "prov" : state.ind === "cirrosi" ? "asl" : "reg");
+  // the year of the world's current map: the slider's for the litres, the one year WHO gives for the other two
+  const wYear = () => (state.ind === "w_litri" ? state.wanno : state.ind === "w_morti" ? W.morti.anno : W.hed.anno);
   // Agenas's areas: the health authorities' names stay as they are; its provinces get the English name
   const aslName = (k) => {
     const n = A.aree[k].nome;
@@ -168,6 +216,8 @@
   // the values of the current view: { key: number }, and Italy's
   function values() {
     const s = sex();
+    if (state.ind === "w_litri") { const i = W_Y.indexOf(state.wanno); return Object.fromEntries(Object.entries(W.litri.paesi).map(([c, o]) => [c, o.v[i]])); }
+    if (state.ind === "w_morti" || state.ind === "w_hed") return Object.fromEntries(Object.entries((state.ind === "w_morti" ? W.morti : W.hed).paesi).map(([c, o]) => [c, (o[s] || {}).v ?? null]));
     if (state.ind === "e_ric") return Object.fromEntries(Object.entries(E.ricoveri.regioni[s][state.eanno] || {}).map(([k, o]) => [k, o.v]));
     if (state.ind === "e_morti") return Object.fromEntries(Object.entries(E.morti.regioni[s][E_MY] || {}).map(([k, o]) => [k, o.v]));
     if (state.ind === "morti") return Object.fromEntries(Object.entries(D.morti.province[s][PER]).map(([k, o]) => [k, o.v]));
@@ -176,9 +226,13 @@
     const t = D.consumo[TIPI[state.tipo].key];
     return Object.fromEntries(Object.entries(t).filter(([k]) => k !== "IT"));
   }
-  // the reference: Italy (on the European maps, Italy's national value)
+  // the reference: Italy (on the European maps, Italy's national value; on the world's litres, WHO's world average, the
+  // only world value WHO gives for these three measures)
   function italy() {
     const s = sex();
+    if (state.ind === "w_litri") return W.litri.mondo.v[W_Y.indexOf(state.wanno)];
+    if (state.ind === "w_morti") return W.morti.paesi.ITA[s].v;
+    if (state.ind === "w_hed") return W.hed.paesi.ITA[s].v;
     if (state.ind === "e_ric") return E.ricoveri.paesi[s][state.eanno].IT;
     if (state.ind === "e_morti") return E.morti.paesi[s][E_MY].IT;
     if (state.ind === "morti") return D.morti.italia[s][PER].v;
@@ -186,8 +240,9 @@
     if (state.ind === "cirrosi") return A.italia[state.canno].g;   // Agenas gives Italy's crude rate only
     return D.consumo[TIPI[state.tipo].key].IT;
   }
-  const nameOf = (k) => (level() === "nuts" ? E.regioni[k].nome : level() === "prov" ? provName(k) : level() === "asl" ? aslName(k) : regName(k));
-  const shortOf = (k) => (level() === "nuts" ? nutsShort(k) : level() === "prov" ? provName(k) : level() === "asl" ? aslShort(k) : regShort(k));
+  const refName = () => (state.ind === "w_litri" ? tr("Media mondiale", "World average") : IT_NAME);
+  const nameOf = (k) => (level() === "cntr" ? wName(k) : level() === "nuts" ? E.regioni[k].nome : level() === "prov" ? provName(k) : level() === "asl" ? aslName(k) : regName(k));
+  const shortOf = (k) => (level() === "cntr" ? wShort(k) : level() === "nuts" ? nutsShort(k) : level() === "prov" ? provName(k) : level() === "asl" ? aslShort(k) : regShort(k));
 
   // five classes, quintiles: of the 107 provinces, of the 21 regions, and for the discharges of every year at once, so that a
   // colour means the same rate in 2010 and in 2024 (the regions grow lighter as the rate falls)
@@ -197,6 +252,7 @@
     let all;
     if (state.ind === "ricoveri") all = RYEARS.flatMap((y) => Object.values(D.ricoveri.regioni[sex()][y]).map((o) => o.v));
     else if (state.ind === "cirrosi") all = AYEARS.flatMap((y) => Object.values(A.aree).map((o) => o.y[y].v));
+    else if (state.ind === "w_litri") all = Object.values(W.litri.paesi).flatMap((o) => o.v);
     else if (state.ind === "e_ric") all = E_RY.flatMap((y) => Object.values(E.ricoveri.regioni[sex()][y] || {}).map((o) => o.v));
     else all = Object.values(values());
     all = all.filter((v) => v != null);
@@ -210,6 +266,8 @@
 
   /* ── words ── */
   function unit(short) {
+    if (state.ind === "w_litri") return short ? tr("litri a testa", "litres per head") : tr("litri di alcol puro a testa, dai 15 anni in su", "litres of pure alcohol per head, aged 15 and over");
+    if (state.ind === "w_morti") return short ? tr("morti per 100.000", "deaths per 100,000") : tr("morti ogni 100.000 abitanti, a parità di età", "deaths per 100,000 people, age-standardised");
     if (state.ind === "e_ric" || state.ind === "ricoveri") return short ? tr("ricoveri per 100.000", "stays per 100,000") : tr("ricoveri ogni 100.000 abitanti", "hospital stays per 100,000 people");
     if (state.ind === "e_morti") return short ? tr("morti l'anno per 100.000", "deaths a year per 100,000") : tr("morti l'anno ogni 100.000 abitanti", "deaths a year per 100,000 people");
     if (state.ind === "morti") return short ? tr("morti l'anno per milione", "deaths a year per million") : tr("morti l'anno ogni milione di abitanti", "deaths a year per million people");
@@ -217,10 +275,13 @@
     return short ? "%" : tr("per cento", "per cent");
   }
   // the European deaths go down to 0,12 per 100.000: two decimals, or the Italian regions would tie
-  const fv = (v) => (state.ind === "consumo" ? f1(v) + "%" : state.ind === "cirrosi" ? (v == null ? "–" : fInt(v)) : state.ind === "e_morti" && v != null && v < 10 ? f2(v) : f1(v));
+  const fv = (v) => (state.ind === "consumo" || state.ind === "w_hed" ? (v == null ? "–" : f1(v) + "%") : state.ind === "cirrosi" ? (v == null ? "–" : fInt(v)) : state.ind === "e_morti" && v != null && v < 10 ? f2(v) : f1(v));
   function title() {
     const s = SEX[sex()];
     const w = s ? `, ${s}` : "";
+    if (state.ind === "w_litri") return { t: tr("Quanto si beve", "How much people drink"), sub: tr(`Litri di alcol puro bevuti in un anno a testa, dai 15 anni in su, nel ${state.wanno} (media di tre anni), per paese.`, `Litres of pure alcohol drunk in a year per head, aged 15 and over, in ${state.wanno} (three-year average), by country.`) };
+    if (state.ind === "w_morti") return { t: tr("Morti dovuti all'alcol", "Deaths due to alcohol") + w, sub: tr(`Morti attribuibili all'alcol ogni 100.000 abitanti nel ${W.morti.anno}, a parità di età, per paese.`, `Deaths attributable to alcohol per 100,000 people in ${W.morti.anno}, age-standardised, by country.`) };
+    if (state.ind === "w_hed") return { t: tr("Consumo episodico eccessivo", "Heavy episodic drinking") + w, sub: tr(`Per cento delle persone dai 15 anni in su che hanno bevuto almeno 60 grammi di alcol puro in un'occasione negli ultimi 30 giorni, ${W.hed.anno}, per paese.`, `Per cent of people aged 15 and over who drank at least 60 grams of pure alcohol on one occasion in the past 30 days, ${W.hed.anno}, by country.`) };
     if (state.ind === "e_ric") return { t: tr("Ricoveri per malattia alcolica del fegato", "Hospital stays for alcoholic liver disease") + w, sub: tr(`Ricoveri ogni 100.000 abitanti nel ${state.eanno}, per regione di residenza (NUTS 2).`, `Hospital stays per 100,000 people in ${state.eanno}, by region of residence (NUTS 2).`) };
     if (state.ind === "e_morti") return { t: tr("Morti per disturbi psichici da alcol", "Deaths from mental disorders due to alcohol") + w, sub: tr(`Morti l'anno ogni 100.000 abitanti, media ${E_PER_T}, a parità di età (tasso standardizzato), per regione di residenza (NUTS 2).`, `Deaths a year per 100,000 people, average ${E_PER_T}, age-standardised, by region of residence (NUTS 2).`) };
     if (state.ind === "morti") return { t: tr("Morti per dipendenza o abuso di alcol", "Deaths from alcohol dependence or abuse") + w, sub: tr(`Morti l'anno ogni milione di abitanti, media ${PER_T}, per provincia di residenza.`, `Deaths a year per million people, average ${PER_T}, by province of residence.`) };
@@ -345,7 +406,7 @@
     let rows = all.slice(0, TOP);
     const selIn = state.sel && vals[state.sel] != null && !rows.some(([k]) => k === state.sel);
     if (selIn) rows = [...rows, null, all.find(([k]) => k === state.sel)];
-    const W = Math.max(260, el.clientWidth), lw = level() === "nuts" || level() === "asl" ? 150 : 122, vw = 46, rh = 17, m = { t: 6, b: 22 };
+    const W = Math.max(260, el.clientWidth), lw = level() === "nuts" || level() === "asl" ? 150 : level() === "cntr" ? 136 : 122, vw = 46, rh = 17, m = { t: 6, b: 22 };
     const H = m.t + rows.length * rh + m.b, max = Math.max(...all.map(([, v]) => v), it);
     const step = niceStep(max, 3), top = Math.ceil(max / step) * step;
     const X = (v) => lw + (v / top) * (W - lw - vw);
@@ -362,28 +423,29 @@
       g += `<rect class="row-hit" data-k="${k}" x="0" y="${y}" width="${W}" height="${rh}"/>`;
     });
     g += `<line class="bar-it" x1="${X(it)}" x2="${X(it)}" y1="${m.t - 2}" y2="${H - m.b}"/>`;
-    const n = all.length, what = level() === "nuts" ? tr("regioni europee", "European regions") : level() === "prov" ? tr("province", "provinces") : level() === "asl" ? tr("aree sanitarie", "health areas") : tr("regioni e province autonome", "regions and autonomous provinces");
-    const areaName = level() === "prov" ? tr("Provincia", "Province") : level() === "asl" ? tr("Area", "Area") : tr("Regione", "Region");
-    const then = selIn ? tr(", poi quella scelta", ", then the one picked") : "";
-    const cap = level() === "nuts" ? tr(`Le ${TOP} regioni con il valore più alto su ${n}${then}; tutte nella tabella. La linea tratteggiata è il valore nazionale dell'Italia.`, `The ${TOP} regions with the highest value of ${n}${then}; all of them in the table. The dashed line is Italy's national value.`)
+    const n = all.length, what = level() === "cntr" ? tr("paesi", "countries") : level() === "nuts" ? tr("regioni europee", "European regions") : level() === "prov" ? tr("province", "provinces") : level() === "asl" ? tr("aree sanitarie", "health areas") : tr("regioni e province autonome", "regions and autonomous provinces");
+    const areaName = level() === "cntr" ? tr("Paese", "Country") : level() === "prov" ? tr("Provincia", "Province") : level() === "asl" ? tr("Area", "Area") : tr("Regione", "Region");
+    const then = selIn ? (level() === "cntr" ? tr(", poi quello scelto", ", then the one picked") : tr(", poi quella scelta", ", then the one picked")) : "";
+    const cap = level() === "cntr" ? tr(`I ${TOP} paesi con il valore più alto su ${n}${then}; tutti nella tabella. La linea tratteggiata è ${state.ind === "w_litri" ? "la media mondiale dell'OMS" : "l'Italia: per questa misura l'OMS non dà un valore mondiale"}.`, `The ${TOP} countries with the highest value of ${n}${then}; all of them in the table. The dashed line is ${state.ind === "w_litri" ? "WHO's world average" : "Italy: WHO gives no world value for this measure"}.`)
+      : level() === "nuts" ? tr(`Le ${TOP} regioni con il valore più alto su ${n}${then}; tutte nella tabella. La linea tratteggiata è il valore nazionale dell'Italia.`, `The ${TOP} regions with the highest value of ${n}${then}; all of them in the table. The dashed line is Italy's national value.`)
       : level() === "prov" ? tr(`Le ${TOP} province con il valore più alto su ${n}${then}; tutte nella tabella.`, `The ${TOP} provinces with the highest value of ${n}${then}; all of them in the table.`)
       : level() === "asl" ? tr(`Le ${TOP} aree con il valore più alto su ${n}${then}; tutte nella tabella. La linea tratteggiata è l'Italia, che ha solo il tasso grezzo.`, `The ${TOP} areas with the highest value of ${n}${then}; all of them in the table. The dashed line is Italy, which has only the crude rate.`) : tr(`Tutte le ${n} regioni e province autonome.`, `All ${n} regions and autonomous provinces.`);
     const head = level() === "nuts" ? ["#", tr("Regione", "Region"), tr("Paese", "Country"), unit(true)] : ["#", areaName, unit(true).replace(/^%$/, tr("per cento", "per cent"))];
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(tr(`Classifica delle ${what}: ${title().t}. Al primo posto ${nameOf(all[0][0])}, ${fv(all[0][1])}; Italia ${fv(it)}.`, `Ranking of the ${what}: ${title().t}. First, ${nameOf(all[0][0])}, ${fv(all[0][1])}; Italy ${fv(it)}.`))}">${g}</svg>
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(tr(`Classifica delle ${what}: ${title().t}. Al primo posto ${nameOf(all[0][0])}, ${fv(all[0][1])}; ${refName()} ${fv(it)}.`, `Ranking of the ${what}: ${title().t}. First, ${nameOf(all[0][0])}, ${fv(all[0][1])}; ${refName()} ${fv(it)}.`))}">${g}</svg>
       <div class="ch-tip" hidden></div>
-      <div class="ch-key"><span><i class="sq"></i>${areaName}</span><span><i class="it"></i>${IT_NAME}, ${fv(it)}</span></div>
+      <div class="ch-key"><span><i class="sq"></i>${areaName}</span><span><i class="it"></i>${refName()}, ${fv(it)}</span></div>
       <p class="ch-cap">${cap} ${tr("Tocca una barra per vederla sulla mappa.", "Tap a bar to see it on the map.")}</p>
       ${tableBlock(el, "ch-rank-t", head,
         all.map(([k, v]) => [String(rankOf(k)), `<button type="button" class="linklike" data-pick="${k}">${esc(nameOf(k))}</button>`, ...(level() === "nuts" ? [esc(paese(k))] : []), fv(v)]), false)}`;
     el.querySelectorAll(".row-hit").forEach((r) => {
       const k = r.dataset.k, y = +r.getAttribute("y");
-      r.addEventListener("pointerenter", () => showTip(el, X(vals[k]), y + 2, `<b>${esc(nameOf(k))}</b>${level() === "nuts" ? ` · ${esc(paese(k))}` : ""}<br>${fv(vals[k])} ${esc(unit(true).replace(/^%$/, ""))}<br>${tr(`${ord(rankOf(k))} su ${n}`, `${ord(rankOf(k))} of ${n}`)}`));
+      r.addEventListener("pointerenter", () => showTip(el, X(vals[k]), y + 2, `<b>${esc(nameOf(k))}</b>${level() === "nuts" ? ` · ${esc(paese(k))}` : ""}<br>${fv(vals[k])} ${esc(unit(true).replace(/^%$/, ""))}<br>${tr(`${ord(rankOf(k), level() === "cntr")} su ${n}`, `${ord(rankOf(k))} of ${n}`)}`));
       r.addEventListener("pointerleave", () => hideTip(el));
       r.addEventListener("click", () => pick(k, true));
     });
     el.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => pick(b.dataset.pick, true)));
     wireTable(el);
-    $("rank-sub").textContent = level() === "nuts" ? `${tr("regioni", "regions")}, ${state.ind === "e_ric" ? state.eanno : E_PER_T}` : level() === "prov" ? `${tr("province", "provinces")}, ${PER_T}` : level() === "asl" ? `${tr("aree", "areas")}, ${state.canno}` : `${tr("regioni", "regions")}, ${state.ind === "ricoveri" ? state.anno : CY}`;
+    $("rank-sub").textContent = level() === "cntr" ? `${tr("paesi", "countries")}, ${wYear()}` : level() === "nuts" ? `${tr("regioni", "regions")}, ${state.ind === "e_ric" ? state.eanno : E_PER_T}` : level() === "prov" ? `${tr("province", "provinces")}, ${PER_T}` : level() === "asl" ? `${tr("aree", "areas")}, ${state.canno}` : `${tr("regioni", "regions")}, ${state.ind === "ricoveri" ? state.anno : CY}`;
   }
 
   const MEN = tr("Uomini", "Men"), WOMEN = tr("Donne", "Women");
@@ -464,14 +526,93 @@
     $("oms-sub").textContent = `${tr("litri a testa", "litres per head")}, ${O.anno}`;
   }
 
+  // the world: WHO's litres per head in its six regions, with the world average as the dashed line (the slider's year)
+  function wCharts() {
+    if (!W) return;
+    const el = $("ch-wreg"), i = W_Y.indexOf(state.wanno), R = W.litri.regioni, m = W.litri.mondo, y = state.wanno;
+    const rows = Object.keys(R).map((c) => [c, { v: R[c].v[i], lo: R[c].lo[i], hi: R[c].hi[i] }]).sort((a, b) => b[1].v - a[1].v);
+    const W0 = Math.max(260, el.clientWidth), lw = 150, vw = 34, rh = 18, mg = { t: 6, b: 22 };
+    const H = mg.t + rows.length * rh + mg.b, max = Math.max(...rows.map(([, o]) => o.hi), m.hi[i]);
+    const step = niceStep(max, 3), top = Math.ceil(max / step) * step, X = (v) => lw + (v / top) * (W0 - lw - vw);
+    let g = "";
+    for (let v = 0; v <= top + 1e-9; v += step) g += `<line class="${v ? "grid" : "base"}" x1="${X(v)}" x2="${X(v)}" y1="${mg.t}" y2="${H - mg.b}"/><text class="ax" x="${X(v)}" y="${H - 7}" text-anchor="middle">${fT(v)}</text>`;
+    rows.forEach(([c, o], j) => {
+      const yy = mg.t + j * rh, on = c === "EUR", x1 = X(o.v), bh = 11, by = yy + (rh - bh) / 2, rr = Math.min(3, x1 - lw);
+      g += `<text class="row-txt${on ? " on" : ""}" x="${lw - 8}" y="${yy + 12.5}" text-anchor="end">${esc(REG_OMS[c])}</text>`;
+      g += `<path class="${on ? "bar-sel" : "bar-a"}" d="M${lw},${by}H${x1 - rr}Q${x1},${by} ${x1},${by + rr}V${by + bh - rr}Q${x1},${by + bh} ${x1 - rr},${by + bh}H${lw}Z"/>`;
+      g += `<line class="ci" x1="${X(o.lo)}" x2="${X(o.hi)}" y1="${yy + rh / 2}" y2="${yy + rh / 2}"/>`;
+      g += `<text class="lab" x="${X(o.hi) + 5}" y="${yy + 12.5}">${f1(o.v)}</text>`;
+      g += `<rect class="row-hit" data-c="${c}" x="0" y="${yy}" width="${W0}" height="${rh}"/>`;
+    });
+    g += `<line class="bar-it" x1="${X(m.v[i])}" x2="${X(m.v[i])}" y1="${mg.t - 2}" y2="${H - mg.b}"/>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W0} ${H}" width="${W0}" height="${H}" role="img" aria-label="${esc(tr(`Litri di alcol puro a testa nelle sei regioni dell'OMS nel ${y}: al primo posto ${REG_OMS[rows[0][0]]}, ${f1(rows[0][1].v)}; media mondiale ${f1(m.v[i])}.`, `Litres of pure alcohol per head in WHO's six regions in ${y}: first, ${REG_OMS[rows[0][0]]}, ${f1(rows[0][1].v)}; world average ${f1(m.v[i])}.`))}">${g}</svg>
+      <div class="ch-tip" hidden></div>
+      <div class="ch-key"><span><i class="sq"></i>${tr("Regione dell'OMS", "WHO region")}</span><span><i class="it"></i>${tr("Media mondiale", "World average")}, ${f1(m.v[i])}</span></div>
+      <p class="ch-cap">${tr(`Litri di alcol puro a testa in un anno, dai 15 anni in su, nel ${y}: le medie dell'OMS per le sue sei regioni, che non sono i continenti (l'Europa dell'OMS arriva all'Asia centrale). La riga sottile è l'intervallo di incertezza. Fonte: OMS, Global Health Observatory.`, `Litres of pure alcohol per head in a year, aged 15 and over, in ${y}: WHO's averages for its six regions, which are not the continents (WHO's Europe reaches Central Asia). The thin line is the uncertainty range. Source: WHO, Global Health Observatory.`)}</p>
+      ${tableBlock(el, "ch-wreg-t", [tr("Regione", "Region"), tr("Litri", "Litres"), tr("Minimo", "Low"), tr("Massimo", "High")], [...rows, ["", { v: m.v[i], lo: m.lo[i], hi: m.hi[i] }]].map(([c, o]) => [c ? esc(REG_OMS[c]) : tr("Mondo", "World"), f1(o.v), f1(o.lo), f1(o.hi)]))}`;
+    el.querySelectorAll(".row-hit").forEach((h) => {
+      const c = h.dataset.c, o = rows.find((x) => x[0] === c)[1], yy = +h.getAttribute("y");
+      h.addEventListener("pointerenter", () => showTip(el, X(o.v), yy + 2, `<b>${esc(REG_OMS[c])}</b><br>${tr(`${f1(o.v)} litri a testa<br>tra ${f1(o.lo)} e ${f1(o.hi)}`, `${f1(o.v)} litres per head<br>between ${f1(o.lo)} and ${f1(o.hi)}`)}`));
+      h.addEventListener("pointerleave", () => hideTip(el));
+    });
+    wireTable(el);
+    $("wreg-sub").textContent = `${tr("litri a testa", "litres per head")}, ${y}`;
+  }
+
   /* ── the card: Italy, or the selected area ── */
   function card() {
     const el = $("card"), k = state.sel, s = sex(), sx = SEX[s] ? ` · ${SEX[s][0].toUpperCase() + SEX[s].slice(1)}` : "";
     const row = (a, b) => `<dt>${a}</dt><dd>${b}</dd>`;
     const vals = values(), n = Object.values(vals).filter((v) => v != null).length;
     const rankOf = (key) => 1 + Object.values(vals).filter((v) => v > vals[key]).length;
-    let place, sub, big, small, rows = "", note = "", spark = false, sparkA = false;
-    if (isEU()) {
+    let place, sub, big, small, rows = "", note = "", spark = false, sparkA = false, sparkW = false;
+    if (isW()) {
+      const L = state.ind, yi = W_Y.indexOf(state.wanno), when = String(wYear()), last = W_Y.length - 1;
+      const T = L === "w_morti" ? W.morti : L === "w_hed" ? W.hed : null;
+      const what = L === "w_litri" ? tr(`litri di alcol puro a testa, dai 15 anni in su, nel ${when}`, `litres of pure alcohol per head, aged 15 and over, in ${when}`)
+        : L === "w_morti" ? tr(`morti dovuti all'alcol ogni 100.000 abitanti nel ${when}, a parità di età`, `deaths due to alcohol per 100,000 people in ${when}, age-standardised`)
+        : tr(`delle persone dai 15 anni in su: almeno 60 grammi di alcol puro in un'occasione negli ultimi 30 giorni (${when})`, `of people aged 15 and over: at least 60 grams of pure alcohol on one occasion in the past 30 days (${when})`);
+      const range = (o) => (o && o.lo != null ? row(tr("Intervallo della stima", "Range of the estimate"), tr(`tra ${fv(o.lo)} e ${fv(o.hi)}`, `${fv(o.lo)} to ${fv(o.hi)}`)) : "");
+      const lit = (c, i) => { const o = W.litri.paesi[c]; return o && o.v[i] != null ? { v: o.v[i], lo: o.lo[i], hi: o.hi[i] } : null; };
+      // the country's other two measures, so that the card holds all three
+      const others = (c) => {
+        let x = "";
+        const li = lit(c, last), mo = W.morti.paesi[c], he = W.hed.paesi[c];
+        if (L !== "w_litri" && li) x += row(tr(`Litri a testa, ${W_Y[last]}`, `Litres per head, ${W_Y[last]}`), f1(li.v));
+        if (L !== "w_morti" && mo && mo.T) x += row(tr(`Morti dovuti all'alcol, ${W.morti.anno}`, `Deaths due to alcohol, ${W.morti.anno}`), `${f1(mo.T.v)} ${tr("per 100.000", "per 100,000")}${mo.n ? ` <span class="c-range">(${fInt(mo.n.T)})</span>` : ""}`);
+        if (L !== "w_hed" && he && he.T) x += row(tr(`Consumo episodico eccessivo, ${W.hed.anno}`, `Heavy episodic drinking, ${W.hed.anno}`), f1(he.T.v) + "%");
+        return x;
+      };
+      const rank = (c) => tr(`${ord(rankOf(c), true)} su ${n} paesi`, `${ord(rankOf(c))} of ${n} countries`);
+      if (k) {
+        const o = L === "w_litri" ? lit(k, yi) : (T.paesi[k] || {})[s], reg = W.paesi[k].reg;
+        place = esc(wName(k)); sub = `${reg ? `${tr("Regione OMS", "WHO region")}: ${esc(REG_OMS[reg])} · ` : ""}${when}${sx}`;
+        big = o ? fv(o.v) : "–"; small = o ? what : tr("L'OMS non dà il dato di questo paese", "WHO gives no value for this country");
+        if (o) {
+          rows += range(o) + row(tr("Posizione", "Rank"), rank(k));
+          if (L === "w_morti" && W.morti.paesi[k].n) rows += row(tr(`Morti nel ${when}`, `Deaths in ${when}`), fInt(W.morti.paesi[k].n[s]) + (s === "T" && W.morti.paesi[k].quota ? ` <span class="c-range">(${f1(W.morti.paesi[k].quota.v)}% ${tr("dei decessi", "of all deaths")})</span>` : ""));
+          if (L === "w_litri" && yi > 0 && lit(k, 0)) rows += row(tr(`Nel ${W_Y[0]}`, `In ${W_Y[0]}`), f1(lit(k, 0).v));
+        }
+        if (L === "w_litri" || k !== "ITA") rows += row(refName(), fv(italy()));
+        rows += others(k);
+        sparkW = L === "w_litri" && !!W.litri.paesi[k];
+      } else if (L === "w_litri") {
+        const m = W.litri.mondo;
+        place = tr("Mondo", "World"); sub = `${tr("Media mondiale dell'OMS", "WHO world average")} · ${when}`;
+        big = f1(m.v[yi]); small = what;
+        rows += range({ v: m.v[yi], lo: m.lo[yi], hi: m.hi[yi] }) + (yi > 0 ? row(tr(`Nel ${W_Y[0]}`, `In ${W_Y[0]}`), f1(m.v[0])) : "")
+          + row(IT_NAME, `${f1(W.litri.paesi.ITA.v[yi])} <span class="c-range">(${rank("ITA")})</span>`) + row(tr("Regione europea dell'OMS", "WHO European Region"), f1(W.litri.regioni.EUR.v[yi]));
+        sparkW = true;
+      } else {
+        const o = T.paesi.ITA[s];
+        place = IT_NAME; sub = `${tr("Valore dell'Italia", "Italy's value")} · ${when}${sx}`;
+        big = fv(o.v); small = what;
+        rows += range(o);
+        if (L === "w_morti") rows += row(tr(`Morti nel ${when}`, `Deaths in ${when}`), fInt(W.morti.paesi.ITA.n[s]));
+        rows += row(MEN, fv(T.paesi.ITA.M.v)) + row(WOMEN, fv(T.paesi.ITA.F.v)) + row(tr("Posizione dell'Italia", "Italy's rank"), rank("ITA"));
+        note = tr("Per questa misura l'OMS non dà un valore mondiale: la scheda mostra l'Italia, per confronto. Tocca un paese per i suoi numeri.", "WHO gives no world value for this measure: the card shows Italy, for comparison. Tap a country for its figures.");
+      }
+    } else if (isEU()) {
       const eRic = state.ind === "e_ric", y = eRic ? state.eanno : E_MY, when = eRic ? String(y) : E_PER_T;
       const T = eRic ? E.ricoveri : E.morti, reg = T.regioni[s][y] || {}, nat = T.paesi[s][y] || {}, natN = T.paesi_n[s][y] || {};
       const nv = Object.values(nat).filter((v) => v != null);
@@ -555,8 +696,17 @@
     el.innerHTML = `<h2 class="c-place" id="c-place">${place}</h2><p class="c-sub">${sub}</p>
       <p class="c-big">${big}<small>${small}</small></p>
       <dl class="c-rows">${rows}</dl>${note ? `<p class="c-note">${note}</p>` : ""}
-      ${spark || sparkA ? `<div class="chart" id="ch-card"></div>` : ""}
-      ${k ? `<button type="button" class="c-back" id="c-back">${isEU() ? tr("Torna all'Europa", "Back to Europe") : tr("Torna all'Italia", "Back to Italy")}</button>` : ""}`;
+      ${spark || sparkA || sparkW ? `<div class="chart" id="ch-card"></div>` : ""}
+      ${k ? `<button type="button" class="c-back" id="c-back">${isW() ? tr("Torna al mondo", "Back to the world") : isEU() ? tr("Torna all'Europa", "Back to Europe") : tr("Torna all'Italia", "Back to Italy")}</button>` : ""}`;
+    if (sparkW) {
+      const ys = W_Y, wv = W.litri.mondo.v, y0 = ys[0], y1 = ys[ys.length - 1], WN = tr("Mondo", "World");
+      const other = k || "ITA", on = k ? wShort(k) : IT_NAME;
+      const series = [{ name: on, v: W.litri.paesi[other].v, cls: "a" }, { name: WN, v: wv, cls: "b" }];
+      lineChart($("ch-card"), { x: ys, series, fmt: f1, h: 130,
+        label: tr(`Litri di alcol puro a testa, ${k ? wName(k) : IT_NAME} e media mondiale, dal ${y0} al ${y1}.`, `Litres of pure alcohol per head, ${k ? wName(k) : IT_NAME} and the world average, ${y0} to ${y1}.`),
+        cap: tr(`Litri a testa, dai 15 anni in su, dal ${y0} al ${y1}; ogni anno è una media di tre.`, `Litres per head, aged 15 and over, ${y0} to ${y1}; each year is a three-year average.`),
+        head: [tr("Anno", "Year"), on, WN] });
+    }
     if (spark) {
       const ys = RYEARS, it = ys.map((y) => D.ricoveri.italia[s][y].v);
       const series = k ? [{ name: regShort(k), v: ys.map((y) => D.ricoveri.regioni[s][y][k].v), cls: "a" }, { name: IT_NAME, v: it, cls: "b" }] : [{ name: IT_NAME, v: it, cls: "a" }];
@@ -578,14 +728,25 @@
   /* ── the filters ── */
   function controls() {
     document.querySelectorAll("[data-sesso]").forEach((b) => {
-      const dis = (state.ind === "consumo" || state.ind === "cirrosi") && b.dataset.sesso !== "T";
+      const dis = (state.ind === "consumo" || state.ind === "cirrosi" || state.ind === "w_litri") && b.dataset.sesso !== "T";
       b.disabled = dis; b.setAttribute("aria-pressed", b.dataset.sesso === sex());
     });
     document.querySelectorAll("[data-tipo]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tipo === state.tipo));
     $("g-tipo").hidden = state.ind !== "consumo";
-    $("g-anno").hidden = state.ind !== "ricoveri" && state.ind !== "cirrosi" && state.ind !== "e_ric";
+    $("g-anno").hidden = !["ricoveri", "cirrosi", "e_ric", "w_litri"].includes(state.ind);
     const ys = years();
     $("anno").min = ys[0]; $("anno").max = ys[ys.length - 1]; $("anno").value = yGet(); $("anno-out").textContent = yGet();
+    if (isW()) {
+      $("f-note").textContent = state.ind === "w_litri"
+        ? tr("Stime dell'OMS per paese, dai 15 anni in su: l'alcol registrato (produzione, commercio, vendite, tasse) più quello che sfugge alle tasse e ai controlli, corretto per quello bevuto dai turisti, in media di tre anni. Solo per uomini e donne insieme.",
+          "WHO estimates by country, aged 15 and over: recorded alcohol (production, trade, sales, taxes) plus alcohol outside taxes and controls, adjusted for what tourists drink, as a three-year average. Men and women together only.")
+        : state.ind === "w_morti"
+          ? tr(`Morti per tutte le cause che l'OMS attribuisce all'alcol, dalla cirrosi ai tumori agli incidenti stradali, nel ${W.morti.anno}, a parità di età: il tasso standardizzato, che confronta paesi più giovani e più vecchi.`,
+            `Deaths from every cause WHO attributes to alcohol, from cirrhosis to cancers to road crashes, in ${W.morti.anno}, age-standardised: the standardised rate, which compares younger and older countries.`)
+          : tr(`Ogni 100 persone dai 15 anni in su, astemi compresi, quante hanno bevuto almeno 60 grammi di alcol puro in una sola occasione negli ultimi 30 giorni, a parità di età (${W.hed.anno}). Non è il binge drinking dell'Istat della vista «Italia»: soglia, periodo ed età sono diversi.`,
+            `Of every 100 people aged 15 and over, abstainers included, how many drank at least 60 grams of pure alcohol on a single occasion in the past 30 days, age-standardised (${W.hed.anno}). It is not Istat's binge drinking on the “Italy” view: threshold, period and ages differ.`);
+      return;
+    }
     if (isEU()) {
       const nT = Object.keys(E.morti.regioni.T[E_MY]).length, nF = Object.keys(E.morti.regioni.F[E_MY]).length;
       $("f-note").textContent = state.ind === "e_ric"
@@ -604,16 +765,16 @@
     $("what").innerHTML = `${esc(t.t)}<small>${esc(t.sub)}</small>`;
     const ticks = [min, ...b, max], pos = [0, 20, 40, 60, 80, 100];
     const f = (v) => (v === 0 ? "0" : state.ind === "consumo" ? f1(v) : state.ind === "cirrosi" || v >= 10 ? fInt(v) : f1(v));
-    const zero = min === 0 && b[0] > 0 && !Object.values(values()).some((v) => v > 0 && v < b[0]);
+    const zero = !isW() && min === 0 && b[0] > 0 && !Object.values(values()).some((v) => v > 0 && v < b[0]);
     $("lg-ticks").innerHTML = ticks.map((v, i) => `<span style="left:${pos[i]}%">${i === 0 ? f(Math.floor(v * 10) / 10) : i === 5 ? f(Math.ceil(v * 10) / 10) : f(v)}</span>`).join("");
     // on phones the legend drops the long subtitle and shows only the unit
-    $("lg-unit").textContent = state.ind === "consumo" ? tr("Per cento", "Per cent") : unit(true)[0].toUpperCase() + unit(true).slice(1);
+    $("lg-unit").textContent = unit(true) === "%" ? tr("Per cento", "Per cent") : unit(true)[0].toUpperCase() + unit(true).slice(1);
     $("lg-text").textContent = zero
       ? tr(`Cinque classi, dal più chiaro al più scuro: nessun decesso, poi da ${f(b[0])} a ${f(b[1])}, fino a ${f(b[2])}, fino a ${f(b[3])}, oltre ${f(b[3])} ${unit(true)}.`, `Five classes, from lightest to darkest: no deaths, then ${f(b[0])} to ${f(b[1])}, up to ${f(b[2])}, up to ${f(b[3])}, over ${f(b[3])} ${unit(true)}.`)
       : tr(`Cinque classi, dal più chiaro al più scuro: fino a ${f(b[0])}, poi fino a ${f(b[1])}, ${f(b[2])}, ${f(b[3])}, oltre ${f(b[3])} ${unit(true)}.`, `Five classes, from lightest to darkest: up to ${f(b[0])}, then up to ${f(b[1])}, ${f(b[2])}, ${f(b[3])}, over ${f(b[3])} ${unit(true)}.`);
-    $("lg-nd").hidden = !isEU();
-    if (isEU()) $("lg-text").textContent += tr(" In grigio le aree senza dati.", " Areas with no data are grey.");
-    $("src").innerHTML = (isEU() ? tr("Fonte: Eurostat. Confini © EuroGeographics.", "Source: Eurostat. Boundaries © EuroGeographics.") : state.ind === "consumo" ? tr("Fonte: Istat, Aspetti della vita quotidiana, 2025.", "Source: Istat, survey on everyday life, 2025.") : state.ind === "cirrosi" ? tr("Fonte: Agenas, Programma Nazionale Esiti, edizione 2026.", "Source: Agenas, National Outcomes Programme (PNE), 2026 edition.") : tr("Fonte: Istat, Health for All - Italia, giugno 2026.", "Source: Istat, Health for All - Italia, June 2026."))
+    $("lg-nd").hidden = !isEU() && !isW();
+    if (isEU() || isW()) $("lg-text").textContent += tr(" In grigio le aree senza dati.", " Areas with no data are grey.");
+    $("src").innerHTML = (isW() ? tr("Fonte: OMS, Global Health Observatory. Confini © EuroGeographics, UN-FAO.", "Source: WHO, Global Health Observatory. Boundaries © EuroGeographics, UN-FAO.") : isEU() ? tr("Fonte: Eurostat. Confini © EuroGeographics.", "Source: Eurostat. Boundaries © EuroGeographics.") : state.ind === "consumo" ? tr("Fonte: Istat, Aspetti della vita quotidiana, 2025.", "Source: Istat, survey on everyday life, 2025.") : state.ind === "cirrosi" ? tr("Fonte: Agenas, Programma Nazionale Esiti, edizione 2026.", "Source: Agenas, National Outcomes Programme (PNE), 2026 edition.") : tr("Fonte: Istat, Health for All - Italia, giugno 2026.", "Source: Istat, Health for All - Italia, June 2026."))
       + ` <button type="button" data-open-fonti>${tr("Come sono calcolati", "How they are calculated")}</button>`;
   }
 
@@ -625,11 +786,16 @@
   const ITALY = [[6.6, 35.45], [18.55, 47.1]]; // down to Lampedusa, so the legend box never hides it
   // from Iceland to Cyprus, from Crete to the North Cape; the outermost regions (Canaries, Azores, Réunion…) are off the frame
   const EUROPE = [[-24.6, 34.5], [34.6, 71.2]];
+  // the world, one turn of the globe from the middle of the Pacific, Europe and Africa in the middle; Antarctica is not drawn
+  const WORLD = [[-168, -56], [192, 76]];
   const AREA = {
     it: { b: ITALY, max: [[-4, 31], [28, 52]], min: 3.5, home: tr("Tutta l'Italia", "All of Italy"), back: tr("Torna a tutta l'Italia", "Back to all of Italy") },
-    eu: { b: EUROPE, max: null, min: 1.5, home: tr("Tutta l'Europa", "All of Europe"), back: tr("Torna a tutta l'Europa", "Back to all of Europe") }
+    eu: { b: EUROPE, max: null, min: 1.5, home: tr("Tutta l'Europa", "All of Europe"), back: tr("Torna a tutta l'Europa", "Back to all of Europe") },
+    w: { b: WORLD, max: null, min: 0, home: tr("Tutto il mondo", "The whole world"), back: tr("Torna a tutto il mondo", "Back to the whole world") }
   };
-  const area = () => (isEU() ? "eu" : "it");
+  const area = () => (isW() ? "w" : isEU() ? "eu" : "it");
+  // the world's least zoom: a little below the one that fits the world in the map, whatever its size (below 0 on a phone)
+  const wMin = () => { const c = map.cameraForBounds(WORLD, { padding: 0 }); return Math.max(-2, Math.min(AREA.eu.min, (c ? c.zoom : 0) - 0.4)); };
   const homeB = () => AREA[area()].b;
 
   // OpenFreeMap (OpenStreetMap data, no key): positron in light mode, dark in dark mode, with no labels and the
@@ -700,8 +866,18 @@
     map.addLayer({ id: "hov-r", type: "line", source: "reg", filter: ["==", ["get", "k"], ""], paint: { "line-color": ink, "line-width": 1.5 } }, before);
     map.addLayer({ id: "sel", type: "line", source: "prov", filter: ["==", ["get", "k"], ""], paint: { "line-color": ink, "line-width": 2.6 } }, before);
     map.addLayer({ id: "sel-r", type: "line", source: "reg", filter: ["==", ["get", "k"], ""], paint: { "line-color": ink, "line-width": 2.6 } }, before);
-    addEU(); addASL();
+    addEU(); addASL(); addW();
     paintMap();
+  }
+  // the world's countries, once their file is read; the disputed areas of the boundaries have no key, and stay grey
+  function addW() {
+    if (!GW || !map || !map.getLayer("prov-fill") || map.getLayer("w-fill")) return;
+    if (!map.getSource("w")) map.addSource("w", { type: "geojson", data: GW });
+    const ink = css("--ink");
+    map.addLayer({ id: "w-fill", type: "fill", source: "w", paint: { "fill-color": fillExpr("cntr") } });
+    map.addLayer({ id: "w-line", type: "line", source: "w", paint: { "line-color": css("--edge"), "line-width": ["interpolate", ["linear"], ["zoom"], 0, 0.25, 3, 0.5, 6, 1.2] } });
+    map.addLayer({ id: "hov-w", type: "line", source: "w", filter: ["==", ["get", "k"], ""], paint: { "line-color": ink, "line-width": 1.5 } });
+    map.addLayer({ id: "sel-w", type: "line", source: "w", filter: ["==", ["get", "k"], ""], paint: { "line-color": ink, "line-width": 2.4 } });
   }
   // Agenas's areas, under the regional boundaries, once their file is read
   function addASL() {
@@ -715,25 +891,32 @@
   }
   function paintMap() {
     if (!map || !map.getLayer("prov-fill")) return;
-    const L = level(), p = L === "prov", e = L === "nuts", a = L === "asl", has = !!map.getLayer("eu-fill"), hasA = !!map.getLayer("asl-fill");
+    const L = level(), p = L === "prov", e = L === "nuts", a = L === "asl", w = L === "cntr", has = !!map.getLayer("eu-fill"), hasA = !!map.getLayer("asl-fill"), hasW = !!map.getLayer("w-fill");
     const vis = (on, ...ids) => ids.forEach((id) => { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none"); });
     vis(p, "prov-fill", "prov-line", "hov", "sel");
     vis(L === "reg", "reg-fill");
-    vis(!e, "reg-line", "hov-r", "sel-r");
+    vis(!e && !w, "reg-line", "hov-r", "sel-r");
     vis(e, "eu-fill", "eu-line", "hov-e", "sel-e");
     vis(a, "asl-fill", "asl-line", "hov-a", "sel-a");
-    if ((!e || has) && (!a || hasA)) map.setPaintProperty(e ? "eu-fill" : p ? "prov-fill" : a ? "asl-fill" : "reg-fill", "fill-color", fillExpr(L));
+    vis(w, "w-fill", "w-line", "hov-w", "sel-w");
+    if ((!e || has) && (!a || hasA) && (!w || hasW)) map.setPaintProperty(w ? "w-fill" : e ? "eu-fill" : p ? "prov-fill" : a ? "asl-fill" : "reg-fill", "fill-color", fillExpr(L));
     map.setPaintProperty("reg-line", "line-width", p || a ? ["interpolate", ["linear"], ["zoom"], 4, 1.1, 9, 2.6] : ["interpolate", ["linear"], ["zoom"], 4, 0.7, 9, 1.6]);
     const f = (k) => ["==", ["get", "k"], k || ""];
     map.setFilter("hov", f(p ? hoverK : null)); map.setFilter("hov-r", f(L === "reg" ? hoverK : null));
     map.setFilter("sel", f(p ? state.sel : null)); map.setFilter("sel-r", f(L === "reg" ? state.sel : null));
     if (has) { map.setFilter("hov-e", f(e ? hoverK : null)); map.setFilter("sel-e", f(e ? state.sel : null)); }
     if (hasA) { map.setFilter("hov-a", f(a ? hoverK : null)); map.setFilter("sel-a", f(a ? state.sel : null)); }
+    if (hasW) { map.setFilter("hov-w", f(w ? hoverK : null)); map.setFilter("sel-w", f(w ? state.sel : null)); }
     const lv = document.querySelector(".map-level");
-    if (lv) lv.textContent = e ? `${tr("Regioni NUTS 2", "NUTS 2 regions")} · ${state.ind === "e_ric" ? state.eanno : E_PER_T}` : p ? `${tr("Province", "Provinces")} · ${PER_T}` : a ? `${tr("Aree sanitarie", "Health areas")} · ${state.canno}` : `${tr("Regioni", "Regions")} · ${state.ind === "ricoveri" ? state.anno : CY}`;
+    if (lv) lv.textContent = w ? `${tr("Paesi", "Countries")} · ${wYear()}` : e ? `${tr("Regioni NUTS 2", "NUTS 2 regions")} · ${state.ind === "e_ric" ? state.eanno : E_PER_T}` : p ? `${tr("Province", "Provinces")} · ${PER_T}` : a ? `${tr("Aree sanitarie", "Health areas")} · ${state.canno}` : `${tr("Regioni", "Regions")} · ${state.ind === "ricoveri" ? state.anno : CY}`;
   }
   const tipHTML = (k) => {
     const v = values()[k];
+    if (level() === "cntr") {
+      const mo = W.morti.paesi[k], one = mo && mo.n && mo.n[sex()] === 1;
+      const extra = state.ind === "w_morti" && v != null && mo.n ? `<br>${fInt(mo.n[sex()])} ${one ? tr("morto", "death") : tr("morti", "deaths")} ${tr(`nel ${W.morti.anno}`, `in ${W.morti.anno}`)}` : "";
+      return `<b>${esc(wName(k))}</b><br>${v == null ? tr("Nessun dato", "No data") : `${fv(v)} ${esc(unit(true).replace(/^%$/, ""))}`}${extra}`;
+    }
     if (level() === "nuts") {
       const r = E.regioni[k];
       if (!r) return "";
@@ -747,7 +930,7 @@
     if (state.ind === "cirrosi") { const o = A.aree[k].y[state.canno]; extra = `<br>${tr(`intervallo al 95%: ${fInt(o.lo)}-${fInt(o.hi)}`, `95% interval: ${fInt(o.lo)}-${fInt(o.hi)}`)}<br>${fInt(o.n)} ${o.n === 1 ? tr("ricovero", "stay") : tr("ricoveri", "stays")} ${tr(`nel ${state.canno}`, `in ${state.canno}`)}`; }
     return `<b>${esc(nameOf(k))}</b><br>${fv(v)} ${esc(state.ind === "consumo" ? "" : unit(true))}${extra}`;
   };
-  const bboxOf = (k) => (level() === "nuts" ? NUTSB[k] : level() === "prov" ? PROV[k] : level() === "asl" ? ASLB[k] : REGB[k]).bbox;
+  const bboxOf = (k) => (level() === "cntr" ? CNTRB[k] : level() === "nuts" ? NUTSB[k] : level() === "prov" ? PROV[k] : level() === "asl" ? ASLB[k] : REGB[k]).bbox;
   const pad = () => (matchMedia("(max-width: 860px)").matches ? 24 : 36);
   // a framing leaves room for the legend box (bottom left) and for the switch and level boxes (top left): beside both, or
   // above the legend and below or beside the switch, whichever keeps the area larger
@@ -793,6 +976,7 @@
     return { center: [((X(ctr.lng) - need) / s) * 360 - 180, ctr.lat], zoom: cam.zoom };
   };
   const goHome = (duration) => {
+    if (area() === "w") map.setMinZoom(wMin());
     const c = isEU() ? euHome() : null;
     if (c) map.easeTo({ ...c, duration }); else map.fitBounds(homeB(), { padding: homePad(), duration });
   };
@@ -802,8 +986,10 @@
     atHome = !k;
     if (!k) { goHome(reduce.matches ? 0 : 700); return; }
     const b = bboxOf(k), bb = [[b[0], b[1]], [b[2], b[3]]];
-    // the European boundaries are drawn at 1:20 million: closer than zoom 6.5 their edges look coarse
-    map.fitBounds(bb, { padding: boxPad(bb, pad()), maxZoom: isEU() ? 6.5 : 8.5, duration: reduce.matches ? 0 : 700 });
+    // the European boundaries are drawn at 1:20 million: closer than zoom 6.5 their edges look coarse. In the world a country
+    // stays at 4.5, with its neighbours round it, unless it is an island or a city state under two degrees across
+    const wz = Math.max(b[2] - b[0], b[3] - b[1]) < 2 ? 6 : 4.5;
+    map.fitBounds(bb, { padding: boxPad(bb, pad()), maxZoom: isW() ? wz : isEU() ? 6.5 : 8.5, duration: reduce.matches ? 0 : 700 });
   }
 
   /* ── notes on the map (2026-12-11): the area with the highest value and the one with the lowest, each with its name, its
@@ -812,8 +998,8 @@
      shared by two or more areas (the women's deaths: a fifth of the provinces had none) gets no note. ── */
   const NS = "http://www.w3.org/2000/svg";
   let annSvg = null, ann = [], annDirty = true;
-  const geoOf = () => ({ prov: GP, reg: GR, asl: GA, nuts: GE })[level()];
-  const fillOf = () => ({ prov: "prov-fill", reg: "reg-fill", asl: "asl-fill", nuts: "eu-fill" })[level()];
+  const geoOf = () => ({ prov: GP, reg: GR, asl: GA, nuts: GE, cntr: GW })[level()];
+  const fillOf = () => ({ prov: "prov-fill", reg: "reg-fill", asl: "asl-fill", nuts: "eu-fill", cntr: "w-fill" })[level()];
   // a point well inside an area, for the arrow's tip: on its largest polygon, the grid point farthest from the edges (a coarse polylabel)
   const LP = {};
   function labelPoint(f) {
@@ -855,6 +1041,7 @@
   }
   // a note has room for the whole name: the ranking's short names cut European regions and health areas at 15 and 23 letters
   const annName = (k) => {
+    if (level() === "cntr") return wName(k);
     if (level() === "nuts") return `${E.regioni[k].nome.split("/")[0].replace(/^Provincia Autonoma di /, "").trim()} (${E.regioni[k].paese})`;
     if (level() === "asl") { const c = A.aree[k].corto; return EN ? PROV_EN[c] || c : c; }
     return shortOf(k);
@@ -1022,8 +1209,9 @@
     map.on("resize", () => { annDirty = true; });
     map.on("idle", () => { if (annDirty) annPlace(); });
 
-    const fills = ["prov-fill", "reg-fill", "eu-fill", "asl-fill"];
-    const keyAt = (e) => { const f = map.queryRenderedFeatures(e.point, { layers: fills.filter((l) => map.getLayer(l)) })[0]; return f ? f.properties.k : null; };
+    const fills = ["prov-fill", "reg-fill", "eu-fill", "asl-fill", "w-fill"];
+    // the world's disputed areas have an empty key: no tooltip, no card
+    const keyAt = (e) => { const f = map.queryRenderedFeatures(e.point, { layers: fills.filter((l) => map.getLayer(l)) })[0]; return f && f.properties.k ? f.properties.k : null; };
     map.on("mousemove", (e) => {
       const k = keyAt(e);
       map.getCanvas().style.cursor = k ? "pointer" : "";
@@ -1048,52 +1236,61 @@
     controls(); legend(); paintMap(); card(); rankChart();
     if (map) { annDirty = true; map.triggerRepaint(); }
     if (isEU()) euCharts();
+    if (isW()) wCharts();
   }
 
-  /* ── the Italia / Europa switch ── */
+  /* ── the Italia / Europa / Mondo switch ── */
   const TXT = {
     it: { kicker: $("kicker").textContent, ttl: $("ttl").textContent, lede: $("lede").textContent },
     eu: { kicker: tr("Dati ufficiali Eurostat e OMS", "Official data from Eurostat and WHO"), ttl: tr("L'alcol in Europa", "Alcohol in Europe"),
       lede: tr("Ricoveri per malattia alcolica del fegato e morti per disturbi psichici da alcol nelle regioni d'Europa, e quanto si beve in ogni paese.",
-        "Hospital stays for alcoholic liver disease and deaths from mental disorders due to alcohol in Europe's regions, and how much each country drinks.") }
+        "Hospital stays for alcoholic liver disease and deaths from mental disorders due to alcohol in Europe's regions, and how much each country drinks.") },
+    w: { kicker: tr("Dati ufficiali OMS", "Official WHO data"), ttl: tr("L'alcol nel mondo", "Alcohol in the world"),
+      lede: tr("Quanto si beve in ogni paese, quanti muoiono per l'alcol e quanti esagerano in una sola occasione: le stime dell'OMS.",
+        "How much each country drinks, how many die because of alcohol and how many overdo it on a single occasion: WHO's estimates.") }
   };
   const areaBtns = document.querySelectorAll("[data-area-btn]");
-  const VIEW = EN ? ["view", "europe"] : ["vista", "europa"];
-  // the bar's language links keep the view: the other page opens on Europe too
+  // the view in the address: ?vista=europa or ?vista=mondo on the Italian page, ?view=europe or ?view=world on the English one
+  const VIEWS = { it: { eu: ["vista", "europa"], w: ["vista", "mondo"] }, en: { eu: ["view", "europe"], w: ["view", "world"] } };
+  // the bar's language links keep the view: the other page opens on Europe or on the world too
   const langLinks = (a) => document.querySelectorAll("a[data-lang-link]").forEach((l) => {
     const u = new URL(l.getAttribute("href"), location.href);
     u.searchParams.delete("vista"); u.searchParams.delete("view");
-    if (a === "eu") u.searchParams.set(...(l.dataset.langLink === "en" ? ["view", "europe"] : ["vista", "europa"]));
+    if (a !== "it") u.searchParams.set(...VIEWS[l.dataset.langLink === "en" ? "en" : "it"][a]);
     l.href = u.pathname + u.search;
   });
   async function setArea(a) {
     if (a === area()) return;
-    if (a === "eu" && !E) {
+    const load = a === "eu" && !E ? loadEU : a === "w" && !W ? loadW : null;
+    if (load) {
       areaBtns.forEach((b) => { b.disabled = true; });
-      const ok = await loadEU();
+      const ok = await load();
       areaBtns.forEach((b) => { b.disabled = false; });
       if (!ok) { $("map-error").hidden = false; return; }
+      if (a === area()) return;
     }
     // the data may have been read already (the sources dialog reads it) without the layers: add them, once
     if (a === "eu" && map && map.getLayer("prov-fill")) addEU();
+    if (a === "w" && map && map.getLayer("prov-fill")) addW();
     state.last[area()] = state.ind;
     stop(); if (popup) popup.remove(); hoverK = null;
     state.ind = state.last[a]; state.sel = null;
     document.querySelector(`input[name="ind"][value="${state.ind}"]`).checked = true;
     document.querySelectorAll("[data-area]").forEach((e) => { e.hidden = e.dataset.area !== a; });
+    document.querySelector(".mapwrap").dataset.vista = a; // app.css: on phones the world's box is no taller than it is wide
     areaBtns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.areaBtn === a));
     for (const id of ["kicker", "ttl", "lede"]) $(id).textContent = TXT[a][id];
     const u = new URL(location.href);
     u.searchParams.delete("vista"); u.searchParams.delete("view");
-    if (a === "eu") u.searchParams.set(...VIEW);
+    if (a !== "it") u.searchParams.set(...VIEWS[EN ? "en" : "it"][a]);
     history.replaceState(null, "", u);
     langLinks(a);
     const rb = document.querySelector(".ctl-reset button");
     if (rb) { rb.title = AREA[a].home; rb.setAttribute("aria-label", AREA[a].back); }
     update();
     if (map) {
-      // Europe: free the view first, then frame it; Italy: frame it first, then hold the view on it
-      if (a === "eu") { map.setMaxBounds(null); map.setMinZoom(AREA.eu.min); }
+      // Europe and the world: free the view first, then frame it; Italy: frame it first, then hold the view on it
+      if (a !== "it") { map.setMaxBounds(null); map.setMinZoom(a === "w" ? wMin() : AREA.eu.min); }
       else map.once("moveend", () => { if (area() === "it") { map.setMinZoom(AREA.it.min); map.setMaxBounds(AREA.it.max); } });
       flyTo(null);
     }
@@ -1115,10 +1312,10 @@
   }));
   document.querySelectorAll("[data-sesso]").forEach((b) => b.addEventListener("click", () => { state.sesso = b.dataset.sesso; update(); }));
   document.querySelectorAll("[data-tipo]").forEach((b) => b.addEventListener("click", () => { state.tipo = b.dataset.tipo; update(); }));
-  // the year slider: Istat's discharges and Agenas's stays in Italy, Eurostat's hospital stays in Europe
-  const years = () => (isEU() ? E_RY : state.ind === "cirrosi" ? AYEARS : RYEARS);
-  const yGet = () => (isEU() ? state.eanno : state.ind === "cirrosi" ? state.canno : state.anno);
-  const ySet = (y) => { if (isEU()) state.eanno = y; else if (state.ind === "cirrosi") state.canno = y; else state.anno = y; };
+  // the year slider: Istat's discharges and Agenas's stays in Italy, Eurostat's hospital stays in Europe, WHO's litres in the world
+  const years = () => (isW() ? W_Y : isEU() ? E_RY : state.ind === "cirrosi" ? AYEARS : RYEARS);
+  const yGet = () => (isW() ? state.wanno : isEU() ? state.eanno : state.ind === "cirrosi" ? state.canno : state.anno);
+  const ySet = (y) => { if (isW()) state.wanno = y; else if (isEU()) state.eanno = y; else if (state.ind === "cirrosi") state.canno = y; else state.anno = y; };
   $("anno").addEventListener("input", (e) => { ySet(+e.target.value); stop(); update(); });
   let timer = null;
   function stop() { clearInterval(timer); timer = null; $("play").setAttribute("aria-pressed", "false"); $("play").setAttribute("aria-label", tr("Fai scorrere gli anni", "Play the years")); }
@@ -1138,15 +1335,16 @@
   nationalCharts();
   const q = new URLSearchParams(location.search);
   if (q.get("vista") === "europa" || q.get("view") === "europe") setArea("eu");
-  // the sources dialog quotes the European periods and years: read them from the data when it opens
-  document.addEventListener("click", (e) => { if (e.target.closest("[data-open-fonti], #fonti-btn")) { loadEU(); loadASL(); } });
-  if (location.hash === "#fonti") { loadEU(); loadASL(); }
+  if (q.get("vista") === "mondo" || q.get("view") === "world") setArea("w");
+  // the sources dialog quotes the European and world periods and years: read them from the data when it opens
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-open-fonti], #fonti-btn")) { loadEU(); loadASL(); loadW(); } });
+  if (location.hash === "#fonti") { loadEU(); loadASL(); loadW(); }
   // redraw the charts at the new width when the sidebar changes size
   let lastW = $("side").clientWidth, rt = null;
   new ResizeObserver(() => {
     const w = $("side").clientWidth;
     if (w === lastW) return;
     lastW = w; clearTimeout(rt);
-    rt = setTimeout(() => { nationalCharts(); card(); rankChart(); if (isEU()) euCharts(); }, 120);
+    rt = setTimeout(() => { nationalCharts(); card(); rankChart(); if (isEU()) euCharts(); if (isW()) wCharts(); }, 120);
   }).observe($("side"));
 })();
