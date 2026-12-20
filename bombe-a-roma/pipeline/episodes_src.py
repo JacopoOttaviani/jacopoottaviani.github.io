@@ -1,4 +1,4 @@
-"""Hand-checked episode list (Comune di Roma, 2023 -> 29 Nov 2026), read from the articles.
+"""Hand-checked episode list (Comune di Roma, 2023 -> 19 Dec 2026), read from the articles.
 One record = one attack: one target, one place, one night (several devices on the same target = one record, `ordigni` > 1).
 Private homes are mapped at street level only (no civic number)."""
 RT = "https://www.romatoday.it/"
@@ -363,4 +363,19 @@ E = [
       cat="Palazzo o androne", bersaglio="Ingresso di un palazzo", ordigno="ordigno rudimentale",
       sintesi="Ha fatto saltare l'ingresso del palazzo, con danni al portone e all'androne; il boato si è sentito fino a Tor Pignattara. Per l'associazione Luce sia era un'intimidazione contro un suo associato che si batte contro lo spaccio; gli inquirenti dicono che nel palazzo non abita alcun pregiudicato.",
       fonti=[RT+"cronaca/bomba-roma-oggi-29-novembre-quarticciolo.html"]),
+ dict(data="2026-12-11", ora="00:30", quartiere="Trieste", indirizzo="via delle Alpi",
+      q=[{"street": "via delle Alpi"}], precisione="via",
+      cat="Negozio o locale", bersaglio="Agenzia di assicurazioni", ordigno="bomba carta",
+      sintesi="Esplosa sul marciapiede, sotto la finestra di un'agenzia di assicurazioni al piano seminterrato; sul posto anche una bottiglietta che conteneva forse liquido infiammabile. Il titolare dice di non aver mai ricevuto minacce.",
+      fonti=[RT+"cronaca/esplosione-roma-bomba-carta-11-dicembre-2026-quartiere-trieste.html"]),
+ dict(data="2026-12-19", ora="01:00", quartiere="Tor Sapienza", indirizzo="via di Tor Sapienza",
+      q=[{"street": "via di Tor Sapienza"}], precisione="via",
+      cat="Negozio o locale", bersaglio="Kebab", ordigno="ordigno rudimentale",
+      sintesi="Piazzato contro la serranda di un kebab aperto da trent'anni: danneggiate la saracinesca e parte dell'insegna. Due ore dopo esplode la bomba di via dei Castani; per ora nulla lega i due episodi.",
+      fonti=[RT+"cronaca/bomba-tor-sapienza-kebab-19-dicembre-2026.html", RT+"cronaca/bombe-roma-centocelle-tor-sapienza-19-dicembre-2026.html"]),
+ dict(data="2026-12-19", ora="03:10", quartiere="Centocelle", indirizzo="via dei Castani 65",
+      q=[{"street": "65 via dei Castani"}, {"street": "via dei Castani"}], precisione="civico",
+      cat="Negozio o locale", bersaglio="Negozio di abbigliamento", ordigno="ordigno artigianale",
+      sintesi="Ha devastato l'esterno di un negozio di abbigliamento sulla via dello shopping di Centocelle, con un incendio arrivato all'interno; annerita la palazzina accanto, danneggiate alcune finestre e quattro auto. Dodici ore prima, in via Casilina 1750, la polizia aveva trovato un foro compatibile con uno sparo nella vetrina dell'autonoleggio colpito da una bomba il 3 ottobre: un legame non è escluso, ma neppure dimostrato.",
+      fonti=[RT+"cronaca/esplosione-centocelle-bomba-via-castani-19-dicembre-2026.html", RT+"cronaca/bombe-roma-centocelle-tor-sapienza-19-dicembre-2026.html"]),
 ]

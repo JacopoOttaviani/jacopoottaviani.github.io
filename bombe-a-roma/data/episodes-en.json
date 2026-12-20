@@ -2257,5 +2257,98 @@
     "url": "https://www.romatoday.it/cronaca/bomba-roma-oggi-29-novembre-quarticciolo.html"
    }
   ]
+ },
+ {
+  "id": "R072",
+  "date": "2026-12-11",
+  "time": "00:30",
+  "date_note": "",
+  "neighbourhood": "Trieste",
+  "municipio": "Municipio II",
+  "address": "via delle Alpi",
+  "precision": "street",
+  "lat": 41.916463,
+  "lon": 12.507875,
+  "category": "Shop or venue",
+  "target": "Insurance agency",
+  "device": "paper bomb",
+  "devices": 1,
+  "injured": 0,
+  "killed": 0,
+  "summary": "Set off on the pavement under the window of an insurance agency in a semi-basement; a small bottle that may have held flammable liquid was also found at the scene. The owner says he has never received any threats.",
+  "sources": [
+   {
+    "outlet": "RomaToday",
+    "title": "Esplosione a Roma: bomba carta davanti alla finestra di una agenzia di assicurazioni al quartiere Trieste",
+    "date": "2026-12-11",
+    "url": "https://www.romatoday.it/cronaca/esplosione-roma-bomba-carta-11-dicembre-2026-quartiere-trieste.html"
+   }
+  ]
+ },
+ {
+  "id": "R073",
+  "date": "2026-12-19",
+  "time": "01:00",
+  "date_note": "",
+  "neighbourhood": "Tor Sapienza",
+  "municipio": "Municipio V",
+  "address": "via di Tor Sapienza",
+  "precision": "estimated",
+  "lat": 41.9035,
+  "lon": 12.58997,
+  "category": "Shop or venue",
+  "target": "Kebab shop",
+  "device": "crude explosive device",
+  "devices": 1,
+  "injured": 0,
+  "killed": 0,
+  "summary": "Placed against the shutter of a kebab shop that has been open for thirty years: the shutter and part of the sign were damaged. Two hours later the via dei Castani bomb went off; so far nothing links the two.",
+  "sources": [
+   {
+    "outlet": "RomaToday",
+    "title": "Bomba a Tor Sapienza, ordigno artigianale esplode davanti al Marrakech Kebab",
+    "date": "2026-12-19",
+    "url": "https://www.romatoday.it/cronaca/bomba-tor-sapienza-kebab-19-dicembre-2026.html"
+   },
+   {
+    "outlet": "RomaToday",
+    "title": "A Roma sono esplose altre bombe tra Centocelle e Tor Sapienza. \"Misure di contrasto insufficienti\"",
+    "date": "2026-12-19",
+    "url": "https://www.romatoday.it/cronaca/bombe-roma-centocelle-tor-sapienza-19-dicembre-2026.html"
+   }
+  ]
+ },
+ {
+  "id": "R074",
+  "date": "2026-12-19",
+  "time": "03:10",
+  "date_note": "",
+  "neighbourhood": "Centocelle",
+  "municipio": "Municipio V",
+  "address": "via dei Castani 65",
+  "precision": "estimated",
+  "lat": 41.88022,
+  "lon": 12.56654,
+  "category": "Shop or venue",
+  "target": "Clothes shop",
+  "device": "homemade explosive device",
+  "devices": 1,
+  "injured": 0,
+  "killed": 0,
+  "summary": "It wrecked the front of a clothes shop on Centocelle's shopping street and started a fire that reached the inside; the building next door was blackened, and some windows and four cars were damaged. Twelve hours earlier, at via Casilina 1750, police had found a hole consistent with a gunshot in the window of the car hire business hit by a bomb on 3 October; a link is neither ruled out nor proven.",
+  "sources": [
+   {
+    "outlet": "RomaToday",
+    "title": "Esplosione a Centocelle, bomba danneggia gravemente negozio di abbigliamento",
+    "date": "2026-12-19",
+    "url": "https://www.romatoday.it/cronaca/esplosione-centocelle-bomba-via-castani-19-dicembre-2026.html"
+   },
+   {
+    "outlet": "RomaToday",
+    "title": "A Roma sono esplose altre bombe tra Centocelle e Tor Sapienza. \"Misure di contrasto insufficienti\"",
+    "date": "2026-12-19",
+    "url": "https://www.romatoday.it/cronaca/bombe-roma-centocelle-tor-sapienza-19-dicembre-2026.html"
+   }
+  ]
  }
 ]

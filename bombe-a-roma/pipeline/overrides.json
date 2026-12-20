@@ -72,5 +72,17 @@
   "precisione": "via",
   "indirizzo": "viale Ratto delle Sabine",
   "fonte_geo": "Nominatim: Viale Ratto delle Sabine"
+ },
+ "R073": {
+  "lat": 41.9035,
+  "lon": 12.58997,
+  "precisione": "stimato",
+  "fonte_geo": "RomaToday dà il civico 4 nel sommario e il 13 nel testo: entrambi all'inizio della via, dal lato di via Collatina; interpolato tra l'inizio della via e i civici OSM 68 e 84 (Nominatim non ha i civici e mette il punto 190 metri più a sud)"
+ },
+ "R074": {
+  "lat": 41.88022,
+  "lon": 12.56654,
+  "precisione": "stimato",
+  "fonte_geo": "civico 65 non in OSM: a metà del tratto tra via dei Glicini e piazza dei Mirti, chiuso per i rilievi (RomaToday); coerente con i civici OSM 47 e 135 sul lato dispari (Nominatim mette il punto 800 metri più a nord)"
  }
 }
