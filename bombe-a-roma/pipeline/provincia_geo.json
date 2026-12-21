@@ -68,5 +68,15 @@
   "lat": 41.806416,
   "lon": 12.608016,
   "fonte_geo": "Nominatim: Largo Enrico Fermi, Valle Copella, Ciampino, Roma, Lazio, 00043, Italia"
+ },
+ "2026-11-25|via della Missione": {
+  "lat": 41.962734,
+  "lon": 12.797667,
+  "fonte_geo": "Nominatim: Via della Missione, Tivoli (la scuola San Getulio non è in OpenStreetMap)"
+ },
+ "2026-11-25|piazzale Matteotti, parcheggio multipiano": {
+  "lat": 41.960335,
+  "lon": 12.799408,
+  "fonte_geo": "Nominatim: Parcheggio Piazzale Matteotti, Tivoli"
  }
 }

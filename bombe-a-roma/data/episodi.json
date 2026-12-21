@@ -2288,7 +2288,7 @@
  {
   "id": "R073",
   "data": "2026-12-19",
-  "ora": "01:00",
+  "ora": "01:10",
   "quartiere": "Tor Sapienza",
   "indirizzo": "via di Tor Sapienza",
   "nota_data": "",
@@ -2348,6 +2348,39 @@
     "titolo": "A Roma sono esplose altre bombe tra Centocelle e Tor Sapienza. \"Misure di contrasto insufficienti\"",
     "data": "2026-12-19",
     "url": "https://www.romatoday.it/cronaca/bombe-roma-centocelle-tor-sapienza-19-dicembre-2026.html"
+   }
+  ]
+ },
+ {
+  "id": "R075",
+  "data": "2026-12-21",
+  "ora": "01:00",
+  "quartiere": "La Rustica",
+  "indirizzo": "via Delia 69",
+  "nota_data": "",
+  "municipio": "Municipio V",
+  "lat": 41.916047,
+  "lon": 12.610666,
+  "precisione": "via",
+  "categoria": "Palazzo o androne",
+  "bersaglio": "Ingresso di un condominio",
+  "ordigno": "ordigno rudimentale",
+  "ordigni": 1,
+  "feriti": 0,
+  "morti": 0,
+  "sintesi": "Piazzato davanti all'ingresso della scala G, ha distrutto l'androne sventrando muri e porte; danni anche alla scala accanto, alle finestre di diversi appartamenti e ad alcune auto. Nessun ferito; il boato si è sentito a chilometri di distanza.",
+  "fonti": [
+   {
+    "testata": "RomaToday",
+    "titolo": "Bomba a Roma, ordigno artigianale esplode nell'androne di un palazzo a La Rustica",
+    "data": "2026-12-21",
+    "url": "https://www.romatoday.it/cronaca/bomba-la-rustica-21-dicembre-2026.html"
+   },
+   {
+    "testata": "ANSA",
+    "titolo": "Nuova esplosione in periferia a Roma, danni a palazzo e auto in sosta",
+    "data": "2026-12-21",
+    "url": "https://www.ansa.it/sito/notizie/cronaca/2026/12/21/nuova-esplosione-in-periferia-a-roma-danni-a-palazzo-e-auto-in-sosta_7322a333-a4cf-4fae-b78f-70b042e2d00e.html"
    }
   ]
  }

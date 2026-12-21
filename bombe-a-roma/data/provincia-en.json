@@ -475,6 +475,86 @@
  },
  {
   "id": "P013",
+  "date": "2026-11-25",
+  "time": "",
+  "date_note": "afternoon of Wednesday 25 November, between 4 and 5pm (Tiburno); RomaToday gives the 26th",
+  "neighbourhood": "Tivoli",
+  "comune": "Tivoli",
+  "municipio": "",
+  "address": "via della Missione",
+  "precision": "street",
+  "lat": 41.962734,
+  "lon": 12.797667,
+  "category": "Other",
+  "target": "San Getulio private school",
+  "device": "explosive device",
+  "devices": 1,
+  "injured": 0,
+  "killed": 0,
+  "summary": "It shattered the glass of some of the school's windows. Straight afterwards a second device went off in the piazzale Matteotti car park, 350 metres away. Police are checking whether they were big firecrackers or paper bombs, and whether vandals or organised crime were behind them.",
+  "sources": [
+   {
+    "outlet": "Tiburno.tv",
+    "title": "TIVOLI - Bombe carta esplose in Centro: la Polizia a caccia degli autori",
+    "date": "2026-11-26",
+    "url": "https://tiburno.tv/2026/11/26/tivoli-bombe-carta-esplose-in-centro-la-polizia-a-caccia-degli-autori/"
+   },
+   {
+    "outlet": "Tiburno.tv",
+    "title": "TIVOLI - “Due bombe carta esplose in Centro”: i socialisti interrogano il sindaco",
+    "date": "2026-11-26",
+    "url": "https://tiburno.tv/2026/11/26/tivoli-due-bombe-carta-esplose-in-centro-i-socialisti-interrogano-il-sindaco/"
+   },
+   {
+    "outlet": "RomaToday",
+    "title": "Bombe a Roma nel 2026: quante sono, le zone più colpite, i bersagli e cosa dicono le indagini",
+    "date": "2026-12-19",
+    "url": "https://www.romatoday.it/cronaca/bombe-a-roma-2026-mappa-dove.html"
+   }
+  ]
+ },
+ {
+  "id": "P014",
+  "date": "2026-11-25",
+  "time": "",
+  "date_note": "afternoon of Wednesday 25 November, between 4 and 5pm (Tiburno); RomaToday gives the 26th",
+  "neighbourhood": "Tivoli",
+  "comune": "Tivoli",
+  "municipio": "",
+  "address": "piazzale Matteotti, multi-storey car park",
+  "precision": "place",
+  "lat": 41.960335,
+  "lon": 12.799408,
+  "category": "Other",
+  "target": "Ticket machine in a car park",
+  "device": "explosive device",
+  "devices": 1,
+  "injured": 0,
+  "killed": 0,
+  "summary": "The afternoon's second device, after the one at the San Getulio school: it tore out the iron ticket machine of the multi-storey car park, opposite the police station.",
+  "sources": [
+   {
+    "outlet": "Tiburno.tv",
+    "title": "TIVOLI - Bombe carta esplose in Centro: la Polizia a caccia degli autori",
+    "date": "2026-11-26",
+    "url": "https://tiburno.tv/2026/11/26/tivoli-bombe-carta-esplose-in-centro-la-polizia-a-caccia-degli-autori/"
+   },
+   {
+    "outlet": "Tiburno.tv",
+    "title": "TIVOLI - “Due bombe carta esplose in Centro”: i socialisti interrogano il sindaco",
+    "date": "2026-11-26",
+    "url": "https://tiburno.tv/2026/11/26/tivoli-due-bombe-carta-esplose-in-centro-i-socialisti-interrogano-il-sindaco/"
+   },
+   {
+    "outlet": "RomaToday",
+    "title": "Bombe a Roma nel 2026: quante sono, le zone più colpite, i bersagli e cosa dicono le indagini",
+    "date": "2026-12-19",
+    "url": "https://www.romatoday.it/cronaca/bombe-a-roma-2026-mappa-dove.html"
+   }
+  ]
+ },
+ {
+  "id": "P015",
   "date": "2026-11-27",
   "time": "06:00",
   "date_note": "",
@@ -502,7 +582,7 @@
   ]
  },
  {
-  "id": "P014",
+  "id": "P016",
   "date": "2026-12-02",
   "time": "01:00",
   "date_note": "",

@@ -89,5 +89,20 @@
   "it": "Un ordigno, rudimentale secondo le prime ricostruzioni, è esploso davanti all'ingresso e ha danneggiato il portone, le vetrate del primo piano, tre auto e due biciclette. Nessun ferito; il boato si è sentito fino a Morena e Capannelle.",
   "target": "Entrance of an apartment building",
   "summary": "A device, crude according to early reports, went off in front of the entrance, damaging the front door, the first-floor windows, three cars and two bicycles. No one was hurt; the blast was heard as far as Morena and Capannelle."
+ },
+ {
+  "key": "2026-11-25|via della Missione",
+  "it": "Ha mandato in frantumi i vetri di alcune finestre della scuola. Subito dopo un secondo ordigno nel parcheggio di piazzale Matteotti, a 350 metri. La polizia verifica se fossero grossi petardi o bombe carta, e se dietro ci siano vandali o la malavita.",
+  "target": "San Getulio private school",
+  "summary": "It shattered the glass of some of the school's windows. Straight afterwards a second device went off in the piazzale Matteotti car park, 350 metres away. Police are checking whether they were big firecrackers or paper bombs, and whether vandals or organised crime were behind them.",
+  "date_note": "afternoon of Wednesday 25 November, between 4 and 5pm (Tiburno); RomaToday gives the 26th"
+ },
+ {
+  "key": "2026-11-25|piazzale Matteotti, parcheggio multipiano",
+  "it": "Il secondo ordigno del pomeriggio, dopo quello alla scuola San Getulio: ha divelto la colonnina in ferro dei biglietti del parcheggio multipiano, davanti al commissariato di polizia.",
+  "target": "Ticket machine in a car park",
+  "summary": "The afternoon's second device, after the one at the San Getulio school: it tore out the iron ticket machine of the multi-storey car park, opposite the police station.",
+  "address": "piazzale Matteotti, multi-storey car park",
+  "date_note": "afternoon of Wednesday 25 November, between 4 and 5pm (Tiburno); RomaToday gives the 26th"
  }
 ]

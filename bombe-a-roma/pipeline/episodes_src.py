@@ -1,4 +1,4 @@
-"""Hand-checked episode list (Comune di Roma, 2023 -> 19 Dec 2026), read from the articles.
+"""Hand-checked episode list (Comune di Roma, 2023 -> 21 Dec 2026), read from the articles.
 One record = one attack: one target, one place, one night (several devices on the same target = one record, `ordigni` > 1).
 Private homes are mapped at street level only (no civic number)."""
 RT = "https://www.romatoday.it/"
@@ -368,7 +368,7 @@ E = [
       cat="Negozio o locale", bersaglio="Agenzia di assicurazioni", ordigno="bomba carta",
       sintesi="Esplosa sul marciapiede, sotto la finestra di un'agenzia di assicurazioni al piano seminterrato; sul posto anche una bottiglietta che conteneva forse liquido infiammabile. Il titolare dice di non aver mai ricevuto minacce.",
       fonti=[RT+"cronaca/esplosione-roma-bomba-carta-11-dicembre-2026-quartiere-trieste.html"]),
- dict(data="2026-12-19", ora="01:00", quartiere="Tor Sapienza", indirizzo="via di Tor Sapienza",
+ dict(data="2026-12-19", ora="01:10", quartiere="Tor Sapienza", indirizzo="via di Tor Sapienza",
       q=[{"street": "via di Tor Sapienza"}], precisione="via",
       cat="Negozio o locale", bersaglio="Kebab", ordigno="ordigno rudimentale",
       sintesi="Piazzato contro la serranda di un kebab aperto da trent'anni: danneggiate la saracinesca e parte dell'insegna. Due ore dopo esplode la bomba di via dei Castani; per ora nulla lega i due episodi.",
@@ -378,4 +378,9 @@ E = [
       cat="Negozio o locale", bersaglio="Negozio di abbigliamento", ordigno="ordigno artigianale",
       sintesi="Ha devastato l'esterno di un negozio di abbigliamento sulla via dello shopping di Centocelle, con un incendio arrivato all'interno; annerita la palazzina accanto, danneggiate alcune finestre e quattro auto. Dodici ore prima, in via Casilina 1750, la polizia aveva trovato un foro compatibile con uno sparo nella vetrina dell'autonoleggio colpito da una bomba il 3 ottobre: un legame non è escluso, ma neppure dimostrato.",
       fonti=[RT+"cronaca/esplosione-centocelle-bomba-via-castani-19-dicembre-2026.html", RT+"cronaca/bombe-roma-centocelle-tor-sapienza-19-dicembre-2026.html"]),
+ dict(data="2026-12-21", ora="01:00", quartiere="La Rustica", indirizzo="via Delia 69",
+      q=[{"street": "69 via Delia"}, {"street": "via Delia"}], precisione="civico",
+      cat="Palazzo o androne", bersaglio="Ingresso di un condominio", ordigno="ordigno rudimentale",
+      sintesi="Piazzato davanti all'ingresso della scala G, ha distrutto l'androne sventrando muri e porte; danni anche alla scala accanto, alle finestre di diversi appartamenti e ad alcune auto. Nessun ferito; il boato si è sentito a chilometri di distanza.",
+      fonti=[RT+"cronaca/bomba-la-rustica-21-dicembre-2026.html", "https://www.ansa.it/sito/notizie/cronaca/2026/12/21/nuova-esplosione-in-periferia-a-roma-danni-a-palazzo-e-auto-in-sosta_7322a333-a4cf-4fae-b78f-70b042e2d00e.html"]),
 ]

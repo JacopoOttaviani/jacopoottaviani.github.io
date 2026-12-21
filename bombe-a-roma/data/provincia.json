@@ -475,6 +475,86 @@
  },
  {
   "id": "P013",
+  "data": "2026-11-25",
+  "ora": "",
+  "quartiere": "Tivoli",
+  "indirizzo": "via della Missione",
+  "nota_data": "pomeriggio di mercoledì 25 novembre, tra le 16 e le 17 (Tiburno); RomaToday indica il 26",
+  "comune": "Tivoli",
+  "municipio": "",
+  "lat": 41.962734,
+  "lon": 12.797667,
+  "precisione": "via",
+  "categoria": "Altro",
+  "bersaglio": "Scuola paritaria San Getulio",
+  "ordigno": "ordigno",
+  "ordigni": 1,
+  "feriti": 0,
+  "morti": 0,
+  "sintesi": "Ha mandato in frantumi i vetri di alcune finestre della scuola. Subito dopo un secondo ordigno nel parcheggio di piazzale Matteotti, a 350 metri. La polizia verifica se fossero grossi petardi o bombe carta, e se dietro ci siano vandali o la malavita.",
+  "fonti": [
+   {
+    "testata": "Tiburno.tv",
+    "titolo": "TIVOLI - Bombe carta esplose in Centro: la Polizia a caccia degli autori",
+    "data": "2026-11-26",
+    "url": "https://tiburno.tv/2026/11/26/tivoli-bombe-carta-esplose-in-centro-la-polizia-a-caccia-degli-autori/"
+   },
+   {
+    "testata": "Tiburno.tv",
+    "titolo": "TIVOLI - “Due bombe carta esplose in Centro”: i socialisti interrogano il sindaco",
+    "data": "2026-11-26",
+    "url": "https://tiburno.tv/2026/11/26/tivoli-due-bombe-carta-esplose-in-centro-i-socialisti-interrogano-il-sindaco/"
+   },
+   {
+    "testata": "RomaToday",
+    "titolo": "Bombe a Roma nel 2026: quante sono, le zone più colpite, i bersagli e cosa dicono le indagini",
+    "data": "2026-12-19",
+    "url": "https://www.romatoday.it/cronaca/bombe-a-roma-2026-mappa-dove.html"
+   }
+  ]
+ },
+ {
+  "id": "P014",
+  "data": "2026-11-25",
+  "ora": "",
+  "quartiere": "Tivoli",
+  "indirizzo": "piazzale Matteotti, parcheggio multipiano",
+  "nota_data": "pomeriggio di mercoledì 25 novembre, tra le 16 e le 17 (Tiburno); RomaToday indica il 26",
+  "comune": "Tivoli",
+  "municipio": "",
+  "lat": 41.960335,
+  "lon": 12.799408,
+  "precisione": "luogo",
+  "categoria": "Altro",
+  "bersaglio": "Colonnina dei biglietti di un parcheggio",
+  "ordigno": "ordigno",
+  "ordigni": 1,
+  "feriti": 0,
+  "morti": 0,
+  "sintesi": "Il secondo ordigno del pomeriggio, dopo quello alla scuola San Getulio: ha divelto la colonnina in ferro dei biglietti del parcheggio multipiano, davanti al commissariato di polizia.",
+  "fonti": [
+   {
+    "testata": "Tiburno.tv",
+    "titolo": "TIVOLI - Bombe carta esplose in Centro: la Polizia a caccia degli autori",
+    "data": "2026-11-26",
+    "url": "https://tiburno.tv/2026/11/26/tivoli-bombe-carta-esplose-in-centro-la-polizia-a-caccia-degli-autori/"
+   },
+   {
+    "testata": "Tiburno.tv",
+    "titolo": "TIVOLI - “Due bombe carta esplose in Centro”: i socialisti interrogano il sindaco",
+    "data": "2026-11-26",
+    "url": "https://tiburno.tv/2026/11/26/tivoli-due-bombe-carta-esplose-in-centro-i-socialisti-interrogano-il-sindaco/"
+   },
+   {
+    "testata": "RomaToday",
+    "titolo": "Bombe a Roma nel 2026: quante sono, le zone più colpite, i bersagli e cosa dicono le indagini",
+    "data": "2026-12-19",
+    "url": "https://www.romatoday.it/cronaca/bombe-a-roma-2026-mappa-dove.html"
+   }
+  ]
+ },
+ {
+  "id": "P015",
   "data": "2026-11-27",
   "ora": "06:00",
   "quartiere": "Pomezia (Torvaianica)",
@@ -502,7 +582,7 @@
   ]
  },
  {
-  "id": "P014",
+  "id": "P016",
   "data": "2026-12-02",
   "ora": "01:00",
   "quartiere": "Ciampino",
