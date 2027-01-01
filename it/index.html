@@ -673,6 +673,9 @@ h2 .accent { color: var(--orange); }
 .pf-tab[aria-pressed="true"] { background: var(--ink); color: var(--paper); padding-top: 14px; box-shadow: 4px -4px 0 var(--orange); }
 .pf-tab[aria-pressed="true"] sup { color: var(--orange); }
 .pf-tab:focus-visible, .pf-shuffle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pf-more { display: flex; justify-content: center; width: 100%; margin-top: 28px; cursor: pointer; }   /* phones only: brings in the cards that aren't data-lead */
+.pf-more[hidden] { display: none; }
+.pf-more span { margin: 0 -2px; }
 .pf-rule { height: 2px; background: var(--ink); margin-bottom: 14px; }
 .pf-sub { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 22px; }
 .pf-status { font-family: var(--mono); font-size: 12.5px; color: #3a3d4a; min-height: 22px; margin-top: 4px; }
@@ -981,7 +984,7 @@ footer a:hover { color: var(--orange); }
         </div>
       </div>
     </div>
-    <div class="cell" data-tags="maps">
+    <div class="cell" data-lead data-tags="maps">
       <div class="card">
         <div class="banner"><img src="../assets/projects/map-makoko.svg" alt="" loading="lazy"></div>
         <div class="body">
@@ -1009,7 +1012,7 @@ footer a:hover { color: var(--orange); }
         </div>
       </div>
     </div>
-    <div class="cell" data-tags="maps ai">
+    <div class="cell" data-lead data-tags="maps ai">
       <div class="card">
         <div class="banner"><img src="../assets/projects/africa-mining-watch.svg" alt="" loading="lazy"></div>
         <div class="body">
@@ -1023,7 +1026,7 @@ footer a:hover { color: var(--orange); }
         </div>
       </div>
     </div>
-    <div class="cell" data-tags="maps dataviz">
+    <div class="cell" data-lead data-tags="maps dataviz">
       <div class="card">
         <div class="banner"><img src="../assets/projects/msf-rescue.svg" alt="" loading="lazy"></div>
         <div class="body">
@@ -1107,7 +1110,7 @@ footer a:hover { color: var(--orange); }
         </div>
       </div>
     </div>
-    <div class="cell" data-tags="maps ai">
+    <div class="cell" data-lead data-tags="maps ai">
       <div class="card">
         <div class="banner"><img src="../assets/projects/juxmaps-a.svg" alt="" loading="lazy"></div>
         <div class="body">
@@ -1121,7 +1124,7 @@ footer a:hover { color: var(--orange); }
         </div>
       </div>
     </div>
-    <div class="cell" data-tags="maps inv dataviz">
+    <div class="cell" data-lead data-tags="maps inv dataviz">
       <div class="card">
         <div class="banner"><img src="../assets/projects/africa-infra-watch-a.svg" alt="" loading="lazy"></div>
         <div class="body">
@@ -1135,7 +1138,7 @@ footer a:hover { color: var(--orange); }
         </div>
       </div>
     </div>
-    <div class="cell" data-tags="maps civic dataviz">
+    <div class="cell" data-lead data-tags="maps civic dataviz">
       <div class="card">
         <div class="banner"><img src="../assets/projects/rome-over-time.svg" alt="" loading="lazy"></div>
         <div class="body">
@@ -1192,6 +1195,7 @@ footer a:hover { color: var(--orange); }
       </div>
     </div>
   </div>
+  <button type="button" class="btn pf-more" hidden>Mostra tutti i <span></span> progetti</button>
 </section>
 
 <section id="publications" class="reveal">
@@ -1293,7 +1297,7 @@ footer a:hover { color: var(--orange); }
 </footer>
 
 <script src="/assets/vendor/isotope.pkgd.min.js?v=3.0.6" defer></script>
-<script src="/assets/project-filter.js?v=2026-11-02" defer></script>
+<script src="/assets/project-filter.js?v=2027-01-01" defer></script>
 <script src="/assets/moka-loader.js?v=2026-12-14" defer></script>
 <script>
 const _now = new Date().getFullYear();
